@@ -1,5 +1,7 @@
 # Prompt — Planificación de F09 «Notificaciones configurables» (fase 2, sprint 11)
 
+> **Ejecutado** el 2026-11-28; ya no es una instrucción. Resultado: [plan-cerrado-f2-f09-notificaciones-2026-11-28.md](plan-cerrado-f2-f09-notificaciones-2026-11-28.md), aprobado por el usuario el 2026-11-28 con los cambios al hub de su §10.1, y sus tres prompts.
+
 > **Cómo usarlo:**
 > 1. Una sesión nueva de Claude Code en `code_workspace/` (Opus 5.5, esfuerzo Extra, pedido del usuario del 2026-11-28). Necesita leer `docs/`, `Backend/wms-api` y `Frontend/wms`.
 > 2. El agente lee, te hace **una sola ronda de preguntas**, escribe el plan cerrado y los tres prompts de ejecución, y espera tu aprobación. No toca código.

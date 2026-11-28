@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F09 Notificaciones configurables
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Propuesto. Las respuestas del usuario a la ronda de preguntas del 2026-11-28 están en D1 a D8. Los cambios al hub de §10.1, por aprobar con el plan. Se lanza después de I-08 (§11).
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo», a la pregunta de aprobarlo con los cambios al hub de §10.1), con las respuestas de su ronda en D1 a D8. Los cambios al hub de §10.1 los aplica I-09 (2). Se lanza después de I-08 (§11).
 > **Origen:**
 > - `DEC-080` y el análisis funcional `levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md` (§3.4 completo; §3.1 y §3.3; AF-133, AF-57, AF-127 y AF-128), con el wireframe `fase_2-mockups/transversales.html` (P-TR-07; P-TR-02 y P-TR-03 como patrón);
 > - el plan maestro `planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md` (M1 a M25, `DEC-081`), en especial M5, M23, §2 (fila de F09 y la de los avisos de §2.2), §3.4, §7.2 y R9;
@@ -640,7 +640,7 @@ Con FE-1 y FE-2 cerradas y con push, el usuario revisa las pantallas en `yarn de
 - Los umbrales de Bodega y sus reglas (F04): F09 solo configura quién recibe sus avisos.
 - Staging, el despliegue final (se planea mientras corre F09, `PM/` §7.3) y estimar esfuerzo.
 
-### 10.1 Cambios al hub (los aplica I-09 (2), con el «sí» del usuario)
+### 10.1 Cambios al hub (aprobados con el plan el 2026-11-28; los aplica I-09 (2))
 
 1. **`D/contexto/convenciones-tecnicas.md` §6**, el párrafo «**Destinatarios de los avisos por correo**» pasa a:
 
