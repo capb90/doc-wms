@@ -1,36 +1,36 @@
-                                                                                                                                   DEPÓSITO NO.
+                                                                                                                                  DEPÓSITO NO.
 
-                                                                                                                          2026BA00013
-
-
-                                                                                                  FECHA HORA INGRESO       2026-11-26 13:36:36
+                                                                                                                         2026BA00013
 
 
+                                                                                                 FECHA HORA INGRESO       2026-11-26 13:36:36
 
-   IMPORTADOR                                    S.I.A. / INTERMEDIARIO             TRANSPORTADORA
-   COMERCIALIZADORA LUHOMAR                     SURCOMEX S.A NIVEL 2                TRANSPORTES BODEGA QA
+
+
+   IMPORTADOR                                   S.I.A. / INTERMEDIARIO             TRANSPORTADORA
+   COMERCIALIZADORA LUHOMAR                     SURCOMEX S.A NIVEL 2               TRANSPORTES BODEGA QA
    S.A.S
-                                                 IDENTIFICACIÓN SIA                 CARTA PORTE                    FECHA CARTA PORTE
-   CÓDIGO/CÉDULA/NIT                            NIT 345765-4                        PE000843                       2026-11-24
+                                                IDENTIFICACIÓN SIA                 CARTA PORTE                    FECHA CARTA PORTE
+   CÓDIGO/CÉDULA/NIT                            NIT 345765-4                       PE000843                       2026-11-24
    874534-2 COL
-                                                                                    MANIFIESTO I.C. #              FECHA DEL M.I.C.
-   DIRECCIÓN                                                                        116575014469850
+                                                                                   MANIFIESTO I.C. #              FECHA DEL M.I.C.
+   DIRECCIÓN                                                                       116575014469850
 
 
 
 DESCRIPCIÓN DEL INGRESO A BODEGA
 
-                                                               PESAJES                                             CANTIDADES
+                                                               PESAJES                                            CANTIDADES
  PRODUCTO
-                                     PLACA             CANT.          PESO KG.        TIQUETE           ENTRADA         AMPARA           SALDO
+                                    PLACA              CANT.         PESO KG.        TIQUETE           ENTRADA         AMPARA           SALDO
 
-                                    PUB010               640              32.020   2026T00019
+                                    PUB010               640             32.020   2026T00019
 
- FRIJOL EN GRANO (SACOS)            IBA2021              640              32.020   2026T00020              1.920           1.920              0
+ FRIJOL EN GRANO (SACOS)            IBA2021              640             32.020   2026T00020              1.920           1.920              0
 
-                                    XAI1204              640              32.010   2026T00021
+                                    XAI1204              640             32.010   2026T00021
 
-                                                                                                                   TOTAL PESO (KG)     96.050
+                                                                                                                  TOTAL PESO (KG)     96.050
 OBSERVACIONES
 
 
@@ -42,13 +42,13 @@ A.L.
 
 
 
-                         RECIBIDO POR                                                             FIRMA CONDUCTOR
+                         RECIBIDO POR                                                            FIRMA CONDUCTOR
                     ADMINISTRADOR LOCAL
                           123456789
 
 
 
-Depósito registrado el 2026-11-26 13:36:36, impreso el 2026-11-28 06:30:14                                                           Página 1 de 1
+Depósito registrado el 2026-11-26 13:36:36, impreso el 2026-11-28 06:50:32                                                          Página 1 de 1
 
 
 

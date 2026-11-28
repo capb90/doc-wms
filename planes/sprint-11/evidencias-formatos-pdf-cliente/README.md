@@ -88,7 +88,7 @@ Sobre `f2/formatos-pdf-cliente` `c764750`, antes y después (la base se midió e
 
 ## Fase 2 (BE) — 2026-11-28
 
-BE `471aefe` en `f2/formatos-pdf-cliente`, sobre la fase 1 (`c764750`).
+BE `471aefe` y `d0ac897` (Code 128, decisión del usuario del 2026-11-28) en `f2/formatos-pdf-cliente`, sobre la fase 1 (`c764750`).
 
 **Método.** Un arnés temporal, que no se subió: una aplicación de consola que usa `DepositPdfService` contra la base local `wmsdb`, con el formato fijo (`LEGACY` o `V2`). Generó el PDF de diez depósitos:
 
@@ -111,7 +111,7 @@ Los 10 PDF legacy se generaron con el código de la fase 1, antes de tocarlo, y 
 
 [`fase-2/pc-005-cliente-vs-v2.png`](fase-2/pc-005-cliente-vs-v2.png): a la izquierda, el diseño del cliente; a la derecha, el PDF v2 de 2026BA00013.
 
-- Carta, Barlow, el logotipo, «DEPÓSITO NO.», el número en rojo, el código de barras y «FECHA HORA INGRESO».
+- Carta, Barlow, el logotipo, «DEPÓSITO NO.», el número en rojo, el Code 128 y «FECHA HORA INGRESO».
 - El recuadro Importador · S.I.A. / Intermediario · Transportadora, con Carta porte, Manifiesto I.C. y sus fechas.
 - La tabla Producto · Pesajes · Cantidades: FRIJOL EN GRANO (SACOS) con sus tres camiones, cada uno con Cant. 640, su P. mercancía (32.020, 32.020 y 32.010) y su tiquete; Entrada 1.920, Ampara 1.920 y Saldo 0, unidos a lo alto de los camiones.
 - «TOTAL PESO (KG)» 96.050 (es-CO, D18).
@@ -142,7 +142,7 @@ Archivos: `pc-005-qa-deposito.v2.pdf`, `.png` y `.txt`.
 Para que el usuario las revise:
 
 - **Medidas.** Las del `*.dc.html`, a 0,75 pt por px, con una excepción: «Peso Kg.» pasa de 96 a 88 px y «Tiquete» de 84 a 92 px, para que los tiquetes de 10 caracteres (`2026T00020`) quepan en una línea.
-- **Código de barras.** Sigue siendo el Code 39 del PDF del depósito (el legacy y el v2 imprimen la misma imagen). Ocupa el recuadro de 170 × 30 px del diseño, estirado como su SVG. El diseño trae un Code 128, más corto: en ese ancho, las barras finas del Code 39 quedan de unos 0,19 mm.
+- **Código de barras.** Code 128, como el diseño y la etiqueta (decisión del usuario del 2026-11-28). El legacy sigue con su Code 39. Ocupa el recuadro de 170 × 30 px del diseño, estirado como su SVG. Las barras finas quedan de 0,22 a 0,25 mm, según el largo del número; con el Code 39 eran de unos 0,19 mm. Un decodificador escrito para la prueba lee el número y el dígito de control de los 10 PDF ([`fase-2/code128-lectura.txt`](fase-2/code128-lectura.txt)).
 - **Pesajes de cada producto (D18).** Una fila por camión no anulado que declara el producto, en el orden de las entradas. Si un camión no trae la cantidad de ese producto, Cant. va en blanco.
 - **Camiones sin productos.** Van al final de la tabla, sin producto y sin cantidades, para que la tabla muestre todos los pesos que suma el total. El legacy no los muestra.
 - **Entre productos**, una raya `#CBD5E1`; entre los camiones de un producto, una `#E2E8F0`. El diseño solo tiene un producto.
@@ -152,9 +152,9 @@ Para que el usuario las revise:
 
 ### Compuertas
 
-Sobre `f2/formatos-pdf-cliente` `471aefe`, antes (sobre `c764750`) y después:
+Sobre `f2/formatos-pdf-cliente` `d0ac897`, antes (sobre `c764750`) y después:
 
 - `dotnet build Wms.sln`: sin errores, antes y después.
-- `Wms.Tests`: 2563 → 2568, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29 en los dos. Las nuevas prueban los pesajes de cada producto (con el caso de 2024BA1443), el dibujo con un camión bajo dos productos y en varias hojas, y que el legacy ignora los datos nuevos.
+- `Wms.Tests`: 2563 → 2569, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29 en los dos. Las nuevas prueban los pesajes de cada producto (con el caso de 2024BA1443), el dibujo con un camión bajo dos productos y en varias hojas, que el legacy ignora los datos nuevos y que el v2 dibuja el Code 128 y no el Code 39.
 - `Wms.IntegrationTests`: 917 → 917, todo en verde. `PdfFormatParameterTests` espera ahora Barlow en el PDF del depósito v2 (las guías siguen en Inter hasta la fase 3).
 - `dotnet ef migrations has-pending-model-changes`: sin cambios (no hay migración).

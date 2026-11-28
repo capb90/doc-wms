@@ -20,7 +20,7 @@
 DESCRIPCIÓN DEL INGRESO A BODEGA
 
                                                                 PESAJES                                           CANTIDADES
-  PRODUCTO
+ PRODUCTO
                                      PLACA             CANT.          PESO KG.        TIQUETE           ENTRADA        AMPARA        SALDO
 
  ARROZ (ESTIBAS)                     ABC122                 8             17.700   2026T00001                 8
@@ -45,7 +45,7 @@ U.V.
 
 
 
-Depósito registrado el 2026-11-24 18:15:19, impreso el 2026-11-28 06:30:14                                                       Página 1 de 1
+Depósito registrado el 2026-11-24 18:15:19, impreso el 2026-11-28 06:50:32                                                       Página 1 de 1
 
 
 

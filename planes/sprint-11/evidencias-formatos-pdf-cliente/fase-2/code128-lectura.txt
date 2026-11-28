@@ -1,0 +1,10 @@
+2026BA00001.v2.pdf: «2026BA00001», dígito de control correcto, módulo 0.25 mm
+2026BA00002.v2.pdf: «2026BA00002», dígito de control correcto, módulo 0.25 mm
+2026BA00003.v2.pdf: «2026BA00003», dígito de control correcto, módulo 0.25 mm
+2026BA00008.v2.pdf: «2026BA00008», dígito de control correcto, módulo 0.25 mm
+2026BA00009.v2.pdf: «2026BA00009», dígito de control correcto, módulo 0.25 mm
+2026BA00013.v2.pdf: «2026BA00013», dígito de control correcto, módulo 0.25 mm
+2026EXP00001.v2.pdf: «2026EXP00001», dígito de control correcto, módulo 0.23 mm
+2026INSP00001.v2.pdf: «2026INSP00001», dígito de control correcto, módulo 0.22 mm
+2026INSP00006.v2.pdf: «2026INSP00006», dígito de control correcto, módulo 0.22 mm
+2026INSP00007.v2.pdf: «2026INSP00007», dígito de control correcto, módulo 0.22 mm
