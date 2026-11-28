@@ -158,3 +158,87 @@ Sobre `f2/formatos-pdf-cliente` `d0ac897`, antes (sobre `c764750`) y después:
 - `Wms.Tests`: 2563 → 2569, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29 en los dos. Las nuevas prueban los pesajes de cada producto (con el caso de 2024BA1443), el dibujo con un camión bajo dos productos y en varias hojas, que el legacy ignora los datos nuevos y que el v2 dibuja el Code 128 y no el Code 39.
 - `Wms.IntegrationTests`: 917 → 917, todo en verde. `PdfFormatParameterTests` espera ahora Barlow en el PDF del depósito v2 (las guías siguen en Inter hasta la fase 3).
 - `dotnet ef migrations has-pending-model-changes`: sin cambios (no hay migración).
+
+## Fase 3 (BE) — 2026-11-28
+
+BE `d51b474` en `f2/formatos-pdf-cliente`, sobre la fase 2 (`d0ac897`).
+
+**Método.** Un arnés temporal, que no se subió: una aplicación de consola que usa `DispatchGuidePdfService` contra la base local `wmsdb`, con el formato (`LEGACY` o `V2`) y el código (`QR` o `BARCODE`) fijos. Genera la guía completa y la de cada depósito, con los números con sufijo del ZIP por depósito (`-1`, `-2`). La base local no tiene la clave de verificación del QR: el arnés le pasó una clave aleatoria por variable de entorno, solo durante la corrida. Sin ella, el modo QR imprime el código de barras, como hoy.
+
+La base local tiene nueve guías:
+
+- **2026S00004** y **2026S00005**: dos productos de dos depósitos, firma el conductor;
+- **2026S00003**: anulada, con dos productos de dos depósitos;
+- **2026S00002** y **2026S00008**: un producto, firma el importador;
+- las demás: un producto, firma el conductor.
+
+Ninguna tiene contenedores ni dos levantes en una línea. Para revisar esas piezas, el arnés dibujó también una muestra con los datos del diseño del cliente, que no salen de la base.
+
+### El legacy no cambia (PASA)
+
+Las 9 guías, con su PDF por depósito, se generaron con el código de la fase 2, antes de tocarlo, y con el de la fase 3: 21 PDF con QR y 21 con código de barras. Cada par se comparó con `pdftotext -layout` y con la imagen de cada página (`pdftoppm`, 100 ppp), píxel a píxel, con la línea «Guía generada el …, impreso el …» enmascarada. Los 42 tienen el mismo texto y la misma imagen ([`fase-3/legacy-comparacion.txt`](fase-3/legacy-comparacion.txt)).
+
+- Una prueba negativa (el legacy de 2026S00004 frente a su v2) da «texto distinto, imagen distinta».
+- Una prueba unitaria comprueba además que el legacy ignora los datos nuevos: los contenedores uno por uno y el Code 128.
+- El PDF del depósito v2 también sale idéntico en los 10 depósitos de la fase 2 ([`fase-3/deposito-v2-comparacion.txt`](fase-3/deposito-v2-comparacion.txt)): sus piezas comunes con la guía (rótulos, datos, raya entre columnas y firmas) pasaron a `V2DocumentParts` sin cambios.
+
+### QA-PC-007: guía con QR, en dos hojas (PASA)
+
+2026S00004, con dos productos:
+
+- [`fase-3/pc-007-cliente-vs-v2-hoja-1.png`](fase-3/pc-007-cliente-vs-v2-hoja-1.png): a la izquierda, `guia-salida-qr/`; a la derecha, la primera hoja.
+- [`fase-3/pc-007-cliente-vs-v2-hoja-2.png`](fase-3/pc-007-cliente-vs-v2-hoja-2.png): a la izquierda, la copia con placa del cliente; a la derecha, la segunda hoja.
+
+Lo que muestran:
+
+- Carta, Barlow, el logotipo, «GUÍA DE SALIDA NO.», el número en rojo, «FECHA HORA SALIDA» y el QR a la derecha.
+- En la segunda hoja, además, «PLACA» con ABC123 (Colombia) en su recuadro (D20).
+- El recuadro Importador · S.I.A. / Intermediario · Empresa transporte. La salida tiene dos depósitos con importador y agencia distintos: van uno debajo del otro en su columna.
+- La tabla No. · Producto con su embalaje · Doc / CPI · Depósito · Manifiesto · Levante · Aceptación · Cantidades apiladas, y «TOTAL EN ESTA SALIDA» 41 SACOS.
+- El recuadro de contenedores, observaciones, responsable, cuadrilla, destino y vence; las dos firmas al pie de la hoja; el pie del cliente con la línea de contacto.
+
+Las diferencias con la imagen son de datos: el país del vehículo es «Colombia» en la base local, y la salida no tiene contenedores ni observaciones.
+
+**Firmante.** En 2026S00004 firma el conductor, como lo eligió quien confirmó la salida (F06, `ExitGuideSignerRules`): la guía dice «FIRMA CONDUCTOR» con su nombre y cédula, como hoy. [`fase-3/pc-007-cliente-vs-firma-importador.png`](fase-3/pc-007-cliente-vs-firma-importador.png) muestra 2026S00002, donde firma el importador: «FIRMA IMPORTADOR» con COMERCIALIZADORA LUHOMAR S.A.S, el nombre guardado al emitir.
+
+**Muestra con los datos del diseño.** [`fase-3/muestra-cliente-vs-v2.png`](fase-3/muestra-cliente-vs-v2.png): tres productos, uno con dos levantes y dos aceptaciones, uno debajo del otro, y tres contenedores como etiquetas.
+
+Archivos: `pc-007-guia-qr.v2.pdf` y `.txt`, `pc-007-firma-importador.v2.*` y `muestra-datos-del-diseno.v2.*`.
+
+### QA-PC-008: guía con código de barras y por depósito (PASA)
+
+- [`fase-3/pc-008-cliente-vs-v2-hoja-1.png`](fase-3/pc-008-cliente-vs-v2-hoja-1.png) y [`hoja-2`](fase-3/pc-008-cliente-vs-v2-hoja-2.png): 2026S00004 con `BARCODE`, junto a `guia-salida-cod-barras/` y a la copia con placa. El Code 128 va a la derecha del número, con el número espaciado debajo, como el diseño. La copia con placa del cliente trae el QR; con código de barras, la segunda hoja lleva el mismo recuadro «PLACA» debajo de «FECHA HORA SALIDA».
+- [`fase-3/pc-008-cliente-vs-por-deposito-hoja-1.png`](fase-3/pc-008-cliente-vs-por-deposito-hoja-1.png) y [`hoja-2`](fase-3/pc-008-cliente-vs-por-deposito-hoja-2.png): la guía del primer depósito, 2026S00004-1, con su producto, su importador y su agencia, y el número con sufijo en el encabezado y en el código.
+- `pc-008-por-deposito-2-qr.v2.*`: la del segundo depósito, 2026S00004-2, con QR.
+
+**Lectura del Code 128.** El decodificador de la fase 2 lee el número y el dígito de control de las 11 guías con código de barras, en la primera y en la segunda hoja: 22 lecturas correctas ([`fase-3/code128-lectura.txt`](fase-3/code128-lectura.txt)). Las barras finas miden 0,27 mm con el número completo y 0,24 mm con el sufijo.
+
+### QA-PC-009: guía anulada (PASA)
+
+[`fase-3/pc-009-cliente-vs-anulada-hoja-1.png`](fase-3/pc-009-cliente-vs-anulada-hoja-1.png) y [`hoja-2`](fase-3/pc-009-cliente-vs-anulada-hoja-2.png): 2026S00003, anulada, con QR. Las dos hojas llevan la marca de agua «ANULADA», como hoy (`PV2/` D14). `pc-009-anulada-barras.v2.*`: la misma con código de barras.
+
+### Decisiones de dibujo
+
+Para que el usuario las revise:
+
+- **Medidas.** Las de los `*.dc.html`, a 0,75 pt por px, con dos excepciones:
+  - «Depósito» pasa de 60 a 88 px, para que los números de hoy (`2026BA00013`) quepan en una línea. El diseño muestra `BA0549`.
+  - «No.» pasa de 24 a 28 px, para que «NO.» no se parta en Barlow.
+  - Los dos anchos salen del producto, que parte su nombre en varias líneas.
+- **Código de barras.** Code 128, como el PDF del depósito y la etiqueta. Deja en blanco 10 módulos a cada lado, como el diseño (`viewBox="-10 0 121 1"` para `S00940`), en el recuadro de 170 × 40 px. El legacy sigue con su Code 39.
+- **QR.** Sale de `GuideQrCode`, como hoy, con su margen blanco, en el recuadro de 68 px del diseño.
+- **Varios importadores o agencias.** Uno debajo del otro en su columna. El diseño solo tiene uno.
+- **Contenedores.** Una etiqueta por unidad de carga. Sin unidades, «N/A», como hoy.
+- **Firmante.** «FIRMA IMPORTADOR» o «FIRMA CONDUCTOR», según quién firma la guía (F06). El diseño muestra la del importador.
+- **Datos que el diseño no trae.** La fecha de ingreso de cada depósito y la identificación de la empresa de transporte ya no se imprimen en el v2 (D11). El legacy las conserva.
+- **Pie.** La banda naranja va en Barlow, no en Arial (D17).
+- **Una salida con muchas líneas.** Cada copia pasa a una hoja más, y las firmas quedan al pie de su última hoja.
+
+### Compuertas
+
+Sobre `f2/formatos-pdf-cliente` `d51b474`, antes (sobre `d0ac897`, en otro checkout) y después:
+
+- `dotnet build Wms.sln`: sin errores, antes y después.
+- `Wms.Tests`: 2569 → 2586, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29 en los dos. Las nuevas prueban la guía v2 con QR y con barras, anulada o no, en dos hojas y en Barlow; con varios importadores y agencias; con muchas líneas; que dibuja el Code 128 y una etiqueta por contenedor; que el legacy ignora los datos nuevos; la placa con su país, el total sin el rótulo, el blanco del código de barras y los contenedores uno por uno.
+- `Wms.IntegrationTests`: 917 → 917, todo en verde. `PdfFormatParameterTests` espera ahora Barlow también en las guías v2.
+- `dotnet ef migrations has-pending-model-changes`: sin cambios (no hay migración).

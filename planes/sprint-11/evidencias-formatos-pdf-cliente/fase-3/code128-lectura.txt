@@ -1,0 +1,22 @@
+2026S00002-1.v2.barcode.pdf: «2026S00002-1», dígito de control correcto, módulo 0.24 mm
+2026S00002.v2.barcode.pdf: «2026S00002», dígito de control correcto, módulo 0.27 mm
+2026S00003-1.v2.barcode.pdf: «2026S00003-1», dígito de control correcto, módulo 0.24 mm
+2026S00003-2.v2.barcode.pdf: «2026S00003-2», dígito de control correcto, módulo 0.24 mm
+2026S00003.v2.barcode.pdf: «2026S00003», dígito de control correcto, módulo 0.27 mm
+2026S00004-1.v2.barcode.pdf: «2026S00004-1», dígito de control correcto, módulo 0.24 mm
+2026S00004-2.v2.barcode.pdf: «2026S00004-2», dígito de control correcto, módulo 0.24 mm
+2026S00004.v2.barcode.pdf: «2026S00004», dígito de control correcto, módulo 0.27 mm
+2026S00005-1.v2.barcode.pdf: «2026S00005-1», dígito de control correcto, módulo 0.24 mm
+2026S00005-2.v2.barcode.pdf: «2026S00005-2», dígito de control correcto, módulo 0.24 mm
+2026S00005.v2.barcode.pdf: «2026S00005», dígito de control correcto, módulo 0.27 mm
+2026S00002-1.v2.barcode.pdf (hoja 2): «2026S00002-1», dígito de control correcto, módulo 0.24 mm
+2026S00002.v2.barcode.pdf (hoja 2): «2026S00002», dígito de control correcto, módulo 0.27 mm
+2026S00003-1.v2.barcode.pdf (hoja 2): «2026S00003-1», dígito de control correcto, módulo 0.24 mm
+2026S00003-2.v2.barcode.pdf (hoja 2): «2026S00003-2», dígito de control correcto, módulo 0.24 mm
+2026S00003.v2.barcode.pdf (hoja 2): «2026S00003», dígito de control correcto, módulo 0.27 mm
+2026S00004-1.v2.barcode.pdf (hoja 2): «2026S00004-1», dígito de control correcto, módulo 0.24 mm
+2026S00004-2.v2.barcode.pdf (hoja 2): «2026S00004-2», dígito de control correcto, módulo 0.24 mm
+2026S00004.v2.barcode.pdf (hoja 2): «2026S00004», dígito de control correcto, módulo 0.27 mm
+2026S00005-1.v2.barcode.pdf (hoja 2): «2026S00005-1», dígito de control correcto, módulo 0.24 mm
+2026S00005-2.v2.barcode.pdf (hoja 2): «2026S00005-2», dígito de control correcto, módulo 0.24 mm
+2026S00005.v2.barcode.pdf (hoja 2): «2026S00005», dígito de control correcto, módulo 0.27 mm
