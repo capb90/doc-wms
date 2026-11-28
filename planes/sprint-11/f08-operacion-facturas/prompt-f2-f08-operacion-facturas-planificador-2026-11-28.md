@@ -1,5 +1,7 @@
 # Prompt — Planificación de F08 «Operación de facturas» (fase 2, sprint 11)
 
+> **Ejecutado** el 2026-11-28; ya no es una instrucción. Resultado: [plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md](plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md), aprobado por el usuario el 2026-11-28, y sus tres prompts.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/`, `Backend/wms-api` y `Frontend/wms`.
 > 2. Copia el bloque de abajo.
