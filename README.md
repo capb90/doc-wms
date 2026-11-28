@@ -34,7 +34,7 @@ Si el código contradice una decisión, no «corrijas» ninguno de los dos sin p
 
 | Carpeta | Contenido |
 | --- | --- |
-| `contexto/` | Negocio, decisiones, estado, convenciones técnicas y mapa de fuentes |
+| `contexto/` | Negocio, decisiones, estado, convenciones técnicas, patrones de interfaz y mapa de fuentes |
 | `procesos/` | Flujo de trabajo, QA y defectos, verificación local, despliegue a staging |
 | `planes/` | Planes cerrados con su estado (índice en `planes/README.md`); paridad con el legacy, migración a staging y `sprint-11/`, la implementación de la fase 2 |
 | `analisis/` | Análisis previos a decisiones |

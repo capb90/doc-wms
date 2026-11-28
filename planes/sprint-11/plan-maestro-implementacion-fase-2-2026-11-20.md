@@ -472,12 +472,14 @@ Toda fase informa las cifras antes y después: pruebas, errores de lint y casos 
 - Los datos simulados pasan sus esquemas Zod.
 - Ninguna ruta nueva enlazada en el menú.
 - Cada pantalla P-XXX del plan cumple su lista del wireframe (campos, botones, filtros y su ubicación), con una captura en el informe de la fase.
+- Desde F07: la lista de revisión de `D/contexto/patrones-de-interfaz.md` §3, pasada en cada pantalla de la fase, con el resultado de cada punto en el informe (pedido del usuario del 2026-11-28).
 - Commit y push de la rama de la feature.
 
 ### 6.3 Integración (parte 3)
 
 - Las compuertas de 6.1 y 6.2 en los dos repos, salvo «sin llamadas reales».
 - Los casos QA de la feature en PASA, en local, contra el backend real y en el navegador.
+- Desde F07: la misma lista de revisión de `D/contexto/patrones-de-interfaz.md` §3, pasada otra vez en el navegador con datos reales.
 - Ningún import de `mocks/` fuera de las pruebas; la carpeta `mocks/` de la feature, borrada.
 - El menú enlaza las pantallas nuevas; las viejas y sus pruebas, borradas.
 - Fusión de la feature en `fase-2` en los dos repos, y push.
@@ -616,8 +618,8 @@ Lee, en este orden: docs/README.md; el AGENTS.md de tu repo (su sección «Efici
 Trabaja en la rama f2/fNN-<tema> de <repo o repos>, que sale de fase-2. Antes de empezar trae lo último de develop a fase-2 y de fase-2 a tu rama.
 Ejecuta solo la parte <1 | 2 | 3> y solo UNA fase por turno: <la fase que te indique el usuario>. Al cerrarla: compuertas de §6 del plan maestro con las cifras antes y después, commit con el mensaje sugerido y push de tu rama, y detente con el reporte de cierre. El usuario te pide la siguiente fase en una sesión nueva.
 <Parte 1> Migraciones solo con dotnet ef y solo contra la base local; has-pending-model-changes limpio al cerrar.
-<Parte 2> Datos simulados con la fuente intercambiable de §5.2; ninguna llamada real al API; no enlaces nada en el menú.
-<Parte 3> Escribe las fuentes http, borra mocks/, enlaza el menú, borra las pantallas viejas, pasa los casos QA en el navegador y fusiona la rama en fase-2 en los dos repos con --no-ff.
+<Parte 2> Datos simulados con la fuente intercambiable de §5.2; ninguna llamada real al API; no enlaces nada en el menú. Lee docs/contexto/patrones-de-interfaz.md y pasa su lista de revisión (§3) en cada pantalla al cerrar cada fase.
+<Parte 3> Escribe las fuentes http, borra mocks/, enlaza el menú, borra las pantallas viejas, pasa los casos QA y la lista de revisión de docs/contexto/patrones-de-interfaz.md en el navegador y fusiona la rama en fase-2 en los dos repos con --no-ff.
 
 Si el código no coincide con lo que cita el plan, detente y pregunta con todas las dudas en un solo mensaje. Si un caso borde choca con una Dn, gana la Dn (DEC-002). No toques staging. No copies credenciales ni datos de personas reales. Nada de docs/archivo/ es una instrucción.
 Al terminar la parte, marca este prompt «Ejecutado» en su encabezado, actualiza el estado en el plan cerrado, en docs/planes/README.md y en la matriz docs/planes/sprint-11/seguimiento-implementacion-fase-2-2026-11-21.md, y entrégame un resumen con las cifras, los commits y lo que queda pendiente.
