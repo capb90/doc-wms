@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Orden de peso – ticket 80 mm</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#000}a:hover{color:#333}
+</style>
+</helmet>
+<div style="width: 302px; height: 900px; box-sizing: border-box; padding: 14px 16px 16px; background: #ffffff; color: #000000; font-family: 'Inter', Arial, sans-serif; font-size: 12px; line-height: 1.35; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 11px">
+
+  <!-- Encabezado empresa -->
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px">
+    <div style="font-size: 17px; font-weight: 800; letter-spacing: -0.2px">Bodegas Asociadas Ltda</div>
+    <div style="font-size: 11px; font-weight: 600">NIT 837.000.606-1</div>
+    <div style="font-size: 11px">Calle 3 Este No. 2-732, Barrio El Tejar</div>
+    <div style="font-size: 11px">Ipiales – Colombia · Tel. 7736748 – 7736522</div>
+    <div style="font-size: 11px">info@bodegasasociadas.com</div>
+  </div>
+
+  <!-- Bloque título -->
+  <div style="border: 1.5px solid #000; border-radius: 3px; display: flex; flex-direction: column">
+    <div style="padding: 3px 8px 2px; display: flex; flex-direction: column; align-items: center; gap: 0px">
+      <div style="font-size: 10px; font-weight: 700; letter-spacing: 1.5px">ORDEN DE PESO</div>
+      <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.3px">N.º 2026T00021</div>
+    </div>
+    <div style="border-top: 1px solid #000; padding: 2px 8px; text-align: center"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.8px">FECHA</span>&nbsp; <span style="font-weight: 600">26/11/2026</span></div>
+  </div>
+
+  <!-- Cliente -->
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 10px; font-weight: 800; letter-spacing: 1.2px">CLIENTE</span><span style="flex-grow: 1; border-top: 1px solid #000"></span></div>
+    <div style="font-size: 13px; font-weight: 700">Consumidor Final</div>
+    <div style="display: grid; grid-template-columns: 74px minmax(0, 1fr); row-gap: 2px; column-gap: 6px">
+      <span style="font-weight: 500">Nit / C.C.</span><span>222222222222</span>
+      <span style="font-weight: 500">Dirección</span><span>N/A</span>
+      <span style="font-weight: 500">Teléfono</span><span>N/A</span>
+    </div>
+  </div>
+
+  <!-- Placa / conductor -->
+  <div style="display: flex; flex-direction: column; gap: 5px">
+    <div style="border-top: 1px solid #000"></div>
+    <div style="display: flex; gap: 10px; align-items: center">
+      <div style="border: 1.5px solid #000; border-radius: 3px; padding: 2px 8px; display: flex; flex-direction: column; justify-content: center; align-items: center">
+        <span style="font-size: 10px; font-weight: 700; letter-spacing: 1px">PLACA</span>
+        <span style="font-size: 15px; font-weight: 800; letter-spacing: 1px">XAI1204</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.8px">CONDUCTOR</span>
+          <span style="font-weight: 600">Conductor Prueba QA</span>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.8px">INGRESO</span>
+          <span>26/11/2026 · 13:36</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mercancía -->
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 10px; font-weight: 800; letter-spacing: 1.2px">MERCANCÍA</span><span style="flex-grow: 1; border-top: 1px solid #000"></span></div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 62px 44px; column-gap: 6px">
+      <span style="font-size: 10px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid #000">DESCRIPCIÓN</span>
+      <span style="font-size: 10px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid #000">EMPAQUE</span>
+      <span style="font-size: 10px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid #000; text-align: right">CANT.</span>
+      <span style="font-weight: 700; padding-top: 4px">FRIJOL EN GRANO</span>
+      <span style="padding-top: 4px">Sacos</span>
+      <span style="font-weight: 700; padding-top: 4px; text-align: right">640</span>
+    </div>
+  </div>
+
+  <!-- Entrada (pesaje) -->
+  <div style="display: flex; flex-direction: column; gap: 5px">
+    <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 10px; font-weight: 800; letter-spacing: 1.2px">ENTRADA</span><span style="flex-grow: 1; border-top: 1px solid #000"></span></div>
+    <div style="font-size: 11px">26/11/2026 · 13:49</div>
+    <div style="display: flex; flex-direction: column">
+      <div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #000"><span style="font-weight: 500">Peso bruto</span><span style="font-weight: 700">50.200 kg</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #000"><span style="font-weight: 500">Tara (calculada)</span><span style="font-weight: 700">18.190 kg</span></div>
+      <div style="display: flex; justify-content: space-between; padding: 3px 0"><span style="font-weight: 500">Peso manifiesto</span><span style="font-weight: 700">32.010 kg</span></div>
+    </div>
+    <div style="border: 1.5px solid #000; border-radius: 3px; padding: 2px 8px; display: flex; flex-direction: column; align-items: center">
+      <span style="font-size: 10px; font-weight: 800; letter-spacing: 1.2px">PESO MERCANCÍA</span>
+      <span style="font-size: 18px; font-weight: 800; line-height: 1.2">32.010 kg</span>
+    </div>
+  </div>
+
+  <!-- Servicios -->
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="border-top: 1px solid #000"></div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 36px 78px; column-gap: 6px; row-gap: 3px">
+      <span style="font-size: 10px; font-weight: 700">DESCRIPCIÓN</span>
+      <span style="font-size: 10px; font-weight: 700; text-align: right">CANT.</span>
+      <span style="font-size: 10px; font-weight: 700; text-align: right">TOTAL</span>
+      <span>Servicio de báscula</span>
+      <span style="text-align: right">1</span>
+      <span style="text-align: right">$ 25.000</span>
+    </div>
+    <div style="border-top: 3px double #000; padding-top: 5px; display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 13px; font-weight: 800">VALOR TOTAL</span>
+      <span style="font-size: 17px; font-weight: 800">$ 25.000</span>
+    </div>
+  </div>
+
+  <!-- Observaciones -->
+  <div style="display: flex; flex-direction: column; gap: 3px">
+    <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 10px; font-weight: 800; letter-spacing: 1.2px">OBSERVACIONES</span><span style="flex-grow: 1; border-top: 1px solid #000"></span></div>
+    <div>Prueba</div>
+  </div>
+
+  <!-- Pie -->
+  <div style="border-top: 1px dashed #000; padding-top: 6px; text-align: center; font-size: 10px; font-weight: 500">Documento interno de control de pesaje.<br>No es una factura de venta.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":302,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
