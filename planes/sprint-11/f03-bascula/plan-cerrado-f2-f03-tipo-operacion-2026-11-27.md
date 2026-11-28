@@ -171,6 +171,13 @@ La base local se actualiza con `dotnet ef database update`. Staging no se toca: 
 - **Notas:** <br>• D6 y D19: el menú recibe un `boundary` (un selector; la cola pasa la tabla): se abre hacia arriba cuando no cabe debajo del final de la tabla y sí cabe arriba dentro de ella; si no, sigue la regla de la ventana. En la cola local, la última fila lo abre hacia arriba. <br>• D17: «Documento» muestra «{tipo} · {número}» con el nombre que manda el API («Carta Porte · CP-5678»), solo el número sin tipo y «—» sin número; el filtro y el orden de «Tipo de operación» van por su texto («Entrada», «Por definir», «Salida», «Solo pesaje»). <br>• D19: el panel también muestra la etiqueta del tipo en cada fila (D8), salvo en la del camión abierto («En atención»), cuyo tipo ya está en el encabezado. Un clic en un «Sin iniciar» del panel abre el menú; los demás cargan el camión como antes. <br>• D7: «Atender» con menú lleva chevron y `aria-haspopup="menu"`; el de la duplicada pendiente conserva la flecha de hoy; «Continuar» es `secondary` `outlined`, sin icono, como en el diseño.
 - **Pendiente:** la QA del usuario sobre `fase-2`. PRF-002 (R1) se mide en el despliegue final.
 
+### 5.4 Ajuste de la QA del usuario: encabezado del registro en dos filas (2026-11-28)
+
+- **Pedido:** el encabezado del registro de báscula tenía demasiados componentes en una línea. Se rehízo con el mockup `qa-manual/header-bascula-v2` como referencia, solo en `WeighbridgeProcessHeader.vue` y su prueba. FE `88af68a` en `f2/f03-tipo-operacion`, fusionado en `fase-2` con `--no-ff` (`eb98833`), con push.
+- **Cambio:** arriba, «Volver a la cola» como botón de solo ícono (con tooltip y `aria-label`), la placa, el motivo como título con la etiqueta del tipo, «Ingreso dd/mm/aaaa hh:mm» debajo, y a la derecha «Cambiar tipo» (ícono y chevron, `aria-expanded`), «Duplicar entrada», «Descartar duplicada» o «Cerrar sin repesaje», una línea divisoria y la acción principal. Abajo, los pasos unidos por una línea, con los hechos en verde y su check, y el switch «Req. 2.º pesaje» al final de esa fila (no estaba en el mockup). Los pasos siguen sin ser botones: se cambia de paso con los enlaces de cada paso, como antes.
+- **Compuertas:** `yarn test` 935 → 935; dos corridas completas salieron con código 0 y una tuvo un error no capturado intermitente que no se repitió. `yarn lint` 118 → 118 errores (sin `.claude/`), ninguno en los archivos tocados. `yarn build` con código 0. Guardias, 37 en verde.
+- **Navegador:** QT… en Registro (1440 y 1024 px de ancho: con poco ancho, las acciones bajan a su propia fila a la derecha), el menú de «Cambiar tipo» y QAF405 en Cobro, con Registro hecho en verde. No se guardó nada.
+
 ---
 
 ## 6. Casos QA
