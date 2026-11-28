@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F03 Báscula · El operario elige el tipo de operación al atender
 
-> **Fecha:** 27 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-27 («Aprobar con §10»), con los cambios al hub de §10 aplicados el mismo día. Por ejecutar: fase 1 (BE).
+> **Fecha:** 27 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-27 («Aprobar con §10»), con los cambios al hub de §10 aplicados el mismo día. Fase 1 (BE) hecha el 2026-11-28 (BE `86411fd` en `f2/f03-tipo-operacion`). Por ejecutar: fase 2 (FE).
 > **Origen:** pedido del usuario del 2026-11-27 («Báscula: el operario elige el tipo de operación al atender, sin depender de Vigilancia»), con su diseño de referencia ([canvas «Báscula — Tipo de operación explícito»](https://claude.ai/artifact/D2BcbcEmz3Bf7KrCGYjhSL): artboards «1 · Cola» y «2 · Formulario»). Las respuestas del usuario a la ronda de este plan (2026-11-27) están en D1 a D3.
 > **Base:** BE `fase-2` `a81b99c` · FE `fase-2` `efa65ff` · docs `main` `c39ea31`. Rama: `f2/f03-tipo-operacion` en BE y en FE.
 > **Alcance:** backend y frontend. Se elimina la categoría del motivo de ingreso (una migración). El tipo de operación lo elige Báscula al atender un camión «Sin iniciar». Los campos de cada variante del formulario no cambian; cambia de dónde sale la variante.
@@ -142,9 +142,18 @@ La base local se actualiza con `dotnet ef database update`. Staging no se toca: 
 
 | Fase | Repo | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | BE | D4, D13, D14, D15 (backend), D16 (backend), D18, D20 a D22; migración | Compuertas BE de §7; QA-TIO-001 a 006 en PASA (API) | Pendiente |
+| 1 | BE | D4, D13, D14, D15 (backend), D16 (backend), D18, D20 a D22; migración | Compuertas BE de §7; QA-TIO-001 a 006 en PASA (API) | Hecha el 2026-11-28 (§5.1) |
 | 2 | FE | Contratos sin categoría; catálogo de motivos (D15); sección 1 del registro (D12); edición del ingreso de CE (D16); menú y etiqueta nuevos (D6, D8) en la galería; la página del registro con el tipo de D11, la etiqueta y «Cambiar tipo» en el encabezado (D9, D10) | Compuertas FE; QA-TIO-007 a 012 en PASA en el navegador | Pendiente |
 | 3 | FE y docs | Cola: columnas (D17), acción por fila y menú que se abre hacia arriba (D19), duplicada pendiente (D13); panel de la cola; casos al archivo de QA; matriz; fusión de `f2/f03-tipo-operacion` en `fase-2` en los dos repos | Compuertas FE; QA-TIO-013 a 020 en PASA; fusiones con push | Pendiente |
+
+### 5.1 Cierre de la fase 1 (2026-11-28)
+
+- **Commit:** BE `86411fd` en `f2/f03-tipo-operacion`, desde `fase-2` `1e41b42` (con el tiquete de báscula fusionado; `develop` ya estaba en `fase-2`), con push.
+- **Compuertas:** `dotnet build Wms.sln` sin errores. `Wms.Tests` 2616 → 2616 y `Wms.IntegrationTests` 917 → 916, todas en verde. La base real al empezar no era la declarada (2547 y 916): los planes de PDF del cliente y del tiquete sumaron pruebas. La integración baja en uno porque las dos pruebas de los mensajes de categoría pasan a una (QA-TIO-002) y `category` sale de las columnas ordenables, y la duplicada suma una. `has-pending-model-changes` limpio; `git grep -n "EntryReasonCategory"` sin resultados fuera de `Migrations/`.
+- **Migración:** `20261128142216_RemoveEntryReasonCategory`, generada con `dotnet ef` y aplicada solo en la base local: `DropColumn` de `entry_reasons.category`; los `UpdateData` de la semilla quedan solo en `Down`.
+- **Casos:** QA-TIO-001 a 006 en PASA por API, contra el API local con el código nuevo y en la suite de integración. En la base local quedó un camión «Sin iniciar» de Vigilancia (placa `QT…`, motivo «Descargue mercancia importacion») para las pruebas de la fase 2. El motivo del camión que se usó en QA-TIO-004 se devolvió al original.
+- **Notas:** <br>• D13: la regla mira las operaciones de báscula **no anuladas** del camión (Salida o Solo pesaje); una anulada no bloquea la duplicada, porque el camión se vuelve a atender (D2). Un camión en planta sin motivo y sin operaciones ya puede sumar la pendiente: la regla no mira el motivo. <br>• D20: `WeighbridgeCategoryLabels.Label` reemplaza a `EntryReason.CategoryLabel`; hoy no la usa ningún mensaje. <br>• D22: la prueba de la importación de ensayo que contaba «5 de los 7 motivos con categoría» no existe en el código de la base; no hubo nada que ajustar. <br>• D18: `documentType` sale del tipo de documento principal de la entrada (`Carta Porte` en la base local); en Salida y Solo pesaje es nulo.
+- **Para la fase 2 (FE):** el contrato de §2 ya responde así: motivos sin `category` (y `sortField=category` → 400), cola con `category` nula en «Sin iniciar», `Entry` en la duplicada pendiente y `documentType`, edición del ingreso sin `entryReasonCategory`, y el 409 nuevo de la corrección del motivo. El API local en 5281 que estaba corriendo es anterior a este commit: hay que reiniciarlo (`wms-api` de `.claude/launch.json`) desde `f2/f03-tipo-operacion`.
 
 ---
 
