@@ -259,8 +259,16 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
   - **Valores:** `LEGACY` (el formato de siempre) o `V2`, sin distinguir mayúsculas. Otro valor se rechaza con 400 «El parámetro {código} solo admite LEGACY o V2.». Un valor vacío o desconocido, o el parámetro inactivo, equivalen a `LEGACY`.
   - **Valor inicial:** `LEGACY` en los tres (D21). Se pasan a `V2` cuando el usuario apruebe los formatos en local.
   - **Cómo se cambia:** el Admin lo edita en Configuración › Parámetros. Rige en la próxima descarga, sin desplegar ni reiniciar.
-  - **Diseño v2:** encabezado y pie comunes en el PDF del depósito y la guía (logotipos del frontend), fuentes Inter y JetBrains Mono embebidas y los mismos datos y reglas del legacy (D4). Exportación e inspección llevan su banda azul «MERCANCIA PARA EXPORTACION» o naranja «INSPECCION ADUANERA».
-  - **Fuente:** el usuario, al aprobar el plan el 2026-11-26 y en las dudas del cierre de su fase 1 (D27 y D28, 2026-11-27).
+  - **Diseño v2 = el formato del cliente** (2026-11-28, plan `planes/sprint-11/plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md`, D1 y D12). Los diseños que entregó el cliente (`planes/sprint-11/qa-manual/formatos-pdf/`) reemplazan el primer v2, que nunca se activó; no hay `V3`. Los parámetros, sus valores, los registros de datos y los legacy no cambian. Lo comparten los tres documentos: la fuente Barlow, el logotipo único del cliente, el número en rojo y la paleta pizarra de los diseños.
+    - **Etiqueta en carta** (D13): la etiqueta del depósito, la tarjeta por vehículo y las de exportación e inspección; el legacy sigue en A5. Con levantes, una tabla con una fila por levante (aceptación, levante y sus fechas). Al final, «Impresión # N»: las impresiones registradas de esa etiqueta o tarjeta, contando la actual; una descarga no suma (D16).
+    - **PDF del depósito:** el Peso kg de cada camión es el P. mercancía de su entrada y aparece bajo cada producto que trae; el total la cuenta una vez, como el legacy (D18). Sin Cuadrilla, que el ingreso no guarda (D19).
+    - **Guía en dos hojas** de un solo PDF, como hoy (D20): la segunda copia lleva el recuadro «PLACA» con la placa y su país. Vale también para la guía por depósito y la anulada, que conserva la marca de agua «ANULADA».
+    - **Code 128** en el código de barras de los tres v2 (la etiqueta, el PDF del depósito y la guía con `BARCODE`), como los diseños; el legacy conserva su Code 39 (usuario, 2026-11-28).
+    - **Barlow** (SIL OFL) es la única fuente embebida, también en la banda naranja del pie (D3, D17). Inter y JetBrains Mono se retiraron con el primer v2, junto con sus logotipos.
+    - **Lo que el v2 ya no imprime y el legacy conserva:** en la guía, la fecha de ingreso de cada depósito y la identificación de la empresa de transporte, que el diseño no trae (D11).
+    - Exportación e inspección llevan su banda azul «MERCANCÍA PARA EXPORTACIÓN» o naranja «INSPECCIÓN ADUANERA», con tildes en el v2 (D15); el legacy conserva sus textos.
+  - *Primer diseño v2 (2026-11-27, reemplazado):* encabezado y pie comunes con los logotipos del frontend, Inter y JetBrains Mono, la etiqueta en A5 y los mismos datos del legacy (D4 de su plan).
+  - **Fuente:** el usuario, al aprobar el plan de formatos v2 el 2026-11-26 y en las dudas del cierre de su fase 1 (D27 y D28, 2026-11-27); el formato del cliente, al aprobar su plan el 2026-11-27 (D12 a D20) y en el cierre de su fase 2 (Code 128, 2026-11-28).
 
 ## 8. Notificaciones
 

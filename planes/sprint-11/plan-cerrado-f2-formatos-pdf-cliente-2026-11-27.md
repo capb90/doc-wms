@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Formatos de PDF del cliente: etiqueta, PDF del depósito y guía de salida
 
-> **Fecha:** 27 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-27 («Apruebalo y queda pendiente despues de termintar la integracion de F06»), con las respuestas de §9 en D12 a D20. En ejecución: fase 1 hecha el 2026-11-27, y fases 2 y 3 el 2026-11-28 (§4).
+> **Fecha:** 27 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-27 («Apruebalo y queda pendiente despues de termintar la integracion de F06»), con las respuestas de §9 en D12 a D20. **Ejecutado:** fase 1 el 2026-11-27 y fases 2 a 4 el 2026-11-28 (§4); fusionado en `fase-2` (BE `49d34f9`). Notas de ejecución en §10.
 > **Origen:** el cliente revisó los formatos v2 del plan [`plan-cerrado-f2-formatos-pdf-v2-2026-11-26.md`](plan-cerrado-f2-formatos-pdf-v2-2026-11-26.md) (`PV2/`), ejecutado y fusionado en `fase-2` el 2026-11-27 con los tres parámetros en `LEGACY`, y pidió cambiarlos. Sus formatos están en [`qa-manual/formatos-pdf/`](qa-manual/formatos-pdf/) (`CL/`), en cinco carpetas con una imagen (`*.png`) y el diseño (`*.dc.html`, con medidas y colores en sus `style="…"`): `etiqueta-nacionalizada/`, `etiqueta-sin-nacionalizar/`, `pdf-deposito/`, `guia-salida-qr/` y `guia-salida-cod-barras/`, más `Guia-salida-cod-barra-(pag-2-placa)/`, la segunda hoja de la guía (D20). Los llamó «Formato actual mejorado» y «Guía de salida – Definitiva». El usuario los entregó el 2026-11-27.
 > **Base:** BE `fase-2` `a81b99c` (con `PV2/`, `DEC-082`, los ajustes de la QA de F05 y F06 fusionados; medida de nuevo al empezar la fase 1, el 2026-11-27: solo se movió `GoodsExit.cs`, de `:47` a `:46`; antes, `996828e`; y al empezar la fase 3, el 2026-11-28, sobre `d0ac897`: con el código de las fases 1 y 2 solo se movieron `LabelGenerationService.cs`, de `:415` a `:422`, y `DepositPdfService.cs`, de `:169` a `:176` y de `:229` a `:249`) · FE `fase-2` `efa65ff` · docs `main` `c39ea31`.
 > **Alcance:** backend y docs. Se rehace el dibujo v2 de `PV2/` con los diseños del cliente, sobre los mismos registros de datos (`PV2/` D8) y los mismos parámetros (`PV2/` D6). Los legacy no cambian. Sin cambios de contrato ni de frontend, y sin migración (D12, D16).
@@ -84,7 +84,7 @@ Ningún contrato cambia. El número de impresión (D16) sale de `WarehouseStorag
 | 1 | BE | D3 a D9: fuente, logotipo, encabezado y pie; etiqueta del depósito, tarjeta por vehículo y las de exportación e inspección (D13 a D17) | Compuertas BE; QA-PC-001 a 004 en PASA | Hecha el 2026-11-27; diseño revisado y aprobado por el usuario en la app el 2026-11-27 («Aprobado»): BE `c764750` en `f2/formatos-pdf-cliente`, desde `fase-2` `a81b99c`. Barlow 1.408 de `google/fonts`, con permiso del usuario. En una descarga, «Impresión # N» muestra solo las impresiones registradas (usuario, 2026-11-27). Compuertas: `Wms.Tests` 2547 → 2563, guardia 29; integración 916 → 917; `has-pending-model-changes` limpio. Legacy idéntico en los 14 PDF comparados. QA-PC-001 a 004 en PASA ([evidencias](evidencias-formatos-pdf-cliente/README.md)) |
 | 2 | BE | D10, D15, D18 y D19: PDF del depósito (importación, exportación e inspección) | Compuertas BE; QA-PC-005, 006 y 011 en PASA | Hecha el 2026-11-28: BE `471aefe` y `d0ac897` en `f2/formatos-pdf-cliente`, sobre la fase 1. Líneas citadas medidas de nuevo: sin cambios. Los pesajes de cada producto (D18) son datos nuevos del registro, que el legacy no lee; los camiones sin productos van al final de la tabla. Compuertas: `Wms.Tests` 2563 → 2569, guardia 29; integración 917 → 917; `has-pending-model-changes` limpio. Legacy idéntico en los 10 PDF comparados. QA-PC-005, 006 y 011 en PASA ([evidencias](evidencias-formatos-pdf-cliente/README.md)). El código de barras del v2 es un Code 128, como el diseño y la etiqueta (usuario, 2026-11-28, «Si, utiliza Code 128»); el legacy sigue con su Code 39. La guía de la fase 3 hace lo mismo |
 | 3 | BE | D11 y D20: guía de salida en dos hojas (QR, barras, por depósito y anulada); con barras, Code 128 en el v2, como el depósito | Compuertas BE; QA-PC-007 a 009 en PASA | Hecha el 2026-11-28: BE `d51b474` en `f2/formatos-pdf-cliente`, sobre la fase 2. Líneas citadas medidas de nuevo: solo se movieron las de `LabelGenerationService.cs` y `DepositPdfService.cs`, por las fases 1 y 2 (corregidas en este plan). Datos nuevos del registro, que el legacy no lee: los contenedores uno por uno y el Code 128 del número mostrado. Las piezas comunes del depósito y la guía pasaron a `V2DocumentParts`; el PDF del depósito v2 sale idéntico en los 10 depósitos comparados. Inter, JetBrains Mono, el montacargas y el logotipo SVG se retiraron con sus licencias (D3). Compuertas: `Wms.Tests` 2569 → 2586, guardia 29; integración 917 → 917; `has-pending-model-changes` limpio. Legacy idéntico en las 42 guías comparadas (9 guías con su PDF por depósito, con QR y con barras). QA-PC-007 a 009 en PASA ([evidencias](evidencias-formatos-pdf-cliente/README.md)); el Code 128 se lee en las 11 guías con barras, en las dos hojas |
-| 4 | BE y docs | Casos a `D/qa/`; `DEC-060`, estado; fusión de `f2/formatos-pdf-cliente` en `fase-2` | QA-PC-010 en PASA; fusión con push | Pendiente |
+| 4 | BE y docs | Casos a `D/qa/`; `DEC-060`, estado; fusión de `f2/formatos-pdf-cliente` en `fase-2` | QA-PC-010 en PASA; fusión con push | Hecha el 2026-11-28. `fase-2` no había avanzado desde `a81b99c`: fusión con `--no-ff`, sin conflictos, BE `49d34f9`, con push. QA-PC-010 en PASA: con los tres parámetros de la base local en `LEGACY`, leídos con el proveedor real, los 109 PDF legacy de la base local (22 etiquetas, 25 tarjetas, 21 PDF del depósito y 42 guías con QR y con barras) salen idénticos a los de `a81b99c` en texto e imagen ([evidencias](evidencias-formatos-pdf-cliente/README.md)); los parámetros volvieron a `V2`, como los tenía el usuario. Compuertas sobre `fase-2` `49d34f9`: build sin errores; `Wms.Tests` 2547 → 2586, guardia 29; integración 916 → 917; `has-pending-model-changes` limpio. Casos en [`D/qa/casos-qa2-formatos-pdf-cliente-2026-11-28.md`](../../qa/casos-qa2-formatos-pdf-cliente-2026-11-28.md); `DEC-060` §7 y `estado.md` actualizados; el README de staging ya hablaba de Barlow desde la fase 3 |
 
 ---
 
@@ -142,3 +142,43 @@ Fusión: `f2/formatos-pdf-cliente` en `fase-2`, con `--no-ff`, al cerrar la fase
 ## 9. Preguntas pendientes
 
 Ninguna. P1 a P9 se respondieron el 2026-11-27: P2, P7 y P9 con las respuestas del usuario (D13, D18 y D20) y las demás con las recomendaciones (D12, D14 a D17 y D19).
+
+---
+
+## 10. Notas de ejecución
+
+Decisiones de dibujo y de datos que tomaron las fases 1 a 3 sin cambiar ninguna `Dn`, para que el usuario las revise en su QA. El detalle y las imágenes están en el [README de evidencias](evidencias-formatos-pdf-cliente/README.md), «Decisiones de dibujo» de cada fase.
+
+**Comunes**
+- **Medidas:** las de los `*.dc.html`, a 0,75 pt por px (816 px = 612 pt, el ancho de la carta). El PDF del depósito y la guía van en una página sin margen horizontal, con el contenido a 30 pt de cada borde, para que la banda naranja del pie vaya de borde a borde.
+- **Code 128** en los tres v2, con 10 módulos en blanco a cada lado, como el diseño. Lo decidió el usuario el 2026-11-28 («Si, utiliza Code 128»); el legacy sigue con su Code 39. En el PDF del depósito y la guía, las barras finas miden de 0,22 a 0,27 mm según el largo del número. Un decodificador escrito para la prueba lee el número y el dígito de control en los 10 depósitos y en las 11 guías con barras, en las dos hojas.
+- **Barlow** de `google/fonts` (`ofl/barlow/`, versión 1.408), descargada con permiso del usuario: Regular, Medium, Bold y ExtraBold, con su OFL. Inter, JetBrains Mono, el montacargas y el logotipo SVG del primer v2 se retiraron en la fase 3, cuando ningún v2 los usaba (D3).
+- **Filas:** con varias filas, las tablas llevan una raya `#E2E8F0` entre ellas; entre productos del PDF del depósito, una `#CBD5E1`. Los diseños solo tienen una fila o un producto.
+- **Unidades de carga:** los diseños no las traen. En la etiqueta y el PDF del depósito salen solo con valor, como en el legacy (`AJQ/` D17); en la guía, una etiqueta por unidad, y «N/A» sin unidades, como hoy.
+- **Bandas de exportación e inspección:** con tildes, como el diseño; el legacy conserva sus textos sin tildes. En el PDF del depósito, encima del recuadro de las partes.
+- **Firmas:** al pie de la última hoja, como el `margin-top: auto` del diseño; si no caben, pasan a una hoja nueva.
+
+**Etiqueta y tarjetas (fase 1)**
+- Sin intermediario y con una sola parte, su lugar queda en blanco y cada dato sigue en la columna del diseño. El legacy no escribe nada.
+- El manifiesto sin fecha no repite «N/A» debajo, como sí hace el legacy (`116575014469850(N/A)`).
+- «Impresión # N» en una descarga (`action=download`) muestra las impresiones ya registradas, sin sumar la actual (usuario, 2026-11-27).
+- Las filas de levantes (`LabelNationalization.Rows`) son datos nuevos del registro, que el legacy no lee.
+
+**PDF del depósito (fase 2)**
+- «Peso Kg.» pasa de 96 a 88 px y «Tiquete» de 84 a 92 px, para que los tiquetes de 10 caracteres (`2026T00020`) quepan en una línea.
+- Pesajes de cada producto (D18): una fila por camión no anulado que declara el producto, en el orden de las entradas. Si un camión no trae la cantidad de ese producto, Cant. va en blanco.
+- Los camiones sin productos van al final de la tabla, sin producto ni cantidades, para que la tabla muestre todos los pesos que suma el total. El legacy no los muestra.
+- Los pesajes por producto y los camiones sin productos son datos nuevos del registro, que el legacy no lee.
+
+**Guía de salida (fase 3)**
+- «Depósito» pasa de 60 a 88 px, para que los números de hoy (`2026BA00013`) quepan en una línea (el diseño muestra `BA0549`); «No.» pasa de 24 a 28 px, para que no se parta en Barlow. Los dos anchos salen del producto, que parte su nombre en varias líneas.
+- QR de `GuideQrCode`, como hoy, con su margen blanco, en el recuadro de 68 px del diseño. Con barras, la segunda hoja lleva el mismo recuadro «PLACA» debajo de «FECHA HORA SALIDA»: la copia con placa del cliente solo trae el QR.
+- Varios importadores o agencias van uno debajo del otro en su columna.
+- «FIRMA IMPORTADOR» o «FIRMA CONDUCTOR», según quién firma la guía (F06); el diseño muestra la del importador.
+- La fecha de ingreso de cada depósito y la identificación de la empresa de transporte ya no se imprimen en el v2 (D11); el legacy las conserva.
+- La banda naranja del pie va en Barlow, no en Arial (D17).
+- Una salida con muchas líneas pasa cada copia a una hoja más, con las firmas al pie de su última hoja.
+- Los contenedores uno por uno y el Code 128 del número mostrado son datos nuevos del registro, que el legacy no lee. Las piezas comunes del depósito y la guía pasaron a `V2DocumentParts`; el PDF del depósito v2 sale idéntico en los 10 depósitos comparados.
+
+**Fase 4**
+- QA-PC-010 con el proveedor real de los parámetros: la base local tenía los tres en `V2`, como los dejó el usuario para revisar; el arnés los pasó a `LEGACY` para comparar y los devolvió a `V2`.

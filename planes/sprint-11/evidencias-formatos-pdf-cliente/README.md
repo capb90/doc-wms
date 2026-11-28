@@ -242,3 +242,33 @@ Sobre `f2/formatos-pdf-cliente` `d51b474`, antes (sobre `d0ac897`, en otro check
 - `Wms.Tests`: 2569 → 2586, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29 en los dos. Las nuevas prueban la guía v2 con QR y con barras, anulada o no, en dos hojas y en Barlow; con varios importadores y agencias; con muchas líneas; que dibuja el Code 128 y una etiqueta por contenedor; que el legacy ignora los datos nuevos; la placa con su país, el total sin el rótulo, el blanco del código de barras y los contenedores uno por uno.
 - `Wms.IntegrationTests`: 917 → 917, todo en verde. `PdfFormatParameterTests` espera ahora Barlow también en las guías v2.
 - `dotnet ef migrations has-pending-model-changes`: sin cambios (no hay migración).
+
+## Fase 4 (BE y docs) — 2026-11-28
+
+Fusión de `f2/formatos-pdf-cliente` (`d51b474`) en `fase-2` con `--no-ff`: BE `49d34f9`, con push. `fase-2` no había avanzado desde `a81b99c`: sin conflictos.
+
+**Método.** Un arnés temporal, que no se subió: una aplicación de consola, compilada dos veces, con el código de `fase-2` `a81b99c` (un worktree temporal, ya retirado) y con el de `f2/formatos-pdf-cliente` `d51b474`. Lee el formato con el proveedor real (`PdfFormatSettingsProvider`), de los parámetros de la base local `wmsdb`, y genera todos los documentos de la base:
+
+- la etiqueta de los 21 depósitos (la de exportación, con descargue y sin él): 22 PDF;
+- la tarjeta de cada camión: 25 PDF;
+- el PDF de los 21 depósitos;
+- las 9 guías con su PDF por depósito, con QR y con código de barras: 42 PDF.
+
+La base local tenía los tres parámetros en `V2`, como los dejó el usuario para revisar los formatos. El arnés los pasó a `LEGACY` con el método de dominio que usa Configuración › Parámetros (`SystemParameter.Update`), corrió las dos versiones y los devolvió a `V2`. La clave de verificación del QR fue una aleatoria, la misma en las dos corridas, por variable de entorno.
+
+### QA-PC-010: los tres parámetros en `LEGACY` (PASA)
+
+Los 109 PDF tienen el mismo texto (`pdftotext -layout`, con los espacios normalizados) y la misma imagen en cada página (`pdftoppm`, 100 ppp, píxel a píxel) antes y después del plan, con la línea «… impreso el …» enmascarada ([`fase-4/legacy-comparacion.txt`](fase-4/legacy-comparacion.txt)).
+
+- La tarjeta de un camión anulado (2026BA00001, camión 2) responde lo mismo en las dos versiones: «No se puede imprimir la tarjeta de un camión anulado.».
+- Control negativo: la etiqueta legacy de 2026BA00013 frente a la de 2026BA00012 da «texto distinto, imagen distinta».
+- El cambio del parámetro por el API lo cubre `PdfFormatParameterTests`, en la integración de las compuertas: `PATCH` del parámetro y descarga por los endpoints con `LEGACY` y con `V2`, de los cuatro documentos; en `V2` cambian y llevan Barlow, y en `LEGACY` no.
+
+### Compuertas
+
+Sobre `fase-2` `49d34f9`, después de la fusión. Antes del plan, en `fase-2` `a81b99c` (medidas al empezar la fase 1):
+
+- `dotnet build Wms.sln`: sin errores.
+- `Wms.Tests`: 2547 → 2586, todo en verde. La guardia `NumberCultureGuardTests` pasa con 29.
+- `Wms.IntegrationTests`: 916 → 917, todo en verde, con `PdfFormatParameterTests`.
+- `dotnet ef migrations has-pending-model-changes`: sin cambios (no hay migración).
