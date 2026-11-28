@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Encabezado y pie del cliente en los demás PDF
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Borrador con las respuestas del usuario a §9 (2026-11-28, «Acepto todas»: D13 a D17), pendiente de su aprobación.
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo y lanza»), con las respuestas de §9 en D13 a D17. Fase 1 lanzada el 2026-11-28.
 > **Origen:** pedido del usuario del 2026-11-28: «Para los siguientes documentos: Reporte diario de facturación de báscula, Factura, Novedad de bodega (daños, faltantes, sobrantes), Diario de ingresos, Diario de salidas, Movimientos por depósito e Inventario nacionalizado. Modificar el header y el footer para que todos los documentos queden uniformes, debe ser el mismo header y footer de los documentos que acabamos de rediseñar». Los documentos rediseñados son los del plan [`plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md`](plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md) (`PCL/`), ejecutado y fusionado en `fase-2` (BE `49d34f9`).
 > **Base:** BE `fase-2` `49d34f9` · docs `main` `ec8d270`.
 > **Alcance:** backend y docs. Solo el encabezado y el pie de siete PDF; el contenido de cada uno no cambia. Sin cambios de contrato, de frontend ni de base de datos. El tiquete de pesaje (`B/Wms.Application/Weighbridge/Common/Services/WeighbridgeTicketPdfService.cs`) no está en la lista y no cambia.
