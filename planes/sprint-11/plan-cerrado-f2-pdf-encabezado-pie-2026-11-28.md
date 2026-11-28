@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Encabezado y pie del cliente en los demás PDF
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo y lanza»), con las respuestas de §9 en D13 a D17. Fase 1 hecha el 2026-11-28 (BE `1b398c7`); fase 2, el mismo día (BE `c711aac`).
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo y lanza»), con las respuestas de §9 en D13 a D17. **Ejecutado** el 2026-11-28: fase 1 (BE `1b398c7`), fase 2 (BE `c711aac`) y fase 3 (docs); fusionado en `fase-2` (BE `2bbfdff`). Casos en [`qa/casos-qa2-pdf-encabezado-pie-2026-11-28.md`](../../qa/casos-qa2-pdf-encabezado-pie-2026-11-28.md); notas de ejecución en §10.
 > **Origen:** pedido del usuario del 2026-11-28: «Para los siguientes documentos: Reporte diario de facturación de báscula, Factura, Novedad de bodega (daños, faltantes, sobrantes), Diario de ingresos, Diario de salidas, Movimientos por depósito e Inventario nacionalizado. Modificar el header y el footer para que todos los documentos queden uniformes, debe ser el mismo header y footer de los documentos que acabamos de rediseñar». Los documentos rediseñados son los del plan [`plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md`](plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md) (`PCL/`), ejecutado y fusionado en `fase-2` (BE `49d34f9`).
 > **Base:** BE `fase-2` `49d34f9` · docs `main` `ec8d270`.
 > **Alcance:** backend y docs. Solo el encabezado y el pie de siete PDF; el contenido de cada uno no cambia. Sin cambios de contrato, de frontend ni de base de datos. El tiquete de pesaje (`B/Wms.Application/Weighbridge/Common/Services/WeighbridgeTicketPdfService.cs`) no está en la lista y no cambia.
@@ -80,7 +80,7 @@ Ningún contrato cambia.
 | --- | --- | --- | --- | --- |
 | 1 | BE | D2 a D5; D6, D7 y D8: piezas comunes y los tres documentos en carta vertical | Compuertas BE; QA-EP-001 a 004 en PASA | Hecha el 2026-11-28: BE `1b398c7` en `f2/pdf-encabezado-pie`, con push. Las piezas en `BA/Common/Pdf/`; los 109 PDF V2 iguales (solo cambia la hora de «impreso el»); el cuerpo de las facturas, las novedades y los movimientos, igual; sin cambios de páginas. `Wms.Tests` 2586 → 2594 (guardia 29), integración 917 → 917, `has-pending-model-changes` limpio. QA-EP-001 a 004 en PASA ([evidencias](evidencias-pdf-encabezado-pie/README.md)) |
 | 2 | BE | D9 a D12: los cuatro documentos en carta horizontal | Compuertas BE; QA-EP-005 a 008 en PASA | Hecha el 2026-11-28: BE `c711aac` en `f2/pdf-encabezado-pie`, con push. `ClientHeaderBlock.TitleOnly`: sin rótulo y con el título en `#0F172A` (D16); los 178 PDF de la fase 1, con el mismo texto. Los recuadros de la facturación diaria, una vez al inicio del contenido (D17); el inventario nacionalizado recibe los datos de la empresa para la banda. El cuerpo de los 21 PDF de la base local, igual; tres reportes de varias hojas ganan una (R2). `Wms.Tests` 2594 → 2602 (guardia 29), integración 917 → 917, `has-pending-model-changes` limpio. QA-EP-005 a 008 en PASA ([evidencias](evidencias-pdf-encabezado-pie/README.md)) |
-| 3 | BE y docs | Casos a `D/qa/`; `DEC-060`, estado; fusión de `f2/pdf-encabezado-pie` en `fase-2` | QA-EP-009 en PASA; fusión con push | Pendiente |
+| 3 | BE y docs | Casos a `D/qa/`; `DEC-060`, estado; fusión de `f2/pdf-encabezado-pie` en `fase-2` | QA-EP-009 en PASA; fusión con push | Hecha el 2026-11-28: `f2/pdf-encabezado-pie` fusionada en `fase-2` con `--no-ff` (BE `2bbfdff`), con push. Compuertas sobre `fase-2` después de la fusión: build sin errores; `Wms.Tests` 2586 → 2602 (guardia 29 → 29); integración 917 → 917; `has-pending-model-changes` limpio. QA-EP-009 en PASA: los diez PDF con el mismo logotipo, la misma raya y la misma banda ([evidencias](evidencias-pdf-encabezado-pie/README.md)). Casos QA-EP-001 a 009 en `D/qa/`; `DEC-060` §7, `estado.md`, la matriz y `planes/README.md` al día |
 
 ---
 
@@ -132,3 +132,29 @@ Fusión: `f2/pdf-encabezado-pie` en `fase-2`, con `--no-ff`, al cerrar la fase 3
 ## 9. Preguntas pendientes
 
 Ninguna. P1 a P5 se respondieron el 2026-11-28 con las recomendaciones («Acepto todas»): D13 a D17.
+
+---
+
+## 10. Notas de ejecución
+
+Decisiones de dibujo que tomaron las fases 1 y 2 sin cambiar ninguna `Dn`, para que el usuario las revise en su QA. El detalle y las imágenes están en el [README de evidencias](evidencias-pdf-encabezado-pie/README.md), «Decisiones de dibujo» de cada fase.
+
+**Comunes**
+- **Piezas comunes (D2)** en `BA/Common/Pdf/`: `ClientPdfFonts` (Barlow embebida, registrada en `Program.cs`), `ClientPdfAssets` (el logotipo del cliente), `ClientPdfStyle` (colores, medidas y la página), `ClientDocumentHeader` con `ClientHeaderBlock` y `ClientDocumentFooter`. En `V2/` quedan `V2Style.StatusColor` y `V2DocumentHeader` con los bloques que llevan Code 128.
+- **Bloque del encabezado:** el rótulo y el número con las medidas del bloque del depósito (`PCL/` D5); las líneas de debajo, a 9 pt en `#334155`, en Barlow aunque la página tenga otra fuente (D15). Cada servicio expone un `HeaderBlock(...)` público y estático, que prueba `Wms.Tests/Common/ClientHeaderFooterPdfTests.cs`.
+- **Márgenes:** la página no lleva margen horizontal ni inferior, para que la banda llegue a los bordes; el encabezado y el contenido conservan por dentro el margen horizontal de hoy (30 pt en los verticales; 20 pt en la facturación diaria y los diarios; 25 pt en el inventario nacionalizado) y el margen superior de hoy. El contenido empieza 9 pt bajo la raya.
+
+**Factura, novedad y movimientos (fase 1)**
+- «PENDIENTE» va en el lugar y el estilo del número de la factura, en rojo (QA-EP-002).
+- La novedad junta en dos líneas los cinco datos de su fila de hoy, con sus rótulos: «Día · Mes · Año» y «Hora inicio · Hora fin».
+- La novedad recibe los datos de la empresa para la banda: `GetNoveltyPdfHandler` pide `ICompanyInfoProvider`.
+
+**Reportes horizontales (fase 2)**
+- `ClientHeaderBlock.TitleOnly`: sin rótulo y con el título en el lugar y el tamaño del número (13,5 pt), sin negrita, en `#0F172A` (D16). «Generado» deja la cursiva que tenía.
+- En la facturación diaria, la raya gris que separaba los recuadros de la tabla sigue debajo de los recuadros (D17).
+- El inventario nacionalizado recibe los datos de la empresa para la banda: `NationalizedInventoryPdfService` pide `ICompanyInfoProvider` y su método pasa a `GenerateAsync`.
+- Los cuatro reportes ya no usan `logo_wms.png`; el archivo sigue, porque lo usan los legacy (`LegacyPdfAssets`).
+- Tres reportes de varias hojas ganan una por el encabezado más alto (R2, aceptado): ingresos, salidas e inventario nacionalizado, 4 → 5 con los datos repetidos de la prueba.
+
+**Fase 3**
+- QA-EP-009 con el código de `fase-2` después de la fusión: los diez documentos juntos en una lámina, con las medidas del encabezado y del pie comparadas en cada uno (`evidencias-pdf-encabezado-pie/fase-3/`).

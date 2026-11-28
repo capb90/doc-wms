@@ -1,0 +1,27 @@
+QA-EP-009 — encabezado y pie de la primera hoja de cada PDF (medidas en pt; 1 pt = 1/72 in).
+Referencia del logotipo y la banda: 01-etiqueta-2026BA00013.
+
+Documento                          Hoja      Logo x,y,ancho×alto      Logo PNG=ref Raya enc. y/grosor/x0–x1   Raya pie y Banda y/alto/x0–x1       Página           Barlow
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Etiqueta (V2)                      612×792 32.5,46.5,189.5×33.5     sí           104.0/1.0/30.0–581.0       —          —                        —                sí
+PDF del depósito (V2)              612×792 32.5,48.5,189.5×33.5     sí           108.5/1.0/30.0–581.0       714.5      746.5/45.5/0.0–611.5     Página 1 de 1    sí
+Guía de salida (V2)                612×792 32.5,31.5,189.5×33.5     sí           77.5/1.0/30.0–581.0        714.5      746.5/45.5/0.0–611.5     —                sí
+Factura                            612×792 32.5,39.0,189.5×33.5     sí           89.5/1.0/30.0–581.0        714.5      746.5/45.5/0.0–611.5     Página 1 de 1    sí
+Novedad de bodega                  612×792 32.5,39.0,189.5×33.5     sí           89.5/1.0/30.0–581.0        703.5      746.5/45.5/0.0–611.5     Página 1 de 1    sí
+Movimientos por depósito           612×792 32.5,21.0,189.5×33.0     sí           63.0/1.0/30.0–581.0        714.5      746.5/45.5/0.0–611.5     Página 1 de 2    sí
+Facturación diaria de báscula      792×612 22.5,23.5,189.5×33.5     sí           68.0/1.0/20.0–771.0        539.5      566.5/45.5/0.0–791.5     Página 1 de 1    sí
+Diario de ingresos                 792×612 22.5,30.0,189.5×33.5     sí           81.0/1.0/20.0–771.0        539.5      566.5/45.5/0.0–791.5     Página 1 de 1    sí
+Diario de salidas                  792×612 22.5,36.5,189.5×33.5     sí           94.0/1.5/20.0–771.0        539.5      566.5/45.5/0.0–791.5     Página 1 de 1    sí
+Inventario nacionalizado           792×612 27.5,23.5,189.5×33.5     sí           68.0/1.0/25.0–766.0        537.0      566.5/45.5/0.0–791.5     Página 1 de 1    sí
+
+Texto de la banda naranja y fuentes embebidas:
+- Etiqueta (V2) (1 hoja(s)): «» · fuentes: Barlow-Bold, Barlow-Regular
+- PDF del depósito (V2) (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Barlow-Bold, Barlow-Regular
+- Guía de salida (V2) (2 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Barlow-Bold, Barlow-Regular
+- Factura (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Arial-BoldMT, ArialMT, Barlow-Bold, Barlow-Regular
+- Novedad de bodega (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Barlow-Bold, Barlow-Regular, Lato-Bold, Lato-Regular
+- Movimientos por depósito (2 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Barlow-Bold, Barlow-Regular, Lato-Bold, Lato-Regular
+- Facturación diaria de báscula (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Arial-BoldMT, ArialMT, Barlow-Regular
+- Diario de ingresos (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Arial-BoldMT, ArialMT, Barlow-Regular
+- Diario de salidas (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Arial-BoldMT, ArialMT, Barlow-Regular
+- Inventario nacionalizado (1 hoja(s)): «CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA E-mail: info@bodegasasociadas.com» · fuentes: Barlow-Regular, Lato-Bold, Lato-Regular

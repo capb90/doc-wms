@@ -160,3 +160,48 @@ Ninguna cambia una `Dn`:
 - El inventario nacionalizado recibe los datos de la empresa para la banda: `NationalizedInventoryPdfService` pide `ICompanyInfoProvider` y su método pasa a `GenerateAsync`.
 
 Archivos de cada caso: `.png` con el antes y el después, y `.despues.pdf` y `.despues.txt`.
+
+## Fase 3 (BE y docs) — 2026-11-28
+
+`f2/pdf-encabezado-pie` fusionada en `fase-2` con `--no-ff`: BE `2bbfdff`, con push.
+
+**Método.** Un arnés temporal, que no se subió, llama a los servicios reales contra la base local con el código de `fase-2` después de la fusión. Los tres parámetros de formato se leen de la base local (los tres en `V2`, como los dejó el usuario); la guía va con código de barras. Genera un PDF de cada documento:
+
+- los tres formatos del cliente: la etiqueta y el PDF del depósito 2026BA00013 y la guía 2026S00004;
+- los siete documentos del plan: la primera factura (sin número), la primera novedad (2026INSP00001, anulada), movimientos de 2026BA00013, la facturación diaria del 24 de noviembre, el diario de ingresos de importación, el diario de salidas filtrado por «Cliente Cobro Ejemplo» y «Arroz» y el inventario nacionalizado de 2026.
+
+Un script mide en la primera hoja de cada PDF, renderizada a 144 ppp, el logotipo, la raya del encabezado, la raya del pie y la banda naranja. Además lee el texto de la banda y del pie (`pdftotext -bbox`), la imagen embebida del logotipo (`pdfimages`) y las fuentes (`pdffonts`).
+
+### QA-EP-009: los siete documentos junto a los formatos del cliente (PASA)
+
+- [`ep-009-lamina-primeras-hojas.png`](fase-3/ep-009-lamina-primeras-hojas.png): la primera hoja de los diez.
+- [`ep-009-lamina-encabezado-pie.png`](fase-3/ep-009-lamina-encabezado-pie.png): el encabezado y el pie de cada uno, a la misma escala.
+- [`ep-009-medidas.txt`](fase-3/ep-009-medidas.txt): las medidas y los textos.
+
+Lo que comparten los diez:
+
+- **Logotipo:** la misma imagen embebida (780 × 137 px), dibujada a 189,5 × 33,5 pt en todos. Su posición horizontal es el margen de cada documento: 30 pt en los verticales, 20 pt en la facturación diaria y en los diarios, y 25 pt en el inventario nacionalizado.
+- **Raya del encabezado:** `#CBD5E1`, de 1 pt, de margen a margen. Su altura depende de cuántas líneas lleva el bloque derecho de cada documento.
+- **Bloque derecho:** el rótulo en mayúscula pequeña y el número en rojo, como «DEPÓSITO NO.» de la etiqueta: «FACTURA NO.» con «PENDIENTE», y la novedad y movimientos con el depósito. Los reportes sin número llevan su título en `#0F172A`, sin rótulo (D16).
+- **Barlow** embebida en los diez. En los siete, solo en el encabezado y el pie; el cuerpo conserva Arial o Lato (D15).
+
+En el pie, los siete documentos, el PDF del depósito y la guía llevan:
+
+- la raya gris, con el texto de cada documento a la izquierda;
+- la banda naranja de 45,5 pt al pie de la hoja, de borde a borde (de 0 a 612 pt en vertical y de 0 a 792 pt en horizontal), con el mismo texto: la dirección, los teléfonos, la ciudad y el correo de la empresa.
+
+Los siete documentos y el PDF del depósito llevan «Página X de Y» a la derecha de la raya. En la guía, ese lugar lo ocupa el teléfono de información, como en su diseño. La raya del pie de la novedad queda 11 pt más arriba porque su aviso ocupa dos líneas; la banda no se mueve.
+
+La etiqueta no lleva pie en el diseño del cliente: termina en «Impresión # N». El encabezado de los siete se compara con el de la etiqueta; el pie, con el del PDF del depósito y la guía.
+
+### Compuertas sobre `fase-2` después de la fusión
+
+| Compuerta | Antes del plan (`49d34f9`) | Después (`2bbfdff`) |
+| --- | --- | --- |
+| `dotnet build Wms.sln` | Sin errores | Sin errores |
+| `Wms.Tests` | 2586 | 2602 |
+| `NumberCultureGuardTests` | 29 | 29 |
+| `Wms.IntegrationTests` | 917 | 917 |
+| `has-pending-model-changes` | Limpio | Limpio |
+
+Archivos: las dos láminas, `ep-009-medidas.txt` y los diez PDF `ep-009-*.pdf`.
