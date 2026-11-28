@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Encabezado y pie del cliente en los demás PDF
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo y lanza»), con las respuestas de §9 en D13 a D17. Fase 1 lanzada el 2026-11-28.
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo y lanza»), con las respuestas de §9 en D13 a D17. Fase 1 hecha el 2026-11-28 (BE `1b398c7`).
 > **Origen:** pedido del usuario del 2026-11-28: «Para los siguientes documentos: Reporte diario de facturación de báscula, Factura, Novedad de bodega (daños, faltantes, sobrantes), Diario de ingresos, Diario de salidas, Movimientos por depósito e Inventario nacionalizado. Modificar el header y el footer para que todos los documentos queden uniformes, debe ser el mismo header y footer de los documentos que acabamos de rediseñar». Los documentos rediseñados son los del plan [`plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md`](plan-cerrado-f2-formatos-pdf-cliente-2026-11-27.md) (`PCL/`), ejecutado y fusionado en `fase-2` (BE `49d34f9`).
 > **Base:** BE `fase-2` `49d34f9` · docs `main` `ec8d270`.
 > **Alcance:** backend y docs. Solo el encabezado y el pie de siete PDF; el contenido de cada uno no cambia. Sin cambios de contrato, de frontend ni de base de datos. El tiquete de pesaje (`B/Wms.Application/Weighbridge/Common/Services/WeighbridgeTicketPdfService.cs`) no está en la lista y no cambia.
@@ -78,7 +78,7 @@ Ningún contrato cambia.
 
 | Fase | Repo | Contenido | Cierre | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | BE | D2 a D5; D6, D7 y D8: piezas comunes y los tres documentos en carta vertical | Compuertas BE; QA-EP-001 a 004 en PASA | Pendiente |
+| 1 | BE | D2 a D5; D6, D7 y D8: piezas comunes y los tres documentos en carta vertical | Compuertas BE; QA-EP-001 a 004 en PASA | Hecha el 2026-11-28: BE `1b398c7` en `f2/pdf-encabezado-pie`, con push. Las piezas en `BA/Common/Pdf/`; los 109 PDF V2 iguales (solo cambia la hora de «impreso el»); el cuerpo de las facturas, las novedades y los movimientos, igual; sin cambios de páginas. `Wms.Tests` 2586 → 2594 (guardia 29), integración 917 → 917, `has-pending-model-changes` limpio. QA-EP-001 a 004 en PASA ([evidencias](evidencias-pdf-encabezado-pie/README.md)) |
 | 2 | BE | D9 a D12: los cuatro documentos en carta horizontal | Compuertas BE; QA-EP-005 a 008 en PASA | Pendiente |
 | 3 | BE y docs | Casos a `D/qa/`; `DEC-060`, estado; fusión de `f2/pdf-encabezado-pie` en `fase-2` | QA-EP-009 en PASA; fusión con push | Pendiente |
 

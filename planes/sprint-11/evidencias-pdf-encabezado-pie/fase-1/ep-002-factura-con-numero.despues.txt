@@ -1,0 +1,43 @@
+                                                                                                                                       FACTURA NO.
+
+                                                                                                                                          00012
+                                                                                                                                  Fecha: 24/11/2026
+                                                                                                                                    Estado: Pagada
+
+
+FACTURAR A:
+Cliente Cobro Ejemplo
+NIT: 830000002
+
+ #           Descripción                                                    Cantidad               Precio Unit.           IVA %              Total
+
+ 1           Servicio de Báscula                                                 1,00                $ 25.000,00           0,0%        $ 25.000,00
+
+
+                                                                                                                   Subtotal:           $ 25.000,00
+                                                                                                                       IVA:                  $ 0,00
+
+                                                                                                                  TOTAL:             $ 25.000,00
+                                                                                                                   Pagado:             $ 25.000,00
+                                                                                                            Pendiente:                      $ 0,00
+
+HISTORIAL DE PAGOS
+ Fecha                   Método                          Monto   Estado                 Referencia
+
+24/11/2026              Transferencia                $ 25.000,00 Recibido               TRF-0001
+
+
+
+OBSERVACIONES:
+Servicio de Báscula - Ingreso a Depósito - Documento: CP-1234
+
+
+
+
+Documento interno de control. La factura electrónica de venta es la que expide la empresa en SIIGO.                                    Página 1 de 1
+
+
+
+                           CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                  E-mail: info@bodegasasociadas.com
+

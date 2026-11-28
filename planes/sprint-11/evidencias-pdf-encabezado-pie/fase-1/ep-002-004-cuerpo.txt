@@ -1,0 +1,20 @@
+QA-EP-002 a 004 — Cuerpo (todo lo que no es encabezado ni pie) de las 43 facturas, la factura con número,
+las 4 novedades y los 21 informes de movimientos de la base local, antes (fase-2 49d34f9) y después (fase 1).
+Método: pdftotext -bbox; palabras entre el borde inferior del encabezado y el borde superior del pie de cada hoja,
+agrupadas por línea. Se descartan la marca de agua «ANULADA» (letras de más de 40 pt) y la cabecera de tabla que
+se repite arriba de una hoja nueva (depende del salto de página, R2).
+
+44 PDF: cuerpo igual en 44
+4 PDF: cuerpo igual en 4
+21 PDF: cuerpo igual en 21
+
+Número de páginas antes → después (solo los que cambian):
+(ninguno)
+
+Fuentes de los 69 PDF después (Barlow solo en el encabezado y el pie; el cuerpo conserva la suya, D15):
+  44 Arial-BoldMT
+  44 ArialMT
+  69 Barlow-Bold
+ 255 Barlow-Regular
+  49 Lato-Bold
+  25 Lato-Regular

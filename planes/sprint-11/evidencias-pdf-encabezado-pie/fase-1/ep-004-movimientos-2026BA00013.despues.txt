@@ -1,0 +1,90 @@
+                                                                                                                            INFORME DE MOVIMIENTOS · DEPÓSITO NO.
+
+                                                                                                                                                     2026BA00013
+
+Nro Depósito                                  Importador                               Cliente                                    TRM
+2026BA00013                                   COMERCIALIZADORA                         Cliente Ejemplo 1                          4.101,0000
+                                              LUHOMAR S.A.S
+Tipo Doc                                      Nro Doc                                  Fecha Ingreso                              Nro Manifiesto
+Carta Porte                                   PE000843                                 26/11/2026 13:36                           116575014469850
+Agencia de aduanas
+SURCOMEX S.A NIVEL 2
+
+
+
+Ingreso                       Nacionalizado                 Por nacionalizar           Despachado                   Existencias                   Nacionalizado disponible
+1.920                         1.920                         0                          985                          935                           935
+
+
+INGRESO
+
+                                       Producto                                                                             Cantidad
+                                FRIJOL EN GRANO                                                                               1.920
+
+NACIONALIZADOS
+
+                                                                                                                                                        Valor en aduanas
+      Levante                 Aceptación                    Fecha                  Producto             Cantidad                  Peso (kg)
+                                                                                                                                                              (USD)
+ 372024000009520         372024000009905                26/11/2026             FRIJOL EN GRANO           640,13                   32.023                    43.608,36
+ 372024000009621         372024000009903                27/11/2026             FRIJOL EN GRANO          1.279,87                  64.027                    43.608,00
+
+POR NACIONALIZAR
+
+                  Producto                                      Ingreso                             Nacionalizado                               Por nacionalizar
+           FRIJOL EN GRANO                                      1.920                                  1.920                                            0
+
+DESPACHADOS
+
+          Orden                  Fecha                      Placa                    Guía                Tiquete                  Producto                   Cantidad
+   2026SM00007                27/11/2026                   PUB010                 2026S00002                —               FRIJOL EN GRANO                       300
+   2026SM00001                27/11/2026                   ABC123                 2026S00004           2026T00004           FRIJOL EN GRANO                       40
+   2026SM00009                27/11/2026                   QSF601                 2026S00005           2026T00022           FRIJOL EN GRANO                        5
+   2026SM00011                27/11/2026                   XAI1204                2026S00008                —               FRIJOL EN GRANO                       640
+
+EXISTENCIAS
+
+            Producto                            Ingreso                           Despachado                     Existencias                  Nacionalizado disponible
+     FRIJOL EN GRANO                              1.920                              985                              935                                   935
+
+
+
+Producto: FRIJOL EN GRANO — Frijol en grano
+
+           Fecha                Tipo             Cantidad            Stock prev.       Stock nuevo         Placa camión                Ticket                     Guía
+  26/11/2026 13:43            Entrada               640                    0                  640              PUB010             2026T00019                       —
+  26/11/2026 13:46            Entrada               640                   640               1.280            IBA2021              2026T00020                       —
+  26/11/2026 13:49            Entrada               640                   1.280             1.920            XAI1204              2026T00021                       —
+
+
+
+Generado el 28/11/2026 08:06:06                                                                                                                               Página 1 de 2
+
+
+
+                             CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                    E-mail: info@bodegasasociadas.com
+                                                                                               INFORME DE MOVIMIENTOS · DEPÓSITO NO.
+
+                                                                                                                 2026BA00013
+
+       Fecha             Tipo      Cantidad       Stock prev.     Stock nuevo   Placa camión           Ticket           Guía
+  27/11/2026 16:19      Salida       300            1.920           1.620         PUB010                 —           2026S00002
+  27/11/2026 16:23      Salida        40            1.620           1.580         ABC123            2026T00004       2026S00004
+  27/11/2026 16:23      Entrada       40            1.580           1.620            —                   —                —
+  27/11/2026 16:23      Salida        40            1.620           1.580         ABC123            2026T00004       2026S00004
+  27/11/2026 17:17      Salida        5             1.580           1.575         QSF601            2026T00022       2026S00005
+  27/11/2026 21:48      Salida       640            1.575            935         XAI1204                 —           2026S00008
+
+Total entradas: 1.960                      Total salidas: 1.025                      Saldo actual: 935
+
+
+
+
+Generado el 28/11/2026 08:06:06                                                                                        Página 2 de 2
+
+
+
+                      CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                             E-mail: info@bodegasasociadas.com
+
