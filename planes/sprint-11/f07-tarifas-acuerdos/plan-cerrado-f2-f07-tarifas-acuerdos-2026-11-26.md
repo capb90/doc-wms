@@ -1188,7 +1188,7 @@ Lo que le toca de `PM/` §7.2:
 | BE-2 | 1 | Acuerdos con vigencia por tarifa (§8.2) | QA2-F07-015 a 023 en PASA; migración `AgreementTariffValidity` | Pendiente |
 | BE-3 | 1 | Fórmulas nuevas, simulador y marca «Queda sobre el vehículo» (§8.3) | QA2-F07-024 a 035 en PASA; migración `StorageFormulasAndEntryVehicleMark` | Pendiente |
 | BE-4 | 1 | Plantilla e importación (§8.4) | QA2-F07-036 a 040 y 052 en PASA; sin migración | Pendiente |
-| FE-1 | 2 | Configuración de facturación y tarifas de montacargas (§8.5) | Pantallas con su wireframe y captura; datos simulados con su Zod | Pendiente |
+| FE-1 | 2 | Configuración de facturación y tarifas de montacargas (§8.5) | Pantallas con su wireframe y captura; datos simulados con su Zod | Hecha el 2026-11-28 (FE `f8f4fd7`) |
 | FE-2 | 2 | Acuerdos con «Agregar tarifa» y simulador (§8.6) | Igual | Pendiente |
 | FE-3 | 2 | Tarifas de servicios y plantilla (§8.7) | Igual | Pendiente |
 | Revisión | — | Del usuario, con la sesión simulada (§8.8) | Visto bueno o plan de ajustes | Pendiente |
@@ -1246,7 +1246,12 @@ Toda fase cierra con las compuertas de `PM/` §6 (cifras antes y después), comm
 - **Guardias:** las tres páginas en `MAQUETACION_PAGES`; ninguna ruta nueva en el menú.
 - **Pruebas:** `FT/unit/rates/mocks.spec.ts` (lo de la fase), `billing-cycle-field.spec.ts`, `withholdings-table.spec.ts`.
 - **Cierre:** captura de cada pantalla con `?roles=Admin,Billing`.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-28: FE `f8f4fd7` en `f2/f07-tarifas-acuerdos`, desde `fase-2` `0ddb7f9`, con push. `/billing/configurations` (listado con el patrón, D43 y D62, más «Exportar» como P-TR-02), `/billing/configurations/[customerId]` (P-FAC-11 en una tarjeta principal con «Volver» y «Guardar» en su encabezado, D56) y `/admin/forklift-rates` (D48 y D60), con datos simulados en `F/features/rates/` y las tres páginas en `MAQUETACION_PAGES`; ninguna ruta nueva en el menú. `yarn test` 936 → 958 (163 → 166 archivos) en verde, lint 331 → 330 errores (ninguno en archivos nuevos), build 0. Notas para FE-2, FE-3 e I-07:
+  - **Esquema corregido:** el `refine` de «Hasta 4 decimales» de `withholdingSchema` (§2.3) comparaba `Math.round(v * 10_000) === v * 10_000` y rechazaba `1,104` por coma flotante; FE-1 lo deja con tolerancia (`< 1e-6`). El backend debe aceptar el mismo valor.
+  - **Fachada de terceros:** C-F01-25, C-F01-26 y C-F01-141 se simulan en `services/catalog.source.ts` (con `contracts/catalog.ts` y `mocks/catalog.mock.ts`), como las fachadas de F04 a F06; I-07 la borra y pasa sus usos (`composables/catalog.queries.ts`) a `stakeholderSource`.
+  - **Consultas:** `composables/rates.queries.ts`, todo bajo el prefijo `['rates']`; `mocks/world.ts` comparte el estado entre las fuentes simuladas.
+  - **«Facturar a» igual al cliente:** se envía nulo (D15) y sus retenciones son las de la tabla del cliente, sin el botón «Retenciones»; el botón va solo con otro tercero.
+  - **Pendiente de I-07:** `ForkliftRatesGrid` y los componentes y composables viejos de la configuración (`F/features/billing/components/BillingConfigForm.vue`, `useBillingConfigurations`…) ya no los usa ninguna página de FE-1; se borran en la integración (M11). «Ver acuerdo» lleva a `/rates/agreements/{id}`, que hace FE-2.
 
 ### 8.6 Maquetación, fase 2 — Acuerdos con «Agregar tarifa» y simulador
 
