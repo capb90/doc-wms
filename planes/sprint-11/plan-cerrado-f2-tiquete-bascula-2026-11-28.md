@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Rediseño del tiquete de báscula (80 mm)
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo»), con las respuestas de §9 en D12 a D15. Fase 1 hecha el 2026-11-28 (BE `35bb822`); falta la fase 2.
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo»), con las respuestas de §9 en D12 a D15. **Ejecutado** el 2026-11-28: fase 1 (BE `35bb822`) y fase 2 (docs); fusionado en `fase-2` (BE `1e41b42`). Casos en [`qa/casos-qa2-tiquete-bascula-2026-11-28.md`](../../qa/casos-qa2-tiquete-bascula-2026-11-28.md); notas de ejecución en §10.
 > **Origen:** pedido del usuario del 2026-11-28: «El ticket de báscula también se debe rediseñar, este es el modelo que se debe implementar `docs/planes/sprint-11/qa-manual/modelo-ticket`». El modelo (`MT/`) trae una imagen (`Ticket báscula · 80 mm@1x.png`) y el diseño (`Main.dc.html`, 302 px de ancho, fuente Inter, blanco y negro) de un ingreso con su primer pesaje, tara calculada, peso de manifiesto y recibo.
 > **Base:** BE `fase-2` `49d34f9` · docs `main` `686e452`; remedida en la fase 1 sobre BE `fase-2` `2bbfdff` (2026-11-28): `BW/WeighbridgeTicketPdfService.cs` y `BW/TicketSections.cs` no cambiaron y las líneas citadas siguen, salvo el número de orden, que está en `:271` (decía `:269`). El plan de encabezado y pie del cliente (`EP/`, `plan-cerrado-f2-pdf-encabezado-pie-2026-11-28.md`) está en ejecución y deja fuera el tiquete (`EP/` §Alcance); este plan va después de él (D15).
 > **Alcance:** backend y docs. Solo el dibujo del tiquete (`BW/WeighbridgeTicketPdfService.cs`); sus datos, sus secciones elegibles y sus reglas no cambian. Sin cambios de contrato, de frontend ni de base de datos.
@@ -74,7 +74,7 @@ Ningún contrato cambia.
 | Fase | Repo | Contenido | Cierre | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | BE | D1 a D14: el tiquete nuevo en todas sus variantes | Compuertas BE; QA-TB-001 a 008 en PASA | Hecha el 2026-11-28: BE `35bb822` en `f2/tiquete-bascula`, con push. `Wms.Tests` 2602 → 2616 (guardia 29 → 29), integración 917 → 917, `has-pending-model-changes` limpio; QA-TB-001 a 008 en PASA, con los mismos valores antes y después ([evidencias](evidencias-tiquete-bascula/README.md)). Inter en 400, 600 y 700: el 800 y el 500 del modelo se dibujan en 700 y 400 (usuario, 2026-11-28); sin cifras tabulares ni alternativas contextuales, que rompían el texto del PDF |
-| 2 | BE y docs | Casos a `D/qa/`; estado; fusión de `f2/tiquete-bascula` en `fase-2` | Fusión con push | Pendiente |
+| 2 | BE y docs | Casos a `D/qa/`; estado; fusión de `f2/tiquete-bascula` en `fase-2` | Fusión con push | Hecha el 2026-11-28: `f2/tiquete-bascula` fusionada en `fase-2` con `--no-ff` (BE `1e41b42`), con push; `fase-2` no había avanzado desde `2bbfdff`. Compuertas sobre `fase-2` después de la fusión: build sin errores; `Wms.Tests` 2602 → 2616 (guardia 29 → 29); integración 917 → 917; `has-pending-model-changes` limpio. Casos QA-TB-001 a 008 en [`D/qa/casos-qa2-tiquete-bascula-2026-11-28.md`](../../qa/casos-qa2-tiquete-bascula-2026-11-28.md); `DEC-060` §7 y `D/contexto/estado.md` al día; notas en §10. La impresión térmica real (R1), un pesaje compartido real (QA-TB-006) y el tiquete desde el frontend quedan para la QA del usuario |
 
 ---
 
@@ -124,3 +124,31 @@ Fusión: `f2/tiquete-bascula` en `fase-2`, con `--no-ff`, al cerrar la fase 2.
 ## 9. Preguntas pendientes
 
 Ninguna. P1 a P4 se respondieron el 2026-11-28 con las recomendaciones: D12 a D15.
+
+---
+
+## 10. Notas de ejecución
+
+Decisiones de dibujo que tomó la fase 1 sin cambiar ninguna `Dn`, para que el usuario las revise en su QA. El detalle y las láminas están en el [README de evidencias](evidencias-tiquete-bascula/README.md).
+
+**Código**
+- **Dónde está:** `BW/WeighbridgeTicketDocument.cs`, nuevo, con los datos puros (`WeighbridgeTicketData` y los registros `Ticket*`), las reglas puras del dibujo (`WeighingBlocks`, `WeightNotes`, `MerchandiseRow`, `CompanyLines`, `LegendLines`, `Kg`, `Money`) y el dibujo con QuestPDF. `BW/WeighbridgeTicketPdfService.cs` solo arma los datos con las reglas de antes (D2). `TicketSections.MerchandiseLine` ya no lo usa producción, pero se conserva: `BW/TicketSections.cs` no cambia (§3).
+- **Inter (D12):** `Inter-{Regular,SemiBold,Bold}.ttf` e `Inter-OFL.txt`, de `bf61eac`, en `BA/Common/Resources/Fonts/`; registradas con Barlow en `ClientPdfFonts.Files`, con la familia `ClientPdfFonts.Inter`. `PdfV2LabelTests.Fonts_AreEmbedded_BarlowAndTheTicketInter` espera los siete archivos.
+- **Pruebas:** `Wms.Tests/Weighbridge/WeighbridgeTicketDocumentTests.cs`, 14 nuevas, sobre las reglas puras del dibujo.
+
+**Diferencias con el modelo**
+- **Pesos de letra:** el 800 del modelo se dibuja en 700 y el 500 en 400, porque Inter llega en 400, 600 y 700 (usuario, 2026-11-28, sin descargar fuentes).
+- **Rasgos de Inter:** sin cifras tabulares (`tnum`) y con las alternativas contextuales (`calt`) apagadas. Con ellas, `pdftotext` perdía las cifras, el guion del NIT y los dos puntos de la hora, porque esos glifos alternos no traen el mapa Unicode.
+- **Montos:** «$ 25.000» en lugar de «25.000,00», como el modelo y `DEC-082` (COP sin decimales); las cantidades del recibo, «1» en lugar de «1,00».
+- **Datos de la empresa:** salen de los parámetros `COMPANY_*` tal como están; en la base local, en mayúsculas.
+
+**Variantes sin modelo (D14)**
+- El repesaje es otro bloque con título, igual a «ENTRADA».
+- «Tara (real)» o «Tara (calculada)» y «Peso manifiesto» son filas del último bloque de pesaje. Si solo se eligió «Tara», van en un bloque sin título que empieza con una raya, como el de la placa y el del recibo del modelo.
+- En la salida, «Peso tara» y «Peso bruto» van dentro de los bloques.
+- Las unidades de carga ocupan una línea bajo el recuadro de la placa; «según manifiesto» y el neto compartido, líneas pequeñas bajo el recuadro del peso.
+- La factura, cuando tiene número, va en una línea «FACTURA» al inicio del recibo; el cobro en $0 por convenio conserva su leyenda bajo «VALOR TOTAL».
+
+**Fase 2**
+- La fusión entró limpia: `fase-2` no había avanzado desde `2bbfdff`.
+- La base local no tiene pesajes compartidos: QA-TB-006 se probó con un segundo depósito simulado en una transacción revertida y queda, con la impresión térmica (R1), para la QA del usuario.
