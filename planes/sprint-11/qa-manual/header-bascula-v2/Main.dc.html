@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Header proceso báscula</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e40af}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 640px; background: #eef2f7; padding: 24px; font-family: Roboto, system-ui, sans-serif; color: #1f2937; display: flex; flex-direction: column; gap: 16px">
+
+<header style="position: relative; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 12px 16px">
+<button type="button" aria-label="Volver a la cola" title="Volver a la cola" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; color: #4b5563; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+</button>
+<div style="font-family: 'Roboto Mono', ui-monospace, monospace; font-size: 24px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #f8fafc; color: #1f2937">QT8085</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<h1 style="margin: 0; font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Descargue mercancía importación</h1>
+<span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid {{ badgeBorder }}; border-radius: 999px; background: {{ badgeBg }}; color: {{ badgeColor }}; font-size: 13px; font-weight: 500; white-space: nowrap">{{ tipoLabel }}</span>
+</div>
+<p style="margin: 2px 0 0; font-size: 13px; color: #4b5563">Ingreso 28/11/2026 09:24</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; margin-left: auto">
+<div style="position: relative">
+<button type="button" onClick="{{ toggleTipo }}" aria-haspopup="menu" aria-expanded="{{ tipoOpen }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border: 1px solid #d1d5db; border-radius: 8px; background: {{ tipoBtnBg }}; color: #1f2937; font-size: 14px; cursor: pointer; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13l-4-4M17 17H4l4 4"></path></svg>
+Cambiar tipo
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ tipoOpen }}" hint-placeholder-val="{{ false }}">
+<div role="menu" style="position: absolute; top: 52px; right: 0; z-index: 20; min-width: 220px; padding: 4px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08)">
+<sc-for list="{{ tipos }}" as="t" hint-placeholder-count="3">
+<button type="button" role="menuitemradio" onClick="{{ t.pick }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: none; border-radius: 6px; background: {{ t.rowBg }}; color: #1f2937; font-size: 14px; text-align: left; cursor: pointer">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: {{ t.dot }}"></span>
+<span style="flex: 1">{{ t.label }}</span>
+<sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<button type="button" aria-disabled="{{ noDuplicar }}" onClick="{{ duplicar }}" title="{{ dupTitle }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border: 1px solid {{ dupBorder }}; border-radius: 8px; background: {{ dupBg }}; color: {{ dupColor }}; font-size: 14px; cursor: {{ dupCursor }}; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+Duplicar entrada
+</button>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: #e5e7eb; margin: 0 4px"></span>
+<button type="button" onClick="{{ guardar }}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 8px; background: #2563eb; color: #ffffff; font-size: 15px; font-weight: 500; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+{{ guardarLabel }}
+</button>
+</div>
+</div>
+
+<nav aria-label="Pasos del proceso" style="border-top: 1px solid #e5e7eb; padding: 8px 16px">
+<ol style="display: flex; align-items: center; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<li style="display: flex; align-items: center">
+<button type="button" onClick="{{ s.go }}" aria-current="{{ s.ariaCurrent }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: none; border-radius: 8px; background: transparent; color: {{ s.labelColor }}; font-size: 15px; font-weight: {{ s.weight }}; cursor: pointer">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid {{ s.circleBorder }}; background: {{ s.circleBg }}; color: {{ s.circleColor }}; font-size: 13px; font-weight: 500">
+<sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+</sc-if>
+<sc-if value="{{ s.notDone }}" hint-placeholder-val="{{ true }}">{{ s.num }}</sc-if>
+</span>
+{{ s.label }}
+</button>
+<sc-if value="{{ s.hasLine }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="display: block; width: 64px; height: 2px; margin: 0 4px; border-radius: 1px; background: {{ s.lineColor }}"></span>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+</nav>
+</header>
+
+<section style="background: #ffffff; border: 1px dashed #d1d5db; border-radius: 12px; padding: 40px 24px; text-align: center; color: #4b5563; font-size: 15px">Contenido del paso {{ pasoLabel }} (fuera del alcance de este rediseño)</section>
+
+<p style="margin: 0; font-size: 13px; color: #4b5563">Prueba: abre Cambiar tipo, pulsa Guardar para habilitar Duplicar entrada y haz clic en los pasos.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tipo: 'ingreso', paso: 0, menu: null, guardado: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const TIPOS = {
+      ingreso: { label: 'Entrada', bg: '#e0ecff', color: '#1d4ed8', border: '#bfd4fb', dot: '#1d4ed8' },
+      salida: { label: 'Salida', bg: '#fff1e0', color: '#9a4a07', border: '#f8d3a6', dot: '#c2610c' },
+      pesaje: { label: 'Solo pesaje', bg: '#eef0f3', color: '#374151', border: '#d7dbe1', dot: '#6b7280' }
+    };
+    const PASOS = ['Registro', 'Cobro', 'Tiquete'];
+    const t = TIPOS[s.tipo];
+    const setMenu = (m) => this.setState({ menu: s.menu === m ? null : m });
+    const steps = PASOS.map((label, i) => {
+      const done = i < s.paso, cur = i === s.paso;
+      return {
+        label, num: i + 1, done, notDone: !done,
+        ariaCurrent: cur ? 'step' : undefined,
+        labelColor: cur ? '#1d4ed8' : done ? '#1f2937' : '#4b5563',
+        weight: cur ? 500 : 400,
+        circleBg: cur ? '#2563eb' : done ? '#15803d' : '#ffffff',
+        circleBorder: cur ? '#2563eb' : done ? '#15803d' : '#9ca3af',
+        circleColor: cur || done ? '#ffffff' : '#4b5563',
+        hasLine: i < PASOS.length - 1,
+        lineColor: done ? '#15803d' : '#e5e7eb',
+        go: () => this.setState({ paso: i, menu: null })
+      };
+    });
+    const noDuplicar = !s.guardado;
+    return {
+      tipoLabel: t.label, badgeBg: t.bg, badgeColor: t.color, badgeBorder: t.border,
+      tipoOpen: s.menu === 'tipo',
+      tipoBtnBg: s.menu === 'tipo' ? '#f3f4f6' : '#ffffff',
+      toggleTipo: () => setMenu('tipo'),
+      tipos: Object.keys(TIPOS).map((k) => ({
+        label: TIPOS[k].label, dot: TIPOS[k].dot, selected: k === s.tipo,
+        rowBg: k === s.tipo ? '#f3f6fb' : 'transparent',
+        pick: () => this.setState({ tipo: k, menu: null })
+      })),
+      noDuplicar,
+      dupColor: noDuplicar ? '#6b7280' : '#1f2937',
+      dupBorder: noDuplicar ? '#e5e7eb' : '#d1d5db',
+      dupBg: noDuplicar ? '#f9fafb' : '#ffffff',
+      dupCursor: noDuplicar ? 'not-allowed' : 'pointer',
+      dupTitle: noDuplicar ? 'Disponible después de guardar' : 'Crear una entrada nueva con estos datos',
+      duplicar: () => { if (!noDuplicar) this.setState({ menu: null }); },
+      guardar: () => this.setState({ guardado: true, menu: null }),
+      guardarLabel: s.guardado ? 'Guardado' : 'Guardar',
+      steps,
+      pasoLabel: PASOS[s.paso].toLowerCase()
+    };
+  }
+}
+</script>
+</body>
+</html>
