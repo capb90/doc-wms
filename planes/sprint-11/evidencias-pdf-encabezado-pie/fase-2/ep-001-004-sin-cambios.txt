@@ -1,0 +1,12 @@
+# Fase 2 (BE) — los documentos de la fase 1 no cambian
+
+La fase 2 agrega al bloque común del encabezado (ClientHeaderBlock) la variante sin rótulo y con el título en
+#0F172A (TitleOnly, D16). Se volvieron a generar, con el código de la fase 2 y el arnés de la fase 1, los 178 PDF
+de la fase 1 (109 V2: etiquetas, tarjetas, PDF del depósito y guías; 44 facturas; 4 novedades; 21 informes de
+movimientos) y se compararon con los «después» de la fase 1 (cmp.py: texto con pdftotext -layout sin las horas de
+impresión y generación; imagen con pdftoppm a 100 ppp, píxel a píxel).
+
+178 PDF: texto igual 178, imagen igual 94, imagen distinta solo en la línea de la hora 84
+
+La tarjeta veh.2026BA00001.2 no se genera ni antes ni después: «No se puede imprimir la tarjeta de un camión
+anulado» (regla de negocio, igual que en la fase 1).

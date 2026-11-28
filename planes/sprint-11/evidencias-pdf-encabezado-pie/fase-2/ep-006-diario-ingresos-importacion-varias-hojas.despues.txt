@@ -1,0 +1,249 @@
+                                                                                                                             INFORME DIARIO DE MERCANCÍAS INGRESADAS
+                                                                                                                                                                  Período: 01/01/2020 — 31/12/2027
+                                                                                                                                                                            Modalidad: Importación
+                                                                                                                                                                       Generado: 28/11/2026 08:29
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+
+
+
+
+Impreso: 28/11/2026 08:29:28                                                                                                                                                               Página 1 de 5
+
+
+                                                  CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                         E-mail: info@bodegasasociadas.com
+                                                                                                                             INFORME DIARIO DE MERCANCÍAS INGRESADAS
+                                                                                                                                                                  Período: 01/01/2020 — 31/12/2027
+                                                                                                                                                                            Modalidad: Importación
+                                                                                                                                                                       Generado: 28/11/2026 08:29
+
+
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+
+
+Impreso: 28/11/2026 08:29:28                                                                                                                                                              Página 2 de 5
+
+
+                                                  CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                         E-mail: info@bodegasasociadas.com
+                                                                                                                             INFORME DIARIO DE MERCANCÍAS INGRESADAS
+                                                                                                                                                                  Período: 01/01/2020 — 31/12/2027
+                                                                                                                                                                            Modalidad: Importación
+                                                                                                                                                                       Generado: 28/11/2026 08:29
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+
+
+
+
+Impreso: 28/11/2026 08:29:28                                                                                                                                                              Página 3 de 5
+
+
+                                                  CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                         E-mail: info@bodegasasociadas.com
+                                                                                                                             INFORME DIARIO DE MERCANCÍAS INGRESADAS
+                                                                                                                                                                  Período: 01/01/2020 — 31/12/2027
+                                                                                                                                                                            Modalidad: Importación
+                                                                                                                                                                       Generado: 28/11/2026 08:29
+
+
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+Depósito: 2026BA00002 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05002 CPI: CARTA-PORTE CP-5678
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-003              ABC122     24/11/2026 18:15     2026T00002                     Transportes Ejemplo 2   Sacos                           5     15.000,00      14.800,00 Cebolla
+MF-QAI05-T          ABC125     26/11/2026 07:51                                    Transportes Ejemplo 2   Sacos                           3      3.000,00                  Cebolla
+                                                                                                           Subtotal (2 vehículos)         8      18.000,00      14.800,00
+
+
+Depósito: 2026BA00003 Agencia: Agencia QA I05 Importador: Importadora Ejemplo 1
+Manifiesto DIAN: QAI05001 CPI: CARTA-PORTE CP-9001
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+MF-9001             QAI051     24/11/2026 18:15     2026T00003    DIAN-0001        Transportes Ejemplo 2   Cajas                          17     20.000,00      20.000,00 Lenteja QA I05, Arroz
+                                                                                                            Subtotal (1 vehículo)        17      20.000,00      20.000,00
+
+
+Depósito: 2026BA00013 Agencia: SURCOMEX S.A NIVEL 2 Importador: COMERCIALIZADORA LUHOMAR S.A.S
+Manifiesto DIAN: 116575014469850 CPI: CARTA-PORTE PE000843
+Manif. preimpreso   Placa       Fecha y hora        No. Tiquete   Planilla envío   Emp. transporte          Embalaje                Cantidad   Peso manif.   Neto báscula Mercancía
+                                                                                                                                                      Kg              Kg
+PE001855            PUB010     26/11/2026 13:36     2026T00019                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001853            IBA2021    26/11/2026 13:36     2026T00020                     Transportes Bodega QA   Sacos                         640     32.020,00      32.020,00 FRIJOL EN GRANO
+PE001854            XAI1204    26/11/2026 13:36     2026T00021                     Transportes Bodega QA   Sacos                         640     32.010,00      32.010,00 FRIJOL EN GRANO
+                                                                                                           Subtotal (3 vehículos)      1.920     96.050,00      96.050,00
+
+
+
+
+Impreso: 28/11/2026 08:29:28                                                                                                                                                              Página 4 de 5
+
+
+                                                  CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                         E-mail: info@bodegasasociadas.com
+                                                                                                   INFORME DIARIO DE MERCANCÍAS INGRESADAS
+                                                                                                                                   Período: 01/01/2020 — 31/12/2027
+                                                                                                                                             Modalidad: Importación
+                                                                                                                                        Generado: 28/11/2026 08:29
+
+
+
+TOTALES DEL INFORME                                                                                           Cant. 1.945   Manif. 134.050,00      Neto 130.850,00
+
+Total vehículos: 6
+
+
+
+
+                     Jefe de Bodega                                  Recibí conforme DIAN                                     Firma Funcionario
+
+
+
+
+Impreso: 28/11/2026 08:29:28                                                                                                                          Página 5 de 5
+
+
+                                      CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                             E-mail: info@bodegasasociadas.com
+

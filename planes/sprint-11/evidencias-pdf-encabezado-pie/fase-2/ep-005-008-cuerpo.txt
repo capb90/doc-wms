@@ -1,0 +1,77 @@
+# Fase 2 (BE) — cuerpo de los cuatro reportes horizontales, antes y después
+
+Método: palabras de cada hoja entre el borde inferior del encabezado y el borde superior del pie (`pdftotext -bbox`), agrupadas por línea. Las cabeceras de tabla (y, antes, los recuadros de totales de la facturación diaria, que iban en el encabezado de cada hoja) se cuentan aparte: cuántas veces salen depende del salto de página (R2, D17). Los archivos con `.x5`, `.x6` y `.x` repiten en memoria los datos de la base local para tener varias hojas.
+
+## Cuerpo
+
+```
+  cabeceras bas.2020-01-01.pdf: antes 2, después 2; mismas True
+IGUAL    bas.2020-01-01.pdf: 1 líneas
+  cabeceras bas.2026-11-24.pdf: antes 3, después 3; mismas True
+IGUAL    bas.2026-11-24.pdf: 17 líneas
+  cabeceras bas.2026-11-24.x5.pdf: antes 6, después 4; mismas True
+IGUAL    bas.2026-11-24.x5.pdf: 65 líneas
+  cabeceras bas.2026-11-25.pdf: antes 3, después 3; mismas True
+IGUAL    bas.2026-11-25.pdf: 11 líneas
+  cabeceras bas.2026-11-26.pdf: antes 3, después 3; mismas True
+IGUAL    bas.2026-11-26.pdf: 8 líneas
+  cabeceras bas.2026-11-27.pdf: antes 3, después 3; mismas True
+IGUAL    bas.2026-11-27.pdf: 10 líneas
+  cabeceras ing.EXP.pdf: antes 2, después 2; mismas True
+IGUAL    ing.EXP.pdf: 7 líneas
+  cabeceras ing.IMP.pdf: antes 6, después 6; mismas True
+IGUAL    ing.IMP.pdf: 18 líneas
+  cabeceras ing.IMP.x6.pdf: antes 38, después 40; mismas True
+IGUAL    ing.IMP.x6.pdf: 93 líneas
+  cabeceras ing.INSP.pdf: antes 2, después 2; mismas True
+IGUAL    ing.INSP.pdf: 7 líneas
+  cabeceras ing.vacio.pdf: antes 0, después 0; mismas True
+IGUAL    ing.vacio.pdf: 1 líneas
+  cabeceras nac.todo.pdf: antes 0, después 0; mismas True
+IGUAL    nac.todo.pdf: 18 líneas
+  cabeceras nac.todo.x6.pdf: antes 0, después 0; mismas True
+IGUAL    nac.todo.x6.pdf: 98 líneas
+  cabeceras nac.vacio.pdf: antes 0, después 0; mismas True
+IGUAL    nac.vacio.pdf: 3 líneas
+  cabeceras sal.cliente-mercancia.pdf: antes 2, después 2; mismas True
+IGUAL    sal.cliente-mercancia.pdf: 8 líneas
+  cabeceras sal.cliente-mercancia.x.pdf: antes 8, después 8; mismas True
+IGUAL    sal.cliente-mercancia.x.pdf: 160 líneas
+  cabeceras sal.cliente.pdf: antes 2, después 2; mismas True
+IGUAL    sal.cliente.pdf: 14 líneas
+  cabeceras sal.mercancia.pdf: antes 2, después 2; mismas True
+IGUAL    sal.mercancia.pdf: 8 líneas
+  cabeceras sal.todo.pdf: antes 2, después 2; mismas True
+IGUAL    sal.todo.pdf: 24 líneas
+  cabeceras sal.todo.x.pdf: antes 8, después 10; mismas True
+IGUAL    sal.todo.x.pdf: 192 líneas
+  cabeceras sal.vacio.pdf: antes 0, después 0; mismas True
+IGUAL    sal.vacio.pdf: 1 líneas
+21 PDF: cuerpo igual en 21
+```
+
+## Hojas (antes -> después)
+
+```
+bas.2020-01-01.pdf 1 -> 1
+bas.2026-11-24.pdf 1 -> 1
+bas.2026-11-24.x5.pdf 2 -> 2
+bas.2026-11-25.pdf 1 -> 1
+bas.2026-11-26.pdf 1 -> 1
+bas.2026-11-27.pdf 1 -> 1
+ing.EXP.pdf 1 -> 1
+ing.IMP.pdf 1 -> 1
+ing.IMP.x6.pdf 4 -> 5
+ing.INSP.pdf 1 -> 1
+ing.vacio.pdf 1 -> 1
+nac.todo.pdf 1 -> 1
+nac.todo.x6.pdf 4 -> 5
+nac.vacio.pdf 1 -> 1
+sal.cliente-mercancia.pdf 1 -> 1
+sal.cliente-mercancia.x.pdf 4 -> 4
+sal.cliente.pdf 1 -> 1
+sal.mercancia.pdf 1 -> 1
+sal.todo.pdf 1 -> 1
+sal.todo.x.pdf 4 -> 5
+sal.vacio.pdf 1 -> 1
+```

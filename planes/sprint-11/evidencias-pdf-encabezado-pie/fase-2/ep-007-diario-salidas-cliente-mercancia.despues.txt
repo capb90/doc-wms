@@ -1,0 +1,27 @@
+                                                                                                                    INFORME DIARIO DE SALIDA DE MERCANCÍA
+                                                                                                                                                 Período: 01/01/2020 — 31/12/2027
+                                                                                                                                                   Cliente: Cliente Cobro Ejemplo
+                                                                                                                                                                 Mercancía: Arroz
+                                                                                                                                                      Generado: 28/11/2026 08:29
+
+
+Fecha y Hora       No. Guía        Depósito     Placa      Emp. Transporte   Mercancía   Embalaje   Cantidad Tipo     Nro doc.   Manifiesto   Levante    Aceptación   Cliente
+                                                                                                             doc.                                        DIAN
+27/11/2026 17:17   2026S00006      2026EXP00001 QSF601     Transportes       Arroz                        5 CARTA-    CP-QA-                                          Cliente Cobro
+                                                           Ejemplo 1                                        PORTE     F06-9162                                        Ejemplo
+27/11/2026 18:20   2026S00007      2026EXP00001 WER123     Transportes       Arroz                       12 CARTA-    CP-QA-                                          Cliente Cobro
+                                                           Bodega QA                                        PORTE     F06-9162                                        Ejemplo
+27/11/2026 21:50   2026S00009      2026EXP00001 XAI1204    Transportes       Arroz                        1 CARTA-    CP-QA-                                          Cliente Cobro
+                                                           Bodega QA                                        PORTE     F06-9162                                        Ejemplo
+27/11/2026 21:51   Sin guía        2026INSP0000 QSF601     Transportes       Arroz       Estibas         10 CARTA-    CP-F0402                                        Cliente Cobro
+                   (2026SM00008)   1                       Ejemplo 1                                        PORTE                                                     Ejemplo
+
+
+
+
+Impreso: 28/11/2026 08:29:29                                                                                                                                           Página 1 de 1
+
+
+                                              CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                     E-mail: info@bodegasasociadas.com
+

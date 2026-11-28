@@ -1,0 +1,241 @@
+                                                                                    INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO
+                                                                                                                                                                   Levantes del 01/01/2026 al 31/12/2026
+                                                                                                                                                                           Día: 2026-11-28 · Hora: 08:29
+
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                     Sacos                        24/11/2026 18:15              QAI05002                                           8                        3                        8
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                         ACE-QA055                           26/11/2026                                           8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                              Cajas                        24/11/2026 18:15              QAI05001                                           5                        5                        5
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026052                         ACE-QA052                           26/11/2026                                           5                            550                                      —
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                             Sacos                        26/11/2026 13:36              116575014469850                                 1.920                     935                    1.920
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                   372024000009905                     26/11/2026                                      640,13                         32.023                              43.608,36
+          372024000009621                   372024000009903                     27/11/2026                                    1.279,87                         64.027                              43.608,00
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                     Sacos                        24/11/2026 18:15              QAI05002                                           8                        3                        8
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                         ACE-QA055                           26/11/2026                                           8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                              Cajas                        24/11/2026 18:15              QAI05001                                           5                        5                        5
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+
+
+
+
+Generado el 28/11/2026 08:29                                                                                                                                                                     Página 1 de 5
+
+
+                                                    CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                           E-mail: info@bodegasasociadas.com
+                                                                                    INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO
+                                                                                                                                                                   Levantes del 01/01/2026 al 31/12/2026
+                                                                                                                                                                           Día: 2026-11-28 · Hora: 08:29
+
+
+          482026052                         ACE-QA052                           26/11/2026                                           5                            550                                      —
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                             Sacos                        26/11/2026 13:36              116575014469850                                 1.920                     935                    1.920
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                   372024000009905                     26/11/2026                                      640,13                         32.023                               43.608,36
+          372024000009621                   372024000009903                     27/11/2026                                    1.279,87                         64.027                               43.608,00
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                     Sacos                        24/11/2026 18:15              QAI05002                                           8                        3                        8
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                         ACE-QA055                           26/11/2026                                           8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                              Cajas                        24/11/2026 18:15              QAI05001                                           5                        5                        5
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026052                         ACE-QA052                           26/11/2026                                           5                            550                                      —
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                             Sacos                        26/11/2026 13:36              116575014469850                                 1.920                     935                    1.920
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                   372024000009905                     26/11/2026                                      640,13                         32.023                               43.608,36
+          372024000009621                   372024000009903                     27/11/2026                                    1.279,87                         64.027                               43.608,00
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+
+
+
+Generado el 28/11/2026 08:29                                                                                                                                                                     Página 2 de 5
+
+
+                                                    CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                           E-mail: info@bodegasasociadas.com
+                                                                                    INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO
+                                                                                                                                                                   Levantes del 01/01/2026 al 31/12/2026
+                                                                                                                                                                           Día: 2026-11-28 · Hora: 08:29
+
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                     Sacos                        24/11/2026 18:15              QAI05002                                           8                        3                        8
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                         ACE-QA055                           26/11/2026                                           8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                              Cajas                        24/11/2026 18:15              QAI05001                                           5                        5                        5
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026052                         ACE-QA052                           26/11/2026                                           5                            550                                      —
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                             Sacos                        26/11/2026 13:36              116575014469850                                 1.920                     935                    1.920
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                   372024000009905                     26/11/2026                                      640,13                         32.023                               43.608,36
+          372024000009621                   372024000009903                     27/11/2026                                    1.279,87                         64.027                               43.608,00
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                     Sacos                        24/11/2026 18:15              QAI05002                                           8                        3                        8
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                         ACE-QA055                           26/11/2026                                           8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                   Embalaje                     Fecha de ingreso              Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                              Cajas                        24/11/2026 18:15              QAI05001                                           5                        5                        5
+
+          Levante                           Aceptación                          Fecha                       Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026052                         ACE-QA052                           26/11/2026                                           5                            550                                      —
+
+
+
+
+Generado el 28/11/2026 08:29                                                                                                                                                                     Página 3 de 5
+
+
+                                                    CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                           E-mail: info@bodegasasociadas.com
+                                                                                       INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO
+                                                                                                                                                                   Levantes del 01/01/2026 al 31/12/2026
+                                                                                                                                                                           Día: 2026-11-28 · Hora: 08:29
+
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                        Embalaje                   Fecha de ingreso           Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                                  Sacos                      26/11/2026 13:36           116575014469850                                 1.920                     935                    1.920
+
+          Levante                                Aceptación                        Fecha                    Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                        372024000009905                   26/11/2026                                   640,13                         32.023                               43.608,36
+          372024000009621                        372024000009903                   27/11/2026                                 1.279,87                         64.027                               43.608,00
+
+
+Depósito 2026BA00002 · Documento: Carta Porte CP-5678 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                        Embalaje                   Fecha de ingreso           Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Cebolla                                          Sacos                      24/11/2026 18:15           QAI05002                                           8                        3                        8
+
+          Levante                                Aceptación                        Fecha                    Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026055                              ACE-QA055                         26/11/2026                                        8                         14.000                                2.500,00
+
+
+Depósito 2026BA00003 · Documento: Carta Porte CP-9001 · Agencia: Agencia QA I05 · Importador: Importadora Ejemplo 1 · Cliente: Cliente Cobro Ejemplo
+
+Mercancía                                        Embalaje                   Fecha de ingreso           Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+Lenteja QA I05                                   Cajas                      24/11/2026 18:15           QAI05001                                           5                        5                        5
+
+          Levante                                Aceptación                        Fecha                    Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          482026052                              ACE-QA052                         26/11/2026                                        5                            550                                      —
+
+
+Depósito 2026BA00013 · Documento: Carta Porte PE000843 · Agencia: SURCOMEX S.A NIVEL 2 · Importador: COMERCIALIZADORA LUHOMAR S.A.S · Cliente: Cliente Ejemplo 1
+
+Mercancía                                        Embalaje                   Fecha de ingreso           Manifiesto DIAN               Ingreso                   Existencia              Nacionalizados
+FRIJOL EN GRANO                                  Sacos                      26/11/2026 13:36           116575014469850                                 1.920                     935                    1.920
+
+          Levante                                Aceptación                        Fecha                    Cantidad                     Peso (kg)                      Valor en aduanas (USD)
+          372024000009520                        372024000009905                   26/11/2026                                   640,13                         32.023                               43.608,36
+          372024000009621                        372024000009903                   27/11/2026                                 1.279,87                         64.027                               43.608,00
+
+Totales · Ingreso: 1.933 · Existencia: 943 · Nacionalizados: 1.933
+
+
+
+
+Generado el 28/11/2026 08:29                                                                                                                                                                     Página 4 de 5
+
+
+                                                         CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                                                E-mail: info@bodegasasociadas.com
+                                                                  INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO
+                                                                                                                                 Levantes del 01/01/2026 al 31/12/2026
+                                                                                                                                         Día: 2026-11-28 · Hora: 08:29
+
+
+
+
+                               Jefe de Bodega                                                                  Recibí conforme
+
+
+
+
+Generado el 28/11/2026 08:29                                                                                                                             Página 5 de 5
+
+
+                                      CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR TEL: 7736748 - 7736522 IPIALES - COLOMBIA
+                                                             E-mail: info@bodegasasociadas.com
+
