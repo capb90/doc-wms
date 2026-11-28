@@ -2,6 +2,7 @@
 
 > **Fecha:** 26 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md](plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md) (§8.5 a §8.8). **Repo y rama:** `Frontend/wms`, `f2/f07-tarifas-acuerdos`, que sale de `fase-2` (I-06 ya está fusionada), con lo que haya en `fase-2` al empezar (el plan se revisó el 2026-11-28 sobre `0ddb7f9`, §15). Corre en paralelo con el backend (otro agente), así que trabaja con la sesión simulada del plan de F02 (D10).
 > **Actualizado el 2026-11-28** (pedido del usuario): suma la lectura de `docs/contexto/patrones-de-interfaz.md` y su lista de revisión al cerrar cada fase.
+> **Ejecutado** el 2026-11-28; ya no es una instrucción. FE-1 (`f8f4fd7`), FE-2 (`0a8e469`) y FE-3 (`79019a4`) en `f2/f07-tarifas-acuerdos`; estado en el plan §8.5 a §8.7. Sigue la revisión del usuario (§8.8).
 
 ```text
 Eres el agente de maquetación del frontend de la feature F07 «Tarifas y acuerdos» de la fase 2 del WMS de Bodegas Asociadas.
