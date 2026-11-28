@@ -1,8 +1,8 @@
 # Plan cerrado — Fase 2 · Rediseño del tiquete de báscula (80 mm)
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo»), con las respuestas de §9 en D12 a D15. Sin ejecutar: va después de fusionar en `fase-2` el plan de encabezado y pie (D15).
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo»), con las respuestas de §9 en D12 a D15. Fase 1 hecha el 2026-11-28 (BE `35bb822`); falta la fase 2.
 > **Origen:** pedido del usuario del 2026-11-28: «El ticket de báscula también se debe rediseñar, este es el modelo que se debe implementar `docs/planes/sprint-11/qa-manual/modelo-ticket`». El modelo (`MT/`) trae una imagen (`Ticket báscula · 80 mm@1x.png`) y el diseño (`Main.dc.html`, 302 px de ancho, fuente Inter, blanco y negro) de un ingreso con su primer pesaje, tara calculada, peso de manifiesto y recibo.
-> **Base:** BE `fase-2` `49d34f9` · docs `main` `686e452`. El plan de encabezado y pie del cliente (`EP/`, `plan-cerrado-f2-pdf-encabezado-pie-2026-11-28.md`) está en ejecución y deja fuera el tiquete (`EP/` §Alcance); este plan va después de él (D15).
+> **Base:** BE `fase-2` `49d34f9` · docs `main` `686e452`; remedida en la fase 1 sobre BE `fase-2` `2bbfdff` (2026-11-28): `BW/WeighbridgeTicketPdfService.cs` y `BW/TicketSections.cs` no cambiaron y las líneas citadas siguen, salvo el número de orden, que está en `:271` (decía `:269`). El plan de encabezado y pie del cliente (`EP/`, `plan-cerrado-f2-pdf-encabezado-pie-2026-11-28.md`) está en ejecución y deja fuera el tiquete (`EP/` §Alcance); este plan va después de él (D15).
 > **Alcance:** backend y docs. Solo el dibujo del tiquete (`BW/WeighbridgeTicketPdfService.cs`); sus datos, sus secciones elegibles y sus reglas no cambian. Sin cambios de contrato, de frontend ni de base de datos.
 > **Rutas:** relativas a `code_workspace/`. Prefijos: `B/` = `Backend/wms-api/`; `BA/` = `B/Wms.Application/`; `BW/` = `BA/Weighbridge/Common/Services/`; `D/` = `docs/`; `MT/` = `D/planes/sprint-11/qa-manual/modelo-ticket/`.
 
@@ -35,7 +35,7 @@
 
 | # | Decisión | Base |
 | --- | --- | --- |
-| D2 | **Datos y reglas de hoy:** las secciones elegibles al imprimir (Entrada, Tara, Repesaje; `BW/TicketSections.cs:8-18`), el recibo opcional («Incluir recibo», `BW/WeighbridgeTicketPdfService.cs:386-387`), el número de orden de la entrada o del ciclo (`:269`), el peso de la mercancía según la categoría (`:361-366`), la línea del neto compartido entre depósitos (`:378-383`), las observaciones (`:389-397`) y la leyenda `DocumentLegends.WeighbridgeTicket` (`:401`), que es la misma del modelo. Ancho de 80 mm en rollo continuo (`:30`, `:256`). Números en es-CO (`DEC-082`) | `BW/WeighbridgeTicketPdfService.cs` |
+| D2 | **Datos y reglas de hoy:** las secciones elegibles al imprimir (Entrada, Tara, Repesaje; `BW/TicketSections.cs:8-18`), el recibo opcional («Incluir recibo», `BW/WeighbridgeTicketPdfService.cs:386-387`), el número de orden de la entrada o del ciclo (`:271`), el peso de la mercancía según la categoría (`:361-366`), la línea del neto compartido entre depósitos (`:378-383`), las observaciones (`:389-397`) y la leyenda `DocumentLegends.WeighbridgeTicket` (`:401`), que es la misma del modelo. Ancho de 80 mm en rollo continuo (`:30`, `:256`). Números en es-CO (`DEC-082`) | `BW/WeighbridgeTicketPdfService.cs` |
 
 ### 1.3 Dibujo (del modelo)
 
@@ -73,7 +73,7 @@ Ningún contrato cambia.
 
 | Fase | Repo | Contenido | Cierre | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | BE | D1 a D14: el tiquete nuevo en todas sus variantes | Compuertas BE; QA-TB-001 a 008 en PASA | Pendiente |
+| 1 | BE | D1 a D14: el tiquete nuevo en todas sus variantes | Compuertas BE; QA-TB-001 a 008 en PASA | Hecha el 2026-11-28: BE `35bb822` en `f2/tiquete-bascula`, con push. `Wms.Tests` 2602 → 2616 (guardia 29 → 29), integración 917 → 917, `has-pending-model-changes` limpio; QA-TB-001 a 008 en PASA, con los mismos valores antes y después ([evidencias](evidencias-tiquete-bascula/README.md)). Inter en 400, 600 y 700: el 800 y el 500 del modelo se dibujan en 700 y 400 (usuario, 2026-11-28); sin cifras tabulares ni alternativas contextuales, que rompían el texto del PDF |
 | 2 | BE y docs | Casos a `D/qa/`; estado; fusión de `f2/tiquete-bascula` en `fase-2` | Fusión con push | Pendiente |
 
 ---

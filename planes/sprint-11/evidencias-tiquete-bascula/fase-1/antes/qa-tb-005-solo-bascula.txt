@@ -1,0 +1,30 @@
+              Bodegas Asociadas Ltda
+                      NIT: 837.000.606-1
+          CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR
+                   Tel: 7736748 - 7736522
+                    IPIALES - COLOMBIA
+                info@bodegasasociadas.com
+
+         ORDEN DE PESO No.: 2026T00017
+                      FECHA: 25/11/2026
+Cliente: Bodega Prueba
+Nit/C.C.: 3000001
+Dirección: N/A
+Teléfono: N/A
+
+PLACA                          CONDUCTOR
+EFS123                         Bodega Prueba
+                               INGRESO
+                               25/11/2026 00:53
+ENTRADA
+25/11/2026 00:54
+Peso Bruto                                            32.000 Kg
+TARA (REAL)                                             Sin dato
+
+Descripción                                    Can         Total
+Servicio de Báscula                            1,00       25.000
+
+VALOR TOTAL $:                                        25.000,00
+  Documento interno de control de pesaje. No es una factura de
+                            venta.
+

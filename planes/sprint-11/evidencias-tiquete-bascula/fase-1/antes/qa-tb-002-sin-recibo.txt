@@ -1,0 +1,34 @@
+             Bodegas Asociadas Ltda
+                      NIT: 837.000.606-1
+          CALLE 3 ESTE No. 2-732 BARRIO EL TEJAR
+                   Tel: 7736748 - 7736522
+                    IPIALES - COLOMBIA
+                info@bodegasasociadas.com
+
+          ORDEN DE PESO No.: 2026T00021
+                      FECHA: 26/11/2026
+Cliente: Consumidor Final
+Nit/C.C.: 222222222222
+Dirección: N/A
+Teléfono: N/A
+
+PLACA                          CONDUCTOR
+XAI1204                        Conductor Prueba QA
+                               INGRESO
+                               26/11/2026 13:36
+MERCANCÍA
+FRIJOL EN GRANO · Sacos · 640
+
+ENTRADA
+26/11/2026 13:49
+Peso Bruto                                           50.200 Kg
+TARA (CALCULADA)                                     18.190 Kg
+P. MANIFIESTO                                        32.010 Kg
+              PESO MERCANCÍA: 32.010
+              Kilogramos
+
+OBSERVACIONES:
+Prueba
+  Documento interno de control de pesaje. No es una factura de
+                            venta.
+

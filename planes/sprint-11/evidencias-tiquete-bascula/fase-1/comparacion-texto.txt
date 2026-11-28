@@ -1,0 +1,40 @@
+QA-TB-001 a 008 — Texto del tiquete con pdftotext -layout, antes (fase-2 2bbfdff) y después (f2/tiquete-bascula).
+Valores: cada cifra, fecha y hora del texto; los montos se normalizan («25.000,00» y «$ 25.000» → 25000; «1,00» → 1).
+Rótulos: las palabras que solo están de un lado (pdftotext parte en letras sueltas los títulos con letras espaciadas).
+
+== extra-cobro-convenio
+   valores: 25 antes, 25 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no placa
+   rótulos solo después: a a a c c c.c ca ca cant cant da descripción e e e e empaque kg laca m m n n n n.º nit o p r r r s t í í
+== qa-tb-001-modelo-con-recibo
+   valores: 22 antes, 22 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no observaciones placa
+   rótulos solo después: a a a b c c c.c ca ca cant cant da descripción e e e e e e empaque i kg laca m m n n n n n.º nit o o o p r r r r s s s t vac í í
+== qa-tb-002-sin-recibo
+   valores: 19 antes, 19 después → IGUALES
+   rótulos solo antes  : entrada kilogramos mercancía mercancía nit/c.c no observaciones placa
+   rótulos solo después: a a a b c c c.c ca ca cant da descripción e e e e e e empaque i kg laca m m n n n n n.º nit o o o p r r r r s s s t vac í í
+== qa-tb-003-repesaje-tara-real
+   valores: 25 antes, 25 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no placa
+   rótulos solo después: a a a c c c.c ca ca cant cant da descripción e e e e empaque kg laca m m n n n n.º nit o p r r r s t í í
+== qa-tb-004-salida
+   valores: 25 antes, 25 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no peso placa
+   rótulos solo después: a a a c c c.c ca ca cant cant da descripción e e e e empaque kg laca m m n n n n.º nit o p p r r r s t í í
+== qa-tb-005-solo-bascula
+   valores: 18 antes, 18 después → IGUALES
+   rótulos solo antes  : can entrada nit/c.c no placa
+   rótulos solo después: a c.c cant da e laca n n.º nit p r t
+== qa-tb-006-neto-compartido
+   valores: 27 antes, 27 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no placa
+   rótulos solo después: a a a c c c.c ca ca cant cant da descripción e e e e empaque kg laca m m n n n n.º nit o p r r r s t í í
+== qa-tb-007-unidades-dos-productos
+   valores: 29 antes, 29 después → IGUALES
+   rótulos solo antes  : can entrada kilogramos mercancía mercancía nit/c.c no placa
+   rótulos solo después: a a a c c c.c ca ca cant cant da descripción e e e e empaque kg laca m m n n n n.º nit o p r r r s t í í
+== qa-tb-008-solo-tara
+   valores: 16 antes, 16 después → IGUALES
+   rótulos solo antes  : kilogramos mercancía mercancía nit/c.c no observaciones placa
+   rótulos solo después: a a b c c c.c ca ca cant descripción e e e e e empaque i kg laca m m n n n n.º nit o o o p r r r s s s vac í í
