@@ -1184,7 +1184,7 @@ Lo que le toca de `PM/` §7.2:
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | 1 | Configuración, «Facturar a», retenciones, mora e IVA (§8.1) | QA2-F07-001 a 014 y 051 en PASA; migración `BillingBillToAndServiceVat` | Pendiente |
+| BE-1 | 1 | Configuración, «Facturar a», retenciones, mora e IVA (§8.1) | QA2-F07-001 a 014 y 051 en PASA; migración `BillingBillToAndServiceVat` | Hecha el 2026-11-28 (BE `c97a4a9`) |
 | BE-2 | 1 | Acuerdos con vigencia por tarifa (§8.2) | QA2-F07-015 a 023 en PASA; migración `AgreementTariffValidity` | Pendiente |
 | BE-3 | 1 | Fórmulas nuevas, simulador y marca «Queda sobre el vehículo» (§8.3) | QA2-F07-024 a 035 en PASA; migración `StorageFormulasAndEntryVehicleMark` | Pendiente |
 | BE-4 | 1 | Plantilla e importación (§8.4) | QA2-F07-036 a 040 y 052 en PASA; sin migración | Pendiente |
@@ -1206,7 +1206,17 @@ Toda fase cierra con las compuertas de `PM/` §6 (cifras antes y después), comm
 - **Migración:** `BillingBillToAndServiceVat` (§4).
 - **Pruebas:** §5, filas BE-1. **Casos:** QA2-F07-001 a 014 y 051.
 - **Notas:** el destinatario se calcula al abrir, renovar y refacturar (D16), no al recalcular. `GetTotalTaxRate` conserva la firma para no tocar a sus llamadores más allá del `Include`. La revisión de `GetForkliftTaxRatePercentAsync` (D19) se informa en el reporte con sus usos. Las retenciones no tocan todavía la factura: F07 deja la configuración y `StorageWithholdings`; guardarlas en la factura y restarlas del saldo es de F08 (D54). Si cambia la firma que usa el importador del legacy, corre la importación de ensayo (§7).
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-28. BE `c97a4a9` en `f2/f07-tarifas-acuerdos`, desde `fase-2` `99458e6` (sin cambios de `develop`), con push. QA2-F07-001 a 014 y 051 en PASA por API (`BillingConfigurationTests`, `BillToInvoiceTests`, `ServiceVatTests`, `WithholdingsTests`) y en `Wms.Tests` (`BillingCycleCatalogTests`, `StoragePeriodCalculatorTests`, `BillToResolverTests`, `StorageWithholdingsTests`, `OverdueSweepTests`, `StakeholderBillingConfigurationTests`, `UpsertBillingConfigurationValidatorTests`). `dotnet build Wms.sln` sin errores; `Wms.Tests` 2616 → 2667 y `Wms.IntegrationTests` 916 → 942, todas en verde; migración `BillingBillToAndServiceVat` con el contenido de §4, aplicada solo en la base local; `has-pending-model-changes` limpio. Nombres que F08 usa, sin cambios: `StakeholderWithholding`, `WithholdingType` (`Retefuente`, `ReteIca`, `ReteIva`), `StorageWithholdings` e `Invoice.DepositCustomerId`. Notas para FE-1, F08 e I-07:
+  - **«Facturar a» efectivo** (C-F07-01, C-F07-02): `billTo` trae el configurado o, sin él, el mismo cliente (como el ejemplo de la ficha), siempre con sus `withholdings`; guardar el propio cliente como «Facturar a» se guarda como nulo. `billToName` filtra por ese mismo «Facturar a».
+  - **C-F07-03:** `billToExceptions` ausente o nulo se toma como lista vacía (borra las excepciones). El 404 de cliente, importador o «Facturar a» es «No existe el tercero {id}.»; el orden de los 400 es: importador repetido, tercero inactivo, sin rol Importador.
+  - **C-F07-06** responde **204** sin cuerpo, como hoy (la ficha dice «los de hoy»; QA2-F07-009 decía 200).
+  - **C-F07-05:** un «Facturar a» que no es tercero del depósito sale al final con `roles` vacío; uno que ya es tercero del depósito trae sus roles y su `billTo`. Con dos ámbitos para el mismo tercero, gana la excepción del importador del depósito, luego el general.
+  - **C-F07-56:** un porcentaje con más de 4 decimales responde el mismo 400 del porcentaje («El porcentaje de «{rótulo}» debe ser mayor que 0 y hasta 100.»); el tipo se lee sin distinguir mayúsculas.
+  - **Refacturar (D16):** la refacturación copia el destinatario y el cliente del depósito de la anulada; solo cuando sus períodos ya son de otro cliente (`DEC-056`) toma el destinatario de `BillToResolver`.
+  - **Guía en la consolidada:** el cambio de modo de pago de la guía la lleva a la consolidada del dueño a su propio nombre (cliente y destinatario = el dueño), como antes de F07; no mira el «Facturar a» (fuera de BE-1).
+  - **Mora (D18):** además de `OverdueSweep` y la aprobación, `BillingService.RefreshFinancialStatusAsync` suma por `DepositCustomerId ?? CustomerId`.
+  - **IVA (D19):** BÁSCULA queda con IVA 19 %, así que los cobros de báscula suman IVA desde BE-1. `GetForkliftTaxRatePercentAsync` se borró: su único uso era `GetForkliftRateHandler`, que ahora responde `taxRatePercent: 0`; `vatRatePercent` de `GET warehouse/forklift-rate` es el IVA del servicio MONTACARGAS; la tarifa base del montacargas sale sin IVA (`TaxAmount` 0) y el IVA solo se suma con «Requiere factura». El caso «IVA inactivo» de F04 ya no existe (no hay catálogo): su prueba de integración se borró.
+  - **Importador del legacy (§7):** la firma de `StakeholderBillingConfiguration.Create` solo suma parámetros opcionales al final; `CustomersImporter` no cambia y no hizo falta la importación de ensayo.
 
 ### 8.2 Backend, fase 2 — Acuerdos con vigencia por tarifa
 
