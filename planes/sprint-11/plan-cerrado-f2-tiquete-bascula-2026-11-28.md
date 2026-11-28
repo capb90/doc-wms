@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Rediseño del tiquete de báscula (80 mm)
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Borrador con las respuestas del usuario a §9 (2026-11-28, las cuatro recomendaciones: D12 a D15), pendiente de su aprobación.
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo»), con las respuestas de §9 en D12 a D15. Sin ejecutar: va después de fusionar en `fase-2` el plan de encabezado y pie (D15).
 > **Origen:** pedido del usuario del 2026-11-28: «El ticket de báscula también se debe rediseñar, este es el modelo que se debe implementar `docs/planes/sprint-11/qa-manual/modelo-ticket`». El modelo (`MT/`) trae una imagen (`Ticket báscula · 80 mm@1x.png`) y el diseño (`Main.dc.html`, 302 px de ancho, fuente Inter, blanco y negro) de un ingreso con su primer pesaje, tara calculada, peso de manifiesto y recibo.
 > **Base:** BE `fase-2` `49d34f9` · docs `main` `686e452`. El plan de encabezado y pie del cliente (`EP/`, `plan-cerrado-f2-pdf-encabezado-pie-2026-11-28.md`) está en ejecución y deja fuera el tiquete (`EP/` §Alcance); este plan va después de él (D15).
 > **Alcance:** backend y docs. Solo el dibujo del tiquete (`BW/WeighbridgeTicketPdfService.cs`); sus datos, sus secciones elegibles y sus reglas no cambian. Sin cambios de contrato, de frontend ni de base de datos.
