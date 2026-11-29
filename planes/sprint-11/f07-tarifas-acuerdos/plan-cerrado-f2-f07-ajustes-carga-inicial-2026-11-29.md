@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Ajustes para la carga inicial (cliente responsable, tipo de mercancía y cargues)
 
-> **Fecha:** 29 de noviembre de 2026. **Estado:** Propuesto.
+> **Fecha:** 29 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-29 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica I (2).
 > **Origen:**
 > - la revisión del borrador de T-1 por el usuario (2026-11-29), que lo rechazó porque ponía el acuerdo a nombre del importador, y sus diez decisiones del mismo día (D1 a D10);
 > - las respuestas del usuario a la ronda de preguntas de este plan (2026-11-29), en D11 a D18;
@@ -618,7 +618,7 @@ El agente de maquetación deja la rama con push y le dice al usuario qué abrir 
 - Contactos y cuentas bancarias en la plantilla de terceros.
 - Cambiar la forma de «Depósitos pendientes» de F08.
 
-### 10.1 Cambios a otros documentos del hub (con el «sí» del usuario; los aplica I (2))
+### 10.1 Cambios a otros documentos del hub (aprobados por el usuario el 2026-11-29, «Apruebo con §10.1»; los aplica I (2))
 
 1. **`P08/` §13.2, línea del menú:** «Facturación queda con Dashboard, Facturas, Depósitos pendientes y Pagos (D2)» → «Facturación queda con Dashboard, Facturas, Depósitos (de los ajustes de F07, D34), Depósitos pendientes y Pagos (D2)».
 2. **`P08/` QA2-F08-057, resultado esperado:** «Facturación: Dashboard, Facturas, Depósitos pendientes y Pagos» → «Facturación: Dashboard, Facturas, Depósitos, Depósitos pendientes y Pagos».
@@ -663,7 +663,7 @@ El agente de maquetación deja la rama con push y le dice al usuario qué abrir 
 
 - Menú (`menu-model.ts`): «Tipos de mercancía» en Configuración después de «Productos»; «Depósitos» en Facturación después de «Facturas». Pruebas del menú.
 - Guardias: las rutas nuevas en `PATTERN` u `OUTSIDE`; `MAQUETACION_PAGES` vacía; `mocks/` de los cuatro dominios borrados (datos de prueba a `FT/fixtures/`).
-- Aplica §10.1 si el usuario dio el «sí»; copia los casos a `D/qa/` (§6).
+- Aplica §10.1 (aprobado el 2026-11-29); copia los casos a `D/qa/` (§6).
 - Pasa QA2-F07A-048, corre las compuertas de `PM/` §6.3 y fusiona con `--no-ff` en `fase-2` en los dos repos, con push.
 
 ### 13.3 Estado

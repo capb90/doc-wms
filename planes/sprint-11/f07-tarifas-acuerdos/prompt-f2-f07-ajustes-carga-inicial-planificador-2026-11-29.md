@@ -7,6 +7,8 @@
 >
 > Cuando lo ejecutes, el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.5).
 
+> **Ejecutado** el 2026-11-29; ya no es una instrucción. Plan cerrado y cuatro prompts escritos y aprobados por el usuario el 2026-11-29 («Apruebo con §10.1»): [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md). Se lanzan primero BE-1 y FE-1, en paralelo.
+
 ---
 
 ```text
