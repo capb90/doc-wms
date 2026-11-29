@@ -1192,7 +1192,7 @@ Lo que le toca de `PM/` §7.2:
 | FE-1 | 2 | Configuración de facturación y tarifas de montacargas (§8.5) | Pantallas con su wireframe y captura; datos simulados con su Zod | Hecha el 2026-11-28 (FE `f8f4fd7`) |
 | FE-2 | 2 | Acuerdos con «Agregar tarifa» y simulador (§8.6) | Igual | Pendiente |
 | FE-3 | 2 | Tarifas de servicios y plantilla (§8.7) | Igual | Pendiente |
-| Revisión | — | Del usuario, con la sesión simulada (§8.8) | Visto bueno o plan de ajustes | Pendiente |
+| Revisión | — | Del usuario, con la sesión simulada (§8.8) | Visto bueno o plan de ajustes | Hecha el 2026-11-28: visto bueno con un ajuste, D63 (FE `a80c2cf`) |
 | I-07 (1) | 3 | Fuentes http, pantallas nuevas y marca en CE y Bodega (§13.1) | QA2-F07-042 a 048 y 053 en PASA | Pendiente |
 | I-07 (2) | 3 | Menú, detalles, guardias, retiro de lo viejo, casos QA y fusión (§13.2) | QA2-F07-041, 049 y 050 en PASA; fusión en `fase-2` | Pendiente |
 | T-1 | 3 | Borrador de la carga inicial, fuera de git (§14) | Borrador y su informe en cifras | Pendiente |
@@ -1308,7 +1308,7 @@ Toda fase cierra con las compuertas de `PM/` §6 (cifras antes y después), comm
 
 Con FE-1 a FE-3 cerradas y con push, el usuario revisa las pantallas en `yarn dev` con la sesión simulada (`?roles=Admin,Billing` y `?roles=Billing`) antes de I-07. Si pide ajustes, van en un plan de ajustes de la maquetación, como en F03 y F04, y se ejecutan en `f2/f07-tarifas-acuerdos` antes de I-07.
 
-- **Estado:** Revisión del usuario hecha el 2026-11-28: un ajuste, D63, aplicado en FE `a80c2cf` en `f2/f07-tarifas-acuerdos` (sobre `79019a4`), con push. `TariffDialog` a dos columnas con el simulador a la derecha, como el cobro de montacargas, y la prop `wide` de `AppCrudDialog`, con sus pruebas. `yarn test` 1013 → 1015 (172 archivos) en verde, lint 330 → 330 errores (ninguno en los archivos tocados), build 0. Verificado con la sesión simulada (`?roles=Admin,Billing`): «Descargada o sobre vehículo» con dos camiones, uno sobre el vehículo, da $ 528.000 + IVA $ 100.320 = $ 628.320. Las dos corridas de la suite, antes y después, tuvieron un error no atrapado de `useWmsToast.ts:22` (`document is not defined` tras terminar la prueba) en archivos de F05 y Terceros, sin relación con F07; las pruebas, todas en verde.
+- **Estado:** Revisión del usuario hecha el 2026-11-28 y cerrada con su visto bueno («Apruebo», tras ver la captura del diálogo a dos columnas), con D63 como único ajuste, aplicado en FE `a80c2cf` en `f2/f07-tarifas-acuerdos` (sobre `79019a4`), con push. `TariffDialog` a dos columnas con el simulador a la derecha, como el cobro de montacargas, y la prop `wide` de `AppCrudDialog`, con sus pruebas. `yarn test` 1013 → 1015 (172 archivos) en verde, lint 330 → 330 errores (ninguno en los archivos tocados), build 0. Verificado con la sesión simulada (`?roles=Admin,Billing`): «Descargada o sobre vehículo» con dos camiones, uno sobre el vehículo, da $ 528.000 + IVA $ 100.320 = $ 628.320. Las dos corridas de la suite, antes y después, tuvieron un error no atrapado de `useWmsToast.ts:22` (`document is not defined` tras terminar la prueba) en archivos de F05 y Terceros, sin relación con F07; las pruebas, todas en verde.
 
 ---
 
