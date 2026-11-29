@@ -1,6 +1,6 @@
 # Prompt — F07 «Ajustes para la carga inicial», parte 2 (maquetación del frontend)
 
-> **Fecha:** 29 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (§8.4 a §8.6). **Repo y rama:** `Frontend/wms`, `f2/f07-ajustes-carga-inicial`, que sale de `fase-2` (base del plan: `1c375a5`). Corre en paralelo con el backend (M10). Dos fases, una por turno (FE-1 y FE-2), y después la revisión del usuario.
+> **Estado:** Ejecutado el 2026-11-29 (FE-1 `7699e55`, FE-2 `60fe577`; visto bueno del usuario a la maquetación, sin ajustes). **Fecha:** 29 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (§8.4 a §8.6). **Repo y rama:** `Frontend/wms`, `f2/f07-ajustes-carga-inicial`, que sale de `fase-2` (base del plan: `1c375a5`). Corre en paralelo con el backend (M10). Dos fases, una por turno (FE-1 y FE-2), y después la revisión del usuario.
 
 ```text
 Eres el agente de maquetación del frontend de los ajustes de F07 «Tarifas y acuerdos» para la carga inicial, en la fase 2 del WMS de Bodegas Asociadas.

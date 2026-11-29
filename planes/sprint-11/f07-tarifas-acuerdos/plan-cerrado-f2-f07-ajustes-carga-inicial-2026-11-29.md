@@ -596,7 +596,7 @@ Al cerrar la integración se copian a `D/qa/casos-qa2-f07-tarifas-acuerdos-2026-
 | BE-3 | 1 | Hojas «Importadores» y «Tarifas base»; plantilla e importación de terceros | QA2-F07A-015 a 019 y 023 en PASA | Hecha el 2026-11-29 (BE `fe5ccb3`) |
 | FE-1 | 2 | Tipos de mercancía e Importar terceros, con datos simulados | Compuertas de `PM/` §6.2 y la lista de `PI/` §3 | Hecha el 2026-11-29 (FE `7699e55`) |
 | FE-2 | 2 | Depósitos de Facturación con su modal, importadores en P-FAC-11, tarifas por tipo y la vista previa de la plantilla, con datos simulados | Igual | Hecha el 2026-11-29 (FE `60fe577`) |
-| Revisión | 2 | El usuario revisa la maquetación en local (§8.6) | Su visto bueno | Pendiente |
+| Revisión | 2 | El usuario revisa la maquetación en local (§8.6) | Su visto bueno | Visto bueno del usuario el 2026-11-29, sin ajustes |
 | I (1) | 3 | Fuentes http, detalle de CE, casos en el navegador | QA2-F07A-041 a 047 y 049 en PASA | Pendiente |
 | I (2) | 3 | Menú, guardias, borrado de `mocks/`, §10.1, docs y fusión | QA2-F07A-048 en PASA; fusión en `fase-2` | Pendiente |
 | T-1 bis | 3 | Nueva carga inicial, fuera de git (§14) | Entregables y cifras de §14.2 | Pendiente |
@@ -679,6 +679,8 @@ Las partes 1 y 2 corren en paralelo, una en cada repo (M10). La integración ent
 ### 8.6 Revisión del usuario (después de FE-2)
 
 El agente de maquetación deja la rama con push y le dice al usuario qué abrir en local (rutas y roles de la sesión simulada). Sus ajustes se registran aquí como Dn con la fecha y se aplican antes de la integración, como `P07/` §8.8.
+
+**Estado:** visto bueno del usuario el 2026-11-29 («Visto bueno»), sin ajustes. Revisó en local FE `60fe577`, con el frontend y el API de la rama `f2/f07-ajustes-carga-inicial`. La integración puede arrancar.
 
 ---
 
