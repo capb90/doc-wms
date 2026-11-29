@@ -1,6 +1,6 @@
 # Prompt — F07 «Tarifas y acuerdos», parte 3 (integración I-07 y carga inicial T-1)
 
-> **Fecha:** 26 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md](plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md) (§13 y §14). **Repos y rama:** `Backend/wms-api` y `Frontend/wms`, `f2/f07-tarifas-acuerdos` en los dos. Empieza cuando BE-4 y FE-3 estén cerradas con push y el usuario haya dado el visto bueno a las pantallas (§8.8).
+> **Fecha:** 26 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md](plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md) (§13 y §14). **Repos y rama:** `Backend/wms-api` y `Frontend/wms`, `f2/f07-tarifas-acuerdos` en los dos. Empieza cuando BE-4 y FE-3 estén cerradas con push y el usuario haya dado el visto bueno a las pantallas (§8.8). **Estado:** Ejecutado el 2026-11-28: I-07 (1), I-07 (2) y T-1 (plan §13.5 y §14.2).
 
 ```text
 Eres el agente de integración de la feature F07 «Tarifas y acuerdos» de la fase 2 del WMS de Bodegas Asociadas.

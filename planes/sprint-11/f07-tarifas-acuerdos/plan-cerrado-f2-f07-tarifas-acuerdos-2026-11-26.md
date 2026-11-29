@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Tarifas y acuerdos
 
-> **Fecha:** 26 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-26 («Aprobar con §10»), con los cambios al hub de su §10, que aplica I-07 (2) (§13.4). En ejecución desde que se lanzan sus prompts (§11), después de I-06.
+> **Fecha:** 26 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-26 («Aprobar con §10»), con los cambios al hub de su §10, que aplica I-07 (2) (§13.4). Ejecutado el 2026-11-28: partes 1 a 3, con I-07 fusionada en `fase-2` y T-1 hecha (§14.2); falta la QA del usuario en local.
 > **Origen:**
 > - `DEC-080` y el análisis funcional `levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md` (§2.4 a, c, e, f, g P-FAC-11 a P-FAC-14, i y j; §3.2; §3.3), con los wireframes `fase_2-mockups/facturacion.html` (P-FAC-11 a P-FAC-14) y `transversales.html` (P-TR-02, P-TR-03 y P-TR-11);
 > - el plan maestro `planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md` (M1 a M25, `DEC-081`), en especial M14, M15, M16, M20 y M21, §3.4 y §7.2;
@@ -1195,7 +1195,7 @@ Lo que le toca de `PM/` §7.2:
 | Revisión | — | Del usuario, con la sesión simulada (§8.8) | Visto bueno o plan de ajustes | Hecha el 2026-11-28: visto bueno con un ajuste, D63 (FE `a80c2cf`) |
 | I-07 (1) | 3 | Fuentes http, pantallas nuevas y marca en CE y Bodega (§13.1) | QA2-F07-042 a 048 y 053 en PASA | Hecha el 2026-11-28 (BE `944e7a5`, FE `94320d4`) |
 | I-07 (2) | 3 | Menú, detalles, guardias, retiro de lo viejo, casos QA y fusión (§13.2) | QA2-F07-041, 049 y 050 en PASA; fusión en `fase-2` | Hecha el 2026-11-28 (BE `25f4808`, FE `f5ea1ed`; fusión en `fase-2` BE `c66f417`, FE `1c375a5`) |
-| T-1 | 3 | Borrador de la carga inicial, fuera de git (§14) | Borrador y su informe en cifras | Pendiente |
+| T-1 | 3 | Borrador de la carga inicial, fuera de git (§14) | Borrador y su informe en cifras | Hecha el 2026-11-28, sin código (borrador e informe fuera de git; cifras en §14.2) |
 
 Toda fase cierra con las compuertas de `PM/` §6 (cifras antes y después), commit con el mensaje de §12 y push. BE-1 a BE-4 corren en serie en el backend y FE-1 a FE-3 en serie en el frontend, en paralelo entre los dos repos.
 
@@ -1469,7 +1469,18 @@ D4. La corre el agente de integración después de la fusión, en un turno propi
 
 ### 14.2 Estado
 
-Pendiente.
+**T-1: hecha el 2026-11-28.** Sobre `fase-2` (BE `c66f417`; la copia de trabajo estaba en `f2/f07-tarifas-acuerdos` `25f4808`, con el mismo árbol), sin cambios de código. Todo lo producido queda fuera de git, en `db_legacy/trabajo/acuerdos/` (`DEC-007`): el borrador, la tabla de traducción, el informe, la lista de pendientes y los scripts. Aquí, solo cifras. **Parte 3 cerrada.**
+
+- **Base de ensayo:** `wmsdb_t1_acuerdos`, en el contenedor local, con las migraciones de `fase-2` (`dotnet ef database update`) y la importación completa del legacy (los 12 CSV v4 con `db_legacy/trabajo/staging-limpio/cargar-legacy.sh`: hashes 12 de 12, cada firme igual a su simulación, conteos iguales a la carga local anterior y conciliación de los 133 depósitos en Ok). API propio de `fase-2` en `:5283`, apagado al terminar; `wmsdb` y el API de `:5281` no se tocaron. La base queda.
+- **Plantilla:** la vacía de C-F07-37, llenada con ClosedXML 0.105.1 desde un script fuera de git, para conservar las 15 listas desplegables y la fila de claves.
+- **Cliente = importador** (`DEC-002`; el paso 3 decía «por cada responsable»): en la hoja los responsables son personas de contacto (ninguno de los 76 es un tercero migrado), y en el legacy el cliente del depósito es el importador (133 de 133 depósitos). El acuerdo va al importador, que se busca por nombre normalizado (la hoja no trae NIT); la razón social en factura da el «Facturar a» general y no salen excepciones.
+- **Filas de la hoja:** 216. **Textos de tarifa:** 58; traducidos 49 y no traducidos 9 (11 filas): dos tarifas por kilo sin el límite del tramo (2 filas), remite a las tarifas generales (2), sin texto (1), cobro de comisión (1), solo la tarifa hasta un valor de mercancía (1), tarifa por CPI (1), cargo adicional en el tramo bajo (1), tonelada solo hasta un peso (1) y solo el mínimo (1).
+- **Clientes:** 81 encontrados (73 por nombre exacto, 2 por variante sin espacios o en otro orden, 3 por una parte del nombre separada por «/» y 3 por aproximación de 0,95 o más, marcados para revisar), con 91 filas. Sin cliente, 125 filas: 104 importadores que no existen en el legacy, 1 con el nombre repetido en el legacy y 2 filas sin importador.
+- **«Facturar a»:** 12 generales y 0 excepciones; 27 clientes con una razón social en factura que no existe como tercero (siguen facturándose a sí mismos).
+- **Retenciones**, sin porcentaje (D52): 12 «Retención en la fuente», 3 «ReteICA» y 1 «ReteIVA», en 12 terceros que pagan. Las menciones en filas cuyo tercero que paga no existe no se cargan: 39, 31 y 15.
+- **Tarifas en el borrador:** 71, todas de Almacenamiento: 59 «Porcentaje del valor de la mercancía (prorrateado por saldo)», 5 «Por vehículo», 3 «Por tonelada o kilo con mínimo», 1 «Por unidad de carga», 1 «Por cantidad (embalaje)», 1 «Según el valor» y 1 «Fijo». Una fila repetida se fusionó. 6 clientes traen tarifas distintas según la mercancía o el vehículo con la misma fecha (14 filas): quedan fuera del borrador, para que Facturación elija el producto de cada una.
+- **Vista previa** (C-F07-38) en la base de ensayo: el borrador da Tarifas 71 «Nueva», Clientes 12 «Actualiza» (el «Facturar a») y Retenciones 16 en error, todas «Falta el porcentaje.»; 83 válidas, 16 con error y 0 sin cambios. Una copia con un porcentaje provisional en «Retenciones», solo para validar el resto de la fila, da 99 válidas y 0 errores. No se confirmó (C-F07-39).
+- **Lo que completa Facturación** antes de importar en el paso 4 del despliegue final (`PM/` §7.3): el porcentaje de las 16 retenciones; los terceros de los 104 importadores que faltan (sus 125 filas van en la lista de pendientes con la traducción propuesta) y de las razones sociales de los 27 clientes; el producto en los 6 conflictos; la tarifa de los 9 textos sin fórmula; y las lecturas que el informe marca: los clientes por aproximación, los mínimos deducidos (X − 15.000 de papelería) o en 0, el tramo bajo de «Según el valor» pasado a neto (con IVA incluido en el texto y «+ IVA» en el porcentaje), «Todo a la segunda tarifa» en los tramos por vehículos y las retenciones sin tipo o condicionadas.
 
 ---
 
