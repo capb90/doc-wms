@@ -1190,8 +1190,8 @@ Lo que le toca de `PM/` §7.2:
 | BE-3 | 1 | Fórmulas nuevas, simulador y marca «Queda sobre el vehículo» (§8.3) | QA2-F07-024 a 035 en PASA; migración `StorageFormulasAndEntryVehicleMark` | Hecha el 2026-11-28 (BE `4f7e434`) |
 | BE-4 | 1 | Plantilla e importación (§8.4) | QA2-F07-036 a 040 y 052 en PASA; sin migración | Hecha el 2026-11-28 (BE `3646cdb`) |
 | FE-1 | 2 | Configuración de facturación y tarifas de montacargas (§8.5) | Pantallas con su wireframe y captura; datos simulados con su Zod | Hecha el 2026-11-28 (FE `f8f4fd7`) |
-| FE-2 | 2 | Acuerdos con «Agregar tarifa» y simulador (§8.6) | Igual | Pendiente |
-| FE-3 | 2 | Tarifas de servicios y plantilla (§8.7) | Igual | Pendiente |
+| FE-2 | 2 | Acuerdos con «Agregar tarifa» y simulador (§8.6) | Igual | Hecha el 2026-11-28 (FE `0a8e469`) |
+| FE-3 | 2 | Tarifas de servicios y plantilla (§8.7) | Igual | Hecha el 2026-11-28 (FE `79019a4`) |
 | Revisión | — | Del usuario, con la sesión simulada (§8.8) | Visto bueno o plan de ajustes | Hecha el 2026-11-28: visto bueno con un ajuste, D63 (FE `a80c2cf`) |
 | I-07 (1) | 3 | Fuentes http, pantallas nuevas y marca en CE y Bodega (§13.1) | QA2-F07-042 a 048 y 053 en PASA | Pendiente |
 | I-07 (2) | 3 | Menú, detalles, guardias, retiro de lo viejo, casos QA y fusión (§13.2) | QA2-F07-041, 049 y 050 en PASA; fusión en `fase-2` | Pendiente |
