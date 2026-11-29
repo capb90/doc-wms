@@ -591,7 +591,7 @@ Al cerrar la integración se copian a `D/qa/casos-qa2-f07-tarifas-acuerdos-2026-
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | 1 | Tipos de mercancía, tipo en el depósito, tarifas por tipo, resolver y cobro, simulador y columna de tipo de la plantilla | QA2-F07A-001 a 008, 020 y 024 en PASA; migración `MerchandiseTypeTariffs` | Pendiente |
+| BE-1 | 1 | Tipos de mercancía, tipo en el depósito, tarifas por tipo, resolver y cobro, simulador y columna de tipo de la plantilla | QA2-F07A-001 a 008, 020 y 024 en PASA; migración `MerchandiseTypeTariffs` | Hecha el 2026-11-29 (BE `f366c6f`) |
 | BE-2 | 1 | Asignación de cliente y tipo (CE y Facturación), relación cliente–importador, sugerencia y vista de depósitos | QA2-F07A-009 a 014, 021 y 022 en PASA; migración `CustomerImporterLinks` | Pendiente |
 | BE-3 | 1 | Hojas «Importadores» y «Tarifas base»; plantilla e importación de terceros | QA2-F07A-015 a 019 y 023 en PASA | Pendiente |
 | FE-1 | 2 | Tipos de mercancía e Importar terceros, con datos simulados | Compuertas de `PM/` §6.2 y la lista de `PI/` §3 | Hecha el 2026-11-29 (FE `7699e55`) |
@@ -610,7 +610,14 @@ Las partes 1 y 2 corren en paralelo, una en cada repo (M10). La integración ent
 - **Archivos:** §3.1, fila BE-1. **Migración:** `MerchandiseTypeTariffs` (§4).
 - **Pruebas:** §5, las de tipos, especificidad, línea de tiempo, plantilla (columna) y cobro. **Casos:** QA2-F07A-001 a 008, 020 y 024.
 - **Notas:** `git grep -n "ProductId" fase-2 -- 'Wms.Application/Agreements/*.cs' 'Wms.Application/Services/*.cs'` lista los usos de las tarifas (3 y 9 archivos en la base); los de `WarehouseStorageProduct.ProductId` y del alta de productos no se tocan. El tipo del depósito se guarda en esta fase con el método del dominio, pero sus endpoints de escritura son de BE-2.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-29 (BE `f366c6f`, rama `f2/f07-ajustes-carga-inicial`, desde `fase-2` `c66f417`). QA2-F07A-001 a 008, 020 y 024 en PASA (`Wms.IntegrationTests`: `MerchandiseTypeTests`, `StorageBillingByMerchandiseTypeTests` y `AgreementImportTests`). `Wms.Tests` 2898 → 2919 y `Wms.IntegrationTests` 1001 → 1014, todas en verde; `has-pending-model-changes` limpio; migración `MerchandiseTypeTariffs` generada con `dotnet ef` y aplicada en la base local. Notas para BE-2, BE-3, FE e I:
+  - **C-F07A-15 va en `POST billing/preview`**, no en `billing/formula-preview`: D24 cita `CalculateBillingPreviewQuery`, que es el de `billing/preview` y el único que resuelve tarifas; `formula-preview` (C-F07-32) no tiene producto ni tipo y no cambia (`DEC-002`). Con `merchandiseTypeId`, el simulador usa el perecedero del tipo (D21); un tipo que no existe da 404 «No existe el tipo de mercancía {id}.». Hoy ninguna pantalla llama a `billing/preview`.
+  - **Migración:** EF proponía renombrar `product_id` a `merchandise_type_id`, lo que dejaba los ids de producto en la columna nueva y rompía la FK. Para que salga y entre sin conversión (§4), la columna nueva de `agreement_services` y de `service_pricing_rules` lleva un comentario; así EF genera `DropColumn` y `AddColumn`. El índice único de las tarifas del acuerdo se rehace con `NULLS NOT DISTINCT`.
+  - **Contrato:** `applied` de C-F07A-18 es un objeto propio (`clients`, `billTo`, `withholdings`, `tariffs`, `merchandiseTypesCreated`); `sheets` no cambia en BE-1, y BE-3 suma `importers`, `baseTariffs` y `servicesVatUpdated`. `rows[].product` pasa a `merchandiseType` y se suma `createsMerchandiseType`. La regla base (C-F07A-14) devuelve `merchandiseTypeId` y `merchandiseType { id, name, isPerishable }`.
+  - **Mensajes sumados que el plan no fijaba:** el PATCH de C-F07A-03 sin `isPerishable` o sin `isActive` responde 400 «Indique si el tipo es perecedero.» o «Indique si el tipo está activo.»; en la plantilla, un tipo nuevo de menos de 2 o más de 100 caracteres da «El tipo de mercancía «{texto}» debe tener entre 2 y 100 caracteres.»; la tarifa base repetida dice «… con el mismo tipo de mercancía, modalidad y tipo de carga (perecedero).».
+  - **Tipo inactivo:** al editar una tarifa base que ya tenía un tipo inactivo, se conserva; un tipo nuevo para la tarifa debe estar activo (D19).
+  - **Cobro:** `ServiceRecord.IsPerishable` ya no cuenta para el almacenamiento (D21). Se retiró la prueba `DepletedChargeClosedInTheWindow_IsNotBilledAgain`, que armaba dos cargos con tarifas por producto en un mismo depósito, algo que D24 ya no permite.
+  - **Para BE-2:** el campo «tipo de mercancía» de `DraftCorrectionBillingRules.ChangedBillingFields` (D20) queda para BE-2, junto con los endpoints que escriben el tipo. **Para I:** el rótulo de auditoría «Tipo de mercancía» (`MerchandiseType`) va en `F/features/audit/utils/entity-labels.ts`; el backend solo marca la entidad como `IAuditable`.
 
 ### 8.2 Backend, fase 2 — Asignación, relación cliente–importador y vista de Facturación
 
