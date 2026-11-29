@@ -1469,6 +1469,8 @@ D4. La corre el agente de integración después de la fusión, en un turno propi
 
 ### 14.2 Estado
 
+> **Sin efecto desde el 2026-11-29.** El usuario revisó este borrador y lo rechazó: el acuerdo no va a nombre del importador, el cliente es el responsable (H-069, AF-112), y la tarifa es por cliente y tipo de mercancía. La nueva carga inicial (T-1 bis) y los ajustes que la permiten están en [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (D1, D10 y §14). Lo de abajo queda como historia; la tabla de traducción y los scripts de `db_legacy/trabajo/acuerdos/` se pueden reusar.
+
 **T-1: hecha el 2026-11-28.** Sobre `fase-2` (BE `c66f417`; la copia de trabajo estaba en `f2/f07-tarifas-acuerdos` `25f4808`, con el mismo árbol), sin cambios de código. Todo lo producido queda fuera de git, en `db_legacy/trabajo/acuerdos/` (`DEC-007`): el borrador, la tabla de traducción, el informe, la lista de pendientes y los scripts. Aquí, solo cifras. **Parte 3 cerrada.**
 
 - **Base de ensayo:** `wmsdb_t1_acuerdos`, en el contenedor local, con las migraciones de `fase-2` (`dotnet ef database update`) y la importación completa del legacy (los 12 CSV v4 con `db_legacy/trabajo/staging-limpio/cargar-legacy.sh`: hashes 12 de 12, cada firme igual a su simulación, conteos iguales a la carga local anterior y conciliación de los 133 depósitos en Ok). API propio de `fase-2` en `:5283`, apagado al terminar; `wmsdb` y el API de `:5281` no se tocaron. La base queda.
