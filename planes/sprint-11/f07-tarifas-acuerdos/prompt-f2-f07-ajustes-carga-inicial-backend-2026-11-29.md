@@ -1,6 +1,8 @@
 # Prompt — F07 «Ajustes para la carga inicial», parte 1 (backend)
 
 > **Fecha:** 29 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (§8.1 a §8.3). **Repo y rama:** `Backend/wms-api`, `f2/f07-ajustes-carga-inicial`, que sale de `fase-2` (base del plan: `c66f417`). Corre en paralelo con la maquetación (M10). Tres fases, una por turno: BE-1, BE-2 y BE-3.
+>
+> **Ejecutado** el 2026-11-29; ya no es una instrucción. BE-1 (`f366c6f`), BE-2 (`96ca18c`) y BE-3 (`fe5ccb3`) en `f2/f07-ajustes-carga-inicial`; estado en el plan §8.1 a §8.3. Sigue la integración, con el visto bueno del usuario a la maquetación.
 
 ```text
 Eres el agente de backend de los ajustes de F07 «Tarifas y acuerdos» para la carga inicial, en la fase 2 del WMS de Bodegas Asociadas.
