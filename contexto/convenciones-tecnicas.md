@@ -148,8 +148,9 @@ Los `[Authorize]` de ASP.NET se suman (AND): para aflojar una acción de un cont
 | `InvoiceDueNotificationBackgroundService` | Avisa de facturas próximas a vencer |
 | `AbandonmentAlertBackgroundService` | Alerta de depósitos próximos al abandono (07:00 Colombia) |
 | `DatabaseBackupBackgroundService` | Respaldo diario de base y archivos (02:00 Colombia, si `Backups:Enabled`); el primero exitoso del mes queda como mensual. Si falla, envía el correo de fallo a los Admin activos y a `Notifications:AdminEmails` |
-| `AgreementActivationBackgroundService` | Activa los convenios «Programados» cuya fecha llegó (a los 30 s del arranque y cada día a las 00:00:30 Colombia) y archiva el activo anterior |
 | `WarehouseDelayAlertBackgroundService` | Relojes de Bodega: cada minuto (`WarehouseAlerts:IntervalSeconds`) avisa «Atraso de Bodega» a CE y Bodega al cruzar el umbral amarillo o rojo de la recepción, el cargue o la salida de patio; un aviso por nivel y por reloj (`warehouse_delay_alerts`) |
+
+`AgreementActivationBackgroundService` se retiró en F07 de la fase 2: las tarifas del acuerdo tienen vigencia propia y no hay convenios que activar (plan de F07, D22).
 
 `Wms.IntegrationTests` retira los jobs y sustituye por dobles el correo, la TRM y los respaldos.
 
@@ -186,7 +187,7 @@ Los `[Authorize]` de ASP.NET se suman (AND): para aflojar una acción de un cont
 
 1. **`PERCENTAGE_OF_VALUE` no se multiplica por el stock.** Si marcas la fórmula prorrateada como «por cantidad», reintroduces el doble conteo.
 2. **Esquema de parámetros y calculador pueden divergir.** El esquema sembrado de una fórmula y su calculador ya divergieron una vez (`PER_UOM`). Cotéjalos al tocar un calculador.
-3. **IVA y retenciones.** Sin `ServiceTax` el IVA no se suma. `RETE_FUENTE` es una retención: no la sumes como IVA.
+3. **IVA y retenciones.** El IVA es un porcentaje del servicio (`Service.VatPercent`, 0 = sin IVA) que aplica a todas sus tarifas; cada línea de factura guarda su tasa. Las retenciones (Retefuente, ReteICA y ReteIVA) son del tercero que paga, no del servicio: se configuran en su configuración de facturación, solo aplican a las facturas de almacenamiento y restan del saldo por cobrar, nunca se suman como IVA (F07, D3, D19 y D52 a D55).
 4. **Un 403 de un rol operativo** suele venir de un servicio compartido que otro módulo importa (`app/features/weighbridge`, `app/features/entries`), no de una llamada directa del módulo.
 5. **`all=true`.** `pageSize > 50` se recorta sin avisar.
 6. **Pantallas retiradas.** Antes de mejorar una pantalla, comprueba que una ronda anterior no la retiró. Pasó con la creación manual de facturas: su pantalla, `BillingPreviewPanel.vue` y `GetStorageInvoiceDraft` se eliminaron, y `Wms.Tests/Api/BillingControllerSurfaceTests.cs` impide que vuelvan.

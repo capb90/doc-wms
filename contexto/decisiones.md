@@ -104,7 +104,7 @@ No propongas diseños que hagan esperar a Comercio Exterior por Bodega, ni que c
 **DEC-025 — Fórmulas de almacenamiento** (2026-07-09).
 - `PERCENTAGE_OF_VALUE` cobra un % del CIF del lote completo y **no se multiplica por el stock**. Cambiarla alteraría convenios firmados.
 - El prorrateo por saldo existe aparte, como `PERCENTAGE_OF_VALUE_PRORATED` (`CIF × CurrentStock / ReceivedQuantity`, base plana, mínimo sin prorratear). **Falta que el cliente confirme cuál aplica**; conviven ambas. *Precisada por `DEC-029` (2026-10-25): la prorrateada es la fórmula por defecto; la de lote completo queda para los convenios que la pidan. La base es el valor de la mercancía (FOB del ingreso), no el CIF.*
-- No se prohíbe ninguna fórmula por lo que le falte al modelo de datos: el cliente cobra por vehículo, por contenedor o por tanquero en convenios reales (hoy `PER_VEHICLE` y `PER_CARGO_UNIT`). Solo `PER_VEHICLE_TYPE` es exclusiva del montacargas.
+- No se prohíbe ninguna fórmula por lo que le falte al modelo de datos: el cliente cobra por vehículo, por contenedor o por tanquero en convenios reales (hoy `PER_VEHICLE` y `PER_CARGO_UNIT`). Solo `PER_VEHICLE_TYPE` es exclusiva del montacargas. *Las cuatro fórmulas de AF-116 son solo de Almacenamiento porque usan datos del depósito (plan de F07, D27).*
 
 **DEC-026 — Almacenamiento por regla resuelta** (2026-07-09).
 - La unidad de trabajo es el depósito: sus productos con stock se agrupan por la regla que les aplica y cada grupo es un cargo, con una línea en la factura del depósito.
