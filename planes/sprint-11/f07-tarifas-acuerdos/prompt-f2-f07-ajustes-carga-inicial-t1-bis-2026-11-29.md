@@ -1,6 +1,6 @@
 # Prompt — F07 «Ajustes para la carga inicial», T-1 bis (nueva carga inicial de acuerdos)
 
-> **Fecha:** 29 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (§14). **Repos:** ninguno cambia; usa el backend local de `fase-2` con los ajustes fusionados (después de I (2)). Una sola fase, en un turno propio.
+> **Fecha:** 29 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md](plan-cerrado-f2-f07-ajustes-carga-inicial-2026-11-29.md) (§14). **Repos:** ninguno cambia; usa el backend local de `fase-2` con los ajustes fusionados (después de I (2)). Una sola fase, en un turno propio. **Estado:** Ejecutado el 2026-11-29 (sobre `fase-2` BE `582bb7f`; entregables fuera de git en `db_legacy/trabajo/acuerdos/t1-bis/`; cifras en el plan §14.2).
 
 ```text
 Eres el agente de la carga inicial de acuerdos (T-1 bis) de los ajustes de F07 «Tarifas y acuerdos», en la fase 2 del WMS de Bodegas Asociadas.
