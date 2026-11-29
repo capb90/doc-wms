@@ -592,7 +592,7 @@ Al cerrar la integración se copian a `D/qa/casos-qa2-f07-tarifas-acuerdos-2026-
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
 | BE-1 | 1 | Tipos de mercancía, tipo en el depósito, tarifas por tipo, resolver y cobro, simulador y columna de tipo de la plantilla | QA2-F07A-001 a 008, 020 y 024 en PASA; migración `MerchandiseTypeTariffs` | Hecha el 2026-11-29 (BE `f366c6f`) |
-| BE-2 | 1 | Asignación de cliente y tipo (CE y Facturación), relación cliente–importador, sugerencia y vista de depósitos | QA2-F07A-009 a 014, 021 y 022 en PASA; migración `CustomerImporterLinks` | Pendiente |
+| BE-2 | 1 | Asignación de cliente y tipo (CE y Facturación), relación cliente–importador, sugerencia y vista de depósitos | QA2-F07A-009 a 014, 021 y 022 en PASA; migración `CustomerImporterLinks` | Hecha el 2026-11-29 (BE `96ca18c`) |
 | BE-3 | 1 | Hojas «Importadores» y «Tarifas base»; plantilla e importación de terceros | QA2-F07A-015 a 019 y 023 en PASA | Pendiente |
 | FE-1 | 2 | Tipos de mercancía e Importar terceros, con datos simulados | Compuertas de `PM/` §6.2 y la lista de `PI/` §3 | Hecha el 2026-11-29 (FE `7699e55`) |
 | FE-2 | 2 | Depósitos de Facturación con su modal, importadores en P-FAC-11, tarifas por tipo y la vista previa de la plantilla, con datos simulados | Igual | Hecha el 2026-11-29 (FE `60fe577`) |
@@ -626,7 +626,14 @@ Las partes 1 y 2 corren en paralelo, una en cada repo (M10). La integración ent
 - **Archivos:** §3.1, fila BE-2. **Migración:** `CustomerImporterLinks` (§4).
 - **Casos:** QA2-F07A-009 a 014, 021 y 022.
 - **Notas:** `DepositClassificationService` sale de `UpdateDepositMainDataHandler` sin cambiar sus mensajes ni su orden (transacción, apertura tardía, recálculo después del commit); las pruebas de F05 de C-F05-10 siguen en verde sin cambios.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-29 (BE `96ca18c`, rama `f2/f07-ajustes-carga-inicial`, sobre BE-1 `f366c6f`; `develop` y `fase-2` sin cambios nuevos). QA2-F07A-009 a 014, 021 y 022 en PASA (`Wms.IntegrationTests`: `DepositClassificationTests`, `CustomerImporterTests`, `StakeholderSuggestionTests` y `BillingDepositsTests`). `Wms.Tests` 2919 → 2933 y `Wms.IntegrationTests` 1014 → 1027, todas en verde al cerrar (en la base, `GuidePaymentModeChangeTests.ToImmediate_WithoutPaymentMethod_Returns400` falló una vez en la suite completa y pasa sola: intermitente, ajena a BE-2); las pruebas de F05 de C-F05-10 siguen sin cambios; `has-pending-model-changes` limpio; migración `CustomerImporterLinks` generada con `dotnet ef` y aplicada en la base local. Notas para BE-3, FE-2 e I:
+  - **C-F07A-05:** `merchandiseTypeId` es opcional: si no viaja, el tipo no cambia; nulo lo quita. Así la pantalla de hoy y las pruebas de F05, que no lo envían, no borran el tipo que asignó Facturación. Un tipo inactivo que el depósito ya tenía se conserva al guardar (D19). El par cliente–importador se suma con el importador del formulario (o el exportador en una exportación, D39) en cada guardado si falta; si ya existe conserva su origen.
+  - **C-F07A-09:** sin `customerId` o sin `merchandiseTypeId` en el cuerpo responde 400 «Indique el cliente del depósito (nulo lo quita).» o «Indique el tipo de mercancía del depósito (nulo lo quita).» (mensajes que el plan no fijaba). Un cliente que no existe da 404 «El tercero no existe.», como C-F05-10. El 409 de un depósito Cerrado o Anulado va antes que esas validaciones.
+  - **C-F07A-08:** `status` solo acepta `Draft` y `Confirmed` (otro valor, 400 «El valor «{valor}» no es válido para status.»); `missing` acepta los dos valores separados por coma (los dos faltan). `products` trae el nombre de cada producto en el orden de alta.
+  - **C-F07A-07:** el orden pedido (`sortField`, `sortOrder`) rige dentro de cada grupo (sugeridos y resto); `ListSorting.ApplyThen` lo hace. `importerId` vacío equivale a no enviarlo.
+  - **C-F07A-10:** un tercero que existe sin el rol Cliente responde su lista (vacía); el 404 es solo si no existe.
+  - **D39:** `DepositDocumentaryParty` (regla pura) da el tercero documental (importador o, si no hay, exportador) y el mensaje «… no tiene el rol Importador ni Exportador.», que ya usan C-F07-03 y C-F07A-11. **Para BE-3:** la hoja «Facturar a» de la plantilla (`AgreementImportService.cs`, `AgreementImportRules.cs:358`) sigue con el rol Importador; BE-3 la cambia con la regla de `DepositDocumentaryParty` y suma los pares con `CustomerImporterLinks.EnsureAsync(…, CustomerImporterSource.Import, …)`.
+  - **Para I:** el rótulo de auditoría «Importador del cliente» (`CustomerImporter`) va en `F/features/audit/utils/entity-labels.ts`; el backend solo marca la entidad como `IAuditable`. El detalle de CE trae `merchandiseType` (C-F07A-06) en los tres tipos de depósito.
 
 ### 8.3 Backend, fase 3 — Plantillas
 
