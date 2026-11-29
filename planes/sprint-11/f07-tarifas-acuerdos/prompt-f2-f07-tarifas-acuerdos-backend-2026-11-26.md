@@ -2,6 +2,8 @@
 
 > **Fecha:** 26 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md](plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md) (§8.1 a §8.4). **Repo y rama:** `Backend/wms-api`, `f2/f07-tarifas-acuerdos`, que sale de `fase-2` (I-06 ya está fusionada), con lo que haya en `fase-2` al empezar (el plan se revisó el 2026-11-28 sobre `99458e6`, §15). Corre en paralelo con la maquetación del frontend (otro agente).
 
+> **Ejecutado** el 2026-11-28; ya no es una instrucción. BE-1 (`c97a4a9`), BE-2 (`e371b49`), BE-3 (`4f7e434`) y BE-4 (`3646cdb`) en `f2/f07-tarifas-acuerdos`; estado en el plan §8.1 a §8.4. Sigue I-07, con el visto bueno del usuario.
+
 ```text
 Eres el agente de backend de la feature F07 «Tarifas y acuerdos» de la fase 2 del WMS de Bodegas Asociadas.
 
