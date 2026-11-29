@@ -594,7 +594,7 @@ Al cerrar la integración se copian a `D/qa/casos-qa2-f07-tarifas-acuerdos-2026-
 | BE-1 | 1 | Tipos de mercancía, tipo en el depósito, tarifas por tipo, resolver y cobro, simulador y columna de tipo de la plantilla | QA2-F07A-001 a 008, 020 y 024 en PASA; migración `MerchandiseTypeTariffs` | Pendiente |
 | BE-2 | 1 | Asignación de cliente y tipo (CE y Facturación), relación cliente–importador, sugerencia y vista de depósitos | QA2-F07A-009 a 014, 021 y 022 en PASA; migración `CustomerImporterLinks` | Pendiente |
 | BE-3 | 1 | Hojas «Importadores» y «Tarifas base»; plantilla e importación de terceros | QA2-F07A-015 a 019 y 023 en PASA | Pendiente |
-| FE-1 | 2 | Tipos de mercancía e Importar terceros, con datos simulados | Compuertas de `PM/` §6.2 y la lista de `PI/` §3 | Pendiente |
+| FE-1 | 2 | Tipos de mercancía e Importar terceros, con datos simulados | Compuertas de `PM/` §6.2 y la lista de `PI/` §3 | Hecha el 2026-11-29 (FE `7699e55`) |
 | FE-2 | 2 | Depósitos de Facturación con su modal, importadores en P-FAC-11, tarifas por tipo y la vista previa de la plantilla, con datos simulados | Igual | Pendiente |
 | Revisión | 2 | El usuario revisa la maquetación en local (§8.6) | Su visto bueno | Pendiente |
 | I (1) | 3 | Fuentes http, detalle de CE, casos en el navegador | QA2-F07A-041 a 047 y 049 en PASA | Pendiente |
@@ -633,7 +633,14 @@ Las partes 1 y 2 corren en paralelo, una en cada repo (M10). La integración ent
 
 - **Decisiones:** D32, D35, D38. **Endpoints simulados:** C-F07A-01 a C-F07A-04, C-F07A-19 a C-F07A-21.
 - **Pantallas:** `/admin/merchandise-types` (listado, `PATTERN`) y `/admin/stakeholders/import` (`OUTSIDE`, con `<h1 class="sr-only">`), y el botón en `/admin/stakeholders`. El modal de tipo queda listo para la alta rápida de D33 y D34.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-29: FE `7699e55` en `f2/f07-ajustes-carga-inicial`, desde `fase-2` `1c375a5` (`develop` sin cambios), con push. `/admin/merchandise-types` (D32: Nombre, Perecedero y Estado; «Editar», «Activar» o «Desactivar» y «Eliminar» en la fila; «+ Nuevo tipo» a la derecha de la barra) y `/admin/stakeholders/import` (D35: cargar, vista previa y confirmar, copia de P-FAC-14), con datos simulados de C-F07A-01 a C-F07A-04 y C-F07A-19 a C-F07A-21 en `F/features/administration/` y `F/features/stakeholders/`, validados con los esquemas de §2.3 (`FT/unit/administration/merchandise-types.spec.ts`, `FT/unit/stakeholders/stakeholder-import.spec.ts`); «Importar terceros» en `/admin/stakeholders`. Ninguna ruta en el menú. `yarn test` 950 → 963 (164 → 166 archivos) en verde, lint 301 → 301 errores (ninguno en archivos nuevos), build 0; lista de `PI/` §3 pasada en las tres pantallas, en Playwright sin ventana. Cambios frente al plan:
+  - Las dos páginas van en `MAQUETACION_PAGES` (`FT/unit/guards/mock-sources.spec.ts`) y no en `PATTERN` ni `OUTSIDE`: la guardia `list-pattern.spec.ts` («ninguna entrada de las listas sobra») rechaza una ruta que no está en el menú, como pasó en F04 y F07. I (2) pone `/admin/merchandise-types` en `PATTERN` al enlazarla. `/admin/stakeholders/import` no va al menú y queda fuera de las listas, como `/rates/agreements/import`; cumple igual la regla de las páginas sin tarjeta (`<h1 class="sr-only">`, `.wms-page`, sin `AppPageHeader`).
+  - «+ Nuevo tercero» pasa de la izquierda a la derecha de la barra de `/admin/stakeholders`, junto a «Importar terceros» (D35, PI-02); «+ Nuevo tipo» también va a la derecha (D32), a diferencia de Tipos de unidad de carga, que la deja a la izquierda (gana la Dn, `DEC-002`).
+  - «Eliminar» solo aparece en un tipo sin uso (`inUse: false`; PI-09); la fuente simulada conserva el 409 de C-F07A-04.
+- **Notas para FE-2 e I (1):**
+  - `MerchandiseTypeDialog` (`F/features/administration/components/`) es la alta rápida de D33 y D34: se abre con `v-model:visible` e `initial-name` (el texto del selector), guarda con las mutaciones del catálogo y emite `saved(tipo, "created")` para dejarlo elegido. Las consultas usan la clave `['merchandise-types']` (`merchandise-type.queries.ts`), que los selectores de tipo deben compartir para ver el tipo nuevo.
+  - I (1) escribe `merchandise-type.http.ts` y `stakeholder-import.http.ts` y cambia la línea activa de sus `*.source.ts`; la descarga de la plantilla toma el nombre de `Content-Disposition` y, sin él, `plantilla-terceros.xlsx`. La confirmación invalida `['stakeholders']`.
+  - La vista previa de terceros muestra la etiqueta del resultado (D35) y, debajo, el resto del mensaje del API (los roles que suma, « · en el sistema: {nombre}» o el error); depende de que el mensaje empiece por «Nuevo», «Sin cambios» o «Suma …», como dice C-F07A-20.
 
 ### 8.5 Maquetación, fase 2 — Facturación y tarifas
 
