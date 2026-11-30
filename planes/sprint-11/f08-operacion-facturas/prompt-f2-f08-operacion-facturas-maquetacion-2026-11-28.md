@@ -1,5 +1,7 @@
 # Prompt — F08 «Operación de facturas», parte 2 (maquetación del frontend)
 
+> **Ejecutado** el 2026-11-30; ya no es una instrucción. FE-1 (`3843dfe`), FE-2 (`3cd137f`) y FE-3 (`fda55d3`) en `f2/f08-operacion-facturas` del frontend; falta la revisión del usuario con la sesión simulada (§8.7 del plan) antes de I-08.
+
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md](plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md) (§8.4 a §8.7). **Repo y rama:** `Frontend/wms`, `f2/f08-operacion-facturas`, que sale de `fase-2`, ya con I-07 y los ajustes de F07 para la carga inicial, con lo que haya en `fase-2` en ese momento. Corre en paralelo con el backend (otro agente), así que trabaja con la sesión simulada del plan de F02 (D10).
 
 > **Actualizado el 2026-11-30** (segunda revisión del plan, §15; la primera, del 2026-11-29, en §14): F07 está cerrada en `fase-2`, con sus ajustes para la carga inicial, el rediseño «Clientes y acuerdos» (`DEC-085`) y los modelos de tarifa (`DEC-086`); el plan quedó al día sobre BE `9c52348` y FE `e4acd2f`, con D52 a D57 y las retenciones del cliente del depósito.

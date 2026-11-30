@@ -1276,10 +1276,10 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 | BE-1 | 1 | Facturar, N.º SIIGO, pagos verificados, pago completo y saldo neto; migración `InvoiceIssueAndWithholdings` | QA2-F08-001 a 018 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `34be6fc`) |
 | BE-2 | 1 | Pestañas, contadores, detalle con el bloque del servicio, Pagos y Pendientes | QA2-F08-021 a 030 en PASA por API | Hecha el 2026-11-30 (BE `3548d0b`) |
 | BE-3 | 1 | Cobros por servicio, CPI y anual con PDF; Póliza para Facturación | QA2-F08-033 a 038 en PASA por API | Pendiente |
-| FE-1 | 2 | Facturas con el drawer y los diálogos | Compuertas de `PM/` §6.2; lista de `PI/` §3 en cada pantalla | Pendiente |
+| FE-1 | 2 | Facturas con el drawer y los diálogos | Compuertas de `PM/` §6.2; lista de `PI/` §3 en cada pantalla | Hecha el 2026-11-30 (FE `3843dfe`) |
 | FE-2 | 2 | Pendientes con el resumen y Pagos | Igual | Hecha el 2026-11-30 (FE `3cd137f`) |
-| FE-3 | 2 | Los tres reportes | Igual | Pendiente |
-| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.7) | Visto bueno o plan de ajustes ejecutado | Pendiente |
+| FE-3 | 2 | Los tres reportes | Igual | Hecha el 2026-11-30 (FE `fda55d3`) |
+| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.7) | Visto bueno o plan de ajustes ejecutado | Pendiente (parte 2 cerrada; rutas y roles en §8.7) |
 | I-08 (1) | 3 | Fuentes http y pantallas de facturas, Pendientes y Pagos contra el API | QA2-F08-041 a 051 en PASA en el navegador | Pendiente |
 | I-08 (2) | 3 | Reportes, Póliza, los cinco reportes de R-SAL, menú, borrado, guardias, docs y fusión | QA2-F08-052 a 058 en PASA; fusión en `fase-2` | Pendiente |
 
@@ -1371,7 +1371,10 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 - **Simulados:** los datos de M9 a M11 y el depósito de QA2-F08-036.
 - **Pruebas:** `mocks.spec.ts` (lo de la fase).
 - **Wireframes:** P-FAC-08 a P-FAC-10 (`facturacion.html:121-157`).
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-30: FE `fda55d3` en `f2/f08-operacion-facturas`, sobre `3cd137f` (FE-2; `develop` y `fase-2` sin cambios nuevos), con push. `/billing/reports/service-charges` nueva y `/billing/reports/deposit-billing` y `/billing/reports/annual` rediseñadas en su ruta, sin tarjeta de título (`<h1 class="sr-only">`), con la tarjeta de filtros y, a la derecha, «Exportar Excel» y «Descargar PDF». Cobros por servicio: dos bloques con el marco de `DepositTableBlock` (`ServiceChargesBlock`), las columnas de D33 por servicio, la fila de total, el total por método al pie del de contado y el total del reporte en una franja. Por CPI: `?number=`, el encabezado del depósito en una franja de una línea con «Importador» o «Exportador» (D54) y el valor de la mercancía en su moneda y en COP, la mercancía con fila de total, las salidas y las facturas con la anulada en rojo tenue y su `AppAlertIcon` `danger`, sin columna de estado, fuera del total. Anual: «Todos» por omisión, fila expandida con el listado del mes en `DepositTableBlock` y su suma, y la fila de total del año. Contrato `billing-report.ts` copiado tal cual; fuente `billing-report` con su simulada (M9, M10, M11 y el depósito de QA2-F08-036, más uno de exportación), con los mensajes de las fichas (los tres 400 de C-F08-18 y el 404 por CPI) y PDF ficticios; los Excel de §2.6 en `F/features/billing/utils/billing-report-export.ts`. `TITLE_CARD_PENDING` quedó vacía; las tres páginas en `MAQUETACION_PAGES`; nada en el menú. `yarn test` 1135 → 1146 (194 → 195 archivos) en verde, lint 298 → 298 errores (ninguno en archivos tocados), build 0. Lista de `PI/` §3 pasada en las tres pantallas, sin excepciones. Verificado en el navegador con la sesión simulada (`?roles=Admin,Billing`): M9 (contado $ 90.000 con Efectivo y Transferencia, por cobrar $ 45.000, total $ 135.000), M10 ($ 142.800 y $ 60.000), «El reporte admite hasta 31 días.» con 40 días, QA2-F08-036 (existencias 400 / 12.000 kg, total $ 272.600 sin la anulada) también en tema oscuro, el exportador de 2026BE00003, el 404 y M11 (noviembre $ 362.600 con su suma, año $ 462.600). Notas para I-08 (2):
+  - **`/billing/reports/service-charges` no entró a `OUTSIDE`** (`FT/unit/guards/list-pattern-routes.ts`), como pedía esta fase: la guardia `list-pattern.spec.ts` exige que toda ruta de sus listas esté en el menú, y la maquetación no enlaza nada. I-08 (2) la suma a `OUTSIDE` («Reporte») al ponerla en el menú; la página ya cumple la regla del `<h1>`.
+  - `useBillingAnnualReport` y `useDepositBillingReport` de `F/features/billing/composables/useBillingReports.ts`, `getBillingAnnual` y `getDepositBilling` de `billing-service.ts` y sus tipos de `F/features/billing/types` quedan sin uso desde las páginas; los borra I-08 (2) junto con `mocks/`.
+  - El filtro de CPI manda el texto como `warehouseStorageNumber` (C-F08-20); el rótulo es «N.º depósito o CPI» (D49).
 
 ### 8.7 Revisión del usuario (después de FE-3)
 
