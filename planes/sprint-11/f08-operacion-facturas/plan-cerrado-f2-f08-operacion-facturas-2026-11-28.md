@@ -1277,7 +1277,7 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 | BE-2 | 1 | Pestañas, contadores, detalle con el bloque del servicio, Pagos y Pendientes | QA2-F08-021 a 030 en PASA por API | Pendiente |
 | BE-3 | 1 | Cobros por servicio, CPI y anual con PDF; Póliza para Facturación | QA2-F08-033 a 038 en PASA por API | Pendiente |
 | FE-1 | 2 | Facturas con el drawer y los diálogos | Compuertas de `PM/` §6.2; lista de `PI/` §3 en cada pantalla | Pendiente |
-| FE-2 | 2 | Pendientes con el resumen y Pagos | Igual | Pendiente |
+| FE-2 | 2 | Pendientes con el resumen y Pagos | Igual | Hecha el 2026-11-30 (FE `3cd137f`) |
 | FE-3 | 2 | Los tres reportes | Igual | Pendiente |
 | Revisión | 2 | Revisión del usuario con la sesión simulada (§8.7) | Visto bueno o plan de ajustes ejecutado | Pendiente |
 | I-08 (1) | 3 | Fuentes http y pantallas de facturas, Pendientes y Pagos contra el API | QA2-F08-041 a 051 en PASA en el navegador | Pendiente |
@@ -1349,7 +1349,11 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 - **Pruebas:** `mocks.spec.ts` (lo de la fase) y una del motivo y su tooltip.
 - **Wireframes:** P-FAC-07 (`facturacion.html:108-120`) y P-TR-02.
 - **Nota:** revisa la tabla interna en tema oscuro (H-082) con `resize_window` y `colorScheme: dark`, y pon la captura en el reporte.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-30: FE `3cd137f` en `f2/f08-operacion-facturas`, sobre `3843dfe` (FE-1), con push. `/billing/pending-deposits` rediseñada en su ruta (D45): sin tarjeta de título ni de filtros, pestañas «Todos», «Período cumplido», «Borrador sin SIIGO» y «Anulada sin refacturar» con su contador (`reasonCounts`, contados sin el filtro del motivo), filtros en la columna, «Exportar», el aviso de tasa pendiente junto al N.º del depósito, el motivo con los otros en su tooltip, la fila expandida «Períodos y facturas» (`PendingDepositExpansion`, con `DepositTableBlock` y las filas «Total» y «Pendiente por facturar») y, en la fila, «Facturar» (abre `InvoiceIssueDialog`; si solo hay anuladas, «Refacturar y facturar», D32) y «Ver resumen» (`DepositSummaryDrawer`, D12, D46). `/billing/payments` rediseñada como listado de consulta (D2, D47): sin estado ni «Nuevo pago», filtros por fecha, factura, servicio, destinatario y método (los dos de D1), comprobante de solo icono y «Ver factura», que abre `/billing/invoices?id=`. Contrato `pending-deposit.ts` copiado tal cual; fuente `pending-deposit` con su simulada, que calcula D9 y R7 sobre el estado de las facturas del simulado de FE-1 (facturar o refacturar cambia la lista en la misma sesión); `payment.source.ts` suma `list` (C-F08-14), con los pagos de las facturas simuladas; tres facturas simuladas nuevas (49, 50 y 51) para los depósitos A y D de QA2-F08-028 y uno con solo su anulada. Las dos páginas en `MAQUETACION_PAGES`; nada en el menú. `yarn test` 1124 → 1135 (193 → 194 archivos) en verde, lint 300 → 298 errores (ninguno en archivos tocados), build 0. Lista de `PI/` §3 pasada en las tres pantallas, sin excepciones nuevas (D12 en el resumen). Verificado en el navegador con la sesión simulada (`?roles=Admin,Billing`): «Refacturar y facturar» de 2026BA00007 abre «Facturar» con la factura nueva y, al facturar, el depósito sale de la lista; la tabla interna se lee en tema oscuro (H-082). Notas para I-08:
+  - D31 frente a QA2-F08-049: con una anulada y el período en curso en Borrador (D), «Facturar» abre el Borrador, la más antigua por facturar (D31); la refacturación primero (D32) aplica cuando el depósito solo tiene anuladas. QA2-F08-049 dice «D se refactura»; gana D31 (`DEC-002`).
+  - `reasonCounts` cuenta por el motivo principal de cada depósito, con los filtros de las columnas y sin el del motivo; la suma es el contador de «Todos».
+  - «Ver factura» de Pagos navega a Facturas (D47) en lugar de abrir el drawer en la misma página, para que las acciones del drawer tengan sus diálogos (PI-09).
+  - `PendingDepositsFilters.vue`, `DepositSummaryDialog.vue`, `DepositInvoiceHistoryTable.vue` y los composables viejos de Pendientes y Pagos quedan sin uso desde las páginas; los borra I-08 (2).
 
 ### 8.6 Maquetación, fase 3 — Reportes
 
