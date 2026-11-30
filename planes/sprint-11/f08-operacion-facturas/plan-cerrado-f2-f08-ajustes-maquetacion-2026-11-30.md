@@ -261,8 +261,8 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 | BE-A | Colas, contadores, `missing`, `source`, `modality` y retiro de C-F08-05 | QA2-F08M-001 a 007 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `f652bf6`; §7.1) |
 | FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Hecha el 2026-11-30 (FE `cedacba`; §7.2) |
 | FE-A2 | Listados de Facturas | Igual | Hecha el 2026-11-30 (FE `e94d714`; §7.3) |
-| FE-A3 | Pantalla Pendientes y redirecciones | Igual | Pendiente |
-| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente |
+| FE-A3 | Pantalla Pendientes y redirecciones | Igual | Hecha el 2026-11-30 (FE `9ca5bb3`; §7.4) |
+| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente (rutas y roles en §7.5) |
 
 BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); FE-A2 y FE-A3 van después de FE-A1, una por turno.
 
@@ -293,6 +293,11 @@ BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); F
 
 ### 7.4 FE-A3 — Pendientes
 - **Decisiones:** D19 a D25, D36, D37, D39, D40, D42 a D44. **Endpoints que maqueta:** C-F08M-01 a C-F08M-04, C-F08-17, C-F08-09, C-F08-27 (reúsa los diálogos de FE-1). **Archivos:** §3.2 «FE-A3». El menú no cambia aquí: «Dashboard» ya lleva a `/billing`, que pasa a ser Pendientes.
+- **Estado:** Hecha el 2026-11-30: FE `9ca5bb3` en `f2/f08-operacion-facturas`, sobre `e94d714`, con push. `/billing` es Pendientes (reemplaza el tablero) con `?tab=` y las cuatro pestañas con contador, línea de ayuda, filtros, «Exportar» y acción por fila; «Seguimiento en Facturas» con sus cantidades. «Depósitos por facturar» con el motivo como filtro, D37 en el botón de la fila y acción por período; «Otros servicios por facturar» (solo borradores, D45) y «Por numerar» sobre `pending.source.ts` simulado; «Asignar cliente y tipo» sobre la fuente real. Las consultas de Pendientes van bajo la clave `['billing']`, así que cada acción baja el contador. `/billing/pending-deposits` y `/billing/deposits` redirigen. Pruebas acotadas: 13 archivos, 100 pruebas en verde (`pending-reason` reescrita, `pending-queues` y `PendingDepositExpansion` nuevas, `mocks.spec.ts` 32 → 37, `billing-deposits`, `DepositClassificationDialog` y guardias); eslint de los 25 archivos tocados sin errores; build 0. Verificado en el navegador: facturar, asignar el N.º y asignar cliente sacan el registro de su cola y bajan el contador. Notas para la revisión e I-08:
+  - Guardias: como el menú aún enlaza las rutas viejas, `/billing/deposits` y `/billing/pending-deposits` quedan en `OUTSIDE` y `TITLE_RULE_EXEMPT` como redirecciones (no «salen de sus listas», como decía §3.2); `/billing` pasa a `PENDING`.
+  - `missing` de `billingDepositListQuerySchema` pasa a lista separada por coma (solo el tipo de la consulta).
+  - **Limitación de la revisión:** «Asignar cliente y tipo» usa la fuente real; con la sesión simulada sin API se ve en 0 y vacía, y con el API encendido la llamada sin token cierra la sesión. Se revisa con datos en I-08 (1).
+  - I-08 (1): `pending.http.ts`, cambiar la línea de `pending.source.ts`, borrar `pending.mock.ts` y sacar `/billing` de `MAQUETACION_PAGES`. I-08 (2): menú de D18 con el contador `total`, sacar las dos redirecciones del menú y de las guardias, `/billing` a `PATTERN`, y borrar `useBillingDashboard`, `BILLING_DEPOSIT_TABS` y `useBillingDepositCount`.
 
 ### 7.5 Revisión del usuario
 Con FE-A1 a FE-A3 cerradas y con push, el usuario revisa en `yarn dev` con `?roles=Admin,Billing`: `/billing` (las cuatro pestañas), `/billing/invoices` (las cuatro pestañas, el drawer y «Facturar») y las redirecciones. Si pide más ajustes, van en una sección nueva de este plan y se ejecutan antes de I-08.
