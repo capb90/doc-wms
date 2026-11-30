@@ -525,7 +525,7 @@ Lleva su propio plan cerrado, que se escribe mientras corre F09, a partir de `D/
 1. Respaldo de staging en los dos destinos.
 2. Despliegue de `develop` (con F01 a F09) y reinicio de la base con todas las migraciones.
 3. Carga del legacy con la herramienta adaptada; conteos frente al ensayo local.
-4. Datos de arranque: prefijos y tasa de la semana (pendiente 4 del cliente), umbrales de Bodega (pendiente 1), acuerdos cargados con la plantilla (AF-114), tarifas base y de montacargas (`DEC-041`), cuentas `operario.*`. La fase 2 de P0 (staging) va en este mismo despliegue.
+4. Datos de arranque: prefijos y tasa de la semana (pendiente 4 del cliente), umbrales de Bodega (pendiente 1), acuerdos cargados con la plantilla (AF-114), con los modelos de las fórmulas poco usadas creados antes en pantalla (`DEC-086`), tarifas base y de montacargas (`DEC-041`), cuentas `operario.*`. La fase 2 de P0 (staging) va en este mismo despliegue.
 5. QA en staging del flujo completo y medición PRF-002 con un operario (pendiente 1 de `D/contexto/estado.md`).
 6. Apertura a los operarios, con el flujo completo funcionando; nota para ellos y lista de videos y manuales desactualizados.
 

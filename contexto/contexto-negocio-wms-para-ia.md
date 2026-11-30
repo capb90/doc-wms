@@ -69,6 +69,7 @@ La mercancía típica son perecederos (p. ej. cebolla), líquidos en tanqueros y
 | **Agencia de aduanas = SIA = intermediario** | Un solo rol de negocio, código `CUSTOMS_AGENCY`. Un `"SIA"` o `"INTERMEDIARY"` en el código es un bug. | `BusinessRole` |
 | **Convenio** | Tarifas pactadas con un cliente por servicio, producto, modalidad y perecedero, con fórmulas. | `Agreement` → `AgreementService` + `AgreementParameter` |
 | **Tarifa base** | Tarifa por defecto de un servicio cuando no hay convenio. | `ServicePricingRule` + `ServicePricingRuleParameter` |
+| **Modelo de tarifa** | Una tarifa con nombre (servicio, fórmula, valores, papelería e IVA incluido) que se define una vez y se copia a la tarifa de cada cliente que la usa (`DEC-086`). | `TariffModel`; la tarifa guarda de cuál salió en `AgreementService.SourceTariffModelId` |
 | **Valor mínimo** | Piso de cobro por servicio y modalidad; respaldo del almacenamiento. Puede incluir o no el IVA. | `ServiceMinimumValue`, parámetro `minimumIncludesVat` |
 | **N.º SIIGO** | Número de la factura legal emitida en SIIGO. | `Invoice.InvoiceNumber` (nulable) |
 | **Consumidor final** | Destinatario genérico, identificación `222222222222`. | `InvoiceRecipient` |
