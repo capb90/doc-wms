@@ -5,7 +5,7 @@
 > **Por qué existe:** al revisar los Excel de la carga inicial (T-1 bis), el usuario encontró la plantilla de acuerdos difícil de llenar: la hoja «Tarifas» tiene 38 columnas y «Tarifas base» 40. El 2026-11-30 pidió una plantilla más corta, eligió los «modelos de tarifa» con una hoja sencilla, y pidió poder aplicar una misma tarifa a varios clientes a la vez desde la aplicación.
 > **Base al escribir este prompt:** BE `fase-2` `6ba4b52` y FE `fase-2` `c3c79e9`, con F07, sus ajustes para la carga inicial y el rediseño «Clientes y acuerdos» integrados (`DEC-084`, `DEC-085`); F08 y F09 con plan aprobado y sin ejecutar.
 >
-> Cuando lo ejecutes, el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.5).
+> **Ejecutado** el 2026-11-30; ya no es una instrucción. Con él se escribieron el [plan cerrado](plan-cerrado-f2-f07-modelos-tarifa-2026-11-30.md) y sus cuatro prompts (backend, maquetación, integración y T-1 ter), aprobados por el usuario el 2026-11-30 («Apruebo con §10.1»; sus seis respuestas a la ronda, en D11 a D16 del plan). Sigue BE-1 con FE-1.
 
 ---
 

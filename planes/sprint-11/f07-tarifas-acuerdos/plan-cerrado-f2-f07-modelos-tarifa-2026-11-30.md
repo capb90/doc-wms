@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Modelos de tarifa, plantilla compacta y «Aplicar tarifa a varios»
 
-> **Fecha:** 30 de noviembre de 2026. **Estado:** Propuesto. Espera la aprobación del usuario; los cambios al hub de §10.1 se aplican en la integración y solo con su «sí».
+> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica la integración (§13). Sin ejecutar: se lanzan primero BE-1 y FE-1, a la vez (§11).
 > **Origen:**
 > - el pedido del usuario del 2026-11-30 al revisar los Excel de la carga inicial (T-1 bis): una plantilla de acuerdos más corta y una opción para aplicar una tarifa a varios clientes (D1 a D10);
 > - sus respuestas a la ronda de preguntas de este plan, del mismo día (D11 a D16);
@@ -813,7 +813,7 @@ Como `P07/` §8.8. El agente de maquetación deja la rama lista y le entrega al 
 - Guardar en la tarifa base (`ServicePricingRule`) el modelo del que salió.
 - F08 y F09.
 
-### 10.1 Cambios a otros documentos del hub (los aplica la integración, solo con el «sí» del usuario al aprobar este plan)
+### 10.1 Cambios a otros documentos del hub (aprobados por el usuario el 2026-11-30, «Apruebo con §10.1»; los aplica la integración)
 
 | Documento | Cambio (texto exacto) |
 | --- | --- |
@@ -866,7 +866,7 @@ En un turno, con BE-2 y FE-2 cerradas y el visto bueno del usuario a la maquetac
 3. **Menú y guardias:** el ítem «Modelos de tarifa» (D38); la ruta en `list-pattern-routes.ts`; `MAQUETACION_PAGES` vacía.
 4. **Compuertas de `PM/` §6.3** en los dos repos, con la suite completa y las cifras antes y después.
 5. **Casos QA2-F07M-040 a 060** en el navegador (Playwright headless) contra el backend real, y la lista de `PI/` §3 otra vez con datos reales.
-6. **Docs:** los cambios de §10.1 (si el usuario los aprobó con el plan), los casos en `D/qa/`, el estado en este plan, `D/planes/README.md`, la matriz y `D/contexto/estado.md`.
+6. **Docs:** los cambios de §10.1 (aprobados con el plan el 2026-11-30), los casos en `D/qa/`, el estado en este plan, `D/planes/README.md`, la matriz y `D/contexto/estado.md`.
 7. **Fusión** de `f2/f07-modelos-tarifa` en `fase-2` con `--no-ff` en los dos repos, y push. El agente le dice al usuario qué puede probar en local y que F08 ya puede arrancar.
 
 ### 13.1 Estado
