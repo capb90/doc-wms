@@ -737,7 +737,7 @@ Backend y frontend van en paralelo, con un agente por repo a la vez (M10): BE-1 
 | --- | --- | --- | --- | --- |
 | BE-1 | 1 | Catálogo de modelos, referencia en la tarifa, «Aplicar tarifa a varios» y el filtro de la lista: C-F07M-01 a C-F07M-09; migración `TariffModels` | Pruebas nuevas y ajustadas de §5 para esta fase en verde; `has-pending-model-changes` limpio; QA2-F07M-001 a 018 y 034 en PASA | Hecha el 2026-11-30 (BE `eb682fe`, rama `f2/f07-modelos-tarifa`): QA2-F07M-001 a 018 y 034 en PASA; `has-pending-model-changes` limpio; notas en §8.1 |
 | BE-2 | 1 | Plantilla nueva: C-F07M-10 a C-F07M-12 | Pruebas de la plantilla en verde; QA2-F07M-019 a 033 en PASA; sin migración | Pendiente |
-| FE-1 | 2 | Contrato y fuentes simuladas; «Modelos de tarifa» (lista, formulario en modo `model`, drawer, borrado); `TariffFormBody`; «Partir de un modelo» y «Guardar como modelo»; D43 | Sus pruebas de Vitest y el lint de lo tocado en verde; sin llamadas reales en lo nuevo; lista de `PI/` §3 con una captura por pantalla | Pendiente |
+| FE-1 | 2 | Contrato y fuentes simuladas; «Modelos de tarifa» (lista, formulario en modo `model`, drawer, borrado); `TariffFormBody`; «Partir de un modelo» y «Guardar como modelo»; D43 | Sus pruebas de Vitest y el lint de lo tocado en verde; sin llamadas reales en lo nuevo; lista de `PI/` §3 con una captura por pantalla | Hecha el 2026-11-30 (FE `8a20286`, rama `f2/f07-modelos-tarifa`): Vitest de lo tocado 158 en verde; lint de lo tocado sin errores; lista de `PI/` §3 pasada, con capturas fuera del repo; notas en §8.3 |
 | FE-2 | 2 | «Aplicar tarifa a varios» (las dos entradas, D16 incluida) y la importación con las hojas nuevas y el rechazo de la anterior | Lo mismo que FE-1 | Pendiente |
 | Revisión | 2 | El usuario revisa la maquetación (§8.5) | Su visto bueno; sus cambios, como Dn nuevas con la fecha | Pendiente |
 | I | 3 | Integración (§13) | Compuertas de `PM/` §6.3 en los dos repos; QA2-F07M-040 a 060 en PASA; fusión en `fase-2` | Pendiente |
@@ -783,6 +783,19 @@ Decisiones: D7, D18, D38 a D41, D43, D44. Pantallas: §2.5 («Modelos de tarifa�
 2. Extraer `TariffFormBody` de `TariffForm` sin cambiar su aspecto: primero la extracción con las pruebas de hoy en verde, después lo nuevo.
 3. Modo `model`, «Partir de un modelo» y «Guardar como modelo».
 4. La página, el drawer y el borrado; D43 en `CustomerTariffsBlock`.
+
+**Estado:** hecha el 2026-11-30, FE `8a20286` sobre `fase-2` `c3c79e9`. La extracción de `TariffFormBody` fue primero y sola: las 13 pruebas de `TariffForm` y `CustomerTariffsBlock` en verde y las capturas de «Agregar tarifa» y «Editar tarifa» antes y después idénticas (R2). Pruebas acotadas: `test/components/rates`, `test/unit/rates` y `test/unit/guards`, 29 archivos y 158 pruebas en verde (nuevas: `tariff-model.spec.ts`, `TariffModelDrawer.spec.ts`; ajustadas: `TariffForm.spec.ts` y `CustomerTariffsBlock.spec.ts`); `yarn eslint` de lo tocado sin errores ni avisos; `tsc` de los `.ts` sin errores nuevos. La suite completa y `yarn build` quedan para la integración. Lista de `PI/` §3 pasada en las cinco pantallas (lista, drawer, modal del modelo, «Agregar tarifa» y la fila expandida): cumple, con la salvedad de la nota sobre «Aplicar a varios clientes». Capturas en tema claro y oscuro, fuera del repo, con Playwright headless y el API simulado (el entorno local del usuario estaba apagado y no se tocó).
+
+**Notas para FE-2 e I:**
+
+- **Enganche de «Aplicar tarifa a varios»:** `applyToCustomers(model)` de `F/pages/rates/tariff-models/index.vue` lo llaman la acción de la fila, la del drawer y «Aplicar a esas tarifas» de la confirmación de D16; hoy muestra un aviso y FE-2 lo cambia por `BulkTariffDialog` (entrada por el modelo). `TariffFormBody` queda listo para su paso 1: `v-model:form` (`TariffFormValues`, `F/features/rates/utils/tariff-form.ts`), `v-model:guide-visible` y `validate()` / `setModelNameError()` por `ref`.
+- **`agreement-import.ts` (§2.3) queda para FE-2,** con la pantalla de importación: sumar las hojas al enum hoy rompería la importación integrada y sus `Record<ImportSheet, …>`.
+- `AgreementTariff` es el tipo de entrada del esquema (`z.input`): `sourceModel` es opcional para las tarifas que arma la pantalla (la regla base); el esquema lo lee con `default(null)` mientras el API de `fase-2` no lo manda.
+- **«Partir de un modelo» con el servicio fijo** (editar, tarifa base) ofrece solo los modelos de ese servicio: el modelo incluye el servicio (D17) y uno de otro nunca quedaría igual (D26), así que gana la Dn sobre «solo modelos que la fórmula del servicio permite» (`DEC-002`). En una tarifa nueva del cliente ofrece todos y carga el servicio del modelo, buscado por código.
+- **D16** se ofrece cuando el modelo guardado tiene tarifas con la versión anterior (`outdatedUsageCount` > 0); si solo cambió el nombre, sale «Modelo guardado.».
+- La tarifa manda `sourceModelId` con el modelo elegido mientras siga igual a él y `null` si se modificó; con «Guardar como modelo», el Id del modelo recién creado. Coincide con la nota de BE-1 sobre C-F07M-08.
+- La simulada del catálogo busca el servicio y la fórmula en las fuentes ya integradas (C-F07-08 y C-F07-31) y casa los modelos ficticios por código de servicio. La integración escribe `tariff-model.http.ts` y borra `F/features/rates/mocks/`.
+- Para I: el nombre repetido o inválido va al campo si el error trae `errors[].code` igual a `name` o es un 409; comprobar con el API real cómo llega el `code` del validador (BE-1: «El nombre del modelo debe tener entre 3 y 80 caracteres.» sale en `errors[]`).
 
 ### 8.4 Maquetación, fase 2 — «Aplicar tarifa a varios» y la importación
 
