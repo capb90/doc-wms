@@ -260,7 +260,7 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 | --- | --- | --- | --- |
 | BE-A | Colas, contadores, `missing`, `source`, `modality` y retiro de C-F08-05 | QA2-F08M-001 a 007 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `f652bf6`; §7.1) |
 | FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Hecha el 2026-11-30 (FE `cedacba`; §7.2) |
-| FE-A2 | Listados de Facturas | Igual | Pendiente |
+| FE-A2 | Listados de Facturas | Igual | Hecha el 2026-11-30 (FE `e94d714`; §7.3) |
 | FE-A3 | Pantalla Pendientes y redirecciones | Igual | Pendiente |
 | Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente |
 
@@ -285,6 +285,11 @@ BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); F
 
 ### 7.3 FE-A2 — Listados de Facturas
 - **Decisiones:** D14 a D17, D30, D31, D41. **Archivos:** §3.2 «FE-A2».
+- **Estado:** Hecha el 2026-11-30: FE `e94d714` en `f2/f08-operacion-facturas`, sobre `cedacba`, con push. `secondFilter` en `AppColumn` y `AppDataTable` (D30, aditivo); las cuatro tablas con las columnas agrupadas y las celdas de D15 y D16 (`InvoiceNumberStatusCell`, `InvoiceAmountCell`, `InvoiceRecipientCell`, `utils/invoice-columns.ts`), la «D» de duplicada, «Sin IVA» y el `Tag` «Aviso» provisional; modalidad de Báscula como filtro múltiple (D41); sin contadores (D31: salen el esquema, `toInvoiceCounts()` y su consulta). Pruebas acotadas: 10 archivos, 89 pruebas en verde (`AppDataTable.spec.ts` 11 → 15, `invoice-tab-tables.spec.ts` nueva con 5, `mocks.spec.ts` 31 → 32, guardias 37); eslint de lo tocado sin errores; build 0. Navegador a 1280 px: las cuatro pestañas sin desplazamiento horizontal y los filtros apilados a todo el ancho (R4). Notas para FE-A3 e I-08:
+  - **Orden:** cada columna agrupada ordena por un solo campo; en Báscula y Guía ya no se ordena por tiquete, salida ni saldo.
+  - Las modalidades del filtro salen de `invoiceSource.modalities()` (C-F07-53) con su simulado (Importación, Exportación, Otros y Depósito por Inspección), porque `useModalities()` de F07 llama al API real y en la sesión simulada cierra la sesión. Las facturas simuladas con «Solo báscula» pasaron a «Otros».
+  - FE-A3 puede reusar `secondFilter` e `InvoiceRecipientCell`.
+  - I-08 (1): `invoice.http.ts` implementa `modalities()` con `serviceRateSource.modalities()` y no lleva `to-invoice-counts`.
 
 ### 7.4 FE-A3 — Pendientes
 - **Decisiones:** D19 a D25, D36, D37, D39, D40, D42 a D44. **Endpoints que maqueta:** C-F08M-01 a C-F08M-04, C-F08-17, C-F08-09, C-F08-27 (reúsa los diálogos de FE-1). **Archivos:** §3.2 «FE-A3». El menú no cambia aquí: «Dashboard» ya lleva a `/billing`, que pasa a ser Pendientes.
