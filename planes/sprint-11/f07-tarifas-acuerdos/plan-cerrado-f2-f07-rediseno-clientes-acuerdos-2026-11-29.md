@@ -352,7 +352,7 @@ D29. Con `fase-2` ya integrada, se rehace la hoja «Retenciones» del borrador d
 | --- | --- |
 | Plan | Aprobado el 2026-11-29 («Apruebo con todas»), con D29 a D34 |
 | BE-1 | Sin empezar |
-| FE-1 | Sin empezar |
+| FE-1 | Cerrada el 2026-11-29 (FE `3398dc3`, rama `f2/f07-rediseno-clientes-acuerdos`). Lista «Clientes y acuerdos», `CustomerTariffsBlock` y `?customer=`, con la fuente provisional de D35. `yarn test`: de 997 a 1008 pruebas, en verde. `yarn lint`: 301 errores antes y después, cero en archivos nuevos. `yarn build`: código 0. Lista de `PI/` §3 pasada en el navegador con la base local. Desviaciones: el enlace `?customer=` pone el documento del cliente en el filtro «Cliente», como D20, porque `AppDataTable` solo conserva los filtros de sus columnas; la fuente provisional filtra «Facturar a» también por el nombre del cliente cuando se le factura a él mismo, y pagina en el navegador. «Agregar cliente», ⚙ y «Reajuste anual» quedan dibujados para FE-2 |
 | FE-2 | Sin empezar |
 | Revisión del usuario | Sin empezar |
 | I | Sin empezar |
