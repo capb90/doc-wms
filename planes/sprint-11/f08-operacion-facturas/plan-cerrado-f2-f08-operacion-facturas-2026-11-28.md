@@ -1273,7 +1273,7 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | 1 | Facturar, N.º SIIGO, pagos verificados, pago completo y saldo neto; migración `InvoiceIssueAndWithholdings` | QA2-F08-001 a 018 en PASA por API; compuertas de `PM/` §6.1 | Pendiente |
+| BE-1 | 1 | Facturar, N.º SIIGO, pagos verificados, pago completo y saldo neto; migración `InvoiceIssueAndWithholdings` | QA2-F08-001 a 018 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `34be6fc`) |
 | BE-2 | 1 | Pestañas, contadores, detalle con el bloque del servicio, Pagos y Pendientes | QA2-F08-021 a 030 en PASA por API | Pendiente |
 | BE-3 | 1 | Cobros por servicio, CPI y anual con PDF; Póliza para Facturación | QA2-F08-033 a 038 en PASA por API | Pendiente |
 | FE-1 | 2 | Facturas con el drawer y los diálogos | Compuertas de `PM/` §6.2; lista de `PI/` §3 en cada pantalla | Pendiente |
@@ -1292,7 +1292,16 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 - **Pruebas:** las de §5 de BE-1.
 - **Casos QA:** QA2-F08-001 a 018.
 - **Notas:** antes de empezar confirma con `grep` la entrega de F07 (§0.3), ya revisada el 2026-11-29 (§14). `Issue` del dominio aplica, en este orden: destinatario, líneas, recálculo de totales, retenciones, número, fecha, notas y aprobación; todo en una transacción con la descripción de auditoría «Facturar». `CreateVerified` reemplaza el par recibir + verificar en los siete lugares de D18 sin cambiar el monto ni el método.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-11-30. BE `34be6fc` en `f2/f08-operacion-facturas`, desde `fase-2` `9c52348` (sin cambios nuevos de `develop`), con push. QA2-F08-001 a 018 en PASA por API (`Wms.IntegrationTests/Billing/F08/`: `InvoiceIssueTests`, `InvoiceNumberTests`, `InvoicePaymentsTests`, `CashPaymentsVerifiedTests`, `InvoiceRecalculationWithholdingsTests`) y en `Wms.Tests` (`InvoiceIssueMathTests`, `InvoiceBalanceTests`, `InvoiceStatusAfterPaymentTests`, `InvoiceWithholdingRulesTests`, `InvoiceDueDateTests`, `InvoiceNumberRulesTests`, `InvoicePaymentTests`, `BillingControllerSurfaceTests`), con M1 a M8 escritos a mano. `dotnet build Wms.sln` sin errores; `Wms.Tests` 3068 → 3117 y `Wms.IntegrationTests` 1070 → 1090, todas en verde (con `NumberCultureGuardTests`); migración `InvoiceIssueAndWithholdings` con el contenido de §4, aplicada solo en la base local; `has-pending-model-changes` limpio. Notas para FE, BE-2 e I-08:
+  - **Casos borde que chocaban con D18 (gana la Dn, `DEC-002`):** (1) `DispatchGuideInvoicedRule` ya no cuenta «tiene un pago verificado» como guía facturada: todo pago nace verificado y Facturación ya no verifica; siguen «aprobada» y «con N.º SIIGO». (2) Volver una guía a «Por facturar» (C-F01-108) revierte su pago de contado aunque esté verificado (`InvoicePayment.RevertCashCollection`); el endpoint no cambia de forma.
+  - **Usuario que cobra (D18):** los cobros de báscula y montacargas no recibían el usuario; lo toman del token (`CurrentUser.RequiredId`, `IHttpContextAccessor`), como otros manejadores de báscula.
+  - **Ubicación de las reglas:** `InvoiceBalance`, `InvoiceIssueMath`, `InvoiceDueDate` e `InvoiceWithholdingRules` quedaron en `Wms.Domain/Billing/` (no en `BA/…/Services/`), porque las usa `Invoice.Issue`; `StorageWithholdings` (F07) sigue calculando la precarga.
+  - **Recálculo (R4):** `Invoice.RecalculateTotals` recalcula las retenciones guardadas; si la factura tiene retenciones y no se cargaron, lanza error. `StorageBillingService` y la consolidada de `BillingService` ya incluyen `Withholdings`; cualquier carga nueva que recalcule debe hacerlo.
+  - **Se conservan del dominio** `Invoice.Approve` (lo usa `Issue`) y `AssignInvoiceNumber` (solo pone el número, sin reglas de estado); las reglas de D17 están en `AssignOrCorrectNumber`. `BillingService.RecalculatePendingAmountAsync` se borró (sin uso).
+  - **C-F08-06 en BE-1** suma `category`, `invoiceDate`, `effectiveDate`, `isConsolidated`, `fiscalNumberNotApplicable`, `isNonFiscal`, `withholdingTotal`, `withholdings` y `operation` (nulo). Quedan para BE-2 el bloque `operation`, y `recipient` y `warnings` de `invoiceDetailSchema`.
+  - **C-F08-09** responde 200 con el detalle (antes 204). La auditoría describe «Asignación del N.º SIIGO {n}» o «Corrección del N.º SIIGO de {anterior} a {nuevo}: {motivo}»; «Facturar» se audita como «Facturar».
+  - **Pruebas viejas migradas** a «Facturar» con `BillingIssueApi.IssueOkAsync` (`Wms.IntegrationTests/Billing/`); `OverrideLineTotalTests` ajusta la línea desde «Facturar».
+  - **Cobertura parcial por API:** QA2-F08-009 recalcula con `ReplaceStorageLines` sobre la base (la misma ruta que `DEC-022`), no con una corrección de CE; QA2-F08-013 cubre báscula de ingreso (pago y duplicada en $ 0), montacargas sin factura y guía (salida y solo pesaje usan el mismo cambio); QA2-F08-017 comprueba `%PDF` y la fecha del encabezado, no el texto de las retenciones dentro del PDF.
 
 ### 8.2 Backend, fase 2 — Listados, detalle, Pagos y Pendientes
 
