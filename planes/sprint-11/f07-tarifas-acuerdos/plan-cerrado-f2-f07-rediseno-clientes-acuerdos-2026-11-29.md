@@ -113,6 +113,13 @@ El usuario aprobó el plan con las seis recomendaciones («Apruebo con todas»).
 | D33 | **«Quitar» un importador quita también su «Facturar a» propio.** Confirma D19 | Usuario, P5 |
 | D34 | **Sin historial de cambios por cliente.** El menú del drawer lleva solo «Editar ciclo y pago» y «Descargar plantilla» (D16), aunque el lienzo dibuje una tercera opción | Usuario, P6 |
 
+### 1.7 Precisiones durante la ejecución
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D35 | **En FE-1, la fuente de C-F07R-01 es provisional y se arma con las fuentes ya integradas**, no con datos ficticios: une en el navegador la lista de configuraciones (C-F07-01) y la de clientes con acuerdo (C-F07-14) como manda D12, con `all: true`, y aplica ahí los filtros y el orden; los importadores de cada fila visible salen de C-F07A-10. No llama al API por fuera de esas fuentes. Motivo: las tarifas de la fila expandida son reales (D15) y `GET rates/agreements/{id}/tariffs` devuelve 404 con un cliente que no existe (`B/Wms.Application/Agreements/Queries/GetAgreementTariffs/GetAgreementTariffsHandler.cs:32`), así que una lista ficticia no se podría probar en el navegador. Los datos ficticios quedan solo en las pruebas. La integración la reemplaza por el `.http.ts` de C-F07R-01. Precisa §7.2 | Duda de FE-1 del 2026-11-29, resuelta por el orquestador |
+| D36 | **«Agregar cliente» va a la izquierda de la barra** (`createLabel` de `AppDataTable`), como en el lienzo (PI-31) y en los demás listados; «Importar plantilla», «Descargar plantilla», «Limpiar filtros» y «Exportar», a la derecha (`toolbarEnd`). Es una excepción a PI-02, que pone la acción primaria a la derecha. Precisa D17 | Duda de FE-1 del 2026-11-29; lienzo del usuario |
+
 ---
 
 ## 2. Contrato (parte 0)
@@ -273,7 +280,7 @@ D12, D22 a D25. Archivos de §3.1 (sin los borrados). Pruebas de §5 del backend
 
 ### 7.2 FE-1 — Lista y fila expandida
 
-D11 a D15, D17, D27. Reescribe la lista con `AppDataTable` `expandable`, `CustomerTariffsBlock` y `TariffDialog`. La fuente de C-F07R-01 es simulada; las tarifas usan las fuentes reales de hoy. Las páginas viejas siguen en pie hasta la integración. **Salida:** compuertas del frontend y la lista de `PI/` §3 de la pantalla.
+D11 a D15, D17, D27. Reescribe la lista con `AppDataTable` `expandable`, `CustomerTariffsBlock` y `TariffDialog`. La fuente de C-F07R-01 es provisional y se arma con las fuentes ya integradas (D35); las tarifas usan las fuentes reales de hoy. «Agregar cliente» va a la izquierda (D36). Las páginas viejas siguen en pie hasta la integración. **Salida:** compuertas del frontend y la lista de `PI/` §3 de la pantalla.
 
 ### 7.3 FE-2 — Drawer, alta, reajuste y montacargas
 
