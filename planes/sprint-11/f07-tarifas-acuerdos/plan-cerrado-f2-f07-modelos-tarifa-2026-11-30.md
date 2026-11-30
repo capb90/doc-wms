@@ -735,7 +735,7 @@ Backend y frontend van en paralelo, con un agente por repo a la vez (M10): BE-1 
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | 1 | Catálogo de modelos, referencia en la tarifa, «Aplicar tarifa a varios» y el filtro de la lista: C-F07M-01 a C-F07M-09; migración `TariffModels` | Pruebas nuevas y ajustadas de §5 para esta fase en verde; `has-pending-model-changes` limpio; QA2-F07M-001 a 018 y 034 en PASA | Pendiente |
+| BE-1 | 1 | Catálogo de modelos, referencia en la tarifa, «Aplicar tarifa a varios» y el filtro de la lista: C-F07M-01 a C-F07M-09; migración `TariffModels` | Pruebas nuevas y ajustadas de §5 para esta fase en verde; `has-pending-model-changes` limpio; QA2-F07M-001 a 018 y 034 en PASA | Hecha el 2026-11-30 (BE `eb682fe`, rama `f2/f07-modelos-tarifa`): QA2-F07M-001 a 018 y 034 en PASA; `has-pending-model-changes` limpio; notas en §8.1 |
 | BE-2 | 1 | Plantilla nueva: C-F07M-10 a C-F07M-12 | Pruebas de la plantilla en verde; QA2-F07M-019 a 033 en PASA; sin migración | Pendiente |
 | FE-1 | 2 | Contrato y fuentes simuladas; «Modelos de tarifa» (lista, formulario en modo `model`, drawer, borrado); `TariffFormBody`; «Partir de un modelo» y «Guardar como modelo»; D43 | Sus pruebas de Vitest y el lint de lo tocado en verde; sin llamadas reales en lo nuevo; lista de `PI/` §3 con una captura por pantalla | Pendiente |
 | FE-2 | 2 | «Aplicar tarifa a varios» (las dos entradas, D16 incluida) y la importación con las hojas nuevas y el rechazo de la anterior | Lo mismo que FE-1 | Pendiente |
@@ -753,7 +753,18 @@ Decisiones: D2, D17, D21 a D31. Contrato: C-F07M-01 a C-F07M-09. Archivos: §3.1
 4. `BulkTariffPlanner` (puro) y los dos comandos; reúsa `AgreementTariffRules.ResolveFormulaAsync` y la línea de tiempo del dominio, sin copiar reglas.
 5. Filtro `tariffModelId` en `GetRatesCustomers`.
 
-Notas para FE e I: se escriben aquí al cerrar la fase.
+**Estado:** hecha el 2026-11-30, BE `eb682fe` sobre `fase-2` `6ba4b52`. Migración `20261130130644_TariffModels`, generada con `dotnet ef` y aplicada a `wmsdb` local; `has-pending-model-changes` limpio. Pruebas acotadas: `Wms.Tests` (`Agreements` y `ControllerAuthorizationTests`) 235 en verde, con `TariffModelRulesTests` y `BulkTariffPlannerTests` nuevas; `Wms.IntegrationTests` 11 nuevas (`TariffModelsTests`, `BulkTariffTests`) y 49 de las clases vecinas (`RatesAgreementsTests`, `RatesCustomersTests`, `TariffAdjustmentEndpointTests`, `AgreementImport*`) en verde; `dotnet build Wms.sln` sin errores. La suite completa queda para la integración.
+
+**Notas para FE e I:**
+
+- Los casos de la referencia y del uso (QA2-F07M-005 a 009, 017 y 018) quedaron en `Billing/TariffModelsTests.cs`, no en `RatesAgreementsTests`, `RatesCustomersTests` ni `TariffAdjustmentEndpointTests` (§5): esas clases no cambiaron y siguen en verde.
+- C-F07M-06 y 07: `outcome` llega como `New`, `NewScheduled`, `Replaces`, `Updates`, `Unchanged` o `Error`; `counts.new` suma `New` y `NewScheduled`. Un destino cuyo cliente no existe trae `customer` con `name` e `idNumber` vacíos (`""`) y el mensaje «No existe el cliente {id}.».
+- C-F07M-07 acepta destinos «Sin cambios» y los ignora (`applied` no los cuenta); un destino que resulta error da el 409 «Algo cambió desde la vista previa: vuelva a cargarla.», igual que una carrera.
+- «Marque al menos un cliente.», «Máximo 200 clientes por vez.» y «El nombre del modelo debe tener entre 3 y 80 caracteres.» salen del validador (en `errors[]` del ProblemDetails); «{nombre} está repetido…», los 404 y los 409, en `description`.
+- C-F07M-08, `PUT`: sin `sourceModelId`, la tarifa se compara con el modelo que ya tenía (D26); un `null` explícito no la desliga si sigue igual al modelo. `POST` sin `sourceModelId` guarda la tarifa sin modelo.
+- C-F07M-01: `updatedAt` es nulo hasta la primera edición. El catálogo se filtra en la base y se ordena y pagina en memoria (es corto y `usageCount` sale de comparar condiciones), con desempate por `id`; en orden ascendente por `updatedAt`, los nulos van primero.
+- Para BE-2: la importación sigue llamando a `AddTariff`/`UpdateTariff` sin `SourceTariffModelId`, así que hoy una fila «Actualiza» de la plantilla deja la tarifa sin modelo. BE-2 lo resuelve al leer el modelo de cada fila (D26).
+- El contenedor local `wms-postgres-db` estaba detenido (Docker se reinició); se volvió a levantar para aplicar la migración. El API local no estaba corriendo y no se tocó.
 
 ### 8.2 Backend, fase 2 — Plantilla nueva
 
