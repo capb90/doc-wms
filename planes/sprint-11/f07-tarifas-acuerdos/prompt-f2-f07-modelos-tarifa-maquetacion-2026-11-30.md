@@ -2,7 +2,7 @@
 
 > **Fecha:** 30 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-modelos-tarifa-2026-11-30.md](plan-cerrado-f2-f07-modelos-tarifa-2026-11-30.md) (§8.3 a §8.5). **Repo y rama:** `Frontend/wms`, `f2/f07-modelos-tarifa`, que sale de `fase-2` (base del plan: `c3c79e9`). Corre en paralelo con el backend (M10). Dos fases, una por turno: FE-1 y FE-2; después, la revisión del usuario.
 >
-> Cuando lo ejecutes, el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.5).
+> **Ejecutado** el 2026-11-30; ya no es una instrucción. FE-1 en FE `8a20286` y FE-2 en FE `c460cd5` (rama `f2/f07-modelos-tarifa`); estado y notas en §8.3 y §8.4 del plan. El usuario dio el visto bueno a la maquetación el 2026-11-30 («Visto bueno, integra»), sin cambios. Sigue la integración.
 
 ```text
 Eres el agente de maquetación del frontend de los modelos de tarifa de F07 «Tarifas y acuerdos» (pantalla «Modelos de tarifa», tarifa a partir de un modelo, «Aplicar tarifa a varios» y la importación de la plantilla compacta), en la fase 2 del WMS de Bodegas Asociadas.

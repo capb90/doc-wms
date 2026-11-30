@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Modelos de tarifa, plantilla compacta y «Aplicar tarifa a varios»
 
-> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica la integración (§13). Sin ejecutar: se lanzan primero BE-1 y FE-1, a la vez (§11).
+> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica la integración (§13). En ejecución: partes 1 (backend) y 2 (maquetación) cerradas el 2026-11-30, con el visto bueno del usuario a la maquetación; siguen la integración (§13) y la carga inicial (§14). Estado de cada fase en §8.
 > **Origen:**
 > - el pedido del usuario del 2026-11-30 al revisar los Excel de la carga inicial (T-1 bis): una plantilla de acuerdos más corta y una opción para aplicar una tarifa a varios clientes (D1 a D10);
 > - sus respuestas a la ronda de preguntas de este plan, del mismo día (D11 a D16);
@@ -739,7 +739,7 @@ Backend y frontend van en paralelo, con un agente por repo a la vez (M10): BE-1 
 | BE-2 | 1 | Plantilla nueva: C-F07M-10 a C-F07M-12 | Pruebas de la plantilla en verde; QA2-F07M-019 a 033 en PASA; sin migración | Hecha el 2026-11-30 (BE `1a95a65`, rama `f2/f07-modelos-tarifa`): QA2-F07M-019 a 033 en PASA; sin migración y `has-pending-model-changes` limpio; notas en §8.2 |
 | FE-1 | 2 | Contrato y fuentes simuladas; «Modelos de tarifa» (lista, formulario en modo `model`, drawer, borrado); `TariffFormBody`; «Partir de un modelo» y «Guardar como modelo»; D43 | Sus pruebas de Vitest y el lint de lo tocado en verde; sin llamadas reales en lo nuevo; lista de `PI/` §3 con una captura por pantalla | Hecha el 2026-11-30 (FE `8a20286`, rama `f2/f07-modelos-tarifa`): Vitest de lo tocado 158 en verde; lint de lo tocado sin errores; lista de `PI/` §3 pasada, con capturas fuera del repo; notas en §8.3 |
 | FE-2 | 2 | «Aplicar tarifa a varios» (las dos entradas, D16 incluida) y la importación con las hojas nuevas y el rechazo de la anterior | Lo mismo que FE-1 | Hecha el 2026-11-30 (FE `c460cd5`, rama `f2/f07-modelos-tarifa`): Vitest de lo tocado 182 en verde; lint de lo tocado sin errores; lista de `PI/` §3 pasada, con capturas fuera del repo; notas en §8.4 |
-| Revisión | 2 | El usuario revisa la maquetación (§8.5) | Su visto bueno; sus cambios, como Dn nuevas con la fecha | Pendiente |
+| Revisión | 2 | El usuario revisa la maquetación (§8.5) | Su visto bueno; sus cambios, como Dn nuevas con la fecha | Visto bueno del usuario el 2026-11-30 («Visto bueno, integra»), sin cambios, sobre FE `c460cd5`, después de revisar las capturas y la maquetación en local |
 | I | 3 | Integración (§13) | Compuertas de `PM/` §6.3 en los dos repos; QA2-F07M-040 a 060 en PASA; fusión en `fase-2` | Pendiente |
 | T-1 ter | 3 | Carga inicial rehecha (§14) | Entregables fuera de git; cifras en §14.2 | Pendiente |
 
