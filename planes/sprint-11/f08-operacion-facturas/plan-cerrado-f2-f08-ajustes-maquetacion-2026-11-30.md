@@ -51,10 +51,10 @@ Rigen las diez instrucciones de `P08/` §0, con estos cambios:
 | D16 | **Contenido de las celdas agrupadas**: «N.º SIIGO · Estado» con el número en la primera línea («Pendiente de número» o «No aplica» en gris itálico) y el `InvoiceStatusBadge` en la segunda; «Valor · Saldo» con el valor arriba y «Saldo $ X» debajo. La «D» es la de `VehiclePlateTag`, que ya lleva el tooltip «Entrada duplicada» (`F/features/weighbridge/components/VehiclePlateTag.vue:13-14`) | Usuario |
 | D17 | **Las pestañas de Facturas dejan de contar «por facturar»** (reemplaza `P08/` D28): las colas viven en Pendientes. Se quita el contador (D31) | Usuario |
 | D18 | **Menú de Facturación de un nivel** (PI-29; el pedido cita PI-22, que es la alta rápida): **Pendientes** (con un contador que suma las colas), **Facturas** y **Pagos**. Salen «Dashboard», «Depósitos» y «Depósitos pendientes» | Usuario, página 3 |
-| D19 | **Flujo.** Almacenamiento: depósito → «Asignar cliente y tipo» → corre el período → «Depósitos por facturar» → «Facturar» → emitida → Pagos. Crédito (Báscula, Guía, Montacargas con factura): borrador automático → «Otros servicios por facturar» → «Facturar» → emitida → Pagos. Contado (Báscula, Guía): nace Pagada sin N.º → «Por numerar» → «Asignar N.º SIIGO» → fin. Anulación: motivo «Anulada sin refacturar» dentro de la pestaña de su servicio; «Refacturar» crea un borrador y abre «Facturar» (`P08/` D32); si el operario cancela, el borrador queda por facturar. **No entran a ninguna cola:** el montacargas sin factura («No aplica»). **Pendiente de aprobación** (datos viejos) se trata como Borrador | Usuario; lienzo `Flujo` |
+| D19 | **Flujo.** Almacenamiento: depósito → «Asignar cliente y tipo» → corre el período → «Depósitos por facturar» → «Facturar» → emitida → Pagos. Crédito (Báscula, Guía, Montacargas con factura): borrador automático → «Otros servicios por facturar» → «Facturar» → emitida → Pagos. Contado (Báscula, Guía): nace Pagada sin N.º → «Por numerar» → «Asignar N.º SIIGO» → fin. Anulación: en almacenamiento, motivo «Anulada sin refacturar» dentro de «Depósitos por facturar»; «Refacturar» crea un borrador y abre «Facturar» (`P08/` D32); si el operario cancela, el borrador queda por facturar. **No entran a ninguna cola:** el montacargas sin factura («No aplica») y, por D45, las anuladas de Báscula, Guía y Montacargas. **Pendiente de aprobación** (datos viejos) se trata como Borrador | Usuario; lienzo `Flujo` |
 | D20 | **Pendientes, la pantalla de inicio de Facturación**, con cuatro pestañas con contador (por omisión, la primera): «Depósitos por facturar», «Otros servicios por facturar», «Por numerar» y «Asignar cliente y tipo». En cada una, una línea de ayuda que explica la acción, filtros por columna y un botón de acción por fila | Usuario |
 | D21 | **Depósitos por facturar** = la pantalla de hoy de Depósitos pendientes (`P08/` D45), agrupada por depósito: N.º depósito con el doc. comercial debajo, Días, Cliente, Facturar a, Valor de la mercancía, **Motivo** y Pendiente. **Los motivos dejan de ser pestañas: son un filtro múltiple en la columna Motivo.** La fila expandida muestra «Períodos y facturas» (Período, Fecha límite, Factura, Estado, Valor) y el pendiente por facturar, **con un botón «Facturar» o «Refacturar» por período**. Se conservan el aviso de cada depósito, «Ver resumen» (`P08/` D12), `PendingDepositExpansion` y `DepositSummaryDrawer` | Usuario |
-| D22 | **Otros servicios por facturar**: borradores (y Pendiente de aprobación) a crédito de Báscula, Guía y Montacargas «Requiere factura», más sus anuladas sin refacturar. Columnas: Servicio (`Tag`), Referencia (tiquete, guía o placa), Fecha, Facturar a, Valor, Motivo y Desde (antigüedad). Acción «Facturar» o «Refacturar» | Usuario |
+| D22 | **Otros servicios por facturar**: borradores (y Pendiente de aprobación) a crédito de Báscula, Guía y Montacargas «Requiere factura». Columnas: Servicio (`Tag`), Referencia (tiquete, guía o placa), Fecha, Facturar a, Valor y Desde (antigüedad). Acción «Facturar». *Sin anuladas, Motivo ni «Refacturar» desde el 2026-11-30 (D45).* | Usuario; D45 |
 | D23 | **Por numerar**: facturas de contado Pagadas sin N.º SIIGO (Báscula y Guía). Acción «Asignar N.º SIIGO», sin motivo (`P08/` D11) | Usuario |
 | D24 | **Asignar cliente y tipo**: depósitos sin cliente o sin tipo (lo de hoy en `/billing/deposits`). Columnas: Depósito con su documento, Ingreso, Falta (`Tag` «Sin cliente» y «Sin tipo») y Valor de la mercancía; filtro de columna en Falta. Acción: el modal «Asignar cliente y tipo» de F07 (`DepositClassificationDialog`); al guardar puede abrir el primer período (AF-75) | Usuario |
 | D25 | **«Seguimiento en Facturas»** arriba a la derecha de Pendientes: enlaces a Facturas filtradas, «Aprobadas por enviar» (`?status=Approved`) y «Vencidas» (`?status=Overdue`), cada uno con su cantidad. **Reemplaza el tablero `/billing`** | Usuario; `P08/` D57 |
@@ -77,8 +77,8 @@ Resueltas sin preguntar (`DEC-002`); cada una cita su fuente.
 | D35 | **Ancho**: el diálogo sigue en `wide` (64rem) y el drawer en `lg` (56rem); el lienzo dice ~60rem y ~45rem, y sus medidas pasan a las del proyecto (PI-31). Con las pestañas y la lista de 3 columnas, `md` (40rem) queda corto | PI-31; `F/components/app/AppDetailDrawer.vue:59` |
 | D36 | **Ruta de Pendientes: `/billing`**, que ya es la de inicio del rol Facturación (`F/utils/role-routes.ts:8`) y la del tablero que reemplaza (D25). Lee `?tab=` (`deposits`, `other-services`, `to-number`, `assignments`; por omisión `deposits`). Breadcrumb «Facturación › Pendientes». `/billing/pending-deposits` redirige a `/billing?tab=deposits` y `/billing/deposits` a `/billing?tab=assignments` (`definePageMeta({ redirect })`, como `F/pages/reports/statistics.vue:15`) | D18, D25, D26 |
 | D37 | **El botón principal de una fila de «Depósitos por facturar» sigue a la factura que abre** (`invoiceToIssue`, `P08/` D31): «Facturar» si es `Issue`, «Refacturar» si es `Reissue`. Coincide con el motivo salvo en un depósito con una anulada y un borrador: el motivo dice «Anulada sin refacturar» (primero en `P08/` D9) y el botón «Facturar» abre el borrador; la anulada se refactura desde su período en la fila expandida (D21). Así se conserva lo que FE-2 resolvió frente a QA2-F08-049 | `P08/` D9, D31; nota de `P08/` §8.5 |
-| D38 | **Reglas de las colas, puras y en un solo lugar** (`BA/Billing/Common/Services/PendingQueues.cs`, nuevo): **Otros servicios por facturar** = no es de almacenamiento (`InvoiceTabs.Storage` falso) y (Borrador o Pendiente de aprobación, o Anulada con `ReissuedAsInvoiceId` nulo) y no es montacargas «No aplica» (`FiscalNumberNotApplicable`). **Por numerar** = la regla de «Asignar N.º SIIGO» de `P08/` D11 y D44: sin número, fiscal (`!IsNonFiscal`) y fuera de Borrador, Pendiente de aprobación y Anulada. Así la cola y el menú ⋮ de Facturas ofrecen la misma acción a las mismas facturas | D19, D22, D23; `B/Wms.Domain/Entities/Billing/Invoice.cs:27`, `:80` |
-| D39 | **Motivos de «Otros servicios por facturar»**: los rótulos de `P08/` D9, «Borrador sin SIIGO» (`Draft`) y «Anulada sin refacturar» (`Cancelled`). «Desde» es el día de creación del borrador o de la anulación, con los días transcurridos; orden por omisión, el más antiguo primero | D22; `P08/` D9 |
+| D38 | **Reglas de las colas, puras y en un solo lugar** (`BA/Billing/Common/Services/PendingQueues.cs`, nuevo): **Otros servicios por facturar** = no es de almacenamiento (`InvoiceTabs.Storage` falso) y Borrador o Pendiente de aprobación sin N.º SIIGO y no es montacargas «No aplica» (`FiscalNumberNotApplicable`). **Por numerar** = la regla de «Asignar N.º SIIGO» de `P08/` D11 y D44: sin número, fiscal (`!IsNonFiscal`) y fuera de Borrador, Pendiente de aprobación y Anulada. Así la cola y el menú ⋮ de Facturas ofrecen la misma acción a las mismas facturas | D19, D22, D23; `B/Wms.Domain/Entities/Billing/Invoice.cs:27`, `:80` |
+| D39 | **«Desde» en «Otros servicios por facturar»**: el día de creación del borrador, con los días transcurridos; orden por omisión, el más antiguo primero. *(Los motivos que decía esta Dn salieron con D45.)* | D22, D45 |
 | D40 | **«Asignar cliente y tipo» limita C-F07A-08 a lo que falta.** `GET billing/deposits` (C-F08M-04) sin `missing` trae los depósitos sin cliente **o** sin tipo; con `missing`, los que tienen alguno de los valores pedidos (hoy exige todos a la vez, `BA/Billing/Deposits/GetBillingDepositsQuery.cs:106-112`). Con la pantalla `/billing/deposits` retirada, la pestaña es su único consumidor. Columnas de D24 con los filtros de hoy en depósito (número o documento) e ingreso (rango), y Falta como filtro múltiple sobre `missing` | D24, D26; `P07A/` D34 |
 | D41 | **Modalidad de Báscula como filtro múltiple**: `modality` de C-F08-01 acepta varios nombres separados por coma, cada uno igual (sin mayúsculas ni tildes) al nombre de la modalidad; hoy es «contiene» sobre uno (`BA/Billing/Queries/GetWeighbridgeInvoices/GetWeighbridgeInvoicesQuery.cs:85-88`). Las opciones salen del catálogo de modalidades de F07 (`F/features/rates/composables/catalog.queries.ts`) | D15 |
 | D42 | **El contador del menú y de las pestañas** (C-F08M-01) se vuelve a leer al cambiar de página, al volver a la ventana y tras cada acción que saca un registro de una cola (facturar, refacturar, asignar N.º, asignar cliente y tipo): las mutaciones invalidan su clave de TanStack. `AppMenuItem` suma la prop `badge` (aditiva); `menu-model.ts` marca el ítem con `badgeKey: "billingPending"` | D18, D20 |
@@ -92,7 +92,13 @@ No bloquean la ejecución: el plan toma la opción indicada y la cambia si Factu
 1. **¿«Aprobada» (falta Enviar) y «Vencida» son tareas que hay que trabajar, o solo se consultan en Facturas?** Mientras tanto: se consultan, desde «Seguimiento en Facturas» (D25). Si son tareas, serían dos pestañas más en Pendientes con su contador.
 2. **H-047: ¿cuáles son las dos columnas de Báscula que el operario dijo que sobraban?** Mientras tanto: Báscula muestra todas las de D15.
 3. **¿Qué significa el ícono de aviso en el valor de Almacenamiento?** Mientras tanto: la columna «Avisos» muestra un `Tag` «Aviso» provisional con su texto en el tooltip (los avisos de `P08/` D27: tasa pendiente, mínimo aplicado y los de F07 D32).
-4. **¿Una anulada de Báscula, Guía o Montacargas que no se va a refacturar se queda en la cola?** (pregunta del plan). Con D19 y D38, toda anulada sin refacturar queda en «Otros servicios por facturar» hasta que se refacture, como el depósito en el legacy (`P08/` D9). Si hay anulaciones definitivas (la operación no se cobra), haría falta una salida de la cola; queda fuera de este plan.
+4. ~~¿Una anulada de Báscula, Guía o Montacargas que no se va a refacturar se queda en la cola?~~ **Resuelta el 2026-11-30 (D45):** no entra a la cola.
+
+### 1.3 bis Respuesta del usuario durante BE-A (2026-11-30)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D45 | **Solo los borradores entran a «Otros servicios por facturar».** «Refacturar» (C-F08-27) solo existe para almacenamiento: con otra factura responde 400 «La factura … no tiene períodos de almacenamiento; genere de nuevo el cobro desde su operación.» (`BA/Billing/Commands/ReissueInvoice/ReissueInvoiceCommandHandler.cs:43-45`). Una anulada de Báscula, Guía o Montacargas no entra a la cola: su cobro se genera de nuevo desde la operación y ese borrador sí entra. Salen de la cola el motivo, el filtro `reason`, la columna Motivo, la acción «Refacturar» y `action`. Cambia D19, D22, D38 y D39 y resuelve la pregunta 4 | Usuario: «A: solo borradores» |
 
 ### 1.4 Qué reemplaza de `P08/` y de `P07A/`
 
@@ -153,13 +159,13 @@ Rigen `P08/` §2.0 y C-F01-00. Política de todos: `BillingAccess` (Admin y Fact
 - **Respuesta 200:** `dataSchema(pendingCountsSchema)`: `{ "storageDeposits": 9, "otherServices": 4, "toNumber": 2, "assignments": 3, "total": 18, "approvedToSend": 1, "overdue": 2 }`. `total` suma las cuatro colas (no suma `approvedToSend` ni `overdue`). **Errores:** ninguno propio.
 
 ##### C-F08M-02 · `GET billing/pending/other-services` (nuevo)
-- **Filtros:** `category` (`Weighbridge`, `ExitGuide`, `Forklift`; varios), `reference` (contiene, sobre tiquete, guía o placa), `dateFrom`/`dateTo` (día de la operación en Colombia), `billTo` (nombre o NIT), `reason` (`Draft`, `Cancelled`; varios). **Orden:** `date`, `total`, `since`; por omisión `since` asc.
-- **Fila:** `{ "invoiceId": "…", "category": "Weighbridge", "reference": "T-48211", "referenceDetail": "ABC123", "date": "2026-11-27", "billTo": { "id": "…", "name": "Cliente A", "idNumber": "900000001" }, "total": 125368, "reason": "Draft", "since": "2026-11-27", "daysWaiting": 3, "action": "Issue" }`. `action` es `Issue` (abre «Facturar») o `Reissue` (refactura primero, `P08/` D32). `referenceDetail`: la placa en báscula y guía, el tipo de vehículo en montacargas.
+- **Filtros:** `category` (`Weighbridge`, `ExitGuide`, `Forklift`; varios), `reference` (contiene, sobre tiquete, guía o placa), `dateFrom`/`dateTo` (día de la operación en Colombia), `billTo` (nombre o NIT). **Orden:** `date`, `total`, `since`; por omisión `since` asc.
+- **Fila:** `{ "invoiceId": "…", "category": "Weighbridge", "reference": "T-48211", "referenceDetail": "ABC123", "date": "2026-11-27", "billTo": { "kind": "Registered", "customerId": "…", "name": "Cliente A", "idNumber": "900000001" }, "total": 125368, "since": "2026-11-27", "daysWaiting": 3 }`. `billTo` (y `recipient` en C-F08M-03) es `invoiceRecipientRefSchema`, el destinatario de las pestañas de Facturas, que también cubre al no registrado y al consumidor final. La acción es siempre «Facturar» (D45). `referenceDetail`: la placa en báscula y guía, el tipo de vehículo en montacargas.
 - **Respuesta 200:** `{ data, pagination }`. **Errores:** los de C-F01-00.
 
 ##### C-F08M-03 · `GET billing/pending/to-number` (nuevo)
 - **Filtros:** `category` (varios), `reference`, `dateFrom`/`dateTo`, `recipient` (nombre o NIT). **Orden:** `date`, `total`; por omisión `date` asc.
-- **Fila:** `{ "invoiceId": "…", "category": "ExitGuide", "reference": "G-2210", "referenceDetail": "KLM456", "date": "2026-11-28", "recipient": { … }, "total": 48000, "paymentMethod": "Cash", "daysWaiting": 2 }`.
+- **Fila:** `{ "invoiceId": "…", "category": "ExitGuide", "reference": "G-2210", "referenceDetail": "KLM456", "date": "2026-11-28", "recipient": { "kind": "Registered", … }, "total": 48000, "paymentMethod": "Cash", "daysWaiting": 2 }`.
 - **Respuesta 200:** `{ data, pagination }`. **Errores:** los de C-F01-00. La acción usa C-F08-09 en modo «Asignar» (`P08/` D11).
 
 ##### C-F08M-04 · `GET billing/deposits` (modificado)
@@ -222,7 +228,7 @@ Ninguna. Ningún campo nuevo: `Source`, `ReissuedAsInvoiceId`, `FiscalNumberNotA
 
 | ID | Regla | Precondición | Pasos | Resultado esperado |
 | --- | --- | --- | --- | --- |
-| QA2-F08M-001 | D38, D22 | Un borrador de báscula a crédito, una guía anulada sin refacturar, una refacturada, un montacargas «No aplica» y uno «Requiere factura» en Borrador | `GET billing/pending/other-services` | Tres filas (báscula, guía anulada, montacargas con factura) con su `reason` y `action`; ni la refacturada ni la «No aplica» |
+| QA2-F08M-001 | D38, D22, D45 | Un borrador de báscula a crédito, una báscula anulada, un borrador de almacenamiento, un montacargas «No aplica» y uno «Requiere factura» en Borrador | `GET billing/pending/other-services` | El borrador de báscula y el montacargas con factura; ni la anulada, ni el almacenamiento, ni la «No aplica» |
 | QA2-F08M-002 | D38, D23 | Una báscula de contado pagada sin número, otra con número, una de $ 0 y un montacargas «No aplica» | `GET billing/pending/to-number` | Solo la primera |
 | QA2-F08M-003 | D40 | Un depósito sin cliente, uno sin tipo, uno sin los dos y uno completo | `GET billing/deposits` sin `missing`; con `missing=Customer` | Tres; luego dos (sin cliente y sin los dos) |
 | QA2-F08M-004 | D20, D25 | Los de 001 a 003 y los depósitos de QA2-F08-028 | `GET billing/pending/counts` | Cada cola con su cantidad; `total` es la suma de las cuatro; `approvedToSend` y `overdue` aparte |
@@ -240,7 +246,7 @@ Ninguna. Ningún campo nuevo: `Source`, `ReissuedAsInvoiceId`, `FiscalNumberNotA
 | QA2-F08M-014 | D14 a D17, D30, D41 | Recorrer las cuatro pestañas de Facturas; filtrar con los dos filtros de una columna agrupada; «Limpiar filtros» | Columnas agrupadas con sus filtros apilados; sin contador en las pestañas; «Exportar» con una columna por campo |
 | QA2-F08M-015 | D18, D20, D36, D42 | Entrar como Facturación; abrir `/billing/pending-deposits` y `/billing/deposits` | Menú Pendientes (con contador), Facturas y Pagos; inicio en Pendientes; las dos rutas viejas abren su pestaña |
 | QA2-F08M-016 | D21, D37 | «Depósitos por facturar»: filtrar por motivo; expandir; «Facturar» y «Refacturar» de un período | Motivo como filtro; acción por período; al facturar baja el contador de la pestaña y del menú |
-| QA2-F08M-017 | D22, D23, D39 | «Otros servicios por facturar» y «Por numerar» | Cada fila con su acción; facturar o asignar el N.º la saca de la cola |
+| QA2-F08M-017 | D22, D23, D39 | «Otros servicios por facturar» y «Por numerar» | «Facturar» o «Asignar N.º SIIGO» en cada fila; hacerlo la saca de la cola |
 | QA2-F08M-018 | D24, D40 | «Asignar cliente y tipo»: filtrar por Falta; asignar | El modal de F07; el depósito sale de la cola y, si abrió su período, aparece en «Depósitos por facturar» |
 | QA2-F08M-019 | D25, D43 | «Seguimiento en Facturas» | «Aprobadas por enviar» y «Vencidas» abren Facturas con el estado filtrado |
 
@@ -252,7 +258,7 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 
 | Fase | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- |
-| BE-A | Colas, contadores, `missing`, `source`, `modality` y retiro de C-F08-05 | QA2-F08M-001 a 007 en PASA por API; compuertas de `PM/` §6.1 | Pendiente |
+| BE-A | Colas, contadores, `missing`, `source`, `modality` y retiro de C-F08-05 | QA2-F08M-001 a 007 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `f652bf6`; §7.1) |
 | FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Pendiente |
 | FE-A2 | Listados de Facturas | Igual | Pendiente |
 | FE-A3 | Pantalla Pendientes y redirecciones | Igual | Pendiente |
@@ -261,7 +267,13 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); FE-A2 y FE-A3 van después de FE-A1, una por turno.
 
 ### 7.1 BE-A — Colas y contadores
-- **Decisiones:** D26, D27, D31, D38 a D41. **Endpoints:** C-F08M-01 a C-F08M-04, C-F08-01, C-F08-05, C-F08-07. **Archivos:** §3.1.
+- **Decisiones:** D26, D27, D31, D38 a D41, D45. **Endpoints:** C-F08M-01 a C-F08M-04, C-F08-01, C-F08-05, C-F08-07. **Archivos:** §3.1.
+- **Estado:** Hecha el 2026-11-30: BE `f652bf6` en `f2/f08-operacion-facturas`, sobre `b39e443`, con push; sin migración (`has-pending-model-changes` limpio). `GET billing/pending/counts`, `…/other-services` y `…/to-number` (reglas en `PendingQueues`, filas con `PendingServiceRows`, que reúsa `InvoiceOperations`); `missing` «alguno de» en `GET billing/deposits`, con la cola en `GetBillingDepositsHandler.ToAssign`; `source` en las líneas de `issue-draft`; `modality` de Báscula en varios nombres exactos; C-F08-05 retirado (`InvoiceTabs.ToInvoice` y `InvoiceTabCountsDto` borrados). Pruebas acotadas a lo tocado (feedback del usuario del 2026-11-29): `PendingQueuesTests` y `BillingControllerSurfaceTests` (33) en `Wms.Tests`; `F08.PendingQueuesTests` (nueva, 3), `BillingDepositsTests` (reescrita para D40), `InvoiceTabListsTests` (sin la de contadores; con la modalidad y `source`), `PendingDepositsTests` e `InvoiceIssueTests` en `Wms.IntegrationTests`, en verde. QA2-F08M-001 a 007 en PASA por API. La suite completa corre en I-08. Notas para FE-A2, FE-A3 e I-08:
+  - **D45** (respuesta del usuario durante la fase): «Otros servicios por facturar» lleva solo borradores; la fila no trae `reason` ni `action`.
+  - `billTo` (C-F08M-02) y `recipient` (C-F08M-03) son `invoiceRecipientRefSchema` (`kind`, `customerId`, `name`, `idNumber`), no `{ id, name, idNumber }`.
+  - «Por numerar» excluye las de almacenamiento (`InvoiceTabs.Storage`), además de la regla de D38.
+  - `modality` de Báscula ya no es «contiene»: FE-A2 manda los nombres completos del catálogo, separados por coma.
+  - `GET billing/deposits` ya no lista los depósitos completos: «Todos» de `/billing/deposits` deja de funcionar en `fase-2` cuando esta rama se fusione; FE-A3 lo retira (D36).
 
 ### 7.2 FE-A1 — «Facturar» y el detalle
 - **Decisiones:** D1 a D13, D27 a D29, D32 a D35. **Endpoints que maqueta:** C-F08-06 y C-F08-07 con `source`, C-F07-54. **Archivos:** §3.2 «FE-A1».
@@ -287,7 +299,7 @@ Con FE-A1 a FE-A3 cerradas y con push, el usuario revisa en `yarn dev` con `?rol
 | --- | --- | --- |
 | R1 | Contar los depósitos por facturar con la regla de `P08/` D9 en cada carga del menú | C-F08M-01 cuenta sin traer las filas; la consulta se cachea en TanStack y se invalida solo tras las acciones (D42) |
 | R2 | Cambiar `missing` a «alguno de» rompe un consumidor de C-F07A-08 | Solo lo usaba `/billing/deposits`, que se retira; `git grep` antes de cambiarlo |
-| R3 | Una anulada que no se va a refacturar se queda en la cola | Pregunta 4 de §1.3 |
+| R3 | Una anulada de un servicio que no es almacenamiento se quedaría en la cola sin poder refacturarse | Resuelto por D45: no entra |
 | R4 | Dos filtros en una celda estrechan la columna | `secondFilter` debajo del primero, a todo el ancho de la columna; verificación en el navegador a 1280 px |
 | R5 | Retirar el tablero quita «Clientes con mora» y los KPI del mes | Lo dice D43; la mora sigue bloqueando al cliente y «Facturación anual» da el mes |
 
@@ -297,7 +309,6 @@ Con FE-A1 a FE-A3 cerradas y con push, el usuario revisa en `yarn dev` con `?rol
 
 - Las reglas de dinero, «Facturar» en el backend, los pagos y los reportes de F08: no cambian.
 - Pantallas para «Aprobada por enviar» y «Vencida» como colas (pregunta 1).
-- Una salida de la cola para anulaciones definitivas (pregunta 4).
 - El preset del tema: el primario y los colores de estado ya son los del proyecto.
 
 ---
