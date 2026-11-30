@@ -259,7 +259,7 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 | Fase | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- |
 | BE-A | Colas, contadores, `missing`, `source`, `modality` y retiro de C-F08-05 | QA2-F08M-001 a 007 en PASA por API; compuertas de `PM/` §6.1 | Hecha el 2026-11-30 (BE `f652bf6`; §7.1) |
-| FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Pendiente |
+| FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Hecha el 2026-11-30 (FE `cedacba`; §7.2) |
 | FE-A2 | Listados de Facturas | Igual | Pendiente |
 | FE-A3 | Pantalla Pendientes y redirecciones | Igual | Pendiente |
 | Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente |
@@ -277,6 +277,11 @@ BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); F
 
 ### 7.2 FE-A1 — «Facturar» y el detalle
 - **Decisiones:** D1 a D13, D27 a D29, D32 a D35. **Endpoints que maqueta:** C-F08-06 y C-F08-07 con `source`, C-F07-54. **Archivos:** §3.2 «FE-A1».
+- **Estado:** Hecha el 2026-11-30: FE `cedacba` en `f2/f08-operacion-facturas`, sobre `fda55d3`, con push. «Facturar» a dos columnas con el plazo «(de {cliente})» (D28), «Método cálculo», aviso de $ 0, «Agregar retención» con los tipos que la factura no tiene y resumen vertical; drawer con la franja de montos y «Vence el» (D34), pestañas Detalle · Pagos (n) · Historial, título de D33 y la variante de varios depósitos con `storageOperationLayout`. `yarn test` 195 → 197 archivos (1146 → 1158), en verde; build 0; lint 298 errores, igual que antes, ninguno en archivos nuevos. Verificado en el navegador, claro y oscuro. Notas para FE-A2, FE-A3 e I-08:
+  - Aditivos fuera de §3.2: `AppCrudDialog` suma el slot `subtitle` (el `Tag` de modalidad), `AppDetailSection` el slot `titleEnd` (el `Tag` «{n} depósitos»), `InvoiceRecipientSelect` emite `change`, y `InvoiceEmptyLine.vue` es el estado vacío de una línea.
+  - El borrador (C-F08-07) no trae la modalidad: el diálogo la lee del detalle y parte `contextLabel` en « · » para ubicar el `Tag`. I-08 (1) lo revisa contra el API; si el texto cambia, conviene sumar la modalidad al borrador.
+  - FE-A2 retira `toInvoiceCounts`, `invoiceTabCountsSchema` y su comprobación en `mocks.spec.ts`. Factura simulada nueva FE-10262 (`MOCK_INVOICE_IDS.consolidatedMixedTrm`): consolidada, enviada, dos depósitos con TRM distinta; suma una fila en Almacenamiento.
+  - I-08 (1): `invoice.http.ts` suma `withholdingTypes()` (C-F07-54). `lines[].source` ya lo devuelve el backend desde BE-A.
 
 ### 7.3 FE-A2 — Listados de Facturas
 - **Decisiones:** D14 a D17, D30, D31, D41. **Archivos:** §3.2 «FE-A2».
