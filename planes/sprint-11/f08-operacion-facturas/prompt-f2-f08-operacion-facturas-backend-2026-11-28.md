@@ -1,5 +1,7 @@
 # Prompt — F08 «Operación de facturas», parte 1 (backend)
 
+> **Ejecutado** el 2026-11-30; ya no es una instrucción. BE-1 (`34be6fc`), BE-2 (`3548d0b`) y BE-3 (`b39e443`) en `f2/f08-operacion-facturas` del backend; sigue I-08, después de la revisión del usuario con la sesión simulada (§8.7 del plan).
+
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md](plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md) (§8.1 a §8.3). **Repo y rama:** `Backend/wms-api`, `f2/f08-operacion-facturas`, que sale de `fase-2`, ya con I-07 y los ajustes de F07 para la carga inicial, con lo que haya en `fase-2` en ese momento. Corre en paralelo con la maquetación del frontend (otro agente).
 
 > **Actualizado el 2026-11-30** (segunda revisión del plan, §15; la primera, del 2026-11-29, en §14): F07 está cerrada en `fase-2`, con sus ajustes para la carga inicial, el rediseño «Clientes y acuerdos» (`DEC-085`) y los modelos de tarifa (`DEC-086`); el plan quedó al día sobre BE `9c52348` y FE `e4acd2f`, con D52 a D57 y las retenciones del cliente del depósito.
