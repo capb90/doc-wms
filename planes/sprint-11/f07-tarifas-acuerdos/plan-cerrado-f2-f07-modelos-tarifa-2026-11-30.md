@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Modelos de tarifa, plantilla compacta y «Aplicar tarifa a varios»
 
-> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica la integración (§13). En ejecución: partes 1 (backend) y 2 (maquetación) cerradas el 2026-11-30, con el visto bueno del usuario a la maquetación; integración (§13) cerrada y fusionada en `fase-2` el 2026-11-30 (`DEC-086`); carga inicial (§14, T-1 ter) hecha el 2026-11-30, fuera de git. Falta la QA del usuario. Estado de cada fase en §8.
+> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo con §10.1»), con los cambios al hub de §10.1, que aplica la integración (§13). En ejecución: partes 1 (backend) y 2 (maquetación) cerradas el 2026-11-30, con el visto bueno del usuario a la maquetación; integración (§13) cerrada y fusionada en `fase-2` el 2026-11-30 (`DEC-086`); carga inicial (§14, T-1 ter) hecha el 2026-11-30, fuera de git. **QA del usuario en local aprobada el 2026-11-30** («Termine mi QA, Apruebo lo implementado»). Estado de cada fase en §8.
 > **Origen:**
 > - el pedido del usuario del 2026-11-30 al revisar los Excel de la carga inicial (T-1 bis): una plantilla de acuerdos más corta y una opción para aplicar una tarifa a varios clientes (D1 a D10);
 > - sus respuestas a la ronda de preguntas de este plan, del mismo día (D11 a D16);

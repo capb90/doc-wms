@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Rediseño «Clientes y acuerdos» (lista única con fila expandible, drawer de configuración, retenciones por cliente y montacargas en el servicio)
 
-> **Fecha:** 29 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-29 («Apruebo con todas»), con las seis recomendaciones de §1.6 (D29 a D34) y los cambios al hub de §10, que aplicó la integración. Ejecutado: integración fusionada en `fase-2` y carga inicial de §7.6 hecha, las dos el 2026-11-30; falta la QA del usuario.
+> **Fecha:** 29 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-29 («Apruebo con todas»), con las seis recomendaciones de §1.6 (D29 a D34) y los cambios al hub de §10, que aplicó la integración. Ejecutado: integración fusionada en `fase-2` y carga inicial de §7.6 hecha, las dos el 2026-11-30. **QA del usuario en local aprobada el 2026-11-30** («Termine mi QA, Apruebo lo implementado»).
 > **Origen:**
 > - el pedido del usuario del 2026-11-29, en seis puntos (D1 a D6), y sus cuatro respuestas del mismo día (D7 a D10);
 > - el diseño aprobado por partes en el lienzo «Facturación por cliente — diseño alternativo» (`https://claude.ai/artifact/9uDQQ97RwnLXTD4PzTXBZu`, fila «Rediseño: Clientes y acuerdos», seis pantallas), que hace de mockup del usuario (`PI/` PI-31): manda en estructura, orden y ubicación de botones; sus colores y medidas se pasan a los componentes del proyecto y sus datos son de ejemplo;

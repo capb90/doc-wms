@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F07 Tarifas y acuerdos
 
-> **Fecha:** 26 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-26 («Aprobar con §10»), con los cambios al hub de su §10, que aplica I-07 (2) (§13.4). Ejecutado el 2026-11-28: partes 1 a 3, con I-07 fusionada en `fase-2` y T-1 hecha (§14.2); falta la QA del usuario en local.
+> **Fecha:** 26 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-26 («Aprobar con §10»), con los cambios al hub de su §10, que aplica I-07 (2) (§13.4). Ejecutado el 2026-11-28: partes 1 a 3, con I-07 fusionada en `fase-2` y T-1 hecha (§14.2). **QA del usuario en local aprobada el 2026-11-30** («Termine mi QA, Apruebo lo implementado»).
 > **Origen:**
 > - `DEC-080` y el análisis funcional `levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md` (§2.4 a, c, e, f, g P-FAC-11 a P-FAC-14, i y j; §3.2; §3.3), con los wireframes `fase_2-mockups/facturacion.html` (P-FAC-11 a P-FAC-14) y `transversales.html` (P-TR-02, P-TR-03 y P-TR-11);
 > - el plan maestro `planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md` (M1 a M25, `DEC-081`), en especial M14, M15, M16, M20 y M21, §3.4 y §7.2;
