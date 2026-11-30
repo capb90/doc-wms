@@ -2,7 +2,7 @@
 
 > **Fecha:** 30 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f07-modelos-tarifa-2026-11-30.md](plan-cerrado-f2-f07-modelos-tarifa-2026-11-30.md) (§14). **Sin código ni ramas:** trabaja en `db_legacy/trabajo/acuerdos/t1-ter/`, fuera de git, con el backend de `fase-2` ya integrado. Va después de la integración; no bloquea a F08. Un turno.
 >
-> Cuando lo ejecutes, el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.5).
+> **Ejecutado** el 2026-11-30; ya no es una instrucción. Resultado en §14.2 del plan.
 
 ```text
 Eres el agente de la carga inicial de acuerdos (T-1 ter) de F07 «Tarifas y acuerdos», en la fase 2 del WMS de Bodegas Asociadas. Rehaces el borrador de la plantilla de acuerdos con la plantilla nueva (modelos de tarifa), a partir del borrador de T-1 bis.
