@@ -1279,7 +1279,7 @@ El agente la genera y aplica con `dotnet ef` en local y cierra con `has-pending-
 | FE-1 | 2 | Facturas con el drawer y los diálogos | Compuertas de `PM/` §6.2; lista de `PI/` §3 en cada pantalla | Hecha el 2026-11-30 (FE `3843dfe`) |
 | FE-2 | 2 | Pendientes con el resumen y Pagos | Igual | Hecha el 2026-11-30 (FE `3cd137f`) |
 | FE-3 | 2 | Los tres reportes | Igual | Hecha el 2026-11-30 (FE `fda55d3`) |
-| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.7) | Visto bueno o plan de ajustes ejecutado | Pendiente (parte 2 cerrada; rutas y roles en §8.7) |
+| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.7) | Visto bueno o plan de ajustes ejecutado | Hecha el 2026-11-30: pidió ajustes; [plan de ajustes de la maquetación](plan-cerrado-f2-f08-ajustes-maquetacion-2026-11-30.md) aprobado el 2026-11-30 (`DEC-087`), que reemplaza D28, D38 a D40, D45 y D56 (2) donde su §1.4 lo dice y cambia I-08 (su §7.6); en ejecución |
 | I-08 (1) | 3 | Fuentes http y pantallas de facturas, Pendientes y Pagos contra el API | QA2-F08-041 a 051 en PASA en el navegador | Pendiente |
 | I-08 (2) | 3 | Reportes, Póliza, los cinco reportes de R-SAL, menú, borrado, guardias, docs y fusión | QA2-F08-052 a 058 en PASA; fusión en `fase-2` | Pendiente |
 
