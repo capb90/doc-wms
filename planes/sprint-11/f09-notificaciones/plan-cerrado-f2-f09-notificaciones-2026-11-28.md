@@ -562,7 +562,7 @@ La parte 1 (backend) y la parte 2 (maquetación) corren en paralelo, una por rep
 | --- | --- | --- | --- | --- |
 | BE-1 | 1 | Tipos, semilla y migración `AddNotificationTypes`; C-F09-01 y C-F09-02; C-F09-03; el orquestador por tipo y el correo con el nombre | QA2-F09-001 a 008 en PASA por API; compuertas de `PM/` §6.1 | Pendiente |
 | BE-2 | 1 | Los 34 puntos pasan a su tipo; salen los roles fijos y `NotifyRoleAsync` | QA2-F09-011 a 025 en PASA por API | Pendiente |
-| FE-1 | 2 | Contratos, fuente simulada y P-TR-07; texto de Umbrales | Compuertas de `PM/` §6.2; lista de `PI/` §3 en P-TR-07 | Pendiente |
+| FE-1 | 2 | Contratos, fuente simulada y P-TR-07; texto de Umbrales | Compuertas de `PM/` §6.2; lista de `PI/` §3 en P-TR-07 | Hecha el 2026-12-01 (FE `a9df87d`; §8.3) |
 | FE-2 | 2 | `/notifications` con el patrón | Igual, en `/notifications` | Pendiente |
 | Revisión | 2 | Revisión del usuario con la sesión simulada (§8.5) | Visto bueno o plan de ajustes ejecutado | Pendiente |
 | I-09 (1) | 3 | Fuentes http, campana y casos en el navegador | QA2-F09-032 a 040 en PASA | Pendiente |
@@ -596,7 +596,7 @@ La parte 1 (backend) y la parte 2 (maquetación) corren en paralelo, una por rep
 - **Pruebas:** las de FE-1 en §5.4.
 - **Pantalla:** P-TR-07 (`D/levantamiento-2026-11/fase_2-mockups/transversales.html:124-138`) con D21 y su lista del wireframe, captura en el informe y la lista de `PI/` §3.
 - **Notas:** la fuente simulada guarda en memoria lo que se envía, para que «Guardar» y recargar muestren el cambio dentro de la sesión. Ninguna ruta nueva en el menú.
-- **Estado:** Pendiente.
+- **Estado:** Hecha el 2026-12-01 (FE `a9df87d`, rama `f2/f09-notificaciones` desde `fase-2` `cadd56d`; `develop` ya estaba en `fase-2`). Contratos de §2.3 copiados tal cual (`notification.ts` completo y `notification-type.ts`); fuente simulada con los 30 tipos de §1.2 (32 filas de roles, diez con correo) y los mensajes de C-F09-02 en su orden, que guarda en memoria mientras la pestaña esté abierta; `/admin/notifications` con D21, en `MAQUETACION_PAGES` y sin enlazar en el menú; el párrafo de Umbrales sin los roles (D24). Pruebas de §5.4: `notification-type-mocks.spec.ts` (5) y `NotificationTypesPage.spec.ts` (7). Compuertas: `yarn build` 0; `yarn test` 1230 → 1242 (200 → 202 archivos), en verde; `yarn lint` 284 → 284 errores (71 → 71 sin la copia vieja de `.claude/worktrees/` que `eslint .` también recorre), ninguno en archivos nuevos. Probada con la sesión simulada: Admin ve los 30 tipos, filtra por texto y por módulo, guarda (toast «Notificaciones guardadas.», los roles quedan en el orden del enum y se conservan al volver a la página) y una fila sin roles queda marcada sin enviar; Comercio Exterior recibe «Acceso denegado». Lista de `PI/` §3 pasada sin excepciones nuevas. Para FE-2 e I-09: «Guardar» se deshabilita sin cambios (no hay filas que enviar y C-F09-02 rechaza la lista vacía); el error de una fila sin roles sale al pulsar «Guardar», como en Umbrales; el orden de la barra es el de `AppDataTable` («Descartar cambios», «Guardar» y luego «Limpiar filtros», que aparece solo con filtros); el tema oscuro queda para QA2-F09-042.
 
 ### 8.4 Maquetación, fase 2 — Notificaciones del usuario
 
