@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vigilancia · Registrar ingreso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E40AF}
+@media (max-width: 760px){.hide-sm{display:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F1F5F9; color: #0F172A; font-family: Inter, system-ui, sans-serif">
+  <div style="height: 4px; background: #F59E0B; flex: none"></div>
+  <header style="height: 60px; flex: none; background: #0F172A; display: flex; align-items: center; gap: 16px; padding: 0 20px">
+    <button aria-label="Abrir o cerrar menú" style="width: 36px; height: 36px; border: none; border-radius: 8px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center; padding: 0; flex: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </button>
+    <div style="display: flex; align-items: center; gap: 10px; flex: none">
+      <span style="width: 32px; height: 32px; border-radius: 7px; background: #F59E0B; color: #0F172A; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800">BA</span>
+      <div class="hide-sm" style="display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: #FFFFFF; white-space: nowrap">BODEGAS ASOCIADAS LTDA.</span>
+        <span style="font-size: 11px; color: #94A3B8; white-space: nowrap">Sistema Integrado Operativo</span>
+      </div>
+    </div>
+    <div style="flex: 1"></div>
+    <button aria-label="Ayuda" style="width: 36px; height: 36px; border: none; border-radius: 8px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center; padding: 0; flex: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"></path></svg>
+    </button>
+    <button aria-label="Notificaciones" style="width: 36px; height: 36px; border: none; border-radius: 8px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center; padding: 0; flex: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg>
+    </button>
+    <div style="width: 1px; height: 28px; background: #334155; flex: none"></div>
+    <div style="display: flex; align-items: center; gap: 10px; flex: none">
+      <span style="width: 32px; height: 32px; border-radius: 16px; background: #334155; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">VG</span>
+      <div class="hide-sm" style="display: flex; flex-direction: column">
+        <span style="font-size: 13px; font-weight: 600; color: #FFFFFF; white-space: nowrap">Operario de vigilancia</span>
+        <span style="font-size: 11px; color: #94A3B8">Vigilancia</span>
+      </div>
+    </div>
+  </header>
+
+  <div style="flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding: 24px">
+    <nav aria-label="Vigilancia" style="flex: 0 1 220px; min-width: 190px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 10px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #64748B; padding: 0 10px 8px">VIGILANCIA</span>
+      <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #EFF6FF; color: #1D4ED8; font-weight: 600">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"></path></svg>
+        <span style="flex: 1">Ingreso</span>
+      </a>
+      <a href="Salida.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #334155; font-weight: 500">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17l5-5-5-5M19 12H8M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"></path></svg>
+        <span style="flex: 1">Salida</span>
+        <span style="font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #E2E8F0; color: #0F172A">{{inPlantCount}}</span>
+      </a>
+      <a href="#" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #334155; font-weight: 500">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg>
+        <span style="flex: 1">Historial</span>
+      </a>
+      <div style="height: 1px; background: #E2E8F0; margin: 8px 6px"></div>
+      <a href="Notificaciones.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #334155; font-weight: 500">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"></path></svg>
+        <span style="flex: 1">Notificaciones</span>
+      </a>
+    </nav>
+
+    <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
+      <section aria-label="Registrar ingreso" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Registrar ingreso</h1>
+            <p style="margin: 0; font-size: 14px; color: #475569">Placa y motivo son obligatorios; las observaciones, opcionales.</p>
+          </div>
+          <span class="hide-sm" style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #475569">
+            <kbd style="font-family: inherit; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155">Enter</kbd> registrar
+            <kbd style="font-family: inherit; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; margin-left: 6px">Esc</kbd> limpiar
+          </span>
+        </div>
+
+        <sc-if value="{{hasDone}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #DCFCE7; color: #14532D">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+            <span style="flex: 1; font-size: 14px"><strong>{{done.plate}}</strong> ingresó a las {{done.time}} · {{done.motivo}}</span>
+            <button onClick="{{undo}}" style="height: 32px; padding: 0 12px; border-radius: 7px; border: 1px solid #86EFAC; background: #FFFFFF; color: #14532D; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Deshacer</button>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="placa" style="font-size: 13px; font-weight: 600; color: #0F172A">Placa</label>
+          <input id="placa" value="{{plate}}" onChange="{{onPlate}}" onKeyDown="{{onKey}}" placeholder="ABC123" autocomplete="off" spellcheck="false" style="height: 72px; box-sizing: border-box; padding: 0 20px; border-radius: 10px; font-family: inherit; font-size: 36px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F172A; outline: none; background: #FFFFFF; border: 2px solid {{plateBorder}}; box-shadow: {{plateRing}}">
+          <sc-if value="{{st.empty}}" hint-placeholder-val="{{ true }}">
+            <span style="font-size: 12.5px; color: #475569">Colombia ABC123 · Ecuador ABC1234 · Remolque R12345. Se escribe en mayúsculas y sin guion.</span>
+          </sc-if>
+          <sc-if value="{{st.inPlant}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #FEF3C7; color: #78350F">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+              <span style="flex: 1 1 260px; font-size: 13.5px"><strong>{{plate}}</strong> ya está en planta desde {{match.date}} ({{match.age}}). No se puede abrir otro ingreso.</span>
+              <a href="Salida.dc.html" style="height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 7px; background: #0F172A; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">Registrar su salida →</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{st.known}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #EFF6FF; color: #1E3A8A; font-size: 13.5px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+              <span>Vehículo conocido · <strong>{{known.company}}</strong> · último conductor: {{known.driver}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{st.isNew}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12.5px; color: #475569">Vehículo nuevo: se creará al registrar el ingreso.</span>
+          </sc-if>
+          <sc-if value="{{st.badFormat}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12.5px; color: #92400E">Formato no reconocido. Verifica la placa; puedes registrarla igual si es extranjera.</span>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="motivo" style="font-size: 13px; font-weight: 600; color: #0F172A">Motivo de ingreso</label>
+          <div style="position: relative">
+            <input id="motivo" role="combobox" aria-autocomplete="list" aria-expanded="{{motExpanded}}" aria-controls="motivos-lista" value="{{motText}}" onChange="{{onMotQ}}" onFocus="{{openMot}}" onClick="{{openMot}}" onBlur="{{closeMot}}" onKeyDown="{{onMotKey}}" placeholder="Escribe o selecciona un motivo" autocomplete="off" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0 48px 0 16px; border-radius: 10px; border: 2px solid {{motBorder}}; background: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: {{motWeight}}; color: #0F172A; outline: none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 18px; pointer-events: none"><path d="M6 9l6 6 6-6"></path></svg>
+            <sc-if value="{{motOpen}}" hint-placeholder-val="{{ false }}">
+              <ul id="motivos-lista" role="listbox" aria-label="Motivos de ingreso" style="position: absolute; left: 0; right: 0; top: 62px; z-index: 5; margin: 0; padding: 6px; list-style: none; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 10px 28px rgba(15,23,42,0.14); max-height: 280px; overflow: auto">
+                <sc-for list="{{motList}}" as="m" hint-placeholder-count="3">
+                  <li role="option" aria-selected="{{m.sel}}" onMouseDown="{{m.pick}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 14.5px; cursor: pointer; background: {{m.bg}}; color: {{m.fg}}; font-weight: {{m.weight}}">
+                    <span>{{m.label}}</span>
+                    <span style="font-size: 12px; font-weight: 600; color: #475569">{{m.tag}}</span>
+                  </li>
+                </sc-for>
+                <sc-if value="{{motEmpty}}" hint-placeholder-val="{{ false }}">
+                  <li style="padding: 12px; font-size: 13.5px; color: #475569">Sin coincidencias en el catálogo</li>
+                </sc-if>
+              </ul>
+            </sc-if>
+          </div>
+          <span style="font-size: 12.5px; color: #475569">Viene del catálogo Administración › Motivos de Entrada. Escribe para filtrar; ↑ ↓ y Enter para elegir.</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="obs" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #0F172A">Observaciones <span style="font-weight: 500; color: #475569">Opcional</span></label>
+          <textarea id="obs" placeholder="Ej.: sello roto, llega sin carta porte…" rows="2" style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 15px; color: #0F172A; resize: vertical; min-height: 64px"></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding-top: 4px">
+          <button onClick="{{clear}}" style="height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Limpiar</button>
+          <button onClick="{{submit}}" disabled="{{cannotSubmit}}" style="height: 48px; min-width: 220px; padding: 0 22px; border-radius: 10px; border: none; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; background: {{submitBg}}; color: {{submitFg}}; cursor: {{submitCursor}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"></path></svg>
+            Registrar ingreso
+          </button>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 320px; min-width: 280px; display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <span style="font-size: 13px; font-weight: 600; color: #475569">En planta ahora</span>
+            <a href="Salida.dc.html" style="font-size: 13px; font-weight: 600; text-decoration: none">Ver todos →</a>
+          </div>
+          <span style="font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.02em">{{inPlantCount}}</span>
+          <div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #E2E8F0">
+            <span style="width: {{bar.normal}}; background: #94A3B8"></span>
+            <span style="width: {{bar.warn}}; background: #F59E0B"></span>
+            <span style="width: {{bar.crit}}; background: #DC2626"></span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #334155">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #94A3B8"></span>Normal {{counts.normal}}</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #F59E0B"></span>≥ {{warnDays}} d {{counts.warn}}</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #DC2626"></span>≥ {{critDays}} d {{counts.crit}}</span>
+          </div>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden">
+          <div style="padding: 14px 20px; border-bottom: 1px solid #E2E8F0; font-size: 13px; font-weight: 600; color: #475569">Movimientos de hoy</div>
+          <sc-for list="{{moves}}" as="mv" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #F1F5F9">
+              <span style="width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #DCFCE7; color: #15803D; flex: none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"></path></svg>
+              </span>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+                <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.06em">{{mv.plate}}</span>
+                <span style="font-size: 12.5px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{mv.motivo}}</span>
+              </div>
+              <span style="font-size: 12.5px; color: #475569">{{mv.time}}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{noMoves}}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0; padding: 20px; font-size: 13px; color: #475569">Aún no registras ingresos en este turno.</p>
+          </sc-if>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"umbralAlertaDias":{"editor":"int","default":15,"min":1,"max":60,"section":"Tiempo en planta (ejemplo)"},"umbralCriticoDias":{"editor":"int","default":25,"min":1,"max":90,"section":"Tiempo en planta (ejemplo)"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plate: '', motivo: null, moreOpen: false, done: null, moves: [], added: [], motQ: '', motOpen: false, motHi: 0, lastMot: null };
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var warnDays = this.props.umbralAlertaDias ?? 15, critDays = this.props.umbralCriticoDias ?? 25;
+    var PLANT = [
+      ['BGT342', '19/11/2026 14:13', 11, '11 d 20 h'], ['DIR567', '19/11/2026 07:18', 12, '12 d 3 h'],
+      ['UGV869', '10/11/2026 21:35', 20, '20 d 13 h'], ['NGU876', '10/11/2026 00:52', 21, '21 d 10 h'],
+      ['DEM123', '09/11/2026 09:51', 22, '22 d 1 h'], ['FRW876', '06/11/2026 11:38', 24, '24 d 23 h'],
+      ['JCC518', '06/11/2026 10:24', 25, '25 d 0 h'], ['NFQ544', '03/11/2026 16:01', 27, '27 d 18 h'],
+      ['IAI3204', '30/10/2026 11:09', 31, '31 d 23 h'], ['PSY324', '30/10/2026 11:08', 31, '31 d 23 h']
+    ].concat(s.added);
+    var KNOWN = { ABC123: { company: 'Transportes Ejemplo', driver: 'Conductor 1', id: '1000001' } };
+    var MOT = [
+      { id: 'desc', label: 'Descargue mercancía importación' },
+      { id: 'carg', label: 'Cargue mercancía importación' },
+      { id: 'bod', label: 'Solo bodega' }
+    ];
+    var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var motFiltered = MOT.filter(function (m) { return !s.motQ || norm(m.label).indexOf(norm(s.motQ)) >= 0; });
+    var hi = Math.min(s.motHi, Math.max(motFiltered.length - 1, 0));
+    function pickMot(id) { self.setState({ motivo: id, motQ: '', motOpen: false, motHi: 0 }); }
+    var p = s.plate;
+    var match = PLANT.filter(function (r) { return r[0] === p; })[0];
+    var valid = /^[A-Z]{3}\d{3,4}$/.test(p) || /^R\d{5}$/.test(p) || /^[A-Z]{3}\d{2}[A-Z]$/.test(p);
+    var known = KNOWN[p];
+    var st = {
+      empty: p.length === 0,
+      inPlant: !!match,
+      known: !match && !!known,
+      isNew: !match && !known && valid,
+      badFormat: !match && p.length >= 5 && !valid
+    };
+    var motLabel = function (id) { var m = MOT.filter(function (x) { return x.id === id; })[0]; return m ? m.label : ''; };
+    var can = p.length >= 5 && !match && !!s.motivo;
+    function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function submit() {
+      if (!can) return;
+      var t = now();
+      self.setState({
+        plate: '', motivo: null, moreOpen: false, lastMot: s.motivo,
+        done: { plate: p, time: t, motivo: motLabel(s.motivo) },
+        moves: [{ plate: p, time: t, motivo: motLabel(s.motivo) }].concat(s.moves),
+        added: s.added.concat([[p, 'Hoy ' + t, 0, '0 h']])
+      });
+    }
+    var counts = { normal: 0, warn: 0, crit: 0 };
+    PLANT.forEach(function (r) { if (r[2] >= critDays) counts.crit++; else if (r[2] >= warnDays) counts.warn++; else counts.normal++; });
+    var total = PLANT.length || 1;
+    var pct = function (n) { return (n * 100 / total).toFixed(1) + '%'; };
+    var ring = st.inPlant ? '#F59E0B' : (s.plate ? '#2563EB' : '#CBD5E1');
+    return {
+      plate: p, st: st, match: { date: match ? match[1] : '', age: match ? match[3] : '' },
+      known: known || { company: '', driver: '' },
+      plateBorder: ring, plateRing: s.plate ? '0 0 0 4px rgba(37,99,235,0.12)' : 'none',
+      onPlate: function (e) { self.setState({ plate: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), done: null }); },
+      onKey: function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); submit(); }
+        else if (e.key === 'Escape') { self.setState({ plate: '', motivo: null }); }
+      },
+      motOpen: s.motOpen, motExpanded: s.motOpen ? 'true' : 'false', motEmpty: motFiltered.length === 0,
+      motText: s.motOpen ? s.motQ : motLabel(s.motivo),
+      motWeight: s.motivo && !s.motOpen ? 600 : 400,
+      motBorder: s.motOpen ? '#2563EB' : (s.motivo ? '#93C5FD' : '#CBD5E1'),
+      openMot: function () { if (!s.motOpen) self.setState({ motOpen: true, motQ: '', motHi: 0 }); },
+      closeMot: function () { self.setState({ motOpen: false, motQ: '' }); },
+      onMotQ: function (e) { self.setState({ motQ: e.target.value, motOpen: true, motHi: 0 }); },
+      onMotKey: function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ motOpen: true, motHi: Math.min(hi + 1, motFiltered.length - 1) }); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ motHi: Math.max(hi - 1, 0) }); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (s.motOpen && motFiltered[hi]) pickMot(motFiltered[hi].id); else submit(); }
+        else if (e.key === 'Escape') { self.setState({ motOpen: false, motQ: '' }); }
+      },
+      motList: motFiltered.map(function (m, i) {
+        var on = s.motivo === m.id, h = i === hi;
+        return { label: m.label, tag: s.lastMot === m.id ? 'Último usado' : (on ? 'Seleccionado' : ''), sel: on ? 'true' : 'false', bg: h ? '#EFF6FF' : '#FFFFFF', fg: h ? '#1E3A8A' : '#0F172A', weight: on ? 600 : 500, pick: function () { pickMot(m.id); } };
+      }),
+      clear: function () { self.setState({ plate: '', motivo: null, moreOpen: false }); },
+      submit: submit, cannotSubmit: !can,
+      submitBg: can ? '#2563EB' : '#E2E8F0', submitFg: can ? '#FFFFFF' : '#64748B', submitCursor: can ? 'pointer' : 'not-allowed',
+      hasDone: !!s.done, done: s.done || { plate: '', time: '', motivo: '' },
+      undo: function () {
+        var d = s.done; if (!d) return;
+        self.setState({ done: null, moves: s.moves.slice(1), added: s.added.filter(function (r) { return r[0] !== d.plate; }) });
+      },
+      inPlantCount: PLANT.length, counts: counts, bar: { normal: pct(counts.normal), warn: pct(counts.warn), crit: pct(counts.crit) },
+      warnDays: warnDays, critDays: critDays,
+      moves: s.moves, noMoves: s.moves.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
