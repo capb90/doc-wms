@@ -516,3 +516,18 @@ La revisión de §12 pidió tres cosas más: que la ayuda del buscador diga qué
 - **I-08 (1)** suma QA2-F08R-061 a 063 en el navegador con datos reales.
 
 **Estado de I-08 (1):** hecha el 2026-12-01 (BE `c3b1a8e`, FE `199eae6`, con push), con lo de §7.7, §12.5 y §13.5 y la búsqueda por el nombre del destinatario en C-F08M-02. QA2-F08R-021 a 029, 041 a 044 y 061 a 063 y QA2-F08M-011 a 019 (releídos con esta ronda) en el navegador contra el backend local de la rama; detalle, defectos corregidos, compuertas y observaciones en `P08/` §13.4.
+
+---
+
+## 14. Decisiones del usuario tras I-08 (1) (2026-12-01) — entran en I-08 (2)
+
+I-08 (1) se cerró el 2026-12-01 (BE `c3b1a8e`, FE `199eae6`, docs `19f67e5`; detalle en `P08/` §13.4) y dejó un hallazgo de negocio y tres defectos menores. El usuario decidió:
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D56 | **El recálculo de `DEC-022` solo cambia una factura en Borrador.** Hoy `StorageRecalculationTrigger` (`BA/Billing/Common/Services/StorageRecalculationTrigger.cs`) recalcula la factura de un período abierto esté o no facturada: en la QA, asignar el tipo de mercancía a un depósito con la factura ya facturada y pagada la llevó de $ 3.000.000 a $ 0 y dejó saldo a favor. Desde ahora, si la factura del período ya está facturada (no es Borrador), **no se toca**, y Facturación recibe un aviso (el canal de avisos de `StorageBillingNotifier`): «El depósito {n.º} cambió ({qué cambió}) y su factura {N.º SIIGO} ya está facturada: revise si debe anularla y refacturar.». Vale para los tres disparadores del recálculo (camión tardío, TRM manual, CE-7) y para la asignación de cliente o tipo. Con su prueba de dominio y de integración | Usuario: «Solo borradores (Recomendada)» |
+| D57 | **Confirmar un depósito exige el tipo de mercancía.** `DepositConfirmationRequirements` suma el requisito «tipo de mercancía» (`MERCHANDISE_TYPE`), con el mismo aviso «Falta: …» de los demás; el cliente sigue sin ser obligatorio. CE ya lo puede elegir en el Borrador (`DepositMainDataStage.vue`). Los depósitos ya confirmados sin tipo siguen en el aviso de Pendientes (D9). La carga inicial (T-1) no pasa por Confirmar: no cambia | Usuario: «Sí, obligatorio (Recomendada)»; «el operario de CE conoce el tipo en ese momento, incluso antes que el cliente» |
+| D58 | **Los cuatro cambios al hub de `P08/` §10 quedan aprobados** («Sí, los cuatro»): I-08 (2) los aplica sin volver a preguntar, con la fila de F08 de `PI/` §4 citando las excepciones de `DEC-088` y D18 de este plan (`PA1/` §10 (2) y §10 (3) de este plan) | Usuario, 2026-12-01 |
+| D59 | **Tres defectos que dejó I-08 (1), a corregir en I-08 (2):** (1) la advertencia «… revise su valor antes de facturar.» no debe salir en una factura ya facturada; (2) los avisos de una factura sin número fiscal dicen «Factura No aplica anulada.»: deben usar el título de `PA1/` D33 («Factura sin número fiscal anulada.»); (3) el período del Excel de Almacenamiento sale `yyyy-MM-dd`: debe salir `dd/MM/yyyy`, como en pantalla | Nota de cierre de I-08 (1); `DEC-002` |
+
+**Casos QA (I-08 (2)):** QA2-F08R-071 (D56: asignar el tipo a un depósito con la factura del período facturada → la factura no cambia y llega el aviso; con la factura en Borrador → se recalcula); QA2-F08R-072 (D57: confirmar sin tipo → «Falta: tipo de mercancía»; con tipo → confirma); QA2-F08R-073 (D59, los tres defectos). Las pruebas de CE que confirman depósitos sin tipo se ajustan.
