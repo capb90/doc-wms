@@ -1,5 +1,7 @@
 # Prompt — F09 «Notificaciones configurables», parte 2 (maquetación del frontend)
 
+> **Ejecutado** el 2026-12-01; ya no es una instrucción. FE-1 (`a9df87d`) y FE-2 (`e9d9803`) en `f2/f09-notificaciones` del frontend; falta la revisión del usuario con la sesión simulada (§8.5 del plan) antes de I-09.
+
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f09-notificaciones-2026-11-28.md](plan-cerrado-f2-f09-notificaciones-2026-11-28.md) (§8.3 a §8.5). **Repo y rama:** `Frontend/wms`, `f2/f09-notificaciones`, que sale de `fase-2`, que ya tiene F07 y F08 (I-08 fusionada el 2026-12-01); el plan se revisó contra FE `fase-2` `cadd56d` (§14 del plan). Corre en paralelo con el backend (otro agente), así que trabaja con la sesión simulada del plan de F02 (D10).
 
 ```text
