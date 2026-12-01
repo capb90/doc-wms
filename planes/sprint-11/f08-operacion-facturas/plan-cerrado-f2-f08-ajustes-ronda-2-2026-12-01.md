@@ -427,7 +427,7 @@ La revisión de §7.6 pidió seis ajustes más, con una captura de la página de
 | --- | --- | --- | --- |
 | BE-B3 | Anular un pago (C-F08R-09) y `status` y `voidReason` en el detalle y en Pagos; `depositCustomerIdNumber` en la fila de Almacenamiento (C-F08-04, D41) | QA2-F08R-031 a 034 en PASA por API; compuertas acotadas; sin migración | Hecha el 2026-12-01 (BE `edacf67`, `5d27d4f` y `4b8b5ac`; abajo) |
 | FE-B4 | D40 a D47 en la maqueta | Compuertas acotadas; lista de `PI/` §3; capturas de las dos listas y de la página (claro, oscuro, 375 px) | Hecha el 2026-12-01 (FE `09be8a4`, `ff48d8a`, `9188ea3` y `2bf32b6` (D48); abajo) |
-| Revisión | Revisión del usuario de los seis ajustes | Visto bueno | Pendiente |
+| Revisión | Revisión del usuario de los seis ajustes | Visto bueno | Hecha el 2026-12-01, con tres ajustes más (§13) |
 
 - **BE-B3**, commit: `feat(facturacion): anular un pago con motivo; el saldo y el estado se recalculan (DEC-080, F08)`.
   - **Estado de BE-B3:** hecha el 2026-12-01 (BE `edacf67`, `5d27d4f` y `4b8b5ac`, rama `f2/f08-operacion-facturas`, sobre `c63c460`, con push). Sin migración: `has-pending-model-changes` limpio.
@@ -497,7 +497,7 @@ La revisión de §12 pidió tres cosas más: que la ayuda del buscador diga qué
 | --- | --- | --- | --- |
 | BE-B4 | D54, D55 (cobertura y su prueba) | QA2-F08R-051 a 053 en PASA por API; compuertas acotadas; sin migración | Hecha el 2026-12-01 (BE `3fe2a6c`; abajo) |
 | FE-B5 | D49 a D53 y la cola de D54 en el simulado | Compuertas acotadas; QA2-F08R-061 a 063 verificados en el navegador de la maqueta; capturas a 1366×768, 1920×1080 y 900px, claro y oscuro; lista de `PI/` §3 | Hecha el 2026-12-01 (FE `2c3c6ad`; abajo) |
-| Revisión | Revisión del usuario | Visto bueno | Pendiente |
+| Revisión | Revisión del usuario | Visto bueno | **Visto bueno del usuario el 2026-12-01** («Visto bueno, lanza I-08»). Sigue I-08 con §7.7, §12.5 y §13.5; I-08 (1) suma además el nombre del destinatario a la búsqueda de «Otros servicios por facturar» (C-F08M-02), para que coincida con la ayuda de D49 (nota de FE-B5) |
 
 - **BE-B4**, commit: `feat(facturacion): toda factura en algún listado; otros servicios por facturar como complemento de los depósitos (DEC-080, DEC-088, F08)`.
   - **Estado de BE-B4:** hecha el 2026-12-01 (BE `3fe2a6c`, rama `f2/f08-operacion-facturas`, sobre `4b8b5ac`, con push). Sin migración: `has-pending-model-changes` limpio.
