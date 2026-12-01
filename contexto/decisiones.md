@@ -289,6 +289,7 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
 - **Respaldo fallido (N4):** el correo de fallo del respaldo no cambia: va a los Admin activos y a `Notifications:AdminEmails`, sin repetir, aunque la base esté caída o `Notifications:Enabled` esté apagado.
 - *Por qué:* en staging, el aviso de un pesaje modificado llegaba a la lista de configuración y no al correo del administrador configurado en la aplicación.
 - **Fuente:** el usuario, al aprobar el plan el 2026-11-05 (con N2 como está: la lista queda de respaldo).
+- **Precisada por F09** (2026-11-28; `planes/sprint-11/f09-notificaciones/plan-cerrado-f2-f09-notificaciones-2026-11-28.md`, D3, D4 y D13): el rol destino de cada aviso sale de su tipo de notificación, que el Admin configura en Administración › Notificaciones (AF-133); un tipo tiene al menos un rol, y un usuario que tiene varios roles del tipo recibe un solo aviso y un solo correo.
 
 ## 9. Levantamiento de noviembre de 2026
 

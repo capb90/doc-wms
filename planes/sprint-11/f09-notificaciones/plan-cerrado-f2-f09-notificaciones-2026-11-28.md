@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F09 Notificaciones configurables
 
-> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo», a la pregunta de aprobarlo con los cambios al hub de §10.1), con las respuestas de su ronda en D1 a D8. Los cambios al hub de §10.1 los aplica I-09 (2). Revisado contra `fase-2` el 2026-12-01, con F07 y F08 integradas (§14): I-08 está fusionada y F09 se lanza ya (§11).
+> **Fecha:** 28 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-28 («Apruebo», a la pregunta de aprobarlo con los cambios al hub de §10.1), con las respuestas de su ronda en D1 a D8. Los cambios al hub de §10.1 los aplicó I-09 (2) el 2026-12-01. **Ejecutado:** F09 integrada en `fase-2` el 2026-12-01 (BE `8673713`, FE `c3b65db`; §13.4). Revisado contra `fase-2` el 2026-12-01, con F07 y F08 integradas (§14): I-08 está fusionada y F09 se lanza ya (§11).
 > **Origen:**
 > - `DEC-080` y el análisis funcional `levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md` (§3.4 completo; §3.1 y §3.3; AF-133, AF-57, AF-127 y AF-128), con el wireframe `fase_2-mockups/transversales.html` (P-TR-07; P-TR-02 y P-TR-03 como patrón);
 > - el plan maestro `planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md` (M1 a M25, `DEC-081`), en especial M5, M23, §2 (fila de F09 y la de los avisos de §2.2), §3.4, §7.2 y R9;
@@ -566,7 +566,7 @@ La parte 1 (backend) y la parte 2 (maquetación) corren en paralelo, una por rep
 | FE-2 | 2 | `/notifications` con el patrón | Igual, en `/notifications` | Hecha el 2026-12-01 (FE `e9d9803`; §8.4) |
 | Revisión | 2 | Revisión del usuario con la sesión simulada (§8.5) | Visto bueno o plan de ajustes ejecutado | El usuario pidió rediseñar `/notifications` con su mockup: [plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md](plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md), ejecutado (BE `a86f1ff`, FE `6509d8c`). Visto bueno del usuario el 2026-12-01 («Aprobado»): sigue I-09, que aplica ese plan (manda sobre D7, D22 y las fichas C-F09-03 a C-F09-07; suma C-F09-08 y C-F09-09) |
 | I-09 (1) | 3 | Fuentes http, campana y casos en el navegador | QA2-F09-032 a 040 en PASA | Hecha el 2026-12-01 (BE `00de0e4`, FE `022d17f`; §13.4) |
-| I-09 (2) | 3 | Menú, guardias, borrado de `AppPageHeader`, docs y fusión | QA2-F09-031, 041 a 043 en PASA; fusión en `fase-2` | Pendiente |
+| I-09 (2) | 3 | Menú, guardias, borrado de `AppPageHeader`, docs y fusión | QA2-F09-031, 041 a 043 en PASA; fusión en `fase-2` | Hecha el 2026-12-01 (FE `ddb9d77`; BE sin cambios); fusionada en `fase-2` (BE `8673713`, FE `c3b65db`; §13.4) |
 
 ### 8.1 Backend, fase 1 — Tipos, configuración, lectura y orquestador
 
@@ -723,7 +723,15 @@ I-09 ocupa los dos repos, en `f2/f09-notificaciones`, después de la revisión d
   - **Lista de `PI/` §3** en las dos pantallas, con datos reales, en tema claro y oscuro: sin excepciones nuevas. En `/notifications`, las de QA2-F09AU-009 (D1, D6 y D8 del plan de ajustes); el ítem de menú (punto 22) es de I-09 (2).
   - **Compuertas:** `dotnet build Wms.sln` sin errores; `Wms.Tests` 3314 → 3314 y `Wms.IntegrationTests` 1152 → 1153, en verde (dos corridas anteriores dieron una falla intermitente distinta cada vez, `NotificationTypeRoutingTests.LateTruck_…` y `GuideManifestTests.DepositWithTrucks_…`, que pasan solas; la tercera, completa en verde); `yarn build` 0; `yarn test` 1264 → 1264 (204 archivos), en verde; `yarn lint` 284 → 279 errores (432 → 432 avisos), ninguno en archivos nuevos.
   - **Para I-09 (2):** `typeName` sigue nulo en `ReceiveNotification` (`NotificationOrchestrator.MapToDto`; la campana no lo usa). En tema oscuro, el menú lateral con `menuTheme: light` no se lee: es el marco de la app, no F09.
-- **I-09 (2):** pendiente.
+- **I-09 (2): hecha el 2026-12-01** (FE `ddb9d77` sobre I-09 (1) `022d17f`; el backend no cambió: sigue en `00de0e4`; `develop` y `fase-2` sin cambios desde la base, así que no hubo fusión previa). Inventario de §1.3 sin cambios desde I-09 (1) (el backend no se tocó).
+  - **Menú (D25):** Administración con «Usuarios», «Auditoría», «Notificaciones» (`/admin/notifications`, `fa-bell`) y «Umbrales de alertas»; comentario de `menu-model.ts` al día; la prueba del menú (`app-menu.spec.ts`) espera el ítem nuevo.
+  - **Guardias (D26):** `/admin/notifications` y `/notifications` en `PATTERN`; `PENDING` y `PENDING_FEATURES` vacías (F03 ya no tenía pendientes); `MAQUETACION_PAGES` ya estaba vacía. Por D1 del plan de ajustes (`DEC-002`), `/notifications` entra también a `LIST_DETAIL` (lista con panel): D26 decía que no se tocaba, pero la guardia de `PATTERN` pide `AppDataTable` salvo en esa lista; su motivo nombra el plan de ajustes.
+  - **`AppPageHeader` (D27):** `git grep` sin usos en `app/` (solo los comentarios de `AppTable.vue` y `AppTable.spec.ts`, y el README del frontend): se borraron `AppPageHeader.vue` y `AppPageHeader.spec.ts`; los comentarios y el README (que además nombraba la guardia vieja `page-header.spec.ts`) quedan al día; las guardias de `list-pattern.spec.ts` se quedan.
+  - **Casos en el navegador** (API de la rama en 5281, usuarios de prueba Admin y Comercio Exterior): QA2-F09-031, 041, 042 y 043 en PASA. En 043, Admin apagó el correo de «Atraso de Bodega» en la pantalla y puso el umbral de recepción en 1 y 2 min; la vuelta siguiente, sin reiniciar el API, avisó siete recepciones abiertas en rojo a cada usuario activo de CE y de Bodega (el de los dos roles, siete: D13), con el tipo sin correo. Restaurados: umbrales vacíos y el correo del tipo encendido. Evidencias en `evidencias-i09-2/`.
+  - **Lista de `PI/` §3** en las dos pantallas, con datos reales, en claro y oscuro: sin excepciones nuevas (las de `/notifications` son D1, D6 y D8 del plan de ajustes); el detalle punto por punto, en la nota 2 de `D/qa/casos-qa2-f09-notificaciones-2026-12-01.md`.
+  - **Compuertas:** `dotnet build Wms.sln` sin errores; `Wms.Tests` 3314 → 3314 y `Wms.IntegrationTests` 1153 → 1153, en verde; `yarn build` 0; `yarn test` 1264 → 1260 (204 → 203 archivos; salen las cuatro pruebas de `AppPageHeader`), en verde; `yarn lint` 279 → 279 errores (432 → 432 avisos), ninguno en archivos tocados.
+  - **Docs:** casos en `D/qa/casos-qa2-f09-notificaciones-2026-12-01.md` (con los del plan de ajustes); hito en `D/contexto/estado.md`; los tres cambios al hub de §10.1 (`convenciones-tecnicas.md` §6 y §3, y `DEC-070` en `decisiones.md`); prompt de integración «Ejecutado»; estado aquí, en `D/planes/README.md` y en la matriz.
+  - **Fusión** de `f2/f09-notificaciones` en `fase-2` con `--no-ff` y push, en los dos repos: BE `8673713`, FE `c3b65db`. Con I-09 en `fase-2`, F01 a F09 están integradas (`PM/` §6.4).
 
 ---
 

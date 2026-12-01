@@ -78,7 +78,7 @@
   - **Subtítulo:** se elimina, salvo que explique una regla del reporte; esa regla va como texto atenuado (`text-sm text-muted-color`) al pie de la tarjeta de filtros.
   - **Acciones de un reporte** («Exportar Excel», «Descargar PDF»): en la fila de botones de la tarjeta de filtros, a la derecha (`ml-auto`), después de «Consultar» o «Generar», con su `severity`, `loading` y `disabled`.
   - **Acciones de una página sin tarjeta propia donde ponerlas:** en una barra sin tarjeta arriba del contenido, alineada a la derecha (`flex flex-wrap items-center justify-end gap-2`).
-  - **Guardia:** `test/unit/guards/list-pattern.spec.ts` exige que ninguna ruta de `OUTSIDE` use `AppPageHeader`, salvo las de `TITLE_CARD_PENDING` (con la fase que la rehace; vacía desde F08), y que tengan un `<h1`. Una página nueva que no sea listado entra a `OUTSIDE` y cumple la regla desde el principio. `AppPageHeader` se borra cuando desaparezca su último uso.
+  - **Guardia:** `test/unit/guards/list-pattern.spec.ts` exige que ninguna ruta de `OUTSIDE` use `AppPageHeader`, salvo las de `TITLE_CARD_PENDING` (con la fase que la rehace; vacía desde F08), y que tengan un `<h1`. Una página nueva que no sea listado entra a `OUTSIDE` y cumple la regla desde el principio. `AppPageHeader` se borró en F09, con su último uso (`/notifications`).
 - **Patrones de interfaz de la QA manual** (`DEC-080`; pedido del usuario del 2026-11-28): `contexto/patrones-de-interfaz.md` reúne en reglas (PI-01 a PI-32) lo que el usuario pidió corregir en el diseño de F01 a F06, con una lista de revisión. Rige el plan, la maquetación y la integración de toda pantalla nueva o rediseñada desde F07; el agente de maquetación la pasa al cerrar cada fase y la integración, en el navegador.
 
 ## 4. Permisos
@@ -149,13 +149,13 @@ Los `[Authorize]` de ASP.NET se suman (AND): para aflojar una acción de un cont
 | `InvoiceDueNotificationBackgroundService` | Avisa de facturas próximas a vencer |
 | `AbandonmentAlertBackgroundService` | Alerta de depósitos próximos al abandono (07:00 Colombia) |
 | `DatabaseBackupBackgroundService` | Respaldo diario de base y archivos (02:00 Colombia, si `Backups:Enabled`); el primero exitoso del mes queda como mensual. Si falla, envía el correo de fallo a los Admin activos y a `Notifications:AdminEmails` |
-| `WarehouseDelayAlertBackgroundService` | Relojes de Bodega: cada minuto (`WarehouseAlerts:IntervalSeconds`) avisa «Atraso de Bodega» a CE y Bodega al cruzar el umbral amarillo o rojo de la recepción, el cargue o la salida de patio; un aviso por nivel y por reloj (`warehouse_delay_alerts`) |
+| `WarehouseDelayAlertBackgroundService` | Relojes de Bodega: cada minuto (`WarehouseAlerts:IntervalSeconds`) avisa «Atraso de Bodega» a los roles de su tipo (de inicio, CE y Bodega) al cruzar el umbral amarillo o rojo de la recepción, el cargue o la salida de patio; un aviso por nivel y por reloj (`warehouse_delay_alerts`) |
 
 `AgreementActivationBackgroundService` se retiró en F07 de la fase 2: las tarifas del acuerdo tienen vigencia propia y no hay convenios que activar (plan de F07, D22).
 
 `Wms.IntegrationTests` retira los jobs y sustituye por dobles el correo, la TRM y los respaldos.
 
-**Destinatarios de los avisos por correo** (`DEC-070`): `NotificationOrchestrator` envía el correo a los usuarios activos del rol destino con correo, sin repetir (`NotificationRecipients`, en `Wms.Infrastructure/Services/`). `Notifications:AdminEmails` es solo respaldo, para cuando ninguno tiene correo; con el rol sin usuarios activos no se envía nada. Los métodos tipados sin llamadores de `INotificationService` y el correo de fallo del respaldo siguen con su regla propia.
+**Destinatarios de los avisos** (`DEC-070`; plan de F09): cada aviso tiene un tipo de notificación (`NotificationTypeCode`, tabla `notification_types`) con sus roles y su correo, que el Admin configura en Administración › Notificaciones (AF-133). `NotificationOrchestrator.NotifyAsync(tipo, aviso)` toma los usuarios activos de los roles del tipo, sin repetir: una notificación en la aplicación y, si el tipo lleva correo, un correo por persona (`NotificationRecipients`, en `Wms.Infrastructure/Services/`). `Notifications:AdminEmails` es solo respaldo, para cuando ninguno tiene correo; sin usuarios activos no se envía nada. Un aviso nuevo suma su código al enum y su fila a `NotificationTypeCatalog`, con migración. El correo de fallo del respaldo y los métodos tipados sin llamadores de `INotificationService` siguen con su regla propia.
 
 ## 7. Pruebas y compuertas
 

@@ -2,6 +2,8 @@
 
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f09-notificaciones-2026-11-28.md](plan-cerrado-f2-f09-notificaciones-2026-11-28.md) (§13). **Repos y rama:** `Backend/wms-api` y `Frontend/wms`, `f2/f09-notificaciones` en los dos, cuando la parte 1 (BE-1 y BE-2) y la parte 2 (FE-1, FE-2 y la revisión del usuario de §8.5, con su plan de ajustes si lo hubo) estén cerradas. Las ramas salieron de `fase-2` cuando I-08 estaba fusionada. Ocupa los dos repos. Es la última integración: con I-09 en `fase-2`, F01 a F09 están integradas.
 
+> **Ejecutado.** I-09 (1) el 2026-12-01 (BE `00de0e4`, FE `022d17f`) e I-09 (2) el 2026-12-01 (FE `ddb9d77`), con la fusión de `f2/f09-notificaciones` en `fase-2` en los dos repos (BE `8673713`, FE `c3b65db`); ya no es una instrucción. Estado en el plan, §13.4.
+
 ```text
 Eres el agente de integración (I-09) de la feature F09 «Notificaciones configurables» de la fase 2 del WMS de Bodegas Asociadas.
 
