@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Ajustes antes de la QA completa: Trazabilidad, Vigilancia, inicios, menú, Facturación y estilos
 
-> **Fecha:** 1 de diciembre de 2026. **Estado:** Propuesto. Falta la aprobación del usuario.
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo con §10»), con las respuestas de su ronda en D1 a D4, su ajuste de la placa en D28 y los cambios al hub de §10, que aplica FE-3 sin volver a preguntar.
 > **Origen:** pedido del usuario del 2026-12-01, con F01 a F09 ya en `fase-2` y antes de su QA completa. Son nueve ajustes:
 >   1. rediseñar Trazabilidad;
 >   2. rediseñar Vigilancia (ingreso y salida);
@@ -602,7 +602,7 @@ Los casos van al cerrar cada fase en `D/qa/casos-qa2-ajustes-pre-qa-2026-12-01.m
 
 ---
 
-## 10. Cambios al hub (se aplican al cerrar FE-3, con el «sí» del usuario)
+## 10. Cambios al hub (aprobados el 2026-12-01; los aplica FE-3 al cerrar)
 
 1. **`D/contexto/decisiones.md`:** `DEC-089 — Inicio por rol sin tableros y Trazabilidad como expediente del camión` (2026-12-01). Fija:
    - el inicio de cada rol (D20);
@@ -632,5 +632,5 @@ sesión trabaja en el mismo repo, espera. Al cerrar: compuertas de §7, casos QA
 con su evidencia, commit y push con el mensaje de §8, estado en el plan (§5, cierre de la fase) y
 en la matriz de seguimiento, y un reporte con las cifras antes y después. Si algo choca con una Dn
 o falta una regla, pregunta en un solo mensaje. En FE-3, además, la fusión en fase-2 de los dos
-repos y los cambios al hub de §10 solo con el «sí» del usuario.
+repos y los cambios al hub de §10, ya aprobados por el usuario.
 ```
