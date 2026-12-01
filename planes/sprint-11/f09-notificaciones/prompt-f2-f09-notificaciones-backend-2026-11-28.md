@@ -1,5 +1,7 @@
 # Prompt — F09 «Notificaciones configurables», parte 1 (backend)
 
+> **Ejecutado** el 2026-12-01; ya no es una instrucción. BE-1 (`59a9f7a`) y BE-2 (`1999163`) en `f2/f09-notificaciones` del backend; siguen la revisión del usuario con la sesión simulada (§8.5 del plan) e I-09.
+
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f09-notificaciones-2026-11-28.md](plan-cerrado-f2-f09-notificaciones-2026-11-28.md) (§8.1 y §8.2). **Repo y rama:** `Backend/wms-api`, `f2/f09-notificaciones`, que sale de `fase-2`, que ya tiene F07 y F08 (I-08 fusionada el 2026-12-01); el plan se revisó contra BE `fase-2` `3614e26` (§14 del plan). Corre en paralelo con la maquetación del frontend (otro agente) y sin otra feature en curso en el backend (riesgo R9 del plan maestro).
 
 ```text
