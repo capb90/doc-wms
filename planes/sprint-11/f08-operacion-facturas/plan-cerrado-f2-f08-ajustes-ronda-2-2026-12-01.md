@@ -446,3 +446,59 @@ La revisión de §7.6 pidió seis ajustes más, con una captura de la página de
     - **D48 (FE `2bf32b6`, pedida por el orquestador tras la respuesta del usuario):** `paymentVoidState(factura, pago)` en `invoice-action-rules.ts` (pura, con su prueba) da si «Anular pago» se ofrece (D46) y, si dejaría sin pagos efectivos a una de contado sin aprobación que ya tiene N.º SIIGO, el motivo `LAST_CASH_PAYMENT_VOID_MESSAGE`; `PaymentVoidButton.vue` lo pinta en las tablas de pagos de la página y del panel, deshabilitado con el motivo en el tooltip (el contenedor es enfocable y lleva el motivo como `aria-label`). Sale `canVoidPayment` de `payment-void.ts`. El simulado responde 400 con ese texto en `description` (FE-10233 del simulado es el caso). Vitest acotado 249 → 254 en verde, eslint de lo tocado sin errores, `yarn build` código 0; captura 19 en la carpeta de notas.
     - **Para I-08:** C-F08R-09 en `payment.http.ts` (la fuente es `paymentSource.void(invoiceId, paymentId, { reason })` y responde el detalle); los 400 de validación del motivo llegan en `errors[]` (BE-B3): `InvoiceActionHost.confirmVoid` muestra `error.description`, así que conviene comprobar que el mensaje del campo se vea en `ReasonDialog`; `depositCustomerIdNumber` de C-F08-04 en `storageInvoiceRowSchema`; las listas ya piden `pageIndex` y `pageSize` por página (`useInfiniteList`), sin cambio en las fuentes `.http.ts`; los dos casos borde que dejó BE-B3 (la de contado con N.º que vuelve a Borrador queda fuera de las dos listas; `paidDate` se conserva) siguen igual en el simulado.
 - **I-08 (1)** suma C-F08R-09 a `invoice.http.ts` y QA2-F08R-041 a 044 en el navegador.
+
+---
+
+## 13. Ajustes de la segunda revisión del usuario (2026-12-01)
+
+La revisión de §12 pidió tres cosas más: que la ayuda del buscador diga qué acepta, que las listas con panel no generen desplazamientos de más en las pantallas de baja resolución de los operarios, y validar que ninguna factura quede fuera de todos los listados («caso crítico»). Para el desplazamiento y las pestañas del panel del depósito, el usuario entregó una especificación propia (layout tipo Gmail/Outlook), que se copia en D50 a D52 y manda (PI-31). Van antes de I-08, en la misma rama, en dos fases en paralelo: **BE-B4** (cobertura) y **FE-B5** (el resto). Sin migración.
+
+### 13.1 Validación de cobertura (hecha por el orquestador sobre BE `4b8b5ac`)
+
+- **Facturas cubre toda factura que no sea Borrador.** Las cuatro pestañas son excluyentes y exhaustivas (`BA/Billing/Common/Services/InvoiceTabs.cs`: Báscula es la de omisión) y solo excluyen `Draft` (`ApplyTabFilters`). Aprobada, Pago parcial, Pagada, Vencida y Anulada siempre salen.
+- **Pendientes no cubre todos los borradores.** Un borrador solo sale si cumple la regla del depósito (`GetPendingDepositsHandler.PendingPeriod`: período con factura sin N.º SIIGO, en un depósito Confirmado y activo o Cerrado) o la de otros servicios (`PendingQueues.OtherServiceCandidate`: no es de almacenamiento, sin número y sin `FiscalNumberNotApplicable`). Quedan **sin ningún listado**:
+  1. el borrador de un montacargas «No aplica» al que se le anula el pago (nace Pagado sin aprobación y `RefreshStatus` lo devuelve a Borrador, D47);
+  2. el borrador de almacenamiento de un depósito Anulado o en Borrador, o sin período de almacenamiento (la pestaña lo clasifica por el código del servicio);
+  3. cualquier borrador con N.º SIIGO (D48 cierra el camino de anular pagos; la regla no debe depender de que no haya otro).
+
+### 13.2 Decisiones
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D49 | **La ayuda bajo «Buscar en el detalle» dice qué acepta** (reemplaza el texto de D44): «Puedes buscar por {campos}.», con los campos de D16 de cada lista: Depósitos por facturar, «número de depósito, placa, tiquete, manifiesto, documento comercial, mercancía, salida, guía, tercero o NIT»; Otros servicios, «placa, tiquete, guía, salida, conductor, mercancía, destinatario o NIT»; y en Facturas, los de cada pestaña. Los campos salen de una sola constante por lista, la misma que arma el `placeholder`, para que la ayuda no se desfase de lo que el backend busca (las áreas de BE-B2, §7.2) | Usuario, ajuste 1 |
+| D50 | **Layout tipo Gmail/Outlook en `/billing` y `/billing/invoices`: la página nunca se desplaza.** Solo hay dos áreas con desplazamiento, la lista y el contenido del detalle; `html`, `body`, el layout de Nuxt y la página no se desplazan en esas rutas. Estructura: barra superior y menú fijos; arriba de la tarjeta, fijos, las pestañas, el buscador con su ayuda y los filtros (y el aviso de depósitos sin asignar, con su alto, D9); debajo, la lista (≈380px) con su desplazamiento y el detalle, cuyo **encabezado (con el pendiente y el botón de la acción) queda pegado arriba** (`position: sticky`) mientras su contenido se desplaza. Cada contenedor entre el `app-shell` y las dos áreas lleva `min-height: 0`; las áreas, `overflow-y: auto`, `overscroll-behavior: contain` y `scrollbar-gutter: stable`. El layout de la app (`F/layouts/`) se cambia **solo para estas rutas**, con una marca en `definePageMeta` (por ejemplo `layoutFit: true`), sin tocar las demás pantallas. Sin paginador: la lista carga más al llegar a su final (D40). Reemplaza el alto mínimo y el panel fijo de D40 y la vista angosta de D36 | Usuario, ajuste 2 (especificación «Layout tipo Gmail/Outlook») |
+| D51 | **Criterios y comportamiento del layout** (de la especificación): (1) con 100 depósitos y un detalle largo, la ventana no muestra barra de desplazamiento; (2) la rueda sobre la lista solo mueve la lista y sobre el detalle solo el detalle, sin encadenarse a la página; (3) el encabezado del detalle, con el pendiente y «Facturar», se ve siempre; (4) a 768px de alto, lista y detalle siguen funcionando y la barra superior no se corta. Teclado: con ↑ ↓ el ítem elegido queda visible (`scrollIntoView({ block: 'nearest' })`). Al cambiar de ítem, el detalle vuelve arriba (`scrollTop = 0`) y la lista conserva su posición. Después de facturar o refacturar, el ítem sale de la lista, se elige el siguiente y la lista no salta. **Bajo 1024px de ancho**, un panel a la vez y sin desplazamiento de página: primero la lista a todo el alto; al elegir un ítem, el detalle la reemplaza con «Volver» en su encabezado pegado | Usuario, ajuste 2 |
+| D52 | **Pestañas del panel del depósito: una tabla por pestaña** (reemplaza las pestañas de D11). Orden: **Terceros y documentos** · Mercancía · Levantes ({n}) · Entradas ({n}) · Salidas ({n}). Por omisión abre en **Terceros y documentos**; si la búsqueda coincide en otra pestaña, abre en esa y la marca con un punto (`AppAlertIcon` o un `Badge` de punto, color de aviso); sin búsqueda, siempre Terceros y documentos; al cambiar de depósito vuelve a Terceros y documentos (la pestaña no se recuerda). **Terceros y documentos:** dos bloques lado a lado, «Terceros relacionados» (rol, nombre y NIT) y «Documentos» (Manifiesto DIAN, documento comercial, modalidad y fecha de ingreso). **Mercancía:** solo su tabla (Producto, Embalaje, Ingresado, Nacionalizado, Por nacionalizar, Existencia) con la fila de totales, sin título interno. **Levantes:** la tabla de hoy, con el contador en el mismo `Badge` que Entradas y Salidas. Estados vacíos de una línea gris («Sin levantes.», «Sin salidas.»). **Ninguna pestaña apila más de una tabla**, salvo los dos bloques lado a lado de Terceros y documentos. El manifiesto, la modalidad y la fecha de ingreso salen del encabezado del panel (D11) porque pasan a Documentos; el encabezado conserva la tasa de ingreso y el valor de la mercancía | Usuario, ajuste 2 (especificación, §8); `DEC-002` en lo que sale del encabezado |
+| D53 | **Qué pestaña abre cada coincidencia** (D52 con las áreas de BE-B2, §7.2): `Merchandise` → Mercancía; `Entries` → Entradas; `Exits` → Salidas; `Parties` y `Header` → Terceros y documentos. Los levantes no se buscan hoy (no están en D16) | D52; `DEC-002` |
+| D54 | **Ningún borrador sin listado (cobertura total).** Regla única: **Facturas lista toda factura que no es Borrador; Pendientes lista todo Borrador.** «Depósitos por facturar» sigue con la regla de `P08/` D9; **«Otros servicios por facturar» pasa a ser el complemento**: todo Borrador que no esté contado en una fila de «Depósitos por facturar», más las de contado pagadas sin N.º SIIGO (D5). Así entran los tres casos de §13.1 con su servicio (`Tag`) y la acción «Facturar» (que ya acepta la no fiscal con «No aplica», `P08/` D40, y el borrador con número precargado). Una regla pura, `PendingCoverage`, decide en qué cola cae cada borrador y la usan C-F08M-02, C-F08-17 y el contador (C-F08M-01) | Usuario, ajuste 3 («caso crítico»); §13.1 |
+| D55 | **Prueba de cobertura**, en `Wms.IntegrationTests`: crea facturas de los cuatro servicios en cada uno de los seis estados, con y sin N.º SIIGO, con y sin `FiscalNumberNotApplicable`, de almacenamiento con depósito Confirmado, Cerrado, Anulado y sin período, y comprueba que **cada una sale en al menos un listado** (las cuatro pestañas de Facturas, «Depósitos por facturar» u «Otros servicios por facturar») y que **cada borrador sale en exactamente una cola**. Si una regla nueva deja una factura fuera, la prueba falla | D54 |
+
+### 13.3 Contrato
+
+| ID | Endpoint | Cambio | Fase |
+| --- | --- | --- | --- |
+| C-F08M-02 | `GET billing/pending/other-services` | la regla pasa a D54 (complemento); `category` acepta también `Almacenamiento`; `reason` suma `OrphanDraft` («Borrador sin cola de depósito»: almacenamiento sin depósito pendiente, montacargas «No aplica» o con N.º SIIGO), con `action: Issue` | BE-B4 |
+| C-F08M-01 | `GET billing/pending/counts` | `otherServices` cuenta con D54 | BE-B4 |
+
+### 13.4 Casos QA
+
+| ID | Regla | Pasos | Resultado esperado | Fase |
+| --- | --- | --- | --- | --- |
+| QA2-F08R-051 | D54, D55 | La prueba de cobertura de D55 | Cada factura en al menos un listado; cada borrador en exactamente una cola | API (BE-B4) |
+| QA2-F08R-052 | D54 | Montacargas «No aplica» pagado; anular su pago; `GET billing/pending/other-services` | Aparece con `reason: OrphanDraft` y `action: Issue`; el contador lo cuenta | API (BE-B4) |
+| QA2-F08R-053 | D54 | Borrador de almacenamiento de un depósito Anulado | Aparece en «Otros servicios por facturar» con categoría Almacenamiento | API (BE-B4) |
+| QA2-F08R-061 | D50, D51 | `/billing` y `/billing/invoices` con 100 filas y un detalle largo, a 1366×768 y a 1920×1080 | Sin barra de la ventana; la rueda no se encadena; el encabezado del detalle siempre visible; cambiar de ítem sube el detalle | Navegador (FE-B5 e I-08) |
+| QA2-F08R-062 | D51 | A 900px de ancho | Un panel a la vez, «Volver» en el encabezado; sin desplazamiento de página | Navegador |
+| QA2-F08R-063 | D49, D52, D53 | Elegir un depósito; buscar una placa de una entrada; cambiar de depósito | Abre en Terceros y documentos; con la búsqueda, en Entradas con el punto; al cambiar, vuelve a Terceros y documentos; la ayuda dice qué acepta | Navegador |
+
+### 13.5 Fases
+
+| Fase | Contenido | Criterio de salida | Estado |
+| --- | --- | --- | --- |
+| BE-B4 | D54, D55 (cobertura y su prueba) | QA2-F08R-051 a 053 en PASA por API; compuertas acotadas; sin migración | Pendiente |
+| FE-B5 | D49 a D53 y la cola de D54 en el simulado | Compuertas acotadas; QA2-F08R-061 a 063 verificados en el navegador de la maqueta; capturas a 1366×768, 1920×1080 y 900px, claro y oscuro; lista de `PI/` §3 | Pendiente |
+| Revisión | Revisión del usuario | Visto bueno | Pendiente |
+
+- **BE-B4**, commit: `feat(facturacion): toda factura en algún listado; otros servicios por facturar como complemento de los depósitos (DEC-080, DEC-088, F08)`.
+- **FE-B5**, commit: `feat(facturacion): listas con panel sin desplazamiento de página, pestañas del depósito de una tabla y ayuda de la búsqueda (DEC-080, DEC-088, F08)`.
+- **I-08 (1)** suma QA2-F08R-061 a 063 en el navegador con datos reales.
