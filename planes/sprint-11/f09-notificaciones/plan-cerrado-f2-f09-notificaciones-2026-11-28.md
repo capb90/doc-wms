@@ -565,7 +565,7 @@ La parte 1 (backend) y la parte 2 (maquetación) corren en paralelo, una por rep
 | FE-1 | 2 | Contratos, fuente simulada y P-TR-07; texto de Umbrales | Compuertas de `PM/` §6.2; lista de `PI/` §3 en P-TR-07 | Hecha el 2026-12-01 (FE `a9df87d`; §8.3) |
 | FE-2 | 2 | `/notifications` con el patrón | Igual, en `/notifications` | Hecha el 2026-12-01 (FE `e9d9803`; §8.4) |
 | Revisión | 2 | Revisión del usuario con la sesión simulada (§8.5) | Visto bueno o plan de ajustes ejecutado | El usuario pidió rediseñar `/notifications` con su mockup: [plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md](plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md), ejecutado (BE `a86f1ff`, FE `6509d8c`). Visto bueno del usuario el 2026-12-01 («Aprobado»): sigue I-09, que aplica ese plan (manda sobre D7, D22 y las fichas C-F09-03 a C-F09-07; suma C-F09-08 y C-F09-09) |
-| I-09 (1) | 3 | Fuentes http, campana y casos en el navegador | QA2-F09-032 a 040 en PASA | Pendiente |
+| I-09 (1) | 3 | Fuentes http, campana y casos en el navegador | QA2-F09-032 a 040 en PASA | Hecha el 2026-12-01 (BE `00de0e4`, FE `022d17f`; §13.4) |
 | I-09 (2) | 3 | Menú, guardias, borrado de `AppPageHeader`, docs y fusión | QA2-F09-031, 041 a 043 en PASA; fusión en `fase-2` | Pendiente |
 
 ### 8.1 Backend, fase 1 — Tipos, configuración, lectura y orquestador
@@ -714,7 +714,16 @@ I-09 ocupa los dos repos, en `f2/f09-notificaciones`, después de la revisión d
 
 ### 13.4 Estado
 
-Pendiente.
+- **I-09 (1): hecha el 2026-12-01** (BE `00de0e4` sobre AUI-BE `a86f1ff`; FE `022d17f` sobre AUI-FE `6509d8c`; `develop` y `fase-2` sin cambios desde la base, así que no hubo fusión previa). Inventario de §1.3 al empezar: la primera orden no lista nada y la segunda, los 30 códigos.
+  - **Fuentes http:** `notification-type.http.ts` (C-F09-01, C-F09-02) y `notification.http.ts` (C-F09-03 a C-F09-06, y C-F09-08 y C-F09-09 del plan de ajustes, con `module` y `severity` separados por coma), con `~/shared/http/contract-api`; las dos `*.source.ts` en la real; sus simuladas en `FT/fixtures/administration/` y `FT/fixtures/users/`, inyectadas con `vi.mock`; las carpetas `mocks/` de las dos features, borradas; las dos fuentes en `INTEGRATED_SOURCES` y `MAQUETACION_PAGES` vacía.
+  - **Campana (D17, D19):** `useNotifications.ts` usa `notification.queries.ts` (`useBellNotifications`, clave `['notifications', 'bell', id]`, las 15 más recientes; el contador y las marcas de la página), así una marca en una refresca la otra; `ReceiveNotification` se valida con `notificationSchema` y, si no pasa, solo refresca. La sesión simulada no consulta notificaciones (sale el `id` ficticio de `MOCK_SESSION_USER` que usó FE-2).
+  - **Borrado** (cada uno tras `git grep`): `useNotificationsPage.ts`, `F/features/users/types/notification.ts`, `IGetNotificationsQuery`, los métodos de notificaciones de `user-service.ts` y la clave `['notifications-unread-count']`.
+  - **Cambio del backend** (§13: lo exigió QA2-F09-039): SignalR usaba el protocolo JSON por omisión y mandaba `level`, `typeCode` y `module` como números, así que la campana no habría pasado el esquema ni mostrado el toast. `B/Wms.Api/Program.cs` suma `AddJsonProtocol` con `JsonStringEnumConverter` (enums como texto, como C-F01-00); prueba `RealtimeNotificationPayloadTests`. Trazabilidad no cambia (solo lee `relatedEntityType`).
+  - **Casos en el navegador** (API de la rama en 5281, usuarios de prueba Admin y Báscula): QA2-F09-032 a 040 en PASA; 036 a 039 con la forma del plan de ajustes (§3, última nota): pestaña «Todas», búsqueda y chips, elegir la fila para marcarla, «Marcar como no leída», y el módulo en la fila y en el panel («—» sin tipo) en lugar del filtro por módulo. En 033 y 039 el peso lo modificó Báscula por el API (C-F03 `first-weight-modify`) con el navegador en la sesión que recibe: toast en vivo, la fila en `/notifications`, la campana con la más nueva primero y «Ver todas las notificaciones». Restaurados al terminar: «Modificación de peso o repesaje» solo con Administrador y con correo, y el peso del ciclo de prueba. Evidencias en `evidencias-i09-1/`.
+  - **Lista de `PI/` §3** en las dos pantallas, con datos reales, en tema claro y oscuro: sin excepciones nuevas. En `/notifications`, las de QA2-F09AU-009 (D1, D6 y D8 del plan de ajustes); el ítem de menú (punto 22) es de I-09 (2).
+  - **Compuertas:** `dotnet build Wms.sln` sin errores; `Wms.Tests` 3314 → 3314 y `Wms.IntegrationTests` 1152 → 1153, en verde (dos corridas anteriores dieron una falla intermitente distinta cada vez, `NotificationTypeRoutingTests.LateTruck_…` y `GuideManifestTests.DepositWithTrucks_…`, que pasan solas; la tercera, completa en verde); `yarn build` 0; `yarn test` 1264 → 1264 (204 archivos), en verde; `yarn lint` 284 → 279 errores (432 → 432 avisos), ninguno en archivos nuevos.
+  - **Para I-09 (2):** `typeName` sigue nulo en `ReceiveNotification` (`NotificationOrchestrator.MapToDto`; la campana no lo usa). En tema oscuro, el menú lateral con `menuTheme: light` no se lee: es el marco de la app, no F09.
+- **I-09 (2):** pendiente.
 
 ---
 
