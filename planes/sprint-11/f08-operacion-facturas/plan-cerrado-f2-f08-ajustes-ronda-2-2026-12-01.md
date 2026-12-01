@@ -69,7 +69,7 @@ Resueltas sin preguntar (`DEC-002`); cada una cita su fuente.
 | # | Decisión | Fuente |
 | --- | --- | --- |
 | D23 | **Quitar los dos estados** (D2): `InvoiceStatus` pierde `Sent` y `PendingApproval`; `Invoice` pierde `SentAt` y `Send()` (`BD/Entities/Billing/Invoice.cs:70`, `:534-548`); `RefreshStatus` deja de elegir entre Enviada y Aprobada (`:646`); sale `PATCH billing/invoices/{id}/send` con `SendInvoice*` (`B/Wms.Api/Controllers/v1/BillingController.cs:294`); se ajustan las listas de estados de `BA/Billing/Jobs/BillingJobService.cs:36`, `:118`, `:309`, `BA/ForeignTrade/Common/Services/DispatchGuideInvoicedRule.cs:27`, `:45`, las estadísticas (`BA/Reports/Queries/GetOperationalStatistics/GetOperationalStatisticsHandler.cs:159`, sale `sentCount`), los rótulos (`InvoiceCancellationPolicy.cs:46-48`, `InvoicePdfService.cs:360-362`, `Invoice.cs:356-358`) y toda condición «Borrador o Pendiente de aprobación», que queda en Borrador (`IssueInvoiceHandler.cs:38`, `InvoiceTabs.cs`, `PendingQueues`, `PendingDepositReasons.cs:52`, `GetPendingDepositsHandler.cs:27`, `StorageBillingNotifier.cs:192`, `GetInvoiceIssueDraftHandler.cs:33`, `Invoice.cs:407`, `:453`, `:563`, `:590`, `:616`). `git grep` de `Sent` y `PendingApproval` en los dos repos antes de cerrar | D2; código |
-| D24 | **La migración convierte lo que haya** (§4): `Sent` → `Approved` y `PendingApproval` → `Draft`, y borra la columna `sent_at`. Las bases locales se recrean (`DEC-006`) y la carga inicial no escribe esos estados, pero así staging no queda con valores que el enum ya no lee | D2; `DEC-006` |
+| D24 | **La migración es la que genera `dotnet ef`** (§4): solo borra la columna `sent_at`, sin `Sql(...)` ni convertidor, y no convierte los estados. Se respetan `DEC-004` y `DEC-006`: las bases locales se recrean y la carga inicial no escribe esos estados; **antes de desplegar en staging** (que ya pide la aprobación del usuario) se revisa si hay facturas en `Sent` o `PendingApproval`. *Corregida durante BE-B1:* la versión aprobada convertía `Sent` → `Approved` y `PendingApproval` → `Draft` con SQL en la migración, lo que choca con `DEC-004` | D2; `DEC-004`; `DEC-006`; respuesta del usuario del 2026-12-01 durante BE-B1: «Solo dotnet ef (Recomendada)» |
 | D25 | **El borrador de «Facturar» trae el detalle** (C-F08-07 suma `detail`) y **«Facturar» lo guarda** (C-F08-08 suma `detail`, opcional, hasta 1000 caracteres; sin él, el detalle no cambia). **El detalle se edita en cualquier estado salvo Anulada** (`Invoice.UpdateDetail`, hoy solo Borrador, `BD/Entities/Billing/Invoice.cs:782-795`), como las observaciones; lo usa «Editar» (D4) con `PATCH billing/invoices/{id}` (C-F08R-06), que ya recibe `detail` (`BillingController.cs:170-176`) | D4, D21; código |
 | D26 | **Las listas de Facturas excluyen el Borrador** (D8): C-F08-01 a C-F08-04 dejan fuera `Draft`; el filtro `status` ya no lo acepta (400 «El estado Borrador no se lista en Facturas.»). La de contado pagada sin número sí sale (es Pagada) | D8 |
 | D27 | **«Otros servicios por facturar» unificada** (D5): C-F08M-02 suma las filas de «Por numerar» (la regla de `PA1/` D38, en `PendingQueues`), con `reason` (`CreditDraft` o `PaidWithoutNumber`) y `action` (`Issue` o `AssignNumber`); el filtro `reason` vuelve (varios). C-F08M-03 se retira. «Desde» y su orden (`PA1/` D39) siguen | D5; `PA1/` D38, D45 |
@@ -133,7 +133,7 @@ Rigen `P08/` §2.0 y C-F01-00. Política de todos: `BillingAccess` (Admin y Fact
 | ID | Endpoint | Cambio | Consume | Fase |
 | --- | --- | --- | --- | --- |
 | C-F08-01 a C-F08-04 | `GET billing/invoices/{weighbridge,exit-guides,forklift,storage}` | modificado: sin Borrador (D26), `search` y `searchMatch` (D32), `due` y orden (D33) | Facturas | BE-B1 (estados, `due`, orden), BE-B2 (`search`) |
-| C-F08-06 | `GET billing/invoices/{id}` | modificado: estados de D2 | Página, paneles | BE-B1 |
+| C-F08-06 | `GET billing/invoices/{id}` | modificado: estados de D2; suma `depositCustomerIdNumber` y `payments[].recordedByName` (D6) | Página, paneles | BE-B1 |
 | C-F08-07 | `GET billing/invoices/{id}/issue-draft` | modificado: `detail` (D25) | «Facturar» | BE-B1 |
 | C-F08-08 | `PATCH billing/invoices/{id}/issue` | modificado: `detail` (D25); solo Borrador (D23) | «Facturar» | BE-B1 |
 | C-F08R-01 | `PATCH billing/invoices/{id}/send` | **retirado** (D23) | — | BE-B1 |
@@ -153,9 +153,13 @@ Rigen `P08/` §2.0 y C-F01-00. Política de todos: `BillingAccess` (Admin y Fact
 
 ##### C-F08-01 a C-F08-04 · listas de Facturas (modificadas)
 - **Qué cambia:** no devuelven Borrador; `status` acepta `Approved`, `PartiallyPaid`, `Paid`, `Overdue`, `Cancelled` (400 «El estado Borrador no se lista en Facturas.» si llega `Draft`). Nuevos: `search` (D32; campos de D16 por pestaña) y `due` (`Overdue`, `Next7`, `Current`). Orden: suman `dueDate` y `pendingAmount` donde no estén, y la fecha de la pestaña sigue por omisión, desc. Cada fila suma `dueDate` (si no la trae) y `searchMatch`.
+- **Precisiones de BE-B1** (respuesta del orquestador del 2026-12-01): `due` solo cuenta las facturas por cobrar (Aprobada, Pago parcial o Vencida con saldo > 0). `Overdue` = Vencida, o con el vencimiento ya pasado. `Next7` = sin vencer, que vence entre ahora y el final del día de Colombia de hoy + 7. `Current` = sin vencer; incluye las de `Next7` y no incluye las Pagadas. Acepta varios valores separados por coma, que se suman; un valor desconocido responde 400 «El valor «{v}» no es válido para due.». `sortField=date` es un alias de la fecha de cada pestaña (`weighedAt`, `issuedAt`, `usedAt`, `periodStart`), además de `dueDate` y `pendingAmount`. Las filas ya traían `dueDate`. `Sent` y `PendingApproval` responden 400 como cualquier valor desconocido.
+
+##### C-F08-06 · `GET billing/invoices/{id}` (modificado)
+- Estados de D2; sale `sentAt`. Suma `depositCustomerIdNumber: string | null` (NIT del cliente del depósito, junto a `depositCustomerName`) y `payments[].recordedByName: string | null` (nombre del usuario de `recordedById`). Los dos campos son aditivos y los pidió el orquestador en BE-B1 (`DEC-002`, a partir de D6); FE-B1 ya los tiene en su esquema.
 
 ##### C-F08-07 / C-F08-08 · «Facturar» (modificados)
-- El borrador suma `"detail": "ALMACENAMIENTO DE: …" | null`. `issue` suma `detail` (opcional, ≤ 1000; 400 «El detalle no puede superar los 1000 caracteres.»). `issue` solo acepta Borrador (el mensaje de hoy para otro estado).
+- El borrador suma `"detail": "ALMACENAMIENTO DE: …" | null`. `issue` suma `detail` (opcional, ≤ 1000; 400 «El detalle no puede superar los 1000 caracteres.»). `issue` solo acepta Borrador; el mensaje para otro estado pasa a ser «Solo se facturan facturas en borrador.», porque el anterior nombraba el estado retirado (BE-B1).
 
 ##### C-F08R-01 · `PATCH billing/invoices/{id}/send` (retirado)
 - Responde 404; `BillingControllerSurfaceTests` impide que vuelva.
@@ -167,7 +171,7 @@ Rigen `P08/` §2.0 y C-F01-00. Política de todos: `BillingAccess` (Admin y Fact
 - **Respuesta 200:** `dataSchema(invoiceReceivableCountsSchema)`: `{ "weighbridge": 3, "exitGuides": 1, "forklift": 0, "storage": 5 }`, facturas Aprobada, Pago parcial o Vencida con saldo > 0 de cada pestaña.
 
 ##### C-F08R-08 · `GET billing/invoices/payable` (nuevo)
-- **Petición:** `search` (obligatorio, 1 a 50 caracteres). **Respuesta 200:** `{ data: [{ "invoiceId": "…", "invoiceNumber": "FE-10240", "serviceCategory": "Weighbridge", "recipient": { "kind": "Registered", … }, "total": 125368, "pendingAmount": 125368, "status": "Approved", "dueDate": "2026-12-27" }] }`, hasta 20, por N.º. **Errores:** 400 si falta `search`.
+- **Petición:** `search` (obligatorio, 1 a 50 caracteres). **Respuesta 200:** `{ data: [{ "invoiceId": "…", "invoiceNumber": "FE-10240", "serviceCategory": "Bascula", "recipient": { "kind": "Registered", … }, "total": 125368, "pendingAmount": 125368, "status": "Approved", "dueDate": "2026-12-27" }] }`, hasta 20, por N.º. **Errores:** 400 si falta `search`.
 
 ##### C-F08M-01 · `GET billing/pending/counts` (modificado)
 - `{ "storageDeposits": 9, "otherServices": 6, "assignments": 3, "total": 15 }` (D28).
@@ -216,7 +220,7 @@ Este plan (estado de cada fase), `PA1/` §7.5 (remite aquí), `D/planes/README.m
 
 ## 4. Esquema y migraciones
 
-**`RemoveInvoiceSentState`** (BE-B1, después de la última migración de `fase-2`, con `dotnet ef migrations add`): `UPDATE invoices SET status = 'Approved' WHERE status = 'Sent'`; `UPDATE invoices SET status = 'Draft' WHERE status = 'PendingApproval'`; `DROP COLUMN sent_at`. El `Down` vuelve a crear la columna (nula) y no revierte los estados. El estado es texto (`InvoiceConfiguration.cs:33`): no hay restricción que cambiar. `has-pending-model-changes` limpio al cerrar BE-B1 y BE-B2.
+**`RemoveInvoiceSentState`** (BE-B1, después de la última migración de `fase-2`, con `dotnet ef migrations add`; D24, corregida con la respuesta del usuario del 2026-12-01, «Solo dotnet ef (Recomendada)»): solo `DROP COLUMN sent_at`, tal como la genera `dotnet ef`, sin `Sql(...)` (`DEC-004`). No convierte estados: las bases locales se recrean (`DEC-006`), la carga inicial no escribe `Sent` ni `PendingApproval`, y antes de desplegar en staging se revisa si hay facturas en esos estados (un valor que el enum ya no tiene hace fallar la lectura de esa factura). El `Down` vuelve a crear la columna (nula). El estado es texto (`InvoiceConfiguration.cs:33`): no hay restricción que cambiar. `has-pending-model-changes` limpio al cerrar BE-B1 y BE-B2.
 
 ---
 
@@ -268,7 +272,7 @@ QA2-F08M-011 a 019 de `PA1/` §6.2 se leen con este plan: 013 en la página (D6)
 
 | Fase | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- |
-| BE-B1 | Estados, detalle, «Editar», listas de Facturas sin Borrador, `due`, orden, contadores por cobrar, «Agregar pago»; migración | QA2-F08R-001 a 006 en PASA por API; compuertas de `PM/` §6.1 (acotadas) | Pendiente |
+| BE-B1 | Estados, detalle, «Editar», listas de Facturas sin Borrador, `due`, orden, contadores por cobrar, «Agregar pago»; migración | QA2-F08R-001 a 006 en PASA por API; compuertas de `PM/` §6.1 (acotadas) | Hecha el 2026-12-01 (BE `16c1db0`; §7.1) |
 | BE-B2 | Pendientes unida, contadores, botón del período más antiguo, búsqueda con coincidencia, resumen ampliado | QA2-F08R-011 a 016 en PASA por API; igual | Pendiente |
 | FE-B1 | Página del detalle, «Facturar», «Editar», confirmación de refacturar, acciones y estados | Compuertas de `PM/` §6.2 (acotadas); lista de `PI/` §3 | Hecha el 2026-12-01 (FE `49b8ff4`; §7.3) |
 | FE-B2 | `AppListDetail`, Pendientes con dos pestañas, paneles, aviso y búsqueda | Igual | Pendiente |
@@ -280,6 +284,13 @@ BE-B1 y FE-B1 pueden correr en paralelo (el frontend copia el contrato de §2). 
 ### 7.1 BE-B1 — Estados, detalle y listas de Facturas
 - **Decisiones:** D2 a D4, D23 a D26, D33, D35, D38. **Endpoints:** C-F08-01 a C-F08-04 (sin `search`), C-F08-06 a C-F08-08, C-F08R-01, C-F08R-06 a C-F08R-08. **Migración:** `RemoveInvoiceSentState`.
 - **Commit:** `feat(facturacion): seis estados de factura, detalle al facturar y editable, Facturas sin borradores (DEC-080, DEC-088, F08)`.
+- **Estado:** hecha el 2026-12-01 (BE `16c1db0`, rama `f2/f08-operacion-facturas`, sobre `f652bf6`, con push).
+  - **Qué quedó:** `InvoiceStatus` con seis estados. Salen `SentAt`, `Send()`, `SendInvoice*`, `PATCH invoices/{id}/send` y `sentCount` de las estadísticas; las condiciones «Borrador o Pendiente de aprobación» quedan en Borrador. `issue-draft` trae `detail` e `issue` lo guarda; `Invoice.UpdateDetail` acepta cualquier estado salvo Anulada. Las pestañas de Facturas usan `InvoiceTabs.ApplyTabFilters`: sin Borrador, `due` y los estados de `InvoiceListRules`, una clase pura. Las colas de Pendientes siguen con `ApplyCommonFilters`, que no excluye el Borrador. `GET invoices/receivable-counts` (`GetReceivableCounts`) y `GET invoices/payable` (`GetPayableInvoices`) van antes de `invoices/{id:guid}`. C-F08-06 suma `depositCustomerIdNumber` y `payments[].recordedByName`.
+  - **Migración:** `RemoveInvoiceSentState`, como la genera `dotnet ef`: solo `DROP COLUMN sent_at` (D24 corregida, respuesta del usuario). Aplicada en la base local; `has-pending-model-changes` limpio.
+  - **Compuertas (acotadas):** `dotnet build Wms.sln` sin errores. `Wms.Tests` 3152 → 3176, todas en verde (nuevas: `InvoiceRound2RulesTests` e `InvoiceListRulesTests`; la superficie suma `send` retirado y las dos rutas nuevas). `Wms.IntegrationTests` de Facturación, reportes y superficie: 299 → 304, todas en verde. En la base, 5 de esas 299 fallaron en la corrida conjunta y pasaron al correrlas aisladas. Nueva: `F08.InvoiceRound2Tests`, una prueba por endpoint nuevo o modificado. `InvoiceTabListsTests` se ajustó a D26: la consolidada se aprueba antes de listarse y el montacargas a crédito aparece en Facturas solo después de «Facturar». QA2-F08R-001 a 006 en PASA por API, con esas pruebas sobre HTTP y Postgres migrado, como en BE-A. `git grep` de `Sent` y `PendingApproval` limpio en el backend; solo queda la guardia de `BillingControllerSurfaceTests`, que comprueba que `SendInvoice` no vuelva. La suite completa corre en I-08.
+  - **Precisiones del contrato** (ya en las fichas de §2.2): `serviceCategory` de C-F08R-08 usa `InvoiceServiceCategory` (`Bascula`, `GuiaSalida`, `Montacargas`, `Almacenamiento`), como Pagos; `due` cuenta solo las facturas por cobrar; `sortField=date` es un alias de la fecha de cada pestaña; el mensaje de `issue` para otro estado es «Solo se facturan facturas en borrador.». Validaciones de `payable`: sin `search`, 400 «Digite el N.º SIIGO o el destinatario a buscar.»; con más de 50 caracteres, 400 «La búsqueda no puede superar 50 caracteres.». `dueDate` va como fecha (`yyyy-MM-dd`, día de Colombia).
+  - **Para FE-B3 e I-08:** `PATCH invoices/{id}` con `detail` en una Anulada responde 400 «No se puede editar el detalle de una factura anulada.». `status=Sent` o `status=PendingApproval` responden 400 como cualquier valor desconocido. El montacargas a crédito («Requiere factura») nace en Borrador y vive en Pendientes hasta «Facturar»; el «No aplica» nace Pagado y sigue en Facturas. `GET reports/statistics` ya no trae `sentCount`: `F/features/reports/types/index.ts:36` y `F/pages/reports/statistics.vue:111` lo leen y se ajustan en I-08 (1).
+  - **Para staging (D24):** antes de desplegar, revisar si hay facturas en `Sent` o `PendingApproval`; un valor que el enum ya no tiene hace fallar la lectura de esa factura.
 
 ### 7.2 BE-B2 — Pendientes y búsqueda
 - **Decisiones:** D5, D10, D16, D27 a D30, D32. **Endpoints:** C-F08M-01 a C-F08M-03, C-F08-17, C-F08-31 y `search` en C-F08-01 a C-F08-04.
