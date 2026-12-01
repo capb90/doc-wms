@@ -564,7 +564,7 @@ La parte 1 (backend) y la parte 2 (maquetación) corren en paralelo, una por rep
 | BE-2 | 1 | Los 34 puntos pasan a su tipo; salen los roles fijos y `NotifyRoleAsync` | QA2-F09-011 a 025 en PASA por API | Hecha el 2026-12-01 (BE `1999163`; §8.2) |
 | FE-1 | 2 | Contratos, fuente simulada y P-TR-07; texto de Umbrales | Compuertas de `PM/` §6.2; lista de `PI/` §3 en P-TR-07 | Hecha el 2026-12-01 (FE `a9df87d`; §8.3) |
 | FE-2 | 2 | `/notifications` con el patrón | Igual, en `/notifications` | Hecha el 2026-12-01 (FE `e9d9803`; §8.4) |
-| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.5) | Visto bueno o plan de ajustes ejecutado | Pendiente |
+| Revisión | 2 | Revisión del usuario con la sesión simulada (§8.5) | Visto bueno o plan de ajustes ejecutado | El usuario pidió rediseñar `/notifications` con su mockup: [plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md](plan-cerrado-f2-f09-ajustes-ui-2026-12-01.md), ejecutado (BE `a86f1ff`, FE `6509d8c`). Visto bueno del usuario el 2026-12-01 («Aprobado»): sigue I-09, que aplica ese plan (manda sobre D7, D22 y las fichas C-F09-03 a C-F09-07; suma C-F09-08 y C-F09-09) |
 | I-09 (1) | 3 | Fuentes http, campana y casos en el navegador | QA2-F09-032 a 040 en PASA | Pendiente |
 | I-09 (2) | 3 | Menú, guardias, borrado de `AppPageHeader`, docs y fusión | QA2-F09-031, 041 a 043 en PASA; fusión en `fase-2` | Pendiente |
 
