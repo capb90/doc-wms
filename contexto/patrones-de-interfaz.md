@@ -126,7 +126,7 @@ Se pasa por cada pantalla al cerrar cada fase de maquetación y otra vez en la i
 | F07 (`planes/sprint-11/f07-tarifas-acuerdos/plan-cerrado-f2-f07-tarifas-acuerdos-2026-11-26.md`) | Aprobado, sin ejecutar. **Los tres ajustes, aprobados por el usuario el 2026-11-28 («Aplicar los tres») y registrados como D56 a D58** | D44: `/rates/agreements/[customerId]` lleva «una tarjeta de filtro global «Estado»» (PI-03) | Pestañas en la barra de la tabla: «Vigentes y programadas» (por omisión), «Terminadas» y «Todas», con contador |
 | F07 | Igual | D43: «Días del ciclo» visible solo con «Otro» (PI-17) | Siempre visible; se habilita y es obligatorio solo con «Otro» |
 | F07 | Igual | D45: el diálogo «Agregar tarifa» no dice dónde va el contexto (PI-20) | El cliente (en modo acuerdo) o el servicio (en modo tarifa base) en la segunda línea del encabezado |
-| F08 | Por planear | — | Su planificador aplica este documento desde el plan |
+| F08 | Planeado y ejecutado (fusionado en `fase-2` el 2026-12-01) | — | Aplica este documento por pantalla (plan de F08, §1.5). Excepciones aprobadas: las de `DEC-088` (PI-03, PI-12 y PI-13 en Pendientes y Facturas: lista con panel de detalle, chips y búsqueda en el detalle, y el detalle de una factura en página) y D18 de la ronda 2 de ajustes (orden de las columnas de dinero en Facturación). Las de antes, D7 y D12 del plan de F08 y D21 de los ajustes de la maquetación (`DEC-087`), quedaron reemplazadas por `DEC-088` |
 | F09 | Por planear | — | Igual |
 
 Los cambios a un plan aprobado los decide el usuario; con su «sí», el plan los registra como Dn con la fecha. Los de F07: D56 (ciclo), D57 (pestañas de estado) y D58 (encabezado del diálogo), del 2026-11-28.

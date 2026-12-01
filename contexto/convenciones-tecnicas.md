@@ -78,7 +78,7 @@
   - **Subtítulo:** se elimina, salvo que explique una regla del reporte; esa regla va como texto atenuado (`text-sm text-muted-color`) al pie de la tarjeta de filtros.
   - **Acciones de un reporte** («Exportar Excel», «Descargar PDF»): en la fila de botones de la tarjeta de filtros, a la derecha (`ml-auto`), después de «Consultar» o «Generar», con su `severity`, `loading` y `disabled`.
   - **Acciones de una página sin tarjeta propia donde ponerlas:** en una barra sin tarjeta arriba del contenido, alineada a la derecha (`flex flex-wrap items-center justify-end gap-2`).
-  - **Guardia:** `test/unit/guards/list-pattern.spec.ts` exige que ninguna ruta de `OUTSIDE` use `AppPageHeader`, salvo las de `TITLE_CARD_PENDING` (con la fase que la rehace; hoy, los dos reportes de Facturación de F08), y que tengan un `<h1`. Una página nueva que no sea listado entra a `OUTSIDE` y cumple la regla desde el principio. `AppPageHeader` se borra cuando desaparezca su último uso.
+  - **Guardia:** `test/unit/guards/list-pattern.spec.ts` exige que ninguna ruta de `OUTSIDE` use `AppPageHeader`, salvo las de `TITLE_CARD_PENDING` (con la fase que la rehace; vacía desde F08), y que tengan un `<h1`. Una página nueva que no sea listado entra a `OUTSIDE` y cumple la regla desde el principio. `AppPageHeader` se borra cuando desaparezca su último uso.
 - **Patrones de interfaz de la QA manual** (`DEC-080`; pedido del usuario del 2026-11-28): `contexto/patrones-de-interfaz.md` reúne en reglas (PI-01 a PI-32) lo que el usuario pidió corregir en el diseño de F01 a F06, con una lista de revisión. Rige el plan, la maquetación y la integración de toda pantalla nueva o rediseñada desde F07; el agente de maquetación la pasa al cerrar cada fase y la integración, en el navegador.
 
 ## 4. Permisos
@@ -107,6 +107,7 @@
 | `NoveltyReadAccess` | Admin, Warehouse, ForeignTrade |
 | `NoveltyWriteAccess` | Admin, Warehouse, ForeignTrade (registrar, editar y anular novedades; CE lo hace desde la etapa Bodega del depósito, F05 I-05 (1)) |
 | `InventoryReportAccess` | Admin, ForeignTrade, Warehouse, Billing |
+| `PolicyReportAccess` | Admin, ForeignTrade, Billing (el informe de póliza, `GET reports/policies` y su detalle; F08, AF-111) |
 | `LocationCreateAccess` | Admin, ForeignTrade, Billing, Warehouse (crear una ubicación desde la recepción de Bodega, `POST warehouse/locations`; editar y borrar siguen en `ConfigurationAccess`) |
 | `ActiveUser` | Cualquier usuario autenticado y activo |
 

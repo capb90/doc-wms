@@ -99,7 +99,7 @@ No propongas diseños que hagan esperar a Comercio Exterior por Bodega, ni que c
 - Si falla, el depósito queda con TRM pendiente y la factura se genera igual. Facturación digita la TRM manual (con motivo) antes de asignar el N.º SIIGO y aprobar.
 - Una TRM manual nunca la reemplaza la DIAN, y una de la DIAN no se reemplaza a mano.
 
-**DEC-024 — N.º SIIGO** (Ola 1, WMS-20; QA, 2026-10-05). El número de la factura legal lo asigna Facturación y queda fijo al aprobar. Una factura no fiscal (`IsZeroValue` o total 0) no lleva número fiscal. El diálogo de acciones incluye Enviar y Registrar pago. *«Queda fijo al aprobar», reemplazado por `DEC-080` (AF-104).*
+**DEC-024 — N.º SIIGO** (Ola 1, WMS-20; QA, 2026-10-05). El número de la factura legal lo asigna Facturación y queda fijo al aprobar. Una factura no fiscal (`IsZeroValue` o total 0) no lleva número fiscal. El diálogo de acciones incluye Enviar y Registrar pago. *«Queda fijo al aprobar», reemplazado por `DEC-080` (AF-104).* *Construida en F08 de la fase 2: «Facturar» pone el N.º SIIGO en un paso (AF-122); la factura de contado lo recibe una vez sin motivo y, con número, se corrige con motivo salvo en Anulada (AF-104; plan de F08, D11 y D17).*
 
 **DEC-025 — Fórmulas de almacenamiento** (2026-07-09).
 - `PERCENTAGE_OF_VALUE` cobra un % del CIF del lote completo y **no se multiplica por el stock**. Cambiarla alteraría convenios firmados.

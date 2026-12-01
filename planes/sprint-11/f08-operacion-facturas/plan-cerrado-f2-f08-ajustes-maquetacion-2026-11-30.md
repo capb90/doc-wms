@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F08 Ajustes de la maquetación (Facturar y detalle, listados de Facturas y pantalla Pendientes)
 
-> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo el plan»), con las opciones por omisión de las cuatro preguntas abiertas de §1.3 y los cambios al hub de §10 (`DEC-087` aplicada con la aprobación; el cambio 2, en I-08 (2)). En ejecución.
+> **Fecha:** 30 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-30 («Apruebo el plan»), con las opciones por omisión de las cuatro preguntas abiertas de §1.3 y los cambios al hub de §10 (`DEC-087` aplicada con la aprobación; el cambio 2, en I-08 (2)). **Ejecutado:** con la ronda 2 (`DEC-088`), I-08 (1) e I-08 (2); F08 fusionada en `fase-2` el 2026-12-01 (BE `3614e26`, FE `cadd56d`); el cambio 2 de §10 aplicado en I-08 (2).
 > **Origen:**
 > - la revisión de la maquetación que prevé el plan de F08 (`P08/` §8.7), hecha por el usuario el 2026-11-30, con su pedido escrito en tres partes (D1 a D24 de este plan);
 > - el lienzo «Facturación — PrimeVue» (`https://claude.ai/artifact/VabhmMCYiMJGUJ94QJKn1o`), páginas «Detalle y creación de factura», «Listados principales» y «Flujo y pantallas», que hace de mockup del usuario (`PI/` PI-31): manda en estructura, orden y ubicación de botones; sus colores y medidas pasan a los componentes y tokens del proyecto, y sus datos son de ejemplo. Donde el lienzo y el pedido difieren, gana el pedido (el campo «Estado al guardar» del lienzo no va, D2);

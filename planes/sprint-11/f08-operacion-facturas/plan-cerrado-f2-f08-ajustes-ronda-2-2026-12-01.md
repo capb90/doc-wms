@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F08 Ajustes de la maquetación, ronda 2 (estados, detalle en página, Pendientes y Facturas como lista con panel, Pagos)
 
-> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo el plan»), con `DEC-088` y los cambios 1 y 2 de §10 aplicados (el 3, en I-08 (2)). En ejecución.
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo el plan»), con `DEC-088` y los cambios 1 y 2 de §10 aplicados (el 3, en I-08 (2)). **Ejecutado:** I-08 (2) cerrada y F08 fusionada en `fase-2` el 2026-12-01 (BE `3614e26`, FE `cadd56d`), con §14 (D56 a D59) y el cambio 3 de §10 aplicado; falta la QA del usuario.
 > **Origen:**
 > - la revisión del usuario de los ajustes de la ronda 1 (`PA1/` §7.5), escrita en `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md` (Generales 1 a 4, Pendientes 1 a 8, Facturas 1 a 3, Pagos 1 y 2, Modal Facturar 1 a 3);
 > - las respuestas del orquestador a sus preguntas y las cinco respuestas del usuario del 2026-12-01 (§1.1, D1 a D5);
@@ -531,3 +531,5 @@ I-08 (1) se cerró el 2026-12-01 (BE `c3b1a8e`, FE `199eae6`, docs `19f67e5`; de
 | D59 | **Tres defectos que dejó I-08 (1), a corregir en I-08 (2):** (1) la advertencia «… revise su valor antes de facturar.» no debe salir en una factura ya facturada; (2) los avisos de una factura sin número fiscal dicen «Factura No aplica anulada.»: deben usar el título de `PA1/` D33 («Factura sin número fiscal anulada.»); (3) el período del Excel de Almacenamiento sale `yyyy-MM-dd`: debe salir `dd/MM/yyyy`, como en pantalla | Nota de cierre de I-08 (1); `DEC-002` |
 
 **Casos QA (I-08 (2)):** QA2-F08R-071 (D56: asignar el tipo a un depósito con la factura del período facturada → la factura no cambia y llega el aviso; con la factura en Borrador → se recalcula); QA2-F08R-072 (D57: confirmar sin tipo → «Falta: tipo de mercancía»; con tipo → confirma); QA2-F08R-073 (D59, los tres defectos). Las pruebas de CE que confirman depósitos sin tipo se ajustan.
+
+**Estado de §14:** hecho en I-08 (2) el 2026-12-01 (BE `a3fbcab`, FE `061ccf4`; fusión en `fase-2` BE `3614e26`, FE `cadd56d`). D56 en `StorageBillingService` (una factura que no está en Borrador no se recalcula) con el aviso «Depósito con factura ya facturada» de `StorageBillingNotifier`, para todos los disparadores (también la tasa semanal); D57 con el requisito `MERCHANDISE_TYPE` (etapa Datos principales); D58, los cambios al hub aplicados; D59 en `InvoiceWarnings`, `InvoiceActionHost`/`InvoiceIssueDialog` e `invoice-export.ts`. QA2-F08R-071 a 073 en PASA (navegador y API); detalle en `P08/` §13.4 y en `D/qa/casos-qa2-f08-operacion-facturas-2026-12-01.md`.

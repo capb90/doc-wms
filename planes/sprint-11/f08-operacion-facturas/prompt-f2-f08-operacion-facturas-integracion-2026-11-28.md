@@ -1,5 +1,7 @@
 # Prompt — F08 «Operación de facturas», parte 3 (integración I-08)
 
+> **Ejecutado.** I-08 (1) el 2026-12-01 (BE `c3b1a8e`, FE `199eae6`) e I-08 (2) el 2026-12-01, con la fusión de `f2/f08-operacion-facturas` en `fase-2` en los dos repos; estado en el plan, §13.4.
+
 > **Fecha:** 28 de noviembre de 2026. **Plan:** [plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md](plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md) (§13). **Repos y rama:** `Backend/wms-api` y `Frontend/wms`, `f2/f08-operacion-facturas` en los dos, cuando la parte 1 (BE-1 a BE-3) y la parte 2 (FE-1 a FE-3 y la revisión del usuario de §8.7, con su plan de ajustes si lo hubo) estén cerradas. Ocupa los dos repos.
 
 > **Actualizado el 2026-11-30** (segunda revisión del plan, §15; la primera, del 2026-11-29, en §14): F07 está cerrada en `fase-2`, con sus ajustes para la carga inicial, el rediseño «Clientes y acuerdos» (`DEC-085`) y los modelos de tarifa (`DEC-086`); el plan quedó al día sobre BE `9c52348` y FE `e4acd2f`, con D52 a D57 y las retenciones del cliente del depósito.
