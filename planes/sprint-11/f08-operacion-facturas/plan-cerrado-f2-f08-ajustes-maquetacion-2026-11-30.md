@@ -262,7 +262,7 @@ QA2-F08-041, 042, 044, 048, 049 y 057 de `P08/` §6.2 se leen con este plan: 041
 | FE-A1 | «Facturar» y el drawer | Compuertas de `PM/` §6.2; lista de `PI/` §3 | Hecha el 2026-11-30 (FE `cedacba`; §7.2) |
 | FE-A2 | Listados de Facturas | Igual | Hecha el 2026-11-30 (FE `e94d714`; §7.3) |
 | FE-A3 | Pantalla Pendientes y redirecciones | Igual | Hecha el 2026-11-30 (FE `9ca5bb3`; §7.4) |
-| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente (rutas y roles en §7.5) |
+| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Hecha el 2026-12-01 con más ajustes (`H/` = `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md`): van en el plan de la ronda 2, [plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md](plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md), antes de I-08 |
 
 BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); FE-A2 y FE-A3 van después de FE-A1, una por turno.
 
@@ -301,6 +301,8 @@ BE-A y FE-A1 pueden correr en paralelo (el frontend copia el contrato de §2); F
 
 ### 7.5 Revisión del usuario
 Con FE-A1 a FE-A3 cerradas y con push, el usuario revisa en `yarn dev` con `?roles=Admin,Billing`: `/billing` (las cuatro pestañas), `/billing/invoices` (las cuatro pestañas, el drawer y «Facturar») y las redirecciones. Si pide más ajustes, van en una sección nueva de este plan y se ejecutan antes de I-08.
+
+**Hecha el 2026-12-01.** El usuario pidió una segunda ronda (estados, detalle en página, Pendientes y Facturas como lista con panel, Pagos por servicio). Por su tamaño va en un plan aparte, [plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md](plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md), que dice qué decisiones de este plan reemplaza (su §1.5); se ejecuta antes de I-08.
 
 ### 7.6 Cambios a I-08 (`P08/` §13)
 - **I-08 (1):** `pending.http.ts` (C-F08M-01 a C-F08M-03); `invoice.http.ts` sin `to-invoice-counts`; `/billing` sale de `MAQUETACION_PAGES`. Casos QA2-F08M-011 a 019 en el navegador, con los de `P08/` releídos como dice §6.2.

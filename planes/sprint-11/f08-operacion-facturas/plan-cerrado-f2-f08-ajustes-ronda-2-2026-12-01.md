@@ -1,0 +1,336 @@
+# Plan cerrado — Fase 2 · F08 Ajustes de la maquetación, ronda 2 (estados, detalle en página, Pendientes y Facturas como lista con panel, Pagos)
+
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario. `DEC-088` y los cambios al hub de §10 se aplican al aprobarse.
+> **Origen:**
+> - la revisión del usuario de los ajustes de la ronda 1 (`PA1/` §7.5), escrita en `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md` (Generales 1 a 4, Pendientes 1 a 8, Facturas 1 a 3, Pagos 1 y 2, Modal Facturar 1 a 3);
+> - las respuestas del orquestador a sus preguntas y las cinco respuestas del usuario del 2026-12-01 (§1.1, D1 a D5);
+> - el lienzo «Facturación — PrimeVue» (`https://claude.ai/artifact/VabhmMCYiMJGUJ94QJKn1o`), páginas «Detalle factura en página» (`FacturaPagina-j0gg`), «Pendientes» (`PendientesMD`) y «Facturas» (`FacturasMD-k46d`), mockups del usuario (`PI/` PI-31): mandan en estructura, orden y ubicación de botones; sus colores, medidas y datos no se copian;
+> - el plan de F08 (`P08/`) y el de los ajustes de la ronda 1 (`PA1/`), que este plan reemplaza donde §1.5 lo dice.
+>
+> **Base:** BE `f2/f08-operacion-facturas` `f652bf6` (BE-1 a BE-3 y BE-A) · FE `f2/f08-operacion-facturas` `9ca5bb3` (FE-1 a FE-3 y FE-A1 a FE-A3) · docs `main` `53ea49c`. `fase-2`: BE `9c52348`, FE `e4acd2f`. **Rama:** la misma, `f2/f08-operacion-facturas`, en BE y FE; va **antes de I-08**.
+> **Partes:** 0 (contrato, §2) · 1 (backend, dos fases: BE-B1 y BE-B2) · 2 (maquetación, tres fases: FE-B1 a FE-B3) · revisión del usuario · I-08 con los cambios de §7.7. **Migración:** una, `RemoveInvoiceSentState` (BE-B1). **No hace falta un AF nuevo:** `DEC-088` registra la forma nueva de las pantallas y las excepciones a `PI/` (§10).
+> **Rutas:** relativas a `code_workspace/`. Prefijos: `B/` = `Backend/wms-api/`; `BA/` = `Backend/wms-api/Wms.Application/`; `BD/` = `Backend/wms-api/Wms.Domain/`; `F/` = `Frontend/wms/app/`; `FT/` = `Frontend/wms/test/`; `D/` = `docs/`; `PI/` = `D/contexto/patrones-de-interfaz.md`; `PM/` = `D/planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md`; `P08/` = `D/planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md`; `PA1/` = `D/planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-ajustes-maquetacion-2026-11-30.md`; `H/` = `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md`.
+
+**Cómo leer este plan.** El ejecutor de cada fase lee §0, §1, §2.1 y la sección de su fase en §7. Los IDs llevan la letra R: `C-F08R-nn` y `QA2-F08R-nnn`. Las `Dn` son propias de este plan; reemplazan las de `P08/` y `PA1/` solo donde §1.5 lo dice, y el resto sigue vigente. Las líneas citadas son de la base; cada ejecutor las confirma con `grep` antes de cambiar.
+
+---
+
+## 0. Instrucciones para el ejecutor
+
+Rigen las de `P08/` §0 y `PA1/` §0, con estos cambios:
+
+1. **Rama:** `f2/f08-operacion-facturas` en los dos repos, donde quedó (BE `f652bf6`, FE `9ca5bb3`). Sin `push --force`. La fusión en `fase-2` sigue siendo de I-08 (2).
+2. **Una migración**, `RemoveInvoiceSentState`, en BE-B1, con `dotnet ef` y solo contra la base local, en el mismo commit que su código (§4). BE-B2 no lleva migración: si `has-pending-model-changes` no sale limpio al cerrar BE-B2, detente y pregunta.
+3. **El lienzo manda en la estructura (PI-31).** Lista con panel, chips de filtro, búsqueda «Buscar en el detalle», pestañas del panel y botones donde el lienzo los pone; con los componentes y tokens del proyecto, tema claro y oscuro. Las excepciones a `PI/` que esto supone son las de D6 a D8 y quedan en `DEC-088`.
+4. **Nada de lo que hoy funciona se pierde sin una Dn que lo diga** (`DEC-005`); §1.6 lista qué se conserva, qué se mueve y qué sale.
+5. **Pruebas acotadas** a lo tocado en cada fase (preferencia del usuario del 2026-11-29); la suite completa corre en I-08.
+6. **Maquetación con simulados** (`P08/` D51): las fuentes nuevas o cambiadas de §2 nacen con su simulada; nada llama al API real.
+
+---
+
+## 1. Decisiones
+
+### 1.1 Respuestas del usuario (2026-12-01)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | **Pendientes y Facturas son «lista con panel de detalle»**, como el lienzo: lista a la izquierda con chips de filtro, búsqueda «Buscar en el detalle» y orden; panel de detalle a la derecha de la fila elegida. Salen los filtros por columna en esas dos pantallas | Usuario: «Lista con panel (Recomendada)» |
+| D2 | **Seis estados de factura:** Borrador, Aprobada, Pago parcial, Pagada, Vencida y Anulada. Salen **Enviada** (`Sent`) y **Pendiente de aprobación** (`PendingApproval`). «Aprobada» conserva su nombre | Usuario: «Aprobada (Recomendada)»; «Pago parcial, Pagada, Vencida»; `H/` General 1 |
+| D3 | **Anular, como hoy:** solo una factura sin pagos, que no esté Pagada ni Anulada (`P08/` D44). Para anular una pagada, primero se reversan sus pagos | Usuario: «Como hoy (Recomendada)» |
+| D4 | **«Editar» de una factura facturada cambia solo las observaciones y el detalle** («ALMACENAMIENTO DE: …»). Valores, destinatario y retenciones no cambian después de facturar; el N.º SIIGO sigue con «Corregir N.º SIIGO» y su motivo (`P08/` D17) | Usuario: «Observaciones y detalle (Recomendada)» |
+| D5 | **Una sola lista para lo que falta numerar:** «Otros servicios por facturar» reúne los borradores a crédito y las de contado pagadas sin N.º SIIGO (sale la pestaña «Por numerar»). La fila dice su motivo y su botón: «Facturar» o «Asignar N.º SIIGO» | `H/` Pendientes 2; respuesta del orquestador aceptada («Sí, escríbelo»); lienzo `PendientesMD` (motivos «Borrador a crédito» y «Pagada sin N.º SIIGO») |
+
+### 1.2 Pedido del usuario por pantalla (`H/`)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D6 | **El detalle de una factura es una página**, `/billing/invoices/[id]`, como el lienzo `FacturaPagina-j0gg`: breadcrumb «Facturación › Facturas › {servicio} › {título}», «Volver a Facturas», encabezado con el título (`PA1/` D33), el `InvoiceStatusBadge` y el subtítulo «{servicio} · {cliente} · NIT {n} · {n} depósitos», y a la derecha ⋮ «Más acciones». Debajo la franja de montos (`PA1/` D8, con «Vence el» de `PA1/` D34). Dos columnas: a la izquierda «Servicio» (`PA1/` D10, D11, D29), «Líneas» (`PA1/` D12) y «Retenciones»; a la derecha «Datos de la factura» (N.º SIIGO, fecha de la factura, vencimiento, cliente con NIT, «Facturar a» con NIT, observaciones y **detalle**), «Resumen» (subtotal, IVA, total, retenciones, pagado y saldo por cobrar) e «Historial» (`InvoiceTimeline`). Al pie, a todo el ancho, «Pagos ({n})»: Fecha, Método, Referencia, Comprobante, Registrado por y Monto, con «Total pagado». **Sale el drawer** (`InvoiceDetailDrawer`). Excepción a PI-12 (`DEC-088`) | `H/` General 2, Facturas 3; lienzo `FacturaPagina-j0gg` |
+| D7 | **Pendientes** (`/billing`; lienzo `PendientesMD`) con **dos pestañas con contador**: «Depósitos por facturar» y «Otros servicios por facturar» (D5). Barra: pestañas a la izquierda; «Exportar» a la derecha. Sobre la lista: «Buscar en el detalle» (D16), chips «Motivo», «Facturar a» y «Orden», el número de resultados y «Limpiar». Pie de la lista: «Mostrando {n} de {N} · ↑ ↓ para moverte». **Sin la línea de ayuda** del encabezado y **sin «Seguimiento en Facturas»** | `H/` Pendientes 2, 3 y 4; lienzo |
+| D8 | **Facturas** (`/billing/invoices`; lienzo `FacturasMD-k46d`) **solo muestra facturas facturadas**: Aprobada, Pago parcial, Pagada, Vencida y Anulada, y la de contado pagada sin número. **Los borradores viven solo en Pendientes.** Cuatro pestañas por servicio con contador (D21), «Exportar», «Buscar en el detalle» con el texto de cada servicio (D16) y chips «Estado», «Destinatario», «Vencimiento» y «Orden» | `H/` Facturas 1; lienzo |
+| D9 | **Aviso de depósitos sin cliente o sin tipo** en Pendientes, en lugar de la pestaña «Asignar cliente y tipo»: con alguno, un `Message` de una línea arriba de las pestañas, «{n} depósitos sin cliente o tipo. No inician período hasta que Comercio Exterior los asigne; también puedes hacerlo desde aquí.», con el botón «Ver depósitos». El botón abre un diálogo con la lista (depósito, documento comercial, fecha de ingreso y lo que falta: `Tag` «Sin cliente» o «Sin tipo») y, por fila, «Asignar cliente y tipo», que abre el modal de F07 (`DepositClassificationDialog`); al guardar puede abrirse el primer período. Sin depósitos por asignar, no hay aviso. El contador del menú y de las pestañas no los cuenta | `H/` Pendientes 1 (decisión del usuario) |
+| D10 | **Un solo botón por depósito** en «Depósitos por facturar», en el panel y en la fila: actúa sobre el **período pendiente más antiguo**, sea un borrador («Facturar») o una anulada sin refacturar («Refacturar»), con «Período {desde – hasta}» debajo. Al terminar, el depósito sigue en la lista si le queda otro período y el botón pasa al siguiente. Salen los botones por período de la tabla interna | `H/` Pendientes 5; lienzo (`btn`, `btnSub`) |
+| D11 | **Panel del depósito** (lienzo): encabezado con N.º del depósito, motivo, documento comercial y días en bodega; «Cliente» y «Facturar a» con su NIT; «Pendiente por facturar» destacado y el botón de D10. Datos: «Manifiesto DIAN», «Ingreso · Modalidad», «Tasa de ingreso» y «Valor de la mercancía» (en su moneda y en COP). «Períodos y facturas» (Factura, Período, Fecha límite, Estado y Valor, con la fila «Pendiente por facturar»). Pestañas del panel: **Mercancía** (Producto, Embalaje, Ingresado, Nacionalizado, Por nacionalizar y Existencia, en cantidad y peso, con la fila de total; debajo, «Levantes»), **Entradas · {n}** (Tiquete, Placa, Fecha y Neto en kg), **Salidas · {n}** (Salida · Guía, Placa, Fecha y Despachado) y **Terceros y documentos** (rol, nombre y NIT de cada tercero relacionado; documentos del depósito). Sale «Ver resumen» y su drawer: el panel lo reemplaza | `H/` Pendientes 6; lienzo |
+| D12 | **Panel de otro servicio** (lienzo): encabezado con el servicio (`Tag`), la referencia y su detalle (placa, forma de pago y «Entrada duplicada» si aplica), el motivo (D5), el destinatario con NIT, «N.º SIIGO: Pendiente de número», el valor y el botón de D5. Un bloque según el servicio: **Báscula**, «Entrada de báscula» (con «y pago» en la de contado: método, referencia y fecha); **Guía de salida**, «Guía de salida y salida relacionada», con la tabla «Mercancía despachada»; **Montacargas**, «Servicio de montacargas» (placa, tipo de vehículo, horas, fecha y «Requiere factura») | `H/` Pendientes 8; lienzo |
+| D13 | **Panel de una factura** en Facturas (lienzo): N.º SIIGO y estado, «Ver página de la factura» (abre D6), la referencia, el destinatario con NIT, «Pendiente {saldo}» destacado, «Registrar pago» (si tiene saldo) y ⋮; «Creada», «Vencimiento», «Total» y «Retenciones»; el bloque del servicio (D11 en almacenamiento, D12 en los demás) y «Pagos · {n}» (Fecha, Método · Referencia, Monto) con el pendiente al pie | `H/` Facturas 2; lienzo |
+| D14 | **Acciones de una factura facturada** (menú ⋮ del panel y de la página; reemplaza `P08/` D44 en Facturas): «Ver detalle» (la página), «Registrar pago» y «Pago completo» (con saldo), «Asignar N.º SIIGO» o «Corregir N.º SIIGO» (las reglas de `P08/` D11 y D17), «Editar» (D4, salvo Anulada), «Descargar PDF» y, separada, «Anular» (D3). Sale «Enviar» (D2). En una anulada: «Ver detalle» y «Descargar PDF» | `H/` Facturas 2; lienzo; D2 a D4 |
+| D15 | **Acciones de un borrador** (en Pendientes, botón del panel y ⋮ junto a él): «Facturar», «Ver detalle» y, separada, «Anular» (con el motivo de `ReasonDialog`, D3). Anular un borrador de almacenamiento lo deja como «Anulada sin refacturar» en «Depósitos por facturar»; uno de otro servicio sale de las colas (`PA1/` D45) | `H/` Modal Facturar 2 |
+| D16 | **«Buscar en el detalle»**, una búsqueda de texto por lista que busca también en los datos relacionados, además de los chips: **Depósitos por facturar**, «placa, tiquete, manifiesto, mercancía, salida, tercero o NIT»; **Otros servicios**, «placa, tiquete, guía, salida, conductor, mercancía o NIT»; **Facturas › Báscula**, «tiquete, placa, conductor, depósito o carta porte»; **› Guía de salida**, «guía, salida, tiquete, placa, depósito, CPI o mercancía»; **› Montacargas**, «placa o tipo de vehículo»; **› Almacenamiento**, «depósito, carta porte, cliente del depósito o período». Cada fila que coincide dice dónde («contiene la coincidencia: {texto}») y, en un depósito, el panel abre la pestaña de esa coincidencia. Excepción a PI-03 (`DEC-088`) | `H/` Pendientes 7 y 8; lienzo (`searchPh`, `match`, `keyTab`) |
+| D17 | **Confirmar antes de refacturar:** `ConfirmDialog` «¿Refacturar {factura}?» con «Se creará un borrador nuevo para el período {período} del depósito {depósito} por {valor}, y se abrirá «Facturar».», y los botones «Cancelar» y «Refacturar» | `H/` General 3; lienzo |
+| D18 | **Columnas de dinero a la derecha y N.º SIIGO primero** en las tablas de Facturación: el N.º SIIGO (o la factura) es la primera columna; los valores van en las últimas, y el pendiente, el valor a facturar y el saldo, destacados (`font-semibold`). En las listas con panel, el número a la izquierda de la fila y el valor a la derecha. Rige en Pagos, las tablas del panel y de la página, «Facturar» y los tres reportes (`P08/` D48 a D50: solo el orden) | `H/` General 4 |
+| D19 | **Pagos** (`/billing/payments`): **pestañas por servicio con su icono** (Báscula, Guía de salida, Montacargas y Almacenamiento), las columnas de hoy en el orden de D18 (Factura · Fecha · Destinatario · Método · Referencia · Comprobante · Monto), sin la columna de acciones: **el N.º de la factura es un enlace** a su página (D6). Siguen los filtros por columna (`P08/` D47; Pagos no es lista con panel) | `H/` Pagos 1 |
+| D20 | **«Agregar pago»** en la barra de Pagos (`toolbarEnd`, PI-02): un diálogo que busca la factura por N.º SIIGO o destinatario (`AppSearchSelect` sobre C-F08R-08; solo facturas con saldo: Aprobada, Pago parcial o Vencida), muestra su saldo y sigue con el formulario de pago de hoy (`InvoicePaymentDialog`, con «Pago completo»). Reemplaza «sin Nuevo pago» de `P08/` D2 | `H/` Pagos 2 |
+| D21 | **«Facturar» muestra lo que se factura:** el campo **«Detalle»** (`Textarea` de varias líneas, hasta 1000 caracteres, `Invoice.Detail`) va bajo las líneas, precargado con el detalle de la factura («ALMACENAMIENTO DE: {cantidad} {embalaje} {producto}, CARTA PORTE: …, {depósito}, PERIODO: …, AGENCIA: …», el de `BA/Billing/Common/Services/StorageInvoiceDetailFormatter.cs`, como el legacy), editable; «Facturar» lo guarda. Es la regresión que señala el usuario: el detalle existe (CHG-84) pero el borrador (C-F08-07) no lo trae | `H/` Modal Facturar 1; `BD/Entities/Billing/Invoice.cs:64` |
+| D22 | **«Facturar» a dos columnas:** a la izquierda el formulario (`PA1/` D1), las líneas (`PA1/` D4), el detalle (D21) y las retenciones (`PA1/` D5); a la derecha, fijos, el resumen vertical (`PA1/` D6) y las observaciones. El diálogo pasa de `wide` a `large` si la columna izquierda queda angosta (verificar a 1280 px) | `H/` Modal Facturar 3 |
+
+### 1.3 Decisiones del plan
+
+Resueltas sin preguntar (`DEC-002`); cada una cita su fuente.
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D23 | **Quitar los dos estados** (D2): `InvoiceStatus` pierde `Sent` y `PendingApproval`; `Invoice` pierde `SentAt` y `Send()` (`BD/Entities/Billing/Invoice.cs:70`, `:534-548`); `RefreshStatus` deja de elegir entre Enviada y Aprobada (`:646`); sale `PATCH billing/invoices/{id}/send` con `SendInvoice*` (`B/Wms.Api/Controllers/v1/BillingController.cs:294`); se ajustan las listas de estados de `BA/Billing/Jobs/BillingJobService.cs:36`, `:118`, `:309`, `BA/ForeignTrade/Common/Services/DispatchGuideInvoicedRule.cs:27`, `:45`, las estadísticas (`BA/Reports/Queries/GetOperationalStatistics/GetOperationalStatisticsHandler.cs:159`, sale `sentCount`), los rótulos (`InvoiceCancellationPolicy.cs:46-48`, `InvoicePdfService.cs:360-362`, `Invoice.cs:356-358`) y toda condición «Borrador o Pendiente de aprobación», que queda en Borrador (`IssueInvoiceHandler.cs:38`, `InvoiceTabs.cs`, `PendingQueues`, `PendingDepositReasons.cs:52`, `GetPendingDepositsHandler.cs:27`, `StorageBillingNotifier.cs:192`, `GetInvoiceIssueDraftHandler.cs:33`, `Invoice.cs:407`, `:453`, `:563`, `:590`, `:616`). `git grep` de `Sent` y `PendingApproval` en los dos repos antes de cerrar | D2; código |
+| D24 | **La migración convierte lo que haya** (§4): `Sent` → `Approved` y `PendingApproval` → `Draft`, y borra la columna `sent_at`. Las bases locales se recrean (`DEC-006`) y la carga inicial no escribe esos estados, pero así staging no queda con valores que el enum ya no lee | D2; `DEC-006` |
+| D25 | **El borrador de «Facturar» trae el detalle** (C-F08-07 suma `detail`) y **«Facturar» lo guarda** (C-F08-08 suma `detail`, opcional, hasta 1000 caracteres; sin él, el detalle no cambia). **El detalle se edita en cualquier estado salvo Anulada** (`Invoice.UpdateDetail`, hoy solo Borrador, `BD/Entities/Billing/Invoice.cs:782-795`), como las observaciones; lo usa «Editar» (D4) con `PATCH billing/invoices/{id}` (C-F08R-06), que ya recibe `detail` (`BillingController.cs:170-176`) | D4, D21; código |
+| D26 | **Las listas de Facturas excluyen el Borrador** (D8): C-F08-01 a C-F08-04 dejan fuera `Draft`; el filtro `status` ya no lo acepta (400 «El estado Borrador no se lista en Facturas.»). La de contado pagada sin número sí sale (es Pagada) | D8 |
+| D27 | **«Otros servicios por facturar» unificada** (D5): C-F08M-02 suma las filas de «Por numerar» (la regla de `PA1/` D38, en `PendingQueues`), con `reason` (`CreditDraft` o `PaidWithoutNumber`) y `action` (`Issue` o `AssignNumber`); el filtro `reason` vuelve (varios). C-F08M-03 se retira. «Desde» y su orden (`PA1/` D39) siguen | D5; `PA1/` D38, D45 |
+| D28 | **Contadores** (C-F08M-01): `storageDeposits`, `otherServices` (borradores y por numerar), `assignments` (para el aviso de D9) y `total` = `storageDeposits` + `otherServices`. Salen `toNumber`, `approvedToSend` y `overdue` | D7, D9; `PA1/` D42 |
+| D29 | **El período más antiguo manda el botón** (D10): `invoiceToIssue` de C-F08-17 pasa a ser la factura del período pendiente más antiguo por fecha de inicio, sea borrador (`Issue`) o anulada sin refacturar (`Reissue`). Reemplaza `PA1/` D37; el motivo de la fila sigue la regla de `P08/` D9 | D10 |
+| D30 | **Datos del panel del depósito** (D11): `GET billing/pending-deposits/{warehouseStorageId}/summary` (C-F08-31) se amplía con `header` (manifiesto DIAN, documento comercial, fecha de ingreso, modalidad, tasa de ingreso, valor de la mercancía en su moneda y en COP), `merchandise` (por producto y embalaje: ingresado, nacionalizado, por nacionalizar, despachado y existencia, en cantidad y peso, con totales), `releases` (los de hoy), `entries` (tiquete, placa, fecha, neto), `exits` (salida, guía, placa, fecha, despachado en cantidad y peso) y `parties` (rol, nombre, NIT). Los datos salen de lo que ya lee el detalle del depósito de Comercio Exterior (`BA/ForeignTrade/…`, `DepositStakeholderRoles`, `ImportWarehouseStorage.ManifestNumber`, `BD/Entities/ForeignTrade/ImportWarehouseStorage.cs:14`); el ejecutor los ubica con `grep` y no duplica reglas | D11; `P08/` D12, D46 |
+| D31 | **El panel de otro servicio y el de una factura leen el detalle** (C-F08-06), que ya trae el bloque `operation` por servicio (`P08/` D29) y los pagos; no hay endpoint nuevo para esos paneles | D12, D13; `P08/` D29 |
+| D32 | **Búsqueda con coincidencia** (D16): parámetro `search` (texto, contiene, sin mayúsculas ni tildes, 2 a 100 caracteres) en C-F08-17, C-F08M-02 y C-F08-01 a C-F08-04, sobre los campos de D16. Cada fila suma `searchMatch: { area, text } | null`, con `area` en `Header`, `Merchandise`, `Entries`, `Exits`, `Parties`, `Invoice` (la primera coincidencia, en ese orden). Se combina con los chips | D16 |
+| D33 | **Chips de Facturas** (D8): «Estado» (varios: Aprobada, Pago parcial, Pagada, Vencida, Anulada; lee `?status=`, `P08/` D57), «Destinatario» (el filtro `recipient` de hoy), «Vencimiento» (`due`: `Overdue` = vencidas, `Next7` = vencen en los próximos 7 días, `Current` = al día; sin valor, cualquiera) y «Orden» (Más recientes, Más antiguas, Mayor saldo, Vencimiento más próximo: `sortField` `date`, `pendingAmount`, `dueDate` en la lista blanca de cada pestaña) | D8; lienzo |
+| D34 | **Chips de Pendientes** (D7): «Motivo» (varios; en depósitos los de `P08/` D9, en otros servicios los de D27), «Facturar a» (`billTo`) y «Orden» (Más días, Mayor pendiente, Más recientes) | D7; lienzo |
+| D35 | **Contador de las pestañas de Facturas** (D8): las facturas **por cobrar** del servicio (Aprobada, Pago parcial o Vencida con saldo > 0), con `GET billing/invoices/receivable-counts` (C-F08R-07). El paginador sigue dando el total de la lista. Reemplaza `PA1/` D17 y D31 | D8; lienzo (`t.count`) |
+| D36 | **`AppListDetail`** (nuevo, `F/components/app/AppListDetail.vue`): la lista con panel del proyecto. Lista con `role="listbox"`, selección con clic y ↑ ↓, fila seleccionada marcada, pie «Mostrando {n} de {N}» con paginador compacto (25 por página, en el servidor); panel con su slot y estado vacío de una línea («Elige un registro para ver su detalle.»). La fila elegida va en `?id=`. Bajo `lg`, el panel se abre a pantalla completa con «Volver». Lo usan Pendientes y Facturas; prueba propia | D1, D7, D8; PI-32 |
+| D37 | **Rutas:** `/billing?tab=` lee `deposits` y `other-services`; `to-number` lleva a `other-services` y `assignments` a `deposits` con el diálogo de D9 abierto. `/billing/invoices?id={id}` (los enlaces de `P08/` D57) selecciona la fila en el panel; `?tab=` y `?status=` siguen. `/billing/invoices/[id]` es la página de D6 (reemplaza la vieja `F/pages/billing/invoices/[id].vue`) | D6, D7, D9; `P08/` D57; `PA1/` D36 |
+| D38 | **«Agregar pago» busca facturas con saldo** con `GET billing/invoices/payable?search=` (C-F08R-08): N.º SIIGO (empieza por) o destinatario (nombre o NIT, contiene), Aprobada, Pago parcial o Vencida con saldo > 0, hasta 20, con N.º, servicio, destinatario, total y saldo | D20 |
+| D39 | **Pagos por pestaña** (D19): la pestaña manda `serviceCategory` (C-F08-14, que ya lo filtra, `P08/` D30); por omisión, Báscula; lee `?tab=`. Los iconos son los de cada módulo en el menú (`F/components/layout/menu-model.ts`). El pago del montacargas sin factura queda en Montacargas con su factura «No aplica», que también enlaza a su página | D19 |
+
+### 1.4 Preguntas abiertas
+
+Ninguna. Siguen las de `PA1/` §1.3 que no tocó esta ronda (las dos columnas de Báscula de H-047 y el significado del aviso de almacenamiento); la de «Aprobada» y «Vencida» como colas queda resuelta por D7 y D33: se consultan en Facturas con el chip de estado o de vencimiento.
+
+### 1.5 Qué reemplaza de `P08/` y de `PA1/`
+
+| Decisión | Qué decía | Qué queda |
+| --- | --- | --- |
+| `P08/` D2 | Pagos sin «Nuevo pago», solo desde la factura | **Reemplazada** por D19, D20: pestañas por servicio y «Agregar pago» |
+| `P08/` D6, D39; `PA1/` D7 a D9, D34, D35 | Detalle en drawer con `?id=` | **Reemplazadas** por D6 y D37: página `/billing/invoices/[id]`; `?id=` selecciona la fila. Se conservan la franja de montos, las secciones de `PA1/` D10 a D13, D29 y D33 |
+| `P08/` D7, D38; `PA1/` D14 a D17, D30, D31 | Facturas en tabla con filtros por columna; estado como filtro de columna; sin contador | **Reemplazadas** por D1, D8, D16, D33, D35: lista con panel, chips y búsqueda, contador «por cobrar». `secondFilter` (`PA1/` D30) queda en `AppDataTable` para otras tablas |
+| `P08/` D12, D46 | «Ver resumen» del depósito en un drawer | **Reemplazadas** por D11 y D30: el panel lo reemplaza, con más datos |
+| `P08/` D44 | Acciones de la factura | **Reemplazada** por D14 y D15: sale «Enviar»; «Editar» = observaciones y detalle (D4); los borradores se trabajan desde Pendientes |
+| `P08/` D13 | «Facturar» acepta Borrador y Pendiente de aprobación | Solo Borrador (D2, D23) |
+| `PA1/` D19, D20, D22 a D25, D44 | Pendientes con cuatro pestañas, línea de ayuda y «Seguimiento en Facturas» | **Reemplazadas** por D5, D7, D9, D27: dos pestañas, aviso para asignar, sin ayuda ni seguimiento; «Exportar» sigue |
+| `PA1/` D21, D37 | Botón por período en la tabla interna; el botón sigue a `invoiceToIssue` | **Reemplazadas** por D10 y D29: un botón, el período más antiguo |
+| `PA1/` D40 | Pestaña «Asignar cliente y tipo» | **Reemplazada** por D9: el diálogo del aviso usa la misma consulta (C-F08M-04) |
+| `PA1/` D42 | Contador del menú con cuatro colas | Dos colas (D28); se sigue invalidando igual |
+| `PA1/` D45 | Solo borradores en «Otros servicios por facturar» | **Ampliada** por D5 y D27: borradores y de contado sin número; siguen fuera las anuladas de otros servicios |
+| `P08/` D48 a D50 | Columnas de los tres reportes | Solo cambia el orden (D18) |
+| `DEC-087` | Pendientes con cuatro colas | La reemplaza `DEC-088` (§10) |
+
+### 1.6 Qué se conserva, qué se mueve y qué sale
+
+| Qué | Destino |
+| --- | --- |
+| Estados Enviada y Pendiente de aprobación, «Enviar», `SentAt` | Salen (D2, D23, D24) |
+| Drawer del detalle (`InvoiceDetailDrawer`) | Sale; su contenido pasa a la página (D6) y al panel (D13) |
+| Tablas de Facturas con filtros por columna (`Invoice*Table.vue`, `InvoiceNumberStatusCell`, `InvoiceAmountCell`, `InvoiceRecipientCell`) | Salen de Facturas; el Excel de «Exportar» sigue con una columna por campo |
+| Pestañas «Por numerar» y «Asignar cliente y tipo» (`ToNumberPendingTab.vue`, `AssignmentsPendingTab.vue`) | La primera se une a «Otros servicios» (D5); la segunda pasa al diálogo del aviso (D9), con su modal |
+| «Seguimiento en Facturas» (`PendingFollowUpLinks.vue`) y la línea de ayuda | Salen (D7) |
+| «Ver resumen» (`DepositSummaryDrawer`) y `PendingDepositExpansion` | Salen; el panel del depósito los reemplaza (D11) |
+| Regla de depósito pendiente y motivos (`P08/` D9), aviso de tasa pendiente, «Facturar», «Asignar N.º SIIGO», pagos, «Refacturar» | Se conservan |
+| `?tab=`, `?status=`, `?id=` | Se conservan con el sentido de D37 |
+| Columna de acciones de Pagos | Sale; el N.º de la factura enlaza a su página (D19) |
+
+---
+
+## 2. Contrato (parte 0)
+
+Rigen `P08/` §2.0 y C-F01-00. Política de todos: `BillingAccess` (Admin y Facturación).
+
+### 2.1 Índice
+
+| ID | Endpoint | Cambio | Consume | Fase |
+| --- | --- | --- | --- | --- |
+| C-F08-01 a C-F08-04 | `GET billing/invoices/{weighbridge,exit-guides,forklift,storage}` | modificado: sin Borrador (D26), `search` y `searchMatch` (D32), `due` y orden (D33) | Facturas | BE-B1 (estados, `due`, orden), BE-B2 (`search`) |
+| C-F08-06 | `GET billing/invoices/{id}` | modificado: estados de D2 | Página, paneles | BE-B1 |
+| C-F08-07 | `GET billing/invoices/{id}/issue-draft` | modificado: `detail` (D25) | «Facturar» | BE-B1 |
+| C-F08-08 | `PATCH billing/invoices/{id}/issue` | modificado: `detail` (D25); solo Borrador (D23) | «Facturar» | BE-B1 |
+| C-F08R-01 | `PATCH billing/invoices/{id}/send` | **retirado** (D23) | — | BE-B1 |
+| C-F08R-06 | `PATCH billing/invoices/{id}` | modificado: `detail` en cualquier estado salvo Anulada (D25) | «Editar» | BE-B1 |
+| C-F08R-07 | `GET billing/invoices/receivable-counts` | nuevo (D35) | Pestañas de Facturas | BE-B1 |
+| C-F08R-08 | `GET billing/invoices/payable` | nuevo (D38) | «Agregar pago» | BE-B1 |
+| C-F08M-01 | `GET billing/pending/counts` | modificado (D28) | Menú, pestañas y aviso de Pendientes | BE-B2 |
+| C-F08M-02 | `GET billing/pending/other-services` | modificado: une «Por numerar», `reason`, `action`, `search` (D27, D32) | Pendientes › Otros servicios | BE-B2 |
+| C-F08M-03 | `GET billing/pending/to-number` | **retirado** (D27) | — | BE-B2 |
+| C-F08M-04 | `GET billing/deposits` | sin cambios | Diálogo del aviso (D9) | — |
+| C-F08-17 | `GET billing/pending-deposits` | modificado: `invoiceToIssue` (D29), `search` y `searchMatch` (D32) | Pendientes › Depósitos | BE-B2 |
+| C-F08-31 | `GET billing/pending-deposits/{warehouseStorageId}/summary` | modificado: datos de D30 | Panel del depósito | BE-B2 |
+| C-F08-14 | `GET billing/payments` | sin cambios (`serviceCategory` ya filtra) | Pagos por pestaña | — |
+| C-F08-12, C-F08-13 | pagos | sin cambios | «Agregar pago» | — |
+
+### 2.2 Fichas
+
+##### C-F08-01 a C-F08-04 · listas de Facturas (modificadas)
+- **Qué cambia:** no devuelven Borrador; `status` acepta `Approved`, `PartiallyPaid`, `Paid`, `Overdue`, `Cancelled` (400 «El estado Borrador no se lista en Facturas.» si llega `Draft`). Nuevos: `search` (D32; campos de D16 por pestaña) y `due` (`Overdue`, `Next7`, `Current`). Orden: suman `dueDate` y `pendingAmount` donde no estén, y la fecha de la pestaña sigue por omisión, desc. Cada fila suma `dueDate` (si no la trae) y `searchMatch`.
+
+##### C-F08-07 / C-F08-08 · «Facturar» (modificados)
+- El borrador suma `"detail": "ALMACENAMIENTO DE: …" | null`. `issue` suma `detail` (opcional, ≤ 1000; 400 «El detalle no puede superar los 1000 caracteres.»). `issue` solo acepta Borrador (el mensaje de hoy para otro estado).
+
+##### C-F08R-01 · `PATCH billing/invoices/{id}/send` (retirado)
+- Responde 404; `BillingControllerSurfaceTests` impide que vuelva.
+
+##### C-F08R-06 · `PATCH billing/invoices/{id}` (modificado)
+- `detail` se acepta en cualquier estado salvo Anulada (400 «No se puede editar el detalle de una factura anulada.»), como `notes`.
+
+##### C-F08R-07 · `GET billing/invoices/receivable-counts` (nuevo)
+- **Respuesta 200:** `dataSchema(invoiceReceivableCountsSchema)`: `{ "weighbridge": 3, "exitGuides": 1, "forklift": 0, "storage": 5 }`, facturas Aprobada, Pago parcial o Vencida con saldo > 0 de cada pestaña.
+
+##### C-F08R-08 · `GET billing/invoices/payable` (nuevo)
+- **Petición:** `search` (obligatorio, 1 a 50 caracteres). **Respuesta 200:** `{ data: [{ "invoiceId": "…", "invoiceNumber": "FE-10240", "serviceCategory": "Weighbridge", "recipient": { "kind": "Registered", … }, "total": 125368, "pendingAmount": 125368, "status": "Approved", "dueDate": "2026-12-27" }] }`, hasta 20, por N.º. **Errores:** 400 si falta `search`.
+
+##### C-F08M-01 · `GET billing/pending/counts` (modificado)
+- `{ "storageDeposits": 9, "otherServices": 6, "assignments": 3, "total": 15 }` (D28).
+
+##### C-F08M-02 · `GET billing/pending/other-services` (modificado)
+- **Filtros:** los de hoy más `reason` (`CreditDraft`, `PaidWithoutNumber`; varios) y `search` (D32). **Fila:** la de hoy más `"reason": "CreditDraft" | "PaidWithoutNumber"`, `"action": "Issue" | "AssignNumber"`, `"paymentMethod": "Cash" | null` (en la de contado) y `searchMatch`. **Orden:** `since` asc por omisión.
+
+##### C-F08M-03 · `GET billing/pending/to-number` (retirado)
+- Responde 404.
+
+##### C-F08-17 · `GET billing/pending-deposits` (modificado)
+- `invoiceToIssue` sigue D29; suma `search` y `searchMatch` (D32). El resto como hoy.
+
+##### C-F08-31 · resumen del depósito (modificado)
+- **Respuesta 200** (D30): `{ "header": { "warehouseStorageNumber": "2026BA00012", "commercialDocument": { "type": "Carta porte", "number": "4420" }, "manifestNumber": "…", "entryDate": "2026-11-06", "modality": "Importación", "entryRate": 4120.35, "merchandiseValue": 18500, "currency": "USD", "merchandiseValueCop": 76226475 }, "merchandise": [{ "product": "…", "packaging": "…", "received": { "quantity": 400, "weight": 12000 }, "nationalized": {…}, "pendingNationalization": {…}, "dispatched": {…}, "stock": {…} }], "merchandiseTotals": {…}, "releases": [ … como hoy … ], "entries": [{ "ticketNumber": "T-48211", "vehiclePlate": "ABC123", "date": "2026-11-06", "netWeight": 12000 }], "exits": [{ "exitNumber": "2026SM00011", "guideNumber": "G-2210", "vehiclePlate": "XYZ987", "date": "2026-11-20", "dispatched": { "quantity": 100, "weight": 3000 } }], "parties": [{ "role": "Agencia de aduanas", "name": "…", "idNumber": "…" }] }`. **Errores:** los de hoy (404 si no existe).
+
+### 2.3 Esquemas Zod
+
+En `F/features/billing/contracts/`: `invoiceStatusSchema` pierde `Sent` y `PendingApproval` (en `invoice.ts`, con `InvoiceStatusBadge`, filtros y reglas); `invoiceIssueDraftSchema` e `invoiceIssueRequestSchema` suman `detail`; `invoiceReceivableCountsSchema` y `payableInvoiceSchema` (nuevos, `invoice.ts`); `searchMatchSchema = z.object({ area: z.enum(["Header","Merchandise","Entries","Exits","Parties","Invoice"]), text: z.string() }).nullable()`, que suman las filas de las cuatro listas, de otros servicios y de depósitos; en `pending.ts`, `pendingCountsSchema` con las llaves de D28, `otherServicePendingRowSchema` con `reason`, `action` y `paymentMethod`, y salen los esquemas de «Por numerar»; en `pending-deposit.ts`, el resumen de D30 (`depositSummarySchema` ampliado).
+
+---
+
+## 3. Archivos que se tocan
+
+### 3.1 Backend
+
+| Fase | Archivos |
+| --- | --- |
+| BE-B1 | `BD/Enums/InvoiceStatus.cs`; `BD/Entities/Billing/Invoice.cs` (D23, D25); `B/Wms.Infrastructure/Persistence/Configurations/Billing/InvoiceConfiguration.cs:55` (sale `SentAt`); migración `RemoveInvoiceSentState` (§4); se borra `BA/Billing/Commands/SendInvoice/*`; los archivos de D23; `BA/Billing/Queries/GetInvoiceIssueDraft/*` y `BA/Billing/Commands/IssueInvoice/*` (`detail`); `BA/Billing/Commands/UpdateInvoice/*` (D25); `BA/Billing/Queries/Get{Weighbridge,ExitGuide,Forklift,Storage}Invoices/*` (sin Borrador, `due`, orden); `BA/Billing/Queries/GetReceivableCounts/*` y `GetPayableInvoices/*` (nuevos); `B/Wms.Api/Controllers/v1/BillingController.cs` (sale `send`; rutas nuevas antes de `invoices/{id:guid}`); pruebas |
+| BE-B2 | `BA/Billing/Common/Services/PendingQueues.cs` y `BA/Billing/Queries/GetOtherServicesPending/*` (D27); se borra `GetToNumberPending/*`; `GetPendingCounts/*` (D28); `GetPendingDeposits/*` (D29, `search`); `GetDepositSummary/*` (D30); un servicio puro de búsqueda con coincidencia, `BA/Billing/Common/Services/DetailSearch.cs` (D32), que usan las seis listas; `search` en las cuatro de Facturas; controlador (sale `to-number`); pruebas |
+
+### 3.2 Frontend
+
+| Fase | Archivos |
+| --- | --- |
+| FE-B1 | `F/pages/billing/invoices/[id].vue` (reescrita, D6) con componentes en `F/features/billing/components/invoice-page/` (encabezado, «Datos de la factura», «Resumen», pagos), que reúsan `InvoiceAmountsStrip`, `InvoiceOperationSection`, `InvoiceLinesSection`, `InvoiceWithholdingsSection`, `InvoiceTimeline`; `InvoiceIssueDialog.vue` (D21, D22) e `InvoiceDetailEditDialog.vue` (nuevo, «Editar», D4; reemplaza `InvoiceNotesDialog` si cubre lo mismo); `ConfirmReissueDialog` o `useConfirm` (D17); `utils/invoice-action-rules.ts` (D14, D15; sale «Enviar»); `contracts/invoice.ts` e `invoice-issue.ts` (§2.3); `InvoiceStatusBadge.vue` (D2); los simulados de facturas (sin Enviada ni Pendiente de aprobación; con `detail`) |
+| FE-B2 | `F/components/app/AppListDetail.vue` (nuevo, D36) con su prueba; `F/pages/billing/index.vue` (D7, D9, D37); `PendingDepositsTab.vue` y `OtherServicesPendingTab.vue` reescritos como lista con panel; `PendingDepositPanel.vue` y `OtherServicePanel.vue` (nuevos, D10 a D12); `PendingAssignmentsNotice.vue` y `PendingAssignmentsDialog.vue` (nuevos, D9, con la consulta de `AssignmentsPendingTab`); salen `ToNumberPendingTab.vue`, `AssignmentsPendingTab.vue`, `PendingFollowUpLinks.vue`, `PendingDepositExpansion.vue`, `DepositSummaryDrawer.vue`; `contracts/pending.ts`, `pending-deposit.ts`, `services/pending.source.ts` y `pending-deposit.source.ts` con sus simulados (D27 a D30, búsqueda); `utils/pending-reason.ts` |
+| FE-B3 | `F/pages/billing/invoices/index.vue` (D8, D13, D33, D35, D37) con `InvoiceListRow.vue` e `InvoicePanel.vue` (nuevos); salen `InvoiceDetailDrawer.vue` y las cuatro `Invoice*Table.vue` con sus celdas (si nada más las usa, tras `git grep`); `F/pages/billing/payments/index.vue` (D19, D39) con `PaymentAddDialog.vue` (nuevo, D20, D38); `services/invoice.source.ts` y `payment.source.ts` con sus simulados (`receivableCounts`, `payable`, `search`, `due`); el orden de columnas de D18 en los tres reportes (`F/pages/billing/reports/*`) |
+| Todas | `FT/unit/guards/mock-sources.spec.ts` (`MAQUETACION_PAGES`: suma `/billing/invoices/[id]` y `/billing/payments` si pasan a simulado); `FT/unit/guards/list-pattern-routes.ts` (Pendientes y Facturas como excepción de D1, con `DEC-088`); `FT/unit/billing/mocks.spec.ts` |
+
+### 3.3 Docs
+
+Este plan (estado de cada fase), `PA1/` §7.5 (remite aquí), `D/planes/README.md`, la matriz de seguimiento y, al aprobarse, `DEC-088` en `D/contexto/decisiones.md` y la fila de F08 en `PI/` §4 (§10).
+
+---
+
+## 4. Esquema y migraciones
+
+**`RemoveInvoiceSentState`** (BE-B1, después de la última migración de `fase-2`, con `dotnet ef migrations add`): `UPDATE invoices SET status = 'Approved' WHERE status = 'Sent'`; `UPDATE invoices SET status = 'Draft' WHERE status = 'PendingApproval'`; `DROP COLUMN sent_at`. El `Down` vuelve a crear la columna (nula) y no revierte los estados. El estado es texto (`InvoiceConfiguration.cs:33`): no hay restricción que cambiar. `has-pending-model-changes` limpio al cerrar BE-B1 y BE-B2.
+
+---
+
+## 5. Pruebas
+
+- **Backend (acotadas):** `Invoice` sin `Sent` (`RefreshStatus`: sin pagos y sin vencer → Aprobada); `UpdateDetail` en Aprobada sí y en Anulada no; `issue` guarda `detail`; listas sin Borrador y el 400 de `status=Draft`; `due` (los tres valores); `receivable-counts` y `payable`; `PendingQueues` unida (borrador a crédito, contado sin número, montacargas «No aplica», anulada de otro servicio, almacenamiento); `DetailSearch` (cada área y el orden de la coincidencia); `invoiceToIssue` con un borrador y una anulada más antigua; el resumen ampliado; la superficie (`send` y `to-number` retirados). Integración: una por endpoint nuevo o modificado.
+- **Frontend (acotadas):** `AppListDetail` (selección, ↑ ↓, `?id=`, paginador, panel vacío, pantalla angosta); `invoice-action-rules` (D14, D15); la página (secciones y acciones); «Facturar» con el detalle; el aviso y su diálogo; la búsqueda con su coincidencia y la pestaña que abre; Pagos por pestaña y «Agregar pago»; `mocks.spec.ts` (los simulados pasan sus esquemas, sin estados retirados).
+
+---
+
+## 6. Casos QA
+
+### 6.1 API (BE-B1 y BE-B2)
+
+| ID | Regla | Precondición | Pasos | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| QA2-F08R-001 | D2, D23, D24 | Base local migrada | `GET billing/invoices/{id}` de una facturada sin pagos; `PATCH …/send` | `status: Approved`; `send` 404 |
+| QA2-F08R-002 | D25, D21 | Un borrador de almacenamiento | `GET …/issue-draft`; `issue` con `detail` editado | El borrador trae `detail` «ALMACENAMIENTO DE: …»; la factura guarda el editado |
+| QA2-F08R-003 | D4, D25 | Una Aprobada y una Anulada | `PATCH billing/invoices/{id}` con `detail` | 200 en la Aprobada; 400 en la Anulada |
+| QA2-F08R-004 | D26, D33 | Borrador, Aprobada, Vencida y una que vence en 5 días, de báscula | `GET billing/invoices/weighbridge`; con `status=Draft`; con `due=Next7`; con `sortField=pendingAmount` | Sin el borrador; 400; solo la que vence en 5 días; orden por saldo |
+| QA2-F08R-005 | D35 | Las de 004 | `GET billing/invoices/receivable-counts` | `weighbridge` cuenta Aprobada y Vencida, no el borrador |
+| QA2-F08R-006 | D38 | Una Aprobada FE-10240 y una Pagada FE-10241 | `GET billing/invoices/payable?search=FE-1024` | Solo FE-10240, con su saldo |
+| QA2-F08R-011 | D5, D27 | Borrador de báscula a crédito, báscula de contado pagada sin número, montacargas «No aplica», anulada de guía | `GET billing/pending/other-services`; con `reason=PaidWithoutNumber` | Las dos primeras, con su `reason` y `action`; luego solo la de contado |
+| QA2-F08R-012 | D28 | Las de 011 y depósitos por facturar y por asignar | `GET billing/pending/counts` | `total` = depósitos + otros; `assignments` aparte |
+| QA2-F08R-013 | D10, D29 | Depósito con una anulada (período 1) y un borrador (período 2) | `GET billing/pending-deposits` | `invoiceToIssue` = la anulada, `Reissue` |
+| QA2-F08R-014 | D16, D32 | Depósito con la entrada de placa ABC123 | `GET billing/pending-deposits?search=abc123` | El depósito, con `searchMatch.area: Entries` |
+| QA2-F08R-015 | D30 | Depósito con entradas, salidas, levantes y terceros | `GET …/summary` | `header`, `merchandise` con totales, `entries`, `exits`, `parties` y `releases` |
+| QA2-F08R-016 | D27 | — | `GET billing/pending/to-number` | 404 |
+
+### 6.2 Navegador (I-08)
+
+| ID | Regla | Pasos | Resultado esperado |
+| --- | --- | --- | --- |
+| QA2-F08R-021 | D6, D14 | Abrir una factura desde Facturas («Ver página de la factura») y desde Pagos (el N.º) | La página con breadcrumb, franja, dos columnas y pagos al pie; ⋮ sin «Enviar» |
+| QA2-F08R-022 | D21, D22 | «Facturar» un período de almacenamiento; editar el detalle | Dos columnas; el detalle precargado como el legacy; queda guardado y sale en el PDF |
+| QA2-F08R-023 | D7, D9 | Entrar a Pendientes con depósitos sin cliente; «Ver depósitos»; asignar uno | Dos pestañas; el aviso; el modal de F07; el depósito sale del diálogo |
+| QA2-F08R-024 | D10, D11, D17 | Elegir un depósito con una anulada y un borrador; «Refacturar»; luego «Facturar» | Un botón; confirmación antes de refacturar; al terminar, el botón pasa al período siguiente |
+| QA2-F08R-025 | D11, D16 | Buscar una placa de una entrada | El depósito con «contiene la coincidencia»; el panel abre «Entradas» |
+| QA2-F08R-026 | D5, D12 | «Otros servicios»: una de contado y un borrador | «Asignar N.º SIIGO» y «Facturar»; el bloque de cada servicio |
+| QA2-F08R-027 | D8, D13, D33, D35 | Facturas: cambiar de pestaña, chips Estado y Vencimiento, buscar | Sin borradores; contador por cobrar; el panel con «Registrar pago» |
+| QA2-F08R-028 | D19, D20 | Pagos: pestañas; «Agregar pago» con un N.º SIIGO | Pestañas con icono; sin acciones; el pago queda en la factura y baja su saldo |
+| QA2-F08R-029 | D18 | Recorrer Pagos, la página y los reportes | N.º primero, valores al final, saldo destacado |
+
+QA2-F08M-011 a 019 de `PA1/` §6.2 se leen con este plan: 013 en la página (D6), 014 en la lista con panel (D8), 015 a 019 con dos pestañas, el aviso y sin seguimiento.
+
+---
+
+## 7. Fases
+
+| Fase | Contenido | Criterio de salida | Estado |
+| --- | --- | --- | --- |
+| BE-B1 | Estados, detalle, «Editar», listas de Facturas sin Borrador, `due`, orden, contadores por cobrar, «Agregar pago»; migración | QA2-F08R-001 a 006 en PASA por API; compuertas de `PM/` §6.1 (acotadas) | Pendiente |
+| BE-B2 | Pendientes unida, contadores, botón del período más antiguo, búsqueda con coincidencia, resumen ampliado | QA2-F08R-011 a 016 en PASA por API; igual | Pendiente |
+| FE-B1 | Página del detalle, «Facturar», «Editar», confirmación de refacturar, acciones y estados | Compuertas de `PM/` §6.2 (acotadas); lista de `PI/` §3 | Pendiente |
+| FE-B2 | `AppListDetail`, Pendientes con dos pestañas, paneles, aviso y búsqueda | Igual | Pendiente |
+| FE-B3 | Facturas como lista con panel, Pagos con pestañas y «Agregar pago», orden de columnas | Igual | Pendiente |
+| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente |
+
+BE-B1 y FE-B1 pueden correr en paralelo (el frontend copia el contrato de §2). Después, BE-B2 con FE-B2, y FE-B3 al final.
+
+### 7.1 BE-B1 — Estados, detalle y listas de Facturas
+- **Decisiones:** D2 a D4, D23 a D26, D33, D35, D38. **Endpoints:** C-F08-01 a C-F08-04 (sin `search`), C-F08-06 a C-F08-08, C-F08R-01, C-F08R-06 a C-F08R-08. **Migración:** `RemoveInvoiceSentState`.
+- **Commit:** `feat(facturacion): seis estados de factura, detalle al facturar y editable, Facturas sin borradores (DEC-080, DEC-088, F08)`.
+
+### 7.2 BE-B2 — Pendientes y búsqueda
+- **Decisiones:** D5, D10, D16, D27 a D30, D32. **Endpoints:** C-F08M-01 a C-F08M-03, C-F08-17, C-F08-31 y `search` en C-F08-01 a C-F08-04.
+- **Commit:** `feat(facturacion): pendientes en dos colas, búsqueda en el detalle y resumen del depósito ampliado (DEC-080, DEC-088, F08)`.
+
+### 7.3 FE-B1 — Página del detalle y «Facturar»
+- **Decisiones:** D2 a D4, D6, D14, D15, D17, D21, D22. **Commit:** `feat(facturacion): detalle de factura en página, detalle editable al facturar y confirmación de refacturar (DEC-080, F08)`.
+
+### 7.4 FE-B2 — Pendientes como lista con panel
+- **Decisiones:** D1, D5, D7, D9 a D12, D16, D34, D36, D37. **Commit:** `feat(facturacion): Pendientes como lista con panel, aviso de depósitos sin asignar y búsqueda en el detalle (DEC-080, DEC-088, F08)`.
+
+### 7.5 FE-B3 — Facturas y Pagos
+- **Decisiones:** D8, D13, D18 a D20, D33, D35, D37 a D39. **Commit:** `feat(facturacion): Facturas como lista con panel y Pagos por servicio con agregar pago (DEC-080, DEC-088, F08)`.
+
+### 7.6 Revisión del usuario
+Con FE-B1 a FE-B3 cerradas y con push, el usuario revisa con `yarn dev` y `?roles=Admin,Billing`: `/billing` (las dos pestañas, los paneles, el aviso y la búsqueda), `/billing/invoices` (lista con panel), `/billing/invoices/{id}` (la página), «Facturar» y `/billing/payments`.
+
+### 7.7 Cambios a I-08 (`P08/` §13; `PA1/` §7.6)
+- **I-08 (1):** fuentes http de lo nuevo y lo cambiado (C-F08R-06 a 08, `search`, `due`, el resumen ampliado); `pending.http.ts` sin `to-number`; `invoice.http.ts` sin `send` ni `to-invoice-counts`; QA2-F08R-021 a 029 en el navegador.
+- **I-08 (2):** menú de `PA1/` D18 con el contador `total` de D28; se borran `SendInvoice` en el frontend, el drawer, las tablas de Facturas sin uso, `DepositSummaryDrawer`, `PendingDepositExpansion` y las pestañas retiradas, cada archivo tras `git grep`; `DEC-088` en las guardias.
+
+---
+
+## 8. Riesgos
+
+| # | Riesgo | Mitigación |
+| --- | --- | --- |
+| R1 | Quitar dos valores del enum rompe a quien lea `Sent` o `PendingApproval` (reportes, PDF, el trabajo de mora, el frontend) | D23 lista los lugares; `git grep` en los dos repos antes de cerrar BE-B1 y FE-B1; la migración convierte lo que haya (D24) |
+| R2 | La búsqueda en el detalle sobre entradas, salidas y terceros es lenta en listas grandes | `DetailSearch` filtra con `EXISTS` sobre las tablas relacionadas, después de los chips y con la paginación del servidor; mínimo 2 caracteres |
+| R3 | La lista con panel se queda corta en pantallas angostas | `AppListDetail` abre el panel a pantalla completa bajo `lg` (D36); verificación a 1280 px y a 375 px |
+| R4 | Facturas sin borradores deja sin «Cambiar destinatario» ni «Anular» al borrador | Se hacen desde Pendientes: el destinatario en «Facturar» y «Anular» en el ⋮ del panel (D15) |
+| R5 | Editar el detalle de una factura facturada cambia lo impreso | Lo pidió el usuario (D4); queda en la auditoría, como las observaciones |
+
+---
+
+## 9. Fuera de alcance
+
+- Las reglas de dinero, los pagos, «Refacturar» y los reportes: no cambian (salvo el orden de columnas de D18).
+- Anular una factura con pagos (D3).
+- Colas para Aprobada o Vencida: se consultan en Facturas (D33).
+
+---
+
+## 10. Cambios a otros documentos del hub (se aplican al aprobarse este plan)
+
+1. **`D/contexto/decisiones.md`**, después de `DEC-087`: «**DEC-088 — Facturación: seis estados, detalle en página y listas con panel** (2026-12-01). La factura tiene seis estados: Borrador, Aprobada, Pago parcial, Pagada, Vencida y Anulada; salen Enviada y Pendiente de aprobación. Pendientes, la pantalla de inicio de Facturación, queda con dos colas (depósitos por facturar y otros servicios por facturar, que une los borradores a crédito y las de contado sin N.º SIIGO) y un aviso para los depósitos sin cliente o tipo; Facturas muestra solo facturas facturadas. Las dos son una lista con panel de detalle, con chips de filtro y búsqueda en el detalle, y el detalle de una factura es una página. Son excepciones aprobadas a PI-03 (búsqueda global y chips en lugar de filtros por columna), PI-12 (detalle en página) y PI-13 (panel en lugar de fila expandible), solo en Facturación. Reemplaza `DEC-087` en el número de colas. Fuente: el usuario, 2026-12-01 (`planes/sprint-11/qa-manual/hallazgos-UA-F08.md`). Plan: `planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md`.»
+2. **`D/contexto/decisiones.md`**, en `DEC-087`: al final, «*Las colas pasaron a dos con `DEC-088`.*»
+3. **`PI/` §4**, fila de F08 (en I-08 (2), junto con `PA1/` §10 (2)): las excepciones aprobadas de F08 son las de `DEC-088` (PI-03, PI-12, PI-13 en Pendientes y Facturas) y D18 de este plan (orden de las columnas de dinero en Facturación).
+
+---
+
+## 11. Estado
+
+Propuesto el 2026-12-01; espera la aprobación del usuario. Al aprobarse: §10, y las fases de §7 en el orden de su tabla.
