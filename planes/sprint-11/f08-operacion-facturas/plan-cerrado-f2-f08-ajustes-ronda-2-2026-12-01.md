@@ -36,7 +36,7 @@ Rigen las de `P08/` §0 y `PA1/` §0, con estos cambios:
 | --- | --- | --- |
 | D1 | **Pendientes y Facturas son «lista con panel de detalle»**, como el lienzo: lista a la izquierda con chips de filtro, búsqueda «Buscar en el detalle» y orden; panel de detalle a la derecha de la fila elegida. Salen los filtros por columna en esas dos pantallas | Usuario: «Lista con panel (Recomendada)» |
 | D2 | **Seis estados de factura:** Borrador, Aprobada, Pago parcial, Pagada, Vencida y Anulada. Salen **Enviada** (`Sent`) y **Pendiente de aprobación** (`PendingApproval`). «Aprobada» conserva su nombre | Usuario: «Aprobada (Recomendada)»; «Pago parcial, Pagada, Vencida»; `H/` General 1 |
-| D3 | **Anular, como hoy:** solo una factura sin pagos, que no esté Pagada ni Anulada (`P08/` D44). Para anular una pagada, primero se reversan sus pagos | Usuario: «Como hoy (Recomendada)» |
+| D3 | **Anular, como hoy:** solo una factura sin pagos, que no esté Pagada ni Anulada (`P08/` D44). Para anular una pagada, primero se anulan sus pagos (D45, §12; hasta el 2026-12-01 no había cómo) | Usuario: «Como hoy (Recomendada)» |
 | D4 | **«Editar» de una factura facturada cambia solo las observaciones y el detalle** («ALMACENAMIENTO DE: …»). Valores, destinatario y retenciones no cambian después de facturar; el N.º SIIGO sigue con «Corregir N.º SIIGO» y su motivo (`P08/` D17) | Usuario: «Observaciones y detalle (Recomendada)» |
 | D5 | **Una sola lista para lo que falta numerar:** «Otros servicios por facturar» reúne los borradores a crédito y las de contado pagadas sin N.º SIIGO (sale la pestaña «Por numerar»). La fila dice su motivo y su botón: «Facturar» o «Asignar N.º SIIGO» | `H/` Pendientes 2; respuesta del orquestador aceptada («Sí, escríbelo»); lienzo `PendientesMD` (motivos «Borrador a crédito» y «Pagada sin N.º SIIGO») |
 
@@ -277,7 +277,7 @@ QA2-F08M-011 a 019 de `PA1/` §6.2 se leen con este plan: 013 en la página (D6)
 | FE-B1 | Página del detalle, «Facturar», «Editar», confirmación de refacturar, acciones y estados | Compuertas de `PM/` §6.2 (acotadas); lista de `PI/` §3 | Hecha el 2026-12-01 (FE `49b8ff4`; §7.3) |
 | FE-B2 | `AppListDetail`, Pendientes con dos pestañas, paneles, aviso y búsqueda | Igual | Hecha el 2026-12-01 (FE `3c12192` y `905ccf1`; §7.4) |
 | FE-B3 | Facturas como lista con panel, Pagos con pestañas y «Agregar pago», orden de columnas | Igual | Hecha el 2026-12-01 (FE `079588a`; §7.5) |
-| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Pendiente |
+| Revisión | Revisión del usuario con la sesión simulada | Visto bueno | Hecha el 2026-12-01 con seis ajustes más: §12 (BE-B3 y FE-B4) |
 
 BE-B1 y FE-B1 pueden correr en paralelo (el frontend copia el contrato de §2). Después, BE-B2 con FE-B2, y FE-B3 al final.
 
@@ -370,3 +370,62 @@ Con FE-B1 a FE-B3 cerradas y con push, el usuario revisa con `yarn dev` y `?role
 ## 11. Estado
 
 Propuesto y aprobado el 2026-12-01 («Apruebo el plan»). `DEC-088` agregada a `contexto/decisiones.md` y la nota en `DEC-087`. Fases en §7.
+
+---
+
+## 12. Ajustes de la revisión del usuario (2026-12-01)
+
+La revisión de §7.6 pidió seis ajustes más, con una captura de la página del detalle (los pagos se salen del contenedor) y un mockup nuevo de esa página, el lienzo «Detalle de factura — PrimeVue Aura» (`https://claude.ai/artifact/EMGBBH5kCcoLjqk6zPeAF4`, artboard `Main`), que manda en su estructura (PI-31). Dos respuestas del usuario cierran sus dudas (D41 y D45). Van antes de I-08, en la misma rama, en dos fases que pueden correr en paralelo: **BE-B3** (anular un pago) y **FE-B4** (el resto). Sin migración.
+
+### 12.1 Decisiones
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D40 | **Lista con altura mínima y desplazamiento infinito** en Pendientes y Facturas: `AppListDetail` (D36) ocupa el alto disponible de la ventana, con un mínimo de 32rem; la lista de la izquierda tiene su propio desplazamiento vertical y carga la página siguiente (25) al llegar al final, con un indicador de carga de una línea; el panel de la derecha se queda fijo a la vista. Sale el paginador; el pie sigue «Mostrando {n} de {N} · ↑ ↓ para moverte» y ↑ ↓ siguen la selección hacia lo que se va cargando. Reemplaza el paginador de D36 | Usuario, ajuste 1 |
+| D41 | **Destinatario y cliente en dos líneas** en cada fila de las dos listas: «Facturar a {nombre}» con «NIT {n}» y «Cliente {nombre}» con «NIT {n}». Sin cliente del depósito (Báscula, Guía y Montacargas), solo la línea del destinatario. Si el cliente es el mismo destinatario, las dos líneas igual (el usuario pidió ver los dos) | Usuario, ajuste 2; `DEC-002` en el caso sin cliente |
+| D42 | **Página del detalle con el encabezado del detalle de depósito de CE** (`F/features/foreign-trade/components/DepositDetailHeader.vue`): una tarjeta con el título («Factura {N.º}» o los de `PA1/` D33) y el `InvoiceStatusBadge`; debajo «{servicio} · {facturar a} · NIT {n} · {n} depósitos»; a la derecha «Volver» y el menú «Acciones» (D44), como en CE; dentro de la tarjeta, el aviso de una línea cuando corresponde («Esta factura está en borrador y aún no tiene número SIIGO.»; el de tasa pendiente) y la franja de montos con **«{n} % pagado»** y su barra de progreso. Debajo, **dos columnas**: a la izquierda «Servicio», «Líneas», «Retenciones» y **«Pagos» (dentro de la columna, ya no a todo el ancho, que es lo que se salía del contenedor)**; a la derecha «Datos de la factura» (con las iniciales del cliente y del «Facturar a» junto a su nombre, como el lienzo), «Resumen» e «Historial». Reemplaza la forma de D6; el contenido de cada sección no cambia | Usuario, ajuste 3; lienzo `Detalle de factura — PrimeVue Aura` |
+| D43 | **Iconos en las pestañas** de Pendientes y Facturas, como Pagos (D39): Facturas, el icono de cada servicio que ya usa Pagos; Pendientes, «Depósitos por facturar» con el de almacenamiento y «Otros servicios por facturar» con un icono de lista de servicios (`fa-layer-group`). Una sola constante de iconos por servicio en `F/features/billing/utils/`, que usan las tres pantallas | Usuario, ajuste 4 |
+| D44 | **Una línea de ayuda bajo «Buscar en el detalle»**, en texto pequeño atenuado, que dice dónde busca: Depósitos por facturar, «Busca también en las entradas, salidas, mercancía, terceros y documentos de cada depósito.»; Otros servicios, «Busca también en la entrada de báscula, la guía y su salida, el montacargas y el destinatario.»; Facturas, «Busca también en los datos del servicio de cada factura: {los campos de D16 de la pestaña}.». Es una excepción acotada a «sin línea de ayuda» de D7: solo bajo la búsqueda | Usuario, ajuste 5 |
+| D45 | **«Registrar pago» abre un menú** (como el tipo de operación de la cola de Báscula, `F/features/weighbridge/components/WeighbridgeOperationTypeMenu.vue`) con **«Pago completo en efectivo»**, **«Pago completo por transferencia»** y **«Otro valor»**. Los dos primeros registran al instante el saldo por cobrar (C-F08-12, con el método, fecha de hoy y sin referencia) y avisan con un `Toast` «Pago de {valor} registrado en {método}.»; «Otro valor» abre el modal de hoy (`InvoicePaymentDialog`). **Sale «Pago completo» del menú ⋮** (D14). Rige en el panel de Facturas y en la página (su menú «Acciones» lleva el mismo grupo bajo «Registrar pago»); en «Agregar pago» de Pagos (D20) sigue el modal | Usuario, ajuste 6 y «Un ítem por método (Recomendada)» |
+| D46 | **Anular un pago** (corrige D3: hasta hoy no había cómo reversar un pago). En la tabla de pagos de la página y del panel, por fila, «Anular pago» (botón de solo icono `danger` con tooltip) abre `ReasonDialog` (motivo de 10 a 500 caracteres). El pago queda **anulado, no se borra**: estado `Rejected` con el motivo en `RejectionReason` (ya existen en `InvoicePayment`, `BD/Entities/Billing/InvoicePayment.cs:13`, `:24`; sin migración). La factura recalcula su saldo y su estado (`RefreshStatus`, con los pagos efectivos) y el estado financiero del cliente del depósito (`P08/` D53); la auditoría lleva «Anulación de pago: {motivo}». En la tabla, el pago anulado se ve atenuado con un `Tag` «Anulado» y su motivo en el tooltip, y no suma. Pagos (`/billing/payments`) lo muestra con el mismo `Tag`. No se anula un pago de una factura Anulada ni uno ya anulado | Usuario: «Sí, anular pago (Recomendada)» |
+| D47 | **Al anular el único pago de una de contado** (Báscula o Guía, nacida Pagada sin aprobación), `RefreshStatus` ya la devuelve a Borrador (`BD/Entities/Billing/Invoice.cs`, regla «De contado … sin pagos efectivos → Borrador»): sale de Facturas y aparece en Pendientes › Otros servicios como borrador a crédito. Se conserva esa regla; el `Toast` lo dice: «Pago anulado. La factura volvió a Pendientes.» | `DEC-002`; código |
+
+### 12.2 Contrato
+
+| ID | Endpoint | Cambio | Fase |
+| --- | --- | --- | --- |
+| C-F08R-09 | `POST billing/invoices/{invoiceId}/payments/{paymentId}/void` | nuevo (D46) | BE-B3 |
+| C-F08-06 | `GET billing/invoices/{id}` | `payments[]` suma `status` (`Verified` o `Rejected`) y `voidReason` (el `RejectionReason`), si no los trae | BE-B3 |
+| C-F08-14 | `GET billing/payments` | la fila suma `status` y `voidReason`, si no los trae | BE-B3 |
+| C-F08-12 | `POST billing/invoices/{invoiceId}/payments/full` | sin cambios: el frontend lo llama sin modal (D45) | — |
+
+**C-F08R-09 · anular un pago.** **Petición:** `{ "reason": "Pago registrado por error." }`. **Respuesta 200:** el detalle de la factura (`InvoiceDetailDto`, como `issue`). **Errores:** 404 si la factura o el pago no existen o el pago no es de esa factura; 400 «El motivo debe tener entre 10 y 500 caracteres.»; 400 «El pago ya está anulado.»; 400 «No se pueden anular pagos de una factura anulada.». **Zod:** `paymentVoidRequestSchema`; `invoicePaymentSchema` suma `status` y `voidReason`.
+
+### 12.3 Archivos
+
+- **BE-B3:** `BD/Entities/Billing/InvoicePayment.cs` (`Void(reason)`, que acepta un pago verificado, a diferencia de `Reject`); `BA/Billing/Commands/VoidPayment/*` (nuevo: valida, anula, `RefreshStatus` con los pagos efectivos, refresca el estado financiero del cliente del depósito como `RecordPaymentHandler`, auditoría); `GetInvoiceById` y `GetPayments` (`status`, `voidReason`); `BillingController.cs` (ruta nueva); pruebas.
+- **FE-B4:** `F/components/app/AppListDetail.vue` (D40) y su prueba; las filas de `PendingDepositsTab.vue`, `OtherServicesPendingTab.vue` e `InvoiceListRow.vue` (D41); `F/pages/billing/invoices/[id].vue` y sus componentes (D42); `utils/billing-service-icons.ts` (nuevo, D43) y las pestañas de `/billing`, `/billing/invoices` y `/billing/payments`; los filtros de las dos listas (D44); `InvoiceRegisterPaymentMenu.vue` (nuevo, D45), `invoice-action-rules.ts` (sale «Pago completo» del ⋮); la tabla de pagos de la página y del panel con «Anular pago» (D46) y `contracts/invoice.ts` (§12.2); el `Tag` «Anulado» en Pagos; los simulados (anular un pago recalcula la factura simulada, D47).
+
+### 12.4 Casos QA
+
+| ID | Regla | Pasos | Resultado esperado | Fase |
+| --- | --- | --- | --- | --- |
+| QA2-F08R-031 | D46 | C-F08R-09 sobre un pago verificado de una Aprobada con dos pagos | 200; el pago `Rejected` con su motivo; el saldo sube; la factura pasa a Pago parcial | API (BE-B3) |
+| QA2-F08R-032 | D46 | C-F08R-09 otra vez sobre el mismo pago; con motivo de 5 caracteres; sobre un pago de una Anulada | 400 con cada mensaje | API (BE-B3) |
+| QA2-F08R-033 | D47 | C-F08R-09 sobre el único pago de una báscula de contado | La factura en Borrador; aparece en C-F08M-02 como borrador a crédito | API (BE-B3) |
+| QA2-F08R-041 | D40, D41, D43, D44 | Recorrer Pendientes y Facturas con muchas filas | Altura mínima; la lista desplaza sola y carga más al final; dos líneas de destinatario y cliente; iconos en las pestañas; la ayuda bajo la búsqueda | Navegador (FE-B4 e I-08) |
+| QA2-F08R-042 | D42 | Abrir la página de una consolidada y de una de báscula, en claro y oscuro, a 1280 y 375 px | Encabezado como CE con «Volver» y «Acciones», «% pagado», pagos dentro de su columna, nada se sale del contenedor | Navegador |
+| QA2-F08R-043 | D45 | En el panel de Facturas: «Registrar pago» › «Pago completo en efectivo»; en otra, «Otro valor» | El primero registra sin modal y avisa; el segundo abre el modal; el ⋮ ya no tiene «Pago completo» | Navegador |
+| QA2-F08R-044 | D46, D47 | Anular un pago en la página; anular el de una de contado | El pago atenuado con «Anulado»; saldo y estado al día; la de contado vuelve a Pendientes | Navegador |
+
+### 12.5 Fases
+
+| Fase | Contenido | Criterio de salida | Estado |
+| --- | --- | --- | --- |
+| BE-B3 | Anular un pago (C-F08R-09) y `status` y `voidReason` en el detalle y en Pagos | QA2-F08R-031 a 033 en PASA por API; compuertas acotadas; sin migración | Pendiente |
+| FE-B4 | D40 a D47 en la maqueta | Compuertas acotadas; lista de `PI/` §3; capturas de las dos listas y de la página (claro, oscuro, 375 px) | Pendiente |
+| Revisión | Revisión del usuario de los seis ajustes | Visto bueno | Pendiente |
+
+- **BE-B3**, commit: `feat(facturacion): anular un pago con motivo; el saldo y el estado se recalculan (DEC-080, F08)`.
+- **FE-B4**, commit: `feat(facturacion): listas con desplazamiento infinito, página del detalle como CE, registrar pago con menú y anular pago (DEC-080, DEC-088, F08)`.
+- **I-08 (1)** suma C-F08R-09 a `invoice.http.ts` y QA2-F08R-041 a 044 en el navegador.
