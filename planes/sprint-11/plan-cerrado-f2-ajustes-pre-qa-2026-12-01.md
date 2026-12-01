@@ -506,13 +506,13 @@ Los esquemas Zod de las respuestas van en `F/features/<dominio>/contracts/`, con
 
 ## 5. Fases
 
-| Fase | Repo | Depende de | Contenido | Puede ir en paralelo con |
-| --- | --- | --- | --- | --- |
-| BE-1 | BE | — | Trazabilidad en el backend (C-APQ-01 y C-APQ-02) y retiro de los tres endpoints de tableros (D1, D18, D21) | — |
-| BE-2 | BE | BE-1 | Filtros de Facturación, regla de Levantes, permanencia en planta (con su migración) y consultas de Vigilancia (C-APQ-03 a C-APQ-12) | FE-1 |
-| FE-1 | FE | BE-1 | Trazabilidad, inicios por rol, retiro de los tableros, migas y menú (D7 a D27) | BE-2 |
-| FE-2 | FE | BE-2, FE-1 | Vigilancia (ingreso, salida y contador) y Umbrales de alertas (D28 a D32) | — |
-| FE-3 | FE y docs | BE-2, FE-2 | Filtros y barra de Facturación, Levantes, tablas expandibles (D33 a D40); fusión en `fase-2` de los dos repos y documentos de cierre | — |
+| Fase | Repo | Depende de | Contenido | Puede ir en paralelo con | Estado |
+| --- | --- | --- | --- | --- | --- |
+| BE-1 | BE | — | Trazabilidad en el backend (C-APQ-01 y C-APQ-02) y retiro de los tres endpoints de tableros (D1, D18, D21) | — | Hecha el 2026-12-01 (BE `7aa9991` en `f2/ajustes-pre-qa`, desde `fase-2` `8673713`, con push): `Wms.Application/Traceability/` (reglas puras de tipo, recorrido, estado ahora y resumen; lectores en bloque) y `TraceabilityController`; salen `GET reports/traceability`, `GET billing/dashboard/summary` y `GET weighbridge/dashboard` con sus clases y pruebas. Sin migración (`has-pending-model-changes` limpio). QA-APQ-001 a 007 en PASA por API. Compuertas: `dotnet build` 0 errores; `Wms.Tests` 3314 → 3368 y `Wms.IntegrationTests` 1153 → 1160, en verde. Notas para FE-1 y BE-2 en el reporte de la fase: C-APQ-01 responde con `data`, `pagination` y `counts` (convención de listas); el expediente suma `journey[].code`, `goodsExits[].number` y `warehouse[].exitId` y `doneAt`; `releasesReason` sale hoy con la regla vieja y BE-2 lo pasa a C-APQ-09 |
+| BE-2 | BE | BE-1 | Filtros de Facturación, regla de Levantes, permanencia en planta (con su migración) y consultas de Vigilancia (C-APQ-03 a C-APQ-12) | FE-1 | Pendiente |
+| FE-1 | FE | BE-1 | Trazabilidad, inicios por rol, retiro de los tableros, migas y menú (D7 a D27) | BE-2 | Pendiente |
+| FE-2 | FE | BE-2, FE-1 | Vigilancia (ingreso, salida y contador) y Umbrales de alertas (D28 a D32) | — | Pendiente |
+| FE-3 | FE y docs | BE-2, FE-2 | Filtros y barra de Facturación, Levantes, tablas expandibles (D33 a D40); fusión en `fase-2` de los dos repos y documentos de cierre | — | Pendiente |
 
 Al cerrar FE-1, FE-2 y FE-3 se recorre la lista de revisión de `D/contexto/patrones-de-interfaz.md` §3 sobre cada pantalla tocada, y el resultado va en el reporte.
 
