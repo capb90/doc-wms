@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F09 · Ajustes de UI de Notificaciones (revisión del usuario)
 
-> **Fecha:** 1 de diciembre de 2026. **Estado:** Propuesto.
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Aprobar y lanzar»); fases AUI-BE y AUI-FE lanzadas ese día.
 > **Origen:** la revisión del usuario de la maquetación de F09 (plan de F09 §8.5), el 2026-12-01: «Solo tengo un cambio, en el diseño de las notificaciones», con su mockup en el lienzo «WMS Bodegas · Análisis de color», página «Notificaciones», artboard «Notificaciones · rediseño» (`https://claude.ai/artifact/QwFB7Da3pdouCCAA95Abvi`). Administración › Notificaciones (P-TR-07) no cambia. Las respuestas del usuario a la ronda de este plan (2026-12-01) están en D1 a D4.
 > **Base:** BE `f2/f09-notificaciones` `1999163` (BE-2) · FE `f2/f09-notificaciones` `e9d9803` (FE-2) · docs `main` `99af830`. Plan de F09: `planes/sprint-11/f09-notificaciones/plan-cerrado-f2-f09-notificaciones-2026-11-28.md` (`P09/`).
 > **Partes:** AUI-BE (backend) y AUI-FE (maquetación), en paralelo, una por repo, en `f2/f09-notificaciones`; después, la revisión del usuario con la sesión simulada y, con su visto bueno, I-09. **Migraciones:** ninguna.
