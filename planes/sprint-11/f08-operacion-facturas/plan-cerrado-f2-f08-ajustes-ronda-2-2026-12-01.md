@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F08 Ajustes de la maquetación, ronda 2 (estados, detalle en página, Pendientes y Facturas como lista con panel, Pagos)
 
-> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo el plan»), con `DEC-088` y los cambios 1 y 2 de §10 aplicados (el 3, en I-08 (2)). **Ejecutado:** I-08 (2) cerrada y F08 fusionada en `fase-2` el 2026-12-01 (BE `3614e26`, FE `cadd56d`), con §14 (D56 a D59) y el cambio 3 de §10 aplicado; falta la QA del usuario.
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo el plan»), con `DEC-088` y los cambios 1 y 2 de §10 aplicados (el 3, en I-08 (2)). **Ejecutado:** I-08 (2) cerrada y F08 fusionada en `fase-2` el 2026-12-01 (BE `3614e26`, FE `cadd56d`), con §14 (D56 a D59) y el cambio 3 de §10 aplicado; QA del usuario aprobada en local el 2026-12-01.
 > **Origen:**
 > - la revisión del usuario de los ajustes de la ronda 1 (`PA1/` §7.5), escrita en `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md` (Generales 1 a 4, Pendientes 1 a 8, Facturas 1 a 3, Pagos 1 y 2, Modal Facturar 1 a 3);
 > - las respuestas del orquestador a sus preguntas y las cinco respuestas del usuario del 2026-12-01 (§1.1, D1 a D5);
