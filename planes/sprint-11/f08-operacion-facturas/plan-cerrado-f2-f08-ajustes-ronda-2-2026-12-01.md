@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · F08 Ajustes de la maquetación, ronda 2 (estados, detalle en página, Pendientes y Facturas como lista con panel, Pagos)
 
-> **Fecha:** 1 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario. `DEC-088` y los cambios al hub de §10 se aplican al aprobarse.
+> **Fecha:** 1 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-01 («Apruebo el plan»), con `DEC-088` y los cambios 1 y 2 de §10 aplicados (el 3, en I-08 (2)). En ejecución.
 > **Origen:**
 > - la revisión del usuario de los ajustes de la ronda 1 (`PA1/` §7.5), escrita en `D/planes/sprint-11/qa-manual/hallazgos-UA-F08.md` (Generales 1 a 4, Pendientes 1 a 8, Facturas 1 a 3, Pagos 1 y 2, Modal Facturar 1 a 3);
 > - las respuestas del orquestador a sus preguntas y las cinco respuestas del usuario del 2026-12-01 (§1.1, D1 a D5);
@@ -333,4 +333,4 @@ Con FE-B1 a FE-B3 cerradas y con push, el usuario revisa con `yarn dev` y `?role
 
 ## 11. Estado
 
-Propuesto el 2026-12-01; espera la aprobación del usuario. Al aprobarse: §10, y las fases de §7 en el orden de su tabla.
+Propuesto y aprobado el 2026-12-01 («Apruebo el plan»). `DEC-088` agregada a `contexto/decisiones.md` y la nota en `DEC-087`. Fases en §7.
