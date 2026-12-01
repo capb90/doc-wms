@@ -72,6 +72,7 @@
 - **D2 — Vigilancia sin «Deshacer».** Después de registrar un ingreso o una salida queda solo el aviso de éxito. Un ingreso equivocado se sigue corrigiendo como hoy: Báscula corrige el ingreso. No hay comandos nuevos para anular un ingreso ni para revertir una salida.
 - **D3 — Los umbrales de permanencia en planta van en Administración › Umbrales de alertas,** como una fila nueva (D31).
 - **D4 — «Modalidad» tiene cuatro opciones:** Importación, Exportación, Inspección y Solo báscula. Cada lista muestra solo las que le aplican (D34).
+- **Ajuste del usuario después de la ronda (2026-12-01):** en Vigilancia, el formato de la placa no bloquea el ingreso. Se registra la placa del vehículo, nunca la de un remolque o un contenedor. No hay ayudas bajo los campos de placa y motivo (D28).
 
 ### 1.2 Lo que fija el pedido
 
@@ -256,20 +257,13 @@
 
 - **D28 — Ingreso (`/operations/entries`).** La página tiene dos columnas, como `MK/Ingreso.dc.html`.
   - **Tarjeta «Registrar ingreso».** El encabezado lleva el título, la línea «Placa y motivo son obligatorios; las observaciones, opcionales.» y los atajos `Enter` (registrar) y `Esc` (limpiar) en `kbd`.
-  - **Placa.** Se normaliza con `normalizePlate` y se valida con la regla de siempre (`F/utils/plate.ts`: de 3 a 20 letras, números o guiones; CHG-05). Bajo el campo va una línea según C-APQ-12:
-
-    | Situación | Línea |
-    | --- | --- |
-    | Vacía | «Colombia ABC123 · Ecuador ABC1234 · Remolque R12345. Se escribe en mayúsculas.» |
-    | Con ingreso abierto | Alerta «{placa} ya está en planta desde {fecha hora} ({duración}). No se puede abrir otro ingreso.», con el enlace «Registrar su salida →» a `/operations/entries/exits?plate={placa}`; «Registrar ingreso» queda deshabilitado |
-    | Conocida | «Vehículo conocido · {transportadora} · último conductor: {nombre}». Lo que no se sepa se omite |
-    | Nueva y con formato conocido | «Vehículo nuevo: se creará al registrar el ingreso.» |
-    | Con formato desconocido (5 caracteres o más) | «Formato no reconocido. Verifica la placa; puedes registrarla igual si es extranjera.» |
-
-    Los formatos conocidos son: Colombia `AAA999`, Ecuador `AAA9999`, remolque `R99999` y moto `AAA99A`. El formato desconocido es solo un aviso: si la regla de CHG-05 se cumple, se registra.
-  - **Motivo.** Es un selector con búsqueda sobre los motivos activos del catálogo (Administración › Motivos de ingreso), con ↑, ↓ y `Enter`. El motivo del último ingreso que registró el usuario en esta visita a la página lleva la etiqueta «Último usado». Bajo el campo: «Viene del catálogo Administración › Motivos de ingreso. Escribe para filtrar; ↑ ↓ y Enter para elegir.».
+  - **Placa** (ajustado por el usuario el 2026-12-01). Es la placa del vehículo: en Vigilancia no se registran remolques ni contenedores. **El formato no bloquea el ingreso.**
+    - Mientras se escribe, la placa se normaliza: mayúsculas, sin espacios y solo letras, números y guiones, hasta 20 caracteres (`normalizePlate` y el límite de `PlateNormalizer`). No hay validación de formato ni mensaje de formato.
+    - **Sin ayudas bajo el campo:** no van la línea de formatos, «Vehículo conocido», «Vehículo nuevo» ni «Formato no reconocido» del mockup.
+    - **Lo único que va bajo el campo** es la alerta del ingreso abierto (C-APQ-12), porque un vehículo no puede tener dos ingresos abiertos. Dice «{placa} ya está en planta desde {fecha hora} ({duración}). No se puede abrir otro ingreso.», con el enlace «Registrar su salida →» a `/operations/entries/exits?plate={placa}`. Con la alerta, «Registrar ingreso» queda deshabilitado.
+  - **Motivo.** Es un selector con búsqueda sobre los motivos activos del catálogo (Administración › Motivos de ingreso), con ↑, ↓ y `Enter`. El motivo del último ingreso que registró el usuario en esta visita a la página lleva la etiqueta «Último usado» en su opción. Sin línea de ayuda bajo el campo.
   - **Observaciones.** Opcionales, en dos líneas.
-  - **Botones.** «Limpiar» y «Registrar ingreso». «Registrar ingreso» se habilita con una placa válida, sin ingreso abierto, y con un motivo.
+  - **Botones.** «Limpiar» y «Registrar ingreso». «Registrar ingreso» se habilita con una placa de 3 caracteres o más, sin ingreso abierto, y con un motivo. El mínimo de 3 es el de `PlateNormalizer`; no lleva mensaje.
   - **Al registrar:**
     - se crea el vehículo si no existe, como hoy;
     - aparece arriba de la tarjeta el aviso de éxito «{placa} ingresó a las {hh:mm} · {motivo}», sin «Deshacer» (D2);
@@ -282,7 +276,7 @@
 
   | Columna | Contenido | Filtro u orden |
   | --- | --- | --- |
-  | Placa | `VehiclePlateTag` | Filtro de texto; `?plate=` lo precarga |
+  | Placa | `VehiclePlateTag` | Filtro de texto, normalizado como la placa del ingreso (D28), sin validar el formato; `?plate=` lo precarga |
   | Ingreso | Fecha y hora, en dos líneas | Ordenable; por omisión, el más reciente primero |
   | En planta | La duración («11 d 20 h», «3 h 10 m») en un `Tag` con el tono de su nivel (D31) | Filtro de lista: «Todos ({n})», «≥ {amarillo} d ({n})», «≥ {rojo} d ({n})» |
   | Motivo | El motivo, y debajo «Obs.: …» pequeño y atenuado (PI-05) | Filtro de lista con los motivos |
@@ -384,7 +378,7 @@ Todas las rutas van bajo `/api/v1`. Las fechas viajan en ISO, con zona horaria; 
 | C-APQ-09 | Detalle y listas del depósito (C-F05-05 y C-F05-01) | Como hoy | `releaseProgress` y `releasesReason`; nueva regla de Levantes |
 | C-APQ-10 | `GET` y `PUT` de los umbrales de alertas (F04) | Como hoy | Fila `InPlant` |
 | C-APQ-11 | `GET entry-logs/in-plant` | Admin, Receiving | Camiones en planta con su nivel |
-| C-APQ-12 | `GET entry-logs/plate-check?plate=` | Admin, Receiving | Lo que el ingreso dice bajo la placa |
+| C-APQ-12 | `GET entry-logs/plate-check?plate=` | Admin, Receiving | Si la placa tiene un ingreso abierto |
 | — | `GET reports/traceability`, `GET billing/dashboard/summary`, `GET weighbridge/dashboard` | — | Salen (D18, D1, D21) |
 
 Las rutas de C-APQ-03 a C-APQ-08 son las de hoy. El ejecutor las confirma en `BillingController` y solo agrega los parámetros.
@@ -481,11 +475,10 @@ Las rutas de C-APQ-03 a C-APQ-08 son las de hoy. El ejecutor las confirma en `Bi
 **C-APQ-12 — respuesta:**
 
 ```jsonc
-{ "plate": "ABC123", "openEntry": { "entryLogId": "guid", "entryAt": "…", "minutesInPlant": 95 } /* o null */,
-  "vehicle": { "carrierName": "…" } /* o null si no existe */, "lastDriverName": "…" /* o null */ }
+{ "plate": "ABC123", "openEntry": { "entryLogId": "guid", "entryAt": "…", "minutesInPlant": 95 } /* o null */ }
 ```
 
-La placa se normaliza como `PlateNormalizer`. `lastDriverName` es el conductor del ingreso más reciente del vehículo.
+La placa se normaliza como `PlateNormalizer` y se compara exacta, no con «contiene». Sin validar el formato: una placa que no existe responde `openEntry` nulo.
 
 Los esquemas Zod de las respuestas van en `F/features/<dominio>/contracts/`, con sus pruebas, como en F08.
 
@@ -543,7 +536,7 @@ Los casos van al cerrar cada fase en `D/qa/casos-qa2-ajustes-pre-qa-2026-12-01.m
 | QA-APQ-010 | BE-2 | Depósito de importación confirmado sin levantes, con levante parcial y nacionalizado del todo | `pendingStages` incluye Releases con `NoReleases` y `Partial`; nacionalizado del todo y sin diferencia de peso: no la incluye; `releaseProgress.percent` 0, parcial y 100 |
 | QA-APQ-011 | BE-2 | `PUT` de umbrales con `InPlant` en 15 y 25 días, y con 100 días | 15 y 25 se guardan (21.600 y 36.000 min); 100 días responde 400 |
 | QA-APQ-012 | BE-2 | `GET entry-logs/in-plant` con camiones de 3, 16 y 26 días | Niveles None, Yellow y Red; `counts` y `thresholds` correctos; sin umbrales, todo None y `thresholds` nulo |
-| QA-APQ-013 | BE-2 | `GET entry-logs/plate-check` con una placa en planta, una conocida sin ingreso abierto y una nueva | `openEntry` lleno, `vehicle` y `lastDriverName` llenos, y todo nulo |
+| QA-APQ-013 | BE-2 | `GET entry-logs/plate-check` con una placa en planta, una conocida sin ingreso abierto y una que no existe | `openEntry` lleno en la primera y nulo en las otras dos; sin errores de formato |
 | QA-APQ-014 | BE-2 | El job de alertas de Bodega con `InPlant` configurado | No crea alertas ni notificaciones de permanencia |
 | QA-APQ-015 | FE-1 | Administrador entra a `/` | Lista de hoy y expediente del primer camión; sin tarjetas de facturación; «Actualizado hace …» |
 | QA-APQ-016 | FE-1 | Cambiar a «Últimos 30 días», «Cargue» y buscar una guía | La URL guarda `range`, `kind` y `q`; aparece «Todo el historial» al buscar |
@@ -553,7 +546,7 @@ Los casos van al cerrar cada fase en `D/qa/casos-qa2-ajustes-pre-qa-2026-12-01.m
 | QA-APQ-020 | FE-1 | Abrir `/operations/weighbridge/dashboard`, `/warehouse` y `/foreign-trade` | Redirigen según D21; el menú no tiene «Dashboard»; las migas de CE y Bodega no enlazan |
 | QA-APQ-021 | FE-1 | Menú de Reportes y Configuración con Administrador, Báscula y Bodega | Grupos de D24 y D25; con un solo ítem visible, el ítem sin grupo (D26) |
 | QA-APQ-022 | FE-1 | Pantalla angosta (375 px) en `/` | Lista primero; el expediente abre con «Volver» |
-| QA-APQ-023 | FE-2 | Ingreso: placa vacía, en planta, conocida, nueva y con formato desconocido | Las cinco líneas de D28; en planta, «Registrar ingreso» deshabilitado y el enlace a Salida con la placa |
+| QA-APQ-023 | FE-2 | Ingreso: placa vacía, en planta, nueva y con un formato extranjero (por ejemplo, `PBC-1234` o `AB12345CD`) | Sin líneas de ayuda bajo la placa ni bajo el motivo; en planta, la alerta de D28 con «Registrar ingreso» deshabilitado y el enlace a Salida con la placa; la nueva y la extranjera se registran |
 | QA-APQ-024 | FE-2 | Registrar un ingreso con `Enter` | Aviso de éxito sin «Deshacer»; formulario limpio con el foco en la placa; «Movimientos de hoy» y «En planta ahora» actualizados; el motivo lleva «Último usado» |
 | QA-APQ-025 | FE-2 | Salida: filtrar por placa, «≥ amarillo» y motivo; ordenar por ingreso | La tabla filtra en la columna; «Mostrando n de N» |
 | QA-APQ-026 | FE-2 | Registrar una salida con `Enter`, `Enter`, y cancelar otra con `Esc` | Confirmación en la fila sin modal; aviso «{placa} salió a las …»; el contador del menú baja |

@@ -16,5 +16,6 @@
 - Sus datos son de ejemplo: no se copian.
 - Lo que el plan no toma de ellos:
   - «Deshacer» después de registrar un ingreso o una salida (D2);
+  - las ayudas bajo la placa y el motivo del ingreso, y la validación del formato de la placa (D28, ajuste del usuario): solo queda la alerta del ingreso abierto;
   - los umbrales de 15 y 25 días, que son de ejemplo: los fija Administración › Umbrales de alertas (D3);
   - la barra superior y el menú lateral, que son los de la app.
