@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · QR en las etiquetas v2 y ficha del depósito para consultarla desde el celular
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado el 2026-12-02 («Apruebo el plan»); en ejecución: BE-1 cerrada y fusionada en `fase-2` (BE `b8d960ab`, fusión `70e2a08a`).
 > **Origen:** pedido del usuario del 2026-12-02: «incorporar un lector QR y poner un QR en las etiquetas de CE que se pegan en la mercancía, la idea es que el operario pueda leer el QR y ver la información actualizada, para corroborar el estado aduanero, las cantidades, los movimientos, salidas, levantes, etc.». La evaluación se entregó el mismo día con cuatro recomendaciones. El usuario aprobó la 1 (consulta solo con sesión) y la 2 (lector dentro de la app) sin cambios, y comentó las otras dos: «Solo las de versión 2 V2 para todos los tipos de depósito y las de vehículo abra la misma ficha ya filtrada por ese camión» (D3, D4 y D8) y «Por el momento solo es consultas, pero nombrar qué acciones se podrían ejecutar para una implementación futura» (D16 y §7).
 > **Base:** BE `fase-2` `8265af92`; FE `fase-2` `6195ace`; docs `main` `438cae9`. **Ramas:** `f2/qr-etiquetas` en los dos repos.
 > **Alcance:** backend (una consulta nueva y el QR en las cuatro etiquetas v2) y frontend (la ficha del depósito y el lector). Sin migración ni parámetros nuevos. El formato legacy de las etiquetas no cambia.
@@ -74,7 +74,7 @@ DepositSheetDto
   entryDate: datetimeoffset | null
   daysInStorage: int | null
   cancellation: { at: datetimeoffset, reason: string | null } | null
-  abandonment: { hasExtension: bool, abandonmentDate: date, alert: bool } | null   solo importación
+  abandonment: { hasExtension: bool, abandonmentDate: date, daysRemaining: int, status: "EnPlazo" | "EnAlerta" | "EnAbandono" } | null   solo importación, en el universo de abandono (BE-1)
   labelNotice: { kind: "NeverPrinted" | "MovementsAfterPrint", lastPrintAt: datetimeoffset | null, printNumber: int | null } | null
   vehicle: { entryId: guid, plate: string, entryDate: datetimeoffset | null } | null   solo con entryId
   products: [{
@@ -84,14 +84,19 @@ DepositSheetDto
     enteredInVehicle: decimal | null                                               solo con entryId
   }]
   releases: [{ acceptanceNumber, acceptanceDate, releaseNumber, releaseDate, lines: [{ productName, quantity }] }]   vacío fuera de importación
-  exits: [{ exitId, guideNumber: string | null, date, status: string, plates: string, lines: [{ productName, quantity }] }]
+  exits: [{ exitId, exitNumber, guideNumber: string | null, date, status: string, plates: string, lines: [{ productName, quantity }] }]   date = confirmación o, en Borrador, creación; del más nuevo al más viejo
   entries: [{ entryId, plate, entryDate, lines: [{ productName, declaredQuantity }] }]   solo el camión con entryId
   placements: [{ productName, locations: [{ code, quantity }] }]
-  movements: [{ date, type: string, productName, quantity, newStock }]          los últimos 20, del más nuevo al más viejo
-  novelties: { countsByType: [{ type, count }], latest: [{ date, type, productName, quantity }] } | null   null sin NoveltyReadAccess
+  movements: [{ date, type: string, sourceType: string, productName, quantity, newStock }]          los últimos 20, del más nuevo al más viejo
+  novelties: { countsByType: [{ type, count }], latest: [{ date, type, productName, quantity, damagedQuantity, missingQuantity, surplusQuantity }] } | null   null sin NoveltyReadAccess; sin las anuladas
 ```
 
 - **Cantidades** con `decimal` y fechas en `DateTimeOffset`, como el resto del contrato.
+- **Precisiones de BE-1** (2026-12-02), sin cambiar ninguna decisión:
+  - `abandonment` trae los días que faltan y el estado de `AbandonmentCalculator` en lugar del booleano `alert`, y solo sale en el universo de abandono (`AbandonmentReader`: Borrador o Confirmado con mercancía sin nacionalizar). La ficha avisa con `EnAlerta` y `EnAbandono`.
+  - `dispatched` es lo despachado por guías vigentes (`DepositOverviewReader`), el mismo número del detalle de Comercio Exterior.
+  - `labelNotice` es nulo en un depósito anulado: ya no se reimprime su etiqueta.
+  - Se suman `exitNumber`, `sourceType` y las cantidades dañada, faltante y sobrante de la novedad, que la ficha puede mostrar.
 - **Frontend:** el esquema Zod en `F/features/warehouse/contracts/deposit-sheet.ts` y el servicio en `F/features/warehouse/services/deposit-sheet.http.ts`, con el patrón de `inventory.http.ts`.
 
 ---
@@ -107,6 +112,8 @@ DepositSheetDto
 | I | BE, FE y docs | Integración, QA local y documentos (D17, §5 y §6) | Todas |
 
 ### BE-1 · Consulta de la ficha
+
+> **Estado:** cerrada el 2026-12-02 (BE `b8d960ab`, fusión en `fase-2` `70e2a08a`). `Wms.Tests` 3.411 → 3.435 y `Wms.IntegrationTests` 1.171 → 1.178, en verde; `has-pending-model-changes` limpio. Revisada contra la base local (depósito de importación con 2 levantes y 5 salidas: 1.920 ingresado − 985 despachado − 133 reservado = 802 disponible; filtro por camión; 403 a Vigilancia; sin novedades para Facturación; 404 con su mensaje). Las precisiones del contrato están en §2.
 
 - **Archivos:** `DepositSheetsController.cs`, `GetDepositSheet/` (consulta, manejador y DTO) y el registro del controlador en `ControllerAuthorizationTests` (`BT/Security/ControllerAuthorizationTests.cs`), con `InventoryReportAccess`.
 - **Reutilización:** el manejador reutiliza los cálculos existentes (D7). Si un cálculo vive dentro de otro manejador, se extrae a un servicio o una clase pura compartida, **sin cambiar** su resultado. Las pruebas existentes de ese manejador deben seguir en verde.
