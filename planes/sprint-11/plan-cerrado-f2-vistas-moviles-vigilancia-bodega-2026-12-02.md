@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Vistas móviles de Vigilancia y Bodega: tarjetas en el celular y app instalable (PWA)
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1 cerrada el 2026-12-02 (§9); siguen FE-2, FE-3 y FE-4.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1 y FE-2 cerradas el 2026-12-02 (§9); siguen FE-3 y FE-4.
 > **Origen:** pedido del usuario del 2026-12-02. Primero para Vigilancia: «el operario va a estar utilizando la app desde un celular […] para registrar una salida debe hacer scroll horizontal al botón, lo que puede conllevar a errores porque no tiene la placa junto». Después, para Bodega: «también debemos aplicar el mismo ajuste, los operarios trabajan en móvil». Las alternativas se compararon en un prototipo, el lienzo «Vistas móviles WMS» (privado del usuario). Eran A (tarjetas), B (columnas fijas) y C (tabla mínima con hoja inferior); también se evaluó una app móvil aparte. El usuario eligió A y sumó la PWA, el 2026-12-02: «Sí, apruebo la opción A y agrega el PWA».
 > **Base:** FE `fase-2` `6195ace`. Docs `main` `1cc2c61`. Rama: `f2/ui-vistas-moviles`.
 > **Alcance:** solo frontend. Sin cambios de backend, de contrato ni de datos. El escritorio (992 px o más) no cambia, salvo el aviso de versión nueva de la PWA (D15).
@@ -214,4 +214,37 @@ Cuatro fases, en orden, una por turno. Cada una cierra con las compuertas de §5
   - 576 px y 768 px en oscuro: dos columnas y botones de 44 px.
   - 1024 px: la tabla de siempre, con botones de solo icono.
 - **Pendientes:** FE-2 (Vigilancia), FE-3 (Bodega) y FE-4 (PWA), cada una en su turno. Los cambios al hub de §6 (DEC, PI-33 y `convenciones-tecnicas.md`) se hacen al cerrar la última fase.
+
+### FE-2 · cerrada el 2026-12-02
+
+- **Commit** en `f2/ui-vistas-moviles`: `ecf118d`. Fusión en `fase-2`: `fe8bc17`.
+- **Compuertas** (base: cierre de FE-1):
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `yarn test` | 211 archivos, 1326 pruebas | 212 archivos, 1331 pruebas, todas en verde |
+  | `yarn lint` | 275 errores, 415 avisos | 275 errores, 415 avisos; ninguno en archivos nuevos |
+  | `yarn build` | exit 0 | exit 0 |
+
+- **Cambios:**
+  - **Salida** (`exits.vue`, D8):
+    - `mobileCards`, con la placa como `title` y «En planta» como `badge`.
+    - En tarjeta, «Registrar salida» va a todo el ancho (44 px). Al tocarlo, la tarjeta se resalta (`exit-row--confirming`, con el borde primario) y aparecen «Confirmar salida de {placa}» (48 px, con el foco) y «Cancelar», este con el fondo de la tarjeta para que se vea su borde sobre el resaltado.
+    - El bloque de filtros queda fijo a 56 px (bajo la barra superior) por debajo de 992 px. El campo de placa mide 44 px y tiene `autocapitalize="characters"` y `enterkeyhint="go"`; los dos atributos también aplican en escritorio, sin efecto visible.
+    - `Enter` y `Esc` no cambian. En escritorio sigue «Confirmar salida».
+  - **Historial** (`history.vue`): `mobileCards`, con la placa como `title`, Estado como `badge` y Corrección como `more`. Las acciones pasan `layout` según `cards` (§2.2); el menú se abre con «Acciones» con texto.
+  - **Prueba nueva:** `FT/components/entries/exits-page.spec.ts`, con cinco casos:
+    - tarjetas y atributos del filtro;
+    - confirmación con la placa, foco y «Cancelar»;
+    - registro;
+    - `Enter`, `Esc` y `Enter` dos veces con una sola tarjeta;
+    - escritorio.
+- **Revisión en el navegador:**
+  - **375 px:**
+    - Salida: confirmación en la tarjeta y filtro fijo al recorrer la lista, sin desplazamiento horizontal. No se confirmó ninguna salida real.
+    - Historial: «Acciones» de 44 px con su menú dentro de la pantalla, y «Página 1 de 5» → «Página 2 de 5» en modo servidor.
+    - Ingreso: completo, sin desborde.
+  - **768 px en oscuro:** Salida en dos columnas.
+  - **1024 px:** tabla con «Confirmar salida» en la fila.
+- **Observación para la QA:** el aviso de éxito («{placa} salió a las…») sigue arriba, como pide D8. Si el operario confirma una tarjeta de más abajo, el aviso queda fuera de la vista hasta que suba. Lo compensa que la lista se limpia y la tarjeta desaparece. Si la QA lo pide, se puede llevar el aviso a la vista; eso necesita una decisión.
 
