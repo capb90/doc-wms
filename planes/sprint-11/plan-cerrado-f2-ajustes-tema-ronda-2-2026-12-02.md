@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Ajustes del tema, ronda 2: sin buscador, menú claro, superficie de Aura y avatar ámbar
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan», con D10). **Ejecutado y cerrado el 2026-12-02:** FE-1 (FE `6de30c2`) quedó fusionada en `fase-2` (FE `3ade083`), y los cambios al hub de §5 están aplicados. Resultados en §7.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan», con D10). **Ejecutado y cerrado el 2026-12-02:** FE-1 (FE `6de30c2`) quedó fusionada en `fase-2` (FE `3ade083`); la clave `-v3` (FE `753f0d7`, fusión `6195ace`) se sumó a pedido del usuario. Los cambios al hub de §5 están aplicados. Resultados en §7.
 > **Origen:** pedido del usuario del 2026-12-02, después de los ajustes del tema (plan `D/planes/sprint-11/plan-cerrado-f2-ajustes-tema-2026-12-02.md`). Son siete ajustes, con una imagen del avatar (imagen 4). Sus respuestas a la ronda de este plan están en D4 y D9. D10 (la barra superior en móvil) lo pidió el usuario antes de aprobar el plan.
 > **Base:** FE `fase-2` `96835be`, con un cambio local del usuario sin commit: `showConfigButton: true` en `F/composables/prime/layout.js:69`. Docs `main` `2ff66be`. Rama: `f2/ui-ajustes-tema-2`.
 > **Alcance:** solo frontend y solo estilos, tema y menú. Sin cambios de backend, de contrato ni de datos.
@@ -135,5 +135,5 @@ feat(tema): sin buscador en la barra, menú claro, superficie de Aura en tema cl
 **Ajustes de ejecución, sin cambio de alcance:**
 - **D2:** `/ayuda` sale también de `OUTSIDE` y de `TITLE_RULE_EXEMPT` (`FT/unit/guards/list-pattern-routes.ts`). La guardia `list-pattern.spec.ts` exige que las rutas de esas listas estén en el menú, así que el «sigue en `OUTSIDE`» de D2 chocaba con D2; ganó D2. `TITLE_RULE_EXEMPT` queda vacía.
 - **D10:** el panel de notificaciones toma el ancho en móvil con clases de Tailwind en el `Popover` (`max-sm:!left-4 max-sm:!right-4`, sin flecha), porque PrimeVue lo posiciona con estilo en línea. También salió `.app-config-mobile-button` (`_config.scss`, `_responsive.scss`), que solo usaba la fila de móvil.
-- **D3, configuración guardada:** quien ya tenga `wms-layout-config-v2` con `menuTheme: "dark"` sigue con el menú oscuro hasta cambiar de modo o restablecer el tema. No se subió el sufijo de la clave porque el plan no lo pedía.
+- **D3, configuración guardada:** al cierre, quien ya tuviera `wms-layout-config-v2` con `menuTheme: "dark"` seguía con el menú oscuro. El usuario pidió subir la clave (2026-12-02, «Yes, bump to v3»): `LAYOUT_STORAGE_KEY` pasa a `wms-layout-config-v3` (FE `753f0d7`, fusión `6195ace`). Verificado: con `-v2` en `dark` y `-v3` vacía, el menú arranca `light`. Compuertas de nuevo: build 0, 211 / 1318 en verde, lint 275 errores.
 
