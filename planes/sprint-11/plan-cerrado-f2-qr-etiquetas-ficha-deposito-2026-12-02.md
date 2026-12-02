@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · QR en las etiquetas v2 y ficha del depósito para consultarla desde el celular
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado el 2026-12-02 («Apruebo el plan»); en ejecución: BE-1, BE-2, FE-1 y FE-2 cerradas y fusionadas en `fase-2` (BE-1 `b8d960ab`, fusión `70e2a08a`; BE-2 `a78ee4ad`, fusión `d16c4d25`; FE-1 `2dccf7b`, fusión `39d2ba1`; FE-2 `74c021a`, fusión `d30864d`); falta I.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado el 2026-12-02 («Apruebo el plan»); ejecutado e integrado en `fase-2` el 2026-12-02 (BE-1 `b8d960ab`, fusión `70e2a08a`; BE-2 `a78ee4ad`, fusión `d16c4d25`; FE-1 `2dccf7b`, fusión `39d2ba1`; FE-2 `74c021a`, fusión `d30864d`; I sin código). Falta la QA del usuario (QA-QR-014 a 017).
 > **Origen:** pedido del usuario del 2026-12-02: «incorporar un lector QR y poner un QR en las etiquetas de CE que se pegan en la mercancía, la idea es que el operario pueda leer el QR y ver la información actualizada, para corroborar el estado aduanero, las cantidades, los movimientos, salidas, levantes, etc.». La evaluación se entregó el mismo día con cuatro recomendaciones. El usuario aprobó la 1 (consulta solo con sesión) y la 2 (lector dentro de la app) sin cambios, y comentó las otras dos: «Solo las de versión 2 V2 para todos los tipos de depósito y las de vehículo abra la misma ficha ya filtrada por ese camión» (D3, D4 y D8) y «Por el momento solo es consultas, pero nombrar qué acciones se podrían ejecutar para una implementación futura» (D16 y §7).
 > **Base:** BE `fase-2` `8265af92`; FE `fase-2` `6195ace`; docs `main` `438cae9`. **Ramas:** `f2/qr-etiquetas` en los dos repos.
 > **Alcance:** backend (una consulta nueva y el QR en las cuatro etiquetas v2) y frontend (la ficha del depósito y el lector). Sin migración ni parámetros nuevos. El formato legacy de las etiquetas no cambia.
@@ -178,6 +178,8 @@ DepositSheetDto
   - la consola del navegador no muestra peticiones a dominios externos al cargar el lector.
 
 ### I · Integración
+
+> **Estado:** cerrada el 2026-12-02, sin código: las ramas ya estaban fusionadas y `fase-2` tiene el mismo contenido que `f2/qr-etiquetas` en los dos repos (BE `d16c4d25`, FE `d30864d`). Compuertas sobre esa punta: `dotnet build Wms.sln` sin errores; `Wms.Tests` 3.449 y `Wms.IntegrationTests` 1.178, en verde; `has-pending-model-changes` limpio; `yarn test` 218 archivos y 1.379 pruebas, en verde; `yarn lint` 62 errores y 150 avisos (igual que antes del plan); `yarn build` con código 0. D15 verificada (el `.wasm` fuera de `sw.js`). Casos en `D/qa/casos-qa2-qr-etiquetas-2026-12-02.md`: QA-QR-001 a 013 en PASA; 014 a 017, para la QA del usuario. §6 aplicado: `DEC-061`, el glosario, `estado.md` (hito y pendiente 12, el dominio definitivo) y `planes/README.md`. Observación menor, sin cambio: con el número escrito en minúsculas, la ficha abre bien, pero el título de la pestaña y el `<h1>` oculto lo repiten tal como se escribió.
 
 - Fusiona las ramas en `fase-2`. Si el plan de vistas móviles ya fusionó su FE-4 (PWA), verifica D15.
 - **Casos QA** `QA-QR-001` y siguientes, en `D/qa/casos-qa2-qr-etiquetas-2026-12-02.md`: uno por decisión verificable (D2 a D13). Se ejecutan en local y quedan en PASA. Los que necesitan un celular real o la impresora quedan «para la QA del usuario».

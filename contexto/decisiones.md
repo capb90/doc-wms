@@ -280,6 +280,14 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
   - *Primer diseño v2 (2026-11-27, reemplazado):* encabezado y pie comunes con los logotipos del frontend, Inter y JetBrains Mono, la etiqueta en A5 y los mismos datos del legacy (D4 de su plan).
   - **Fuente:** el usuario, al aprobar el plan de formatos v2 el 2026-11-26 y en las dudas del cierre de su fase 1 (D27 y D28, 2026-11-27); el formato del cliente, al aprobar su plan el 2026-11-27 (D12 a D20) y en el cierre de su fase 2 (Code 128, 2026-11-28); el encabezado y el pie en los demás PDF, al aprobar su plan el 2026-11-28 (D13 a D17); el tiquete de báscula, al aprobar su plan el 2026-11-28 (D12 a D15) y en el cierre de su fase 1 (pesos 800 y 500 de Inter).
 
+**DEC-061 — QR de la etiqueta v2 y ficha del depósito** (2026-12-02, pedido del usuario).
+- **Qué lleva el QR:** las etiquetas v2 (importación, exportación, inspección y tarjeta por vehículo) llevan un QR con `{Frontend:BaseUrl}/deposito/{número}`; la tarjeta suma `?camion={entrada}`. Sin firma ni token, y nada se guarda en la base: el QR también sirve para los depósitos que ya existen. El legacy no lleva QR.
+- **Qué abre:** la ficha del depósito, de solo consulta y **con sesión** (a diferencia de la guía de `DEC-060`), para los roles de `InventoryReportAccess` (Admin, Comercio Exterior, Bodega y Facturación). Novedades, solo para los de `NoveltyReadAccess`. Sin sesión, pide el login y vuelve a la ficha. La tarjeta abre la ficha filtrada por su camión.
+- **El lector «Escanear etiqueta»** de la app lee el QR y el Code 128, sin importar el dominio, así que las etiquetas impresas siguen sirviendo si el dominio cambia. Su `.wasm` se sirve desde la app y no entra al precache de la PWA.
+- **Antes de imprimir etiquetas v2 con QR en producción** hay que fijar el dominio definitivo del frontend (`estado.md` §4).
+- Las acciones desde la ficha quedan para planes futuros (§7 del plan).
+- **Fuente:** el usuario, en el plan `planes/sprint-11/plan-cerrado-f2-qr-etiquetas-ficha-deposito-2026-12-02.md` (D1 a D17).
+
 ## 8. Notificaciones
 
 **DEC-070 — Los avisos por correo van a los usuarios activos del rol** (2026-11-05; construida el 2026-11-21). Decisiones N1 a N4 de `planes/sprint-11/plan-cerrado-correos-notificacion-por-rol-2026-11-05.md`.
