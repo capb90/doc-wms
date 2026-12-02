@@ -79,6 +79,10 @@
   - **Acciones de un reporte** («Exportar Excel», «Descargar PDF»): en la fila de botones de la tarjeta de filtros, a la derecha (`ml-auto`), después de «Consultar» o «Generar», con su `severity`, `loading` y `disabled`.
   - **Acciones de una página sin tarjeta propia donde ponerlas:** en una barra sin tarjeta arriba del contenido, alineada a la derecha (`flex flex-wrap items-center justify-end gap-2`).
   - **Guardia:** `test/unit/guards/list-pattern.spec.ts` exige que ninguna ruta de `OUTSIDE` use `AppPageHeader`, salvo las de `TITLE_CARD_PENDING` (con la fase que la rehace; vacía desde F08), y que tengan un `<h1`. Una página nueva que no sea listado entra a `OUTSIDE` y cumple la regla desde el principio. `AppPageHeader` se borró en F09, con su último uso (`/notifications`).
+- **Tema** (`DEC-090`; plan `planes/sprint-11/plan-cerrado-f2-paleta-institucional-2026-12-02.md`, D9, D13 y D17):
+  - **Temas de barra y menú:** cada uno es un archivo `app/assets/layout/topbar/themes/_topbar_<nombre>.scss` o `app/assets/layout/sidebar/themes/_menu_<nombre>.scss`, registrado con `@use` en `_topbar.scss` o `_sidebar.scss` y listado en `topbarThemes` o `menuThemes` de `app/components/layout/AppConfig.vue`. La guardia `test/unit/layout/layout-themes.spec.ts` lo exige.
+  - **Tokens de superficie:** viven en `MyPreset` (`nuxt.config.ts`) y se escriben como referencias `{surface.N}`, sin colores fijos, para que sirvan con cualquier superficie del panel.
+  - **Predeterminados:** van en `defaultConfig` (`app/composables/prime/layout.js`). Si cambian y deben llegar a todos los usuarios, se sube el sufijo de la clave de `localStorage`.
 - **Patrones de interfaz de la QA manual** (`DEC-080`; pedido del usuario del 2026-11-28): `contexto/patrones-de-interfaz.md` reúne en reglas (PI-01 a PI-32) lo que el usuario pidió corregir en el diseño de F01 a F06, con una lista de revisión. Rige el plan, la maquetación y la integración de toda pantalla nueva o rediseñada desde F07; el agente de maquetación la pasa al cerrar cada fase y la integración, en el navegador.
 
 ## 4. Permisos
