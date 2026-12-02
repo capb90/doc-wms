@@ -350,3 +350,15 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
 - **Superficies slate en el tema claro:** fondo slate-50, hover slate-200, bordes de campos slate-200, campos deshabilitados y encabezados de tabla slate-100, texto principal slate-900, texto secundario slate-500 y placeholder slate-400. Las tarjetas llevan un borde de 1px.
 
 La barra, el primary y el menú se eligen en el panel de apariencia como los demás temas. Los valores predeterminados se guardan con la clave `wms-layout-config-v2`, así que todos los usuarios arrancan una vez con esta paleta. El placeholder y el borde de los campos no llegan al mínimo WCAG; los fijó el usuario. Fuente: el usuario, 2026-12-02. Plan: `planes/sprint-11/plan-cerrado-f2-paleta-institucional-2026-12-02.md` (D1, D2, D9, D10 y D13).
+  - **Adenda del 2026-12-02 (ajustes del tema).**
+    - **Modo oscuro:** tiene sus propios temas predeterminados, barra y menú `dark` sobre la superficie `neutral`. El cambio de modo es uno solo, en `toggleDarkMode()` de `useLayout()`, y lo usan el botón de la barra superior, «Mi cuenta» y el panel.
+    - **Barra superior, como el diseño del usuario:**
+      - un buscador por placa siempre visible (solo Admin y Comercio Exterior, lleva a Trazabilidad);
+      - el botón de tema, la ayuda y las notificaciones;
+      - el perfil: avatar con iniciales (teal-400 sobre slate-700), nombre y correo. Abre «Mi cuenta», donde siguen los roles;
+      - cerrar sesión.
+    - **Lo que sale:** el perfil del menú lateral y «Cerrar sesión» de la barra del breadcrumb.
+    - **Contadores del menú:** van en `secondary`. El de Facturación deja el ámbar.
+    - **Panel de apariencia:** el engranaje queda oculto (`showConfigButton`) y el panel suma «Restablecer tema institucional».
+
+    Fuente: el usuario, 2026-12-02. Plan: `planes/sprint-11/plan-cerrado-f2-ajustes-tema-2026-12-02.md` (D1, D5, D6, D8 a D10, D12 y D15).
