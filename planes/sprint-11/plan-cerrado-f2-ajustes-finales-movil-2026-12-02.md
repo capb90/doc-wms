@@ -76,7 +76,7 @@
 
 | Fase | Estado | Commit |
 | --- | --- | --- |
-| BE-1 | Cerrada el 2026-12-02: `Wms.Tests` 3.455 en verde (+6), `Wms.IntegrationTests` 1.180 en verde (+1), sin cambios de modelo | BE `4460fade` |
+| BE-1 | Cerrada el 2026-12-02: `Wms.Tests` 3.455 en verde (+6), `Wms.IntegrationTests` 1.180 en verde (+1), sin cambios de modelo | BE `4460fade`, `177cece7` (prueba del filtro de tiquete) |
 | FE-1 | Pendiente | — |
 | FE-2 | Pendiente | — |
 | I | Pendiente | — |
