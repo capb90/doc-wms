@@ -282,8 +282,8 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
 
 **DEC-061 — QR de la etiqueta v2 y ficha del depósito** (2026-12-02, pedido del usuario).
 - **Qué lleva el QR:** las etiquetas v2 (importación, exportación, inspección y tarjeta por vehículo) llevan un QR con `{Frontend:BaseUrl}/deposito/{número}`; la tarjeta suma `?camion={entrada}`. Sin firma ni token, y nada se guarda en la base: el QR también sirve para los depósitos que ya existen. El legacy no lleva QR.
-- **Qué abre:** la ficha del depósito, de solo consulta y **con sesión** (a diferencia de la guía de `DEC-060`), para los roles de `InventoryReportAccess` (Admin, Comercio Exterior, Bodega y Facturación). Novedades, solo para los de `NoveltyReadAccess`. Sin sesión, pide el login y vuelve a la ficha. La tarjeta abre la ficha filtrada por su camión.
-- **El lector «Escanear etiqueta»** de la app lee el QR y el Code 128, sin importar el dominio, así que las etiquetas impresas siguen sirviendo si el dominio cambia. Su `.wasm` se sirve desde la app y no entra al precache de la PWA.
+- **Qué abre:** la ficha del depósito, de solo consulta y **con sesión** (a diferencia de la guía de `DEC-060`), para **cualquier usuario con sesión** (QA del usuario del 2026-12-02, «Ficha para todos»; antes, los roles de `InventoryReportAccess`). Novedades, solo para los de `NoveltyReadAccess` (Admin, Bodega y CE). Sin sesión, pide el login y vuelve a la ficha. La tarjeta abre la ficha filtrada por su camión.
+- **El lector «Escanear etiqueta»**, en la barra superior para cualquier usuario con sesión y en Bodega › Inventario (fuera del menú, por la QA del usuario), lee el QR y el Code 128, sin importar el dominio, así que las etiquetas impresas siguen sirviendo si el dominio cambia. Su `.wasm` se sirve desde la app y no entra al precache de la PWA.
 - **Antes de imprimir etiquetas v2 con QR en producción** hay que fijar el dominio definitivo del frontend (`estado.md` §4).
 - Las acciones desde la ficha quedan para planes futuros (§7 del plan).
 - **Fuente:** el usuario, en el plan `planes/sprint-11/plan-cerrado-f2-qr-etiquetas-ficha-deposito-2026-12-02.md` (D1 a D17).
