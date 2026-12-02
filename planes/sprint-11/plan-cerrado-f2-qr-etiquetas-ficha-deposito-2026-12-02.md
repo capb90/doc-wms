@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · QR en las etiquetas v2 y ficha del depósito para consultarla desde el celular
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado el 2026-12-02 («Apruebo el plan»); en ejecución: BE-1 cerrada y fusionada en `fase-2` (BE `b8d960ab`, fusión `70e2a08a`).
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado el 2026-12-02 («Apruebo el plan»); en ejecución: BE-1 y BE-2 cerradas y fusionadas en `fase-2` (BE-1 `b8d960ab`, fusión `70e2a08a`; BE-2 `a78ee4ad`, fusión `d16c4d25`).
 > **Origen:** pedido del usuario del 2026-12-02: «incorporar un lector QR y poner un QR en las etiquetas de CE que se pegan en la mercancía, la idea es que el operario pueda leer el QR y ver la información actualizada, para corroborar el estado aduanero, las cantidades, los movimientos, salidas, levantes, etc.». La evaluación se entregó el mismo día con cuatro recomendaciones. El usuario aprobó la 1 (consulta solo con sesión) y la 2 (lector dentro de la app) sin cambios, y comentó las otras dos: «Solo las de versión 2 V2 para todos los tipos de depósito y las de vehículo abra la misma ficha ya filtrada por ese camión» (D3, D4 y D8) y «Por el momento solo es consultas, pero nombrar qué acciones se podrían ejecutar para una implementación futura» (D16 y §7).
 > **Base:** BE `fase-2` `8265af92`; FE `fase-2` `6195ace`; docs `main` `438cae9`. **Ramas:** `f2/qr-etiquetas` en los dos repos.
 > **Alcance:** backend (una consulta nueva y el QR en las cuatro etiquetas v2) y frontend (la ficha del depósito y el lector). Sin migración ni parámetros nuevos. El formato legacy de las etiquetas no cambia.
@@ -130,6 +130,8 @@ DepositSheetDto
 - **Criterio de salida:** compuertas de §4 y la respuesta revisada por Swagger contra un depósito de importación con levantes y salidas de la base local.
 
 ### BE-2 · QR en las etiquetas v2
+
+> **Estado:** cerrada el 2026-12-02 (BE `a78ee4ad`, fusión en `fase-2` `d16c4d25`). `Wms.Tests` 3.435 → 3.449 y `Wms.IntegrationTests` 1.178 → 1.178 (la prueba de formatos ahora cuenta el QR), en verde; `has-pending-model-changes` limpio. Las seis etiquetas v2 de la base local (depósito y tarjeta de importación, exportación e inspección) salen en una página, con la leyenda bajo el QR, y su QR abre la URL esperada: evidencias en `evidencias-qr-etiquetas/`. Dos ajustes de la verificación, sin cambiar decisiones: (1) la leyenda no se puede buscar en los bytes del PDF, porque la fuente va en subconjunto; las pruebas cuentan la imagen cuadrada del QR y las páginas, y la leyenda se revisó con `pdftotext`; (2) el QR se leyó con `BarcodeDetector` en el navegador integrado, no con un celular; la lectura con un celular real queda para la QA del usuario. Legacy: ningún dibujo legacy cambió, y una prueba confirma que el legacy sale igual con QR y sin él.
 
 - **Archivos:** `DepositSheetLink.cs`, `DepositSheetQrCode.cs`, `V2DocumentHeader.ClientNumberWithBarcodeAndQr`, `V2LabelRenderer.cs` (los tres `Render` y `Compose`), los tres registros de datos de la etiqueta y `LabelGenerationService.cs` (genera el QR solo con el formato `V2`, con `Frontend:BaseUrl` de `IConfiguration`, como `DispatchGuidePdfService`).
 - **Pruebas en `BT/`:**
