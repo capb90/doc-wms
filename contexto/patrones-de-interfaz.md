@@ -77,6 +77,12 @@ El origen cita el archivo de hallazgos (`H-F0n` = `planes/sprint-11/qa-manual/ha
 | PI-31 | **El mockup del usuario manda.** Si el usuario entrega un mockup (`planes/sprint-11/qa-manual/<carpeta>/` o `levantamiento_staging/mockups/`), la pantalla sigue su estructura, orden y jerarquía, y la ubicación de sus botones, por encima del wireframe propio. Sus colores y medidas pasan a clases y tokens del proyecto, con tema claro y oscuro; sus datos no se copian, porque son de ejemplo | AF-45; H-f01-f02 (nota); H-int-F05 8 (notas); ajustes de la QA de F06 (D9) |
 | PI-32 | **Las pantallas de un mismo patrón se ven iguales.** Antes de dibujar una tabla interna, un drawer, un modal de cobro o una barra, se copia la que ya quedó aprobada (la galería `/dev/components`, Levantes, la cola de Báscula, el drawer de Terceros) en lugar de hacer una variante. En las barras de las listas con panel, el número de resultados y «Limpiar» (con borde e ícono) van al extremo derecho | H-f01-f02 10; H-UI-F05 etapas («tomar de modelo…»); H-UI-F06 1; ajustes previos a la QA (D35) |
 
+### 2.6 Celular
+
+| # | Regla | Origen |
+| --- | --- | --- |
+| PI-33 | **Las listas que se usan en el celular van en tarjetas.** Activan `mobileCards` en `AppDataTable` y cada columna dice su papel en la tarjeta (`card`): el identificador de título (la placa o el producto), el estado o el tiempo arriba a la derecha con su encabezado, los datos de consulta poco usados tras «Ver más». Las acciones de la tarjeta llevan texto y miden 44 px de alto o más, y su nombre accesible nombra el registro. Hoy aplica a Vigilancia y Bodega (§3 de `contexto/convenciones-tecnicas.md`, «Vistas móviles») | Pedido del usuario del 2026-12-02; `DEC-091`; plan de vistas móviles (D1 a D4) |
+
 ---
 
 ## 3. Lista de revisión de la maquetación
@@ -116,6 +122,9 @@ Se pasa por cada pantalla al cerrar cada fase de maquetación y otra vez en la i
 22. ¿Ítems de menú de un nivel? ¿Números es-CO y PDF con el encabezado y el pie del cliente? (PI-29, PI-30)
 23. ¿La pantalla sigue el mockup del usuario, si lo hay, y copia el patrón ya aprobado en lugar de una variante? (PI-31, PI-32)
 24. ¿Cumple lo de §3 de `contexto/convenciones-tecnicas.md` (drawer, tablas, aviso junto a un dato, páginas que no son listados, formato numérico) y sus guardias en verde?
+
+**Celular**
+25. Si la lista la usa un rol que trabaja en el celular, ¿va en tarjetas con el papel de cada columna y acciones con texto de 44 px? (PI-33)
 
 ---
 

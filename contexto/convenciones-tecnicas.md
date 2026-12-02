@@ -85,7 +85,22 @@
   - **Cambio de modo:** pasa siempre por `toggleDarkMode()` de `useLayout()`, nunca por un cambio local de `app-dark`. Al entrar a un modo se aplican sus temas predeterminados: `defaultConfig` en claro y `darkDefaults` en oscuro (barra, menú y superficie). Las paletas de superficie viven en `app/composables/prime/palettes.js`.
   - **Colores solo de tema claro:** un estilo con alcance que use `--p-surface-50`, `--p-surface-100` o los tonos 100 y 700 de un color necesita su regla `.app-dark .x` (no `:global(.app-dark) .x`, guardia R6).
   - **Predeterminados:** van en `defaultConfig` (`app/composables/prime/layout.js`). Si cambian y deben llegar a todos los usuarios, se sube el sufijo de la clave de `localStorage`.
-- **Patrones de interfaz de la QA manual** (`DEC-080`; pedido del usuario del 2026-11-28): `contexto/patrones-de-interfaz.md` reúne en reglas (PI-01 a PI-32) lo que el usuario pidió corregir en el diseño de F01 a F06, con una lista de revisión. Rige el plan, la maquetación y la integración de toda pantalla nueva o rediseñada desde F07; el agente de maquetación la pasa al cerrar cada fase y la integración, en el navegador.
+- **Vistas móviles** (`DEC-091`; plan `planes/sprint-11/plan-cerrado-f2-vistas-moviles-vigilancia-bodega-2026-12-02.md`, D2 a D10 y §2):
+  - **Tarjetas:** `AppDataTable` con `mobileCards` se pinta bajo 992 px como tarjetas (`AppDataTableCards`), con las mismas filas, el mismo `v-model:state` y los mismos slots que la tabla. Sin la prop, o en escritorio, la tabla no cambia.
+  - **Papel de cada columna:** `AppColumn.card`: `title` (el identificador; por omisión, la primera columna), `badge` (arriba a la derecha, con su encabezado), `field` (por omisión) o `more` (tras «Ver más»).
+  - **Acciones:** el slot `actions` recibe `cards`, y la página pasa `:layout="cards ? 'stacked' : 'inline'"` a `AppRowActions`: botones con texto, de 44 px o más, con el nombre accesible del registro («Completar recepción: QAI051 · 2026BA00003»).
+  - **Barra en tarjetas:** el filtro del título siempre visible, «Más filtros · n» plegable, «Ordenar por» con su dirección y un paginador corto. Una columna bajo 576 px; dos de 576 a 991 px.
+  - **Pruebas:** `useMediaQuery` se simula con `vi.hoisted` (`useMediaQuery: () => ({ value: media.narrow })`).
+  - **`stickyActions`** sigue para las tablas sin `mobileCards`.
+- **PWA** (`DEC-091`; mismo plan, D12 a D17):
+  - **Módulo y configuración:** `@vite-pwa/nuxt` 1.x, porque la 2.x pide Nuxt 4.7 y rolldown. La configuración vive en `pwa.config.ts` y la guardia `test/unit/guards/pwa-config.spec.ts` la revisa.
+  - **Qué guarda el service worker:** solo la aplicación: JS, CSS, fuentes, íconos y `200.html`, el único HTML. Nada del API, así que no hay `runtimeCaching`. Las navegaciones caen en `/200.html`, que existe solo con `yarn generate` (`nuxt build` no lo produce).
+  - **Versión nueva:** con aviso (`AppUpdateBanner`), sin recarga automática; el service worker se revisa cada hora.
+  - **Instalar:** «Instalar la app» en «Mi cuenta» (`AppInstallApp`, con `usePwa`).
+  - **Íconos:** salen de `public/pwa/icon.svg` con `yarn pwa-assets`.
+  - **Desarrollo:** con `yarn dev`, apagada.
+  - **Prueba local:** sirve la salida de `yarn generate` con `yarn preview`. El API local solo acepta `localhost:3000`, así que en otro puerto no hay sesión. Al terminar, desregistra el service worker de ese origen.
+- **Patrones de interfaz de la QA manual** (`DEC-080`; pedido del usuario del 2026-11-28): `contexto/patrones-de-interfaz.md` reúne en reglas (PI-01 a PI-33) lo que el usuario pidió corregir en el diseño de F01 a F06, con una lista de revisión. Rige el plan, la maquetación y la integración de toda pantalla nueva o rediseñada desde F07; el agente de maquetación la pasa al cerrar cada fase y la integración, en el navegador.
 
 ## 4. Permisos
 

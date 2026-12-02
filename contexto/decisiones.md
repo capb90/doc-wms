@@ -16,7 +16,7 @@
 | DEC-050…059 | Respuestas a la auditoría de paridad (2026-10-23) |
 | DEC-060…069 | Documentos impresos |
 | DEC-070…079 | Notificaciones |
-| DEC-080…089 | Levantamiento de noviembre de 2026 |
+| DEC-080…091 | Levantamiento de noviembre de 2026 |
 
 ## 1. Forma de trabajo
 
@@ -371,3 +371,20 @@ La barra, el primary y el menú se eligen en el panel de apariencia como los dem
     - **Barra superior en tablet y móvil (bajo 992 px):** una sola fila, sin el botón ⋮ ni su desplegable. Bajo 576 px van el logo corto y sin cerrar sesión (sigue en «Mi cuenta»); el panel de notificaciones toma el ancho de la pantalla.
 
     Fuente: el usuario, 2026-12-02. Plan: `planes/sprint-11/plan-cerrado-f2-ajustes-tema-ronda-2-2026-12-02.md` (D1 a D5 y D10).
+
+**DEC-091 — Vistas móviles: tarjetas bajo 992 px en Vigilancia y Bodega, y app instalable (PWA)** (2026-12-02). Los operarios de Vigilancia y de Bodega trabajan en el celular.
+- **Tarjetas:** bajo 992 px, las listas de esos roles se ven en tarjetas, con el identificador (la placa o el producto) de título y las acciones al pie, con texto y a todo el ancho. Así la placa queda junto a la acción, sin desplazarse de lado. En la Salida, la confirmación dice «Confirmar salida de {placa}». Las pantallas son:
+  - **Vigilancia:** Salida e Historial;
+  - **Bodega:** Recepción, Órdenes de salida y sus historiales, Montacargas, Inventario (Existencias, Movimientos y Ubicaciones) y Novedades.
+- **Un solo mecanismo:** `mobileCards` en `AppDataTable`. Cada columna dice su papel en la tarjeta y la tarjeta conserva los filtros, el orden y la paginación de la tabla. En escritorio, la tabla no cambia.
+- **App instalable (PWA):**
+  - se instala en el inicio del celular y abre a pantalla completa;
+  - el service worker guarda solo la aplicación, nunca datos del API;
+  - una versión nueva se ofrece con un aviso («Actualizar»), sin recarga automática, para no perder un formulario a medio llenar;
+  - «Instalar la app» está en «Mi cuenta».
+- **Alternativas descartadas:**
+  - columnas fijas de placa y acción: sigue el desplazamiento y no caben dos acciones;
+  - tabla mínima con hoja inferior: un componente nuevo y la confirmación fuera de la fila;
+  - app móvil aparte: no hay necesidades nativas documentadas y duplicaría la interfaz. Si aparecen, Capacitor puede empaquetar esta misma app.
+
+Fuente: el usuario, 2026-12-02 («Sí, apruebo la opción A y agrega el PWA»). Plan: `planes/sprint-11/plan-cerrado-f2-vistas-moviles-vigilancia-bodega-2026-12-02.md` (D1 a D5, D8 y D12 a D16).

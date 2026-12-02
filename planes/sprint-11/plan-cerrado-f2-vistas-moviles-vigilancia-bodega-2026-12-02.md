@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Vistas móviles de Vigilancia y Bodega: tarjetas en el celular y app instalable (PWA)
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1, FE-2 y FE-3 cerradas el 2026-12-02 (§9); sigue FE-4.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1 a FE-4 cerradas el 2026-12-02 (§9): plan ejecutado completo, en `fase-2` a la espera de la QA del usuario.
 > **Origen:** pedido del usuario del 2026-12-02. Primero para Vigilancia: «el operario va a estar utilizando la app desde un celular […] para registrar una salida debe hacer scroll horizontal al botón, lo que puede conllevar a errores porque no tiene la placa junto». Después, para Bodega: «también debemos aplicar el mismo ajuste, los operarios trabajan en móvil». Las alternativas se compararon en un prototipo, el lienzo «Vistas móviles WMS» (privado del usuario). Eran A (tarjetas), B (columnas fijas) y C (tabla mínima con hoja inferior); también se evaluó una app móvil aparte. El usuario eligió A y sumó la PWA, el 2026-12-02: «Sí, apruebo la opción A y agrega el PWA».
 > **Base:** FE `fase-2` `6195ace`. Docs `main` `1cc2c61`. Rama: `f2/ui-vistas-moviles`.
 > **Alcance:** solo frontend. Sin cambios de backend, de contrato ni de datos. El escritorio (992 px o más) no cambia, salvo el aviso de versión nueva de la PWA (D15).
@@ -284,4 +284,56 @@ Cuatro fases, en orden, una por turno. Cada una cierra con las compuertas de §5
   - **768 px en oscuro:** Novedades en dos columnas, con las anuladas marcadas.
   - **1024 px en claro:** Inventario en tabla, con las pestañas como antes.
 - **Pendiente:** FE-4 (PWA). Al cerrarla se hacen los cambios al hub de §6 (DEC, PI-33 y `convenciones-tecnicas.md`).
+
+### FE-4 · cerrada el 2026-12-02
+
+- **Commit** en `f2/ui-vistas-moviles`: `988e5aa`. Fusión en `fase-2`: `a81f501`.
+- **Compuertas** (base: cierre de FE-3):
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `yarn test` | 213 archivos, 1335 pruebas | 215 archivos, 1350 pruebas, todas en verde |
+  | `yarn lint` | 275 errores, 415 avisos | 275 errores, 415 avisos; ninguno en archivos nuevos |
+  | `yarn build` | exit 0 | exit 0; `yarn generate`, exit 0, con un precache de 488 entradas y 8,4 MB |
+
+- **Cambios:**
+  - **Configuración:** `@vite-pwa/nuxt` y `@vite-pwa/assets-generator` (`yarn add -D`). La configuración del módulo va en `Frontend/wms/pwa.config.ts`, importada por `nuxt.config.ts`, para que la guardia la lea sin cargar Nuxt.
+  - **`app.head`:** el manifiesto, `theme-color`, `apple-touch-icon`, `apple-mobile-web-app-capable`, `mobile-web-app-capable` y `apple-mobile-web-app-title`.
+  - **Íconos provisionales** en `public/pwa/`: `icon.svg` y sus PNG de 64, 192 y 512, el `maskable` de 512 y el de Apple de 180. Se generan con `yarn pwa-assets` (`pwa-assets.config.ts`); el relleno del `maskable` y del de Apple es `#0f172a`.
+  - **`AppUpdateBanner`** (D15), montado en `F/app.vue`.
+  - **`AppInstallApp`** (D16) en «Mi cuenta», con el composable `usePwa`.
+  - **`staticwebapp.config.json`** (D17).
+  - **Pruebas nuevas:**
+    - la guardia `FT/unit/guards/pwa-config.spec.ts`, con ocho casos;
+    - `FT/components/app/pwa-prompts.spec.ts`, con siete casos: el aviso solo con una versión nueva; «Actualizar» llama a `updateServiceWorker(true)`; sin el módulo no sale nada; instalar solo con `beforeinstallprompt`; nada si ya está instalada; la indicación en el iPhone.
+- **Ajustes de ejecución** (ninguno cambia una decisión):
+  - **Versión del módulo:** `@vite-pwa/nuxt` es la 1.1.1. La 2.x pide Nuxt 4.7 y rolldown, y el proyecto tiene Nuxt 4.4.6 con Vite 7.
+  - **Precache (D14):**
+    - De los HTML, solo `200.html`. `yarn generate` deja el mismo cascarón SPA de 600 KB en cada una de sus 81 rutas, y guardarlos todos sumaba 48 MB.
+    - Sin la transformación de URL del módulo (`manifestTransforms: []`), que guardaba `200.html` como `/200`. Con ella, el respaldo `/200.html` no estaría en el precache y el service worker no se instalaría.
+    - El límite por archivo sube a 3 MiB, porque el fragmento de entrada de la app mide 2,4 MB.
+    - Sin `demo/` ni `layout/` de la plantilla, que suman 23 MB.
+    - Resultado: 488 entradas y 8,4 MB, que se descargan al instalar (Caddy las comprime).
+  - **Manifiesto en el HTML:** va en `app.head`, y así queda en `200.html`, en lugar de `<NuxtPwaManifest>`. El componente no se monta cuando la app cae en la página de error, y el navegador debe encontrar el manifiesto siempre.
+  - **Revisión del service worker cada hora** (D15): `periodicSyncForUpdates: 3600`. Una pestaña abierta toda la jornada no navega, y sin esto el aviso no llegaría.
+  - **Verificación con `yarn generate` y `yarn preview`,** no con `yarn build`: staging publica con `generate`, y `nuxt build` no produce `200.html`.
+- **Revisión en el navegador** (`yarn generate` y `yarn preview` en `localhost:3030`):
+  - el manifiesto enlazado y el service worker activo, sin errores, con 488 entradas y `200.html`;
+  - una segunda compilación queda en espera y sale «Hay una versión nueva del WMS»; «Actualizar» la activó y recargó;
+  - con el servidor detenido, una ruta profunda abre desde el precache;
+  - la caché solo tiene entradas del propio sitio, ninguna del API, y el service worker registra una sola ruta (la navegación);
+  - en `yarn dev` no hay service worker;
+  - **«Mi cuenta» a 375 px, con sesión:** «Instalar la app» sale al simular `beforeinstallprompt`, abre la instalación una vez y se oculta;
+  - el aviso de versión nueva a 375 px, en claro y en oscuro, sin desborde.
+
+  Al terminar se desregistró el service worker de `localhost:3030`.
+- **Sin probar aquí (quedan para la QA del usuario en staging, con un celular real):**
+  - **El ofrecimiento de instalación de Chrome:** el navegador integrado no emite `beforeinstallprompt`; se simuló.
+  - **La app instalada a pantalla completa en el inicio del rol:** el API local solo acepta `localhost:3000`, ocupado por un `yarn dev`, así que no hubo sesión en la vista previa.
+  - **El aviso de conexión sin red:** la pantalla de ingreso no llama al API.
+- **Hub (§6):**
+  - `DEC-091` en `contexto/decisiones.md`;
+  - PI-33 en `contexto/patrones-de-interfaz.md` (§2.6 y la pregunta 25 de la lista);
+  - «Vistas móviles» y «PWA» en `contexto/convenciones-tecnicas.md` §3;
+  - el estado en `planes/README.md`.
 
