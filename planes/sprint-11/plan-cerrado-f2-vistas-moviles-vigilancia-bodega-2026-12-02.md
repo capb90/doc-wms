@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Vistas móviles de Vigilancia y Bodega: tarjetas en el celular y app instalable (PWA)
 
-> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1 y FE-2 cerradas el 2026-12-02 (§9); siguen FE-3 y FE-4.
+> **Fecha:** 2 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-02 («Apruebo el plan»), con la alternativa A, la PWA y §8. FE-1, FE-2 y FE-3 cerradas el 2026-12-02 (§9); sigue FE-4.
 > **Origen:** pedido del usuario del 2026-12-02. Primero para Vigilancia: «el operario va a estar utilizando la app desde un celular […] para registrar una salida debe hacer scroll horizontal al botón, lo que puede conllevar a errores porque no tiene la placa junto». Después, para Bodega: «también debemos aplicar el mismo ajuste, los operarios trabajan en móvil». Las alternativas se compararon en un prototipo, el lienzo «Vistas móviles WMS» (privado del usuario). Eran A (tarjetas), B (columnas fijas) y C (tabla mínima con hoja inferior); también se evaluó una app móvil aparte. El usuario eligió A y sumó la PWA, el 2026-12-02: «Sí, apruebo la opción A y agrega el PWA».
 > **Base:** FE `fase-2` `6195ace`. Docs `main` `1cc2c61`. Rama: `f2/ui-vistas-moviles`.
 > **Alcance:** solo frontend. Sin cambios de backend, de contrato ni de datos. El escritorio (992 px o más) no cambia, salvo el aviso de versión nueva de la PWA (D15).
@@ -247,4 +247,41 @@ Cuatro fases, en orden, una por turno. Cada una cierra con las compuertas de §5
   - **768 px en oscuro:** Salida en dos columnas.
   - **1024 px:** tabla con «Confirmar salida» en la fila.
 - **Observación para la QA:** el aviso de éxito («{placa} salió a las…») sigue arriba, como pide D8. Si el operario confirma una tarjeta de más abajo, el aviso queda fuera de la vista hasta que suba. Lo compensa que la lista se limpia y la tarjeta desaparece. Si la QA lo pide, se puede llevar el aviso a la vista; eso necesita una decisión.
+
+### FE-3 · cerrada el 2026-12-02
+
+- **Commit** en `f2/ui-vistas-moviles`: `15c5f26`. Fusión en `fase-2`: `b5bc5e7`.
+- **Compuertas** (base: cierre de FE-2):
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `yarn test` | 212 archivos, 1331 pruebas | 213 archivos, 1335 pruebas, todas en verde |
+  | `yarn lint` | 275 errores, 415 avisos | 275 errores, 415 avisos; ninguno en archivos tocados |
+  | `yarn build` | exit 0 | exit 0 |
+
+- **Cambios:**
+  - **Las siete pantallas de D1** (Recepción y su Historial, Órdenes de salida y su Historial, Montacargas, Inventario con sus tres pestañas, Novedades): `mobileCards`, los papeles de §2.2 y `layout` según `cards` en `AppRowActions`.
+  - **Encabezado en la insignia** (`AppDataTableCards`): la insignia lleva encima, en pequeño, el encabezado de su columna, como las etiquetas de los campos. Sin él, «Disponible» de Existencias era un número suelto y el de Ubicaciones un «Sí» sin contexto. Aplica a todas las tarjetas, incluida la Salida de Vigilancia (FE-2); las pruebas leen el valor en `.app-data-card__badge-value`.
+  - **Novedades:** la anulada lleva el rojo tenue también en la tarjeta (`:has(.novelty-row-voided)`), en claro y oscuro.
+  - **Inventario:** a 375 px, las tres pestañas medían 388 px y ensanchaban el documento a 416 px. Ahora las pestañas tienen `scrollable` y la barra de `AppDataTable` en tarjetas no pasa del ancho (`min-width: 0`). En escritorio no cambia: no aparecen botones de desplazamiento.
+  - **Prueba nueva:** `FT/components/warehouse/warehouse-mobile-cards.spec.ts`, con cuatro casos:
+    - Recepción: título, insignia y «Completar recepción», que abre su diálogo;
+    - Novedades: título, insignia, «Ver más», tres acciones con texto y «Anular», que abre su diálogo;
+    - la anulada con su marca en la tarjeta;
+    - escritorio en tabla.
+- **Alcance:** §2.2 nombraba «Movimientos (las dos tablas)», pero en Inventario hay una sola. La otra tabla de movimientos está en `F/pages/reports/warehouse-movements.vue` (Informes), fuera del alcance de D1. Gana D1 (`DEC-002`): solo se cambió la de Inventario.
+- **Revisión en el navegador:**
+  - **A 375 px, sin desplazamiento horizontal en ninguna pantalla.** Cada acción abrió su diálogo o panel a todo el ancho, sin desborde interno, y se cerró sin guardar:
+    - Completar recepción y Montacargas;
+    - Ver detalle de los dos historiales;
+    - Ejecutar salida y Registrar salida de patio;
+    - Finalizar y Ver detalle en Montacargas;
+    - Ubicaciones y Registrar novedad en Existencias, y Ver contenido en Ubicaciones;
+    - Editar y Anular en Novedades.
+  - **Sin probar en el navegador:**
+    - «Imprimir» de Novedades, porque genera el reporte; usa el mismo manejador que en escritorio.
+    - «Finalizar montacargas» de Recepción, porque no había una recepción con montacargas en curso; la acción y su diálogo son los de escritorio.
+  - **768 px en oscuro:** Novedades en dos columnas, con las anuladas marcadas.
+  - **1024 px en claro:** Inventario en tabla, con las pestañas como antes.
+- **Pendiente:** FE-4 (PWA). Al cerrarla se hacen los cambios al hub de §6 (DEC, PI-33 y `convenciones-tecnicas.md`).
 
