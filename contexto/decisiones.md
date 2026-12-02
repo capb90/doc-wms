@@ -362,3 +362,12 @@ La barra, el primary y el menú se eligen en el panel de apariencia como los dem
     - **Panel de apariencia:** el engranaje queda oculto (`showConfigButton`) y el panel suma «Restablecer tema institucional».
 
     Fuente: el usuario, 2026-12-02. Plan: `planes/sprint-11/plan-cerrado-f2-ajustes-tema-2026-12-02.md` (D1, D5, D6, D8 a D10, D12 y D15).
+  - **Segunda adenda del 2026-12-02 (ajustes del tema, ronda 2).** Reemplaza lo anterior en lo que choque.
+    - **Sin buscador en la barra superior:** la búsqueda por placa se hace en Trazabilidad. `/` sigue leyendo `?plate=`.
+    - **Sin «Ayuda» en el menú lateral:** el centro de ayuda se abre desde el icono de la barra superior.
+    - **Menú `light` en tema claro:** el menú vuelve al blanco de PrimeVue; el oscuro sigue con menú `dark`.
+    - **Superficie de Aura en tema claro:** salen los tokens de superficie de `MyPreset` (texto, hover, campos, listas y tablas), el fondo vuelve a slate-100 y las tarjetas pierden el borde. Solo el primary teal-700 sigue en `MyPreset`.
+    - **Avatar:** iniciales en ámbar (`#f59e0b`, 4,82:1 sobre slate-700).
+    - **Barra superior en tablet y móvil (bajo 992 px):** una sola fila, sin el botón ⋮ ni su desplegable. Bajo 576 px van el logo corto y sin cerrar sesión (sigue en «Mi cuenta»); el panel de notificaciones toma el ancho de la pantalla.
+
+    Fuente: el usuario, 2026-12-02. Plan: `planes/sprint-11/plan-cerrado-f2-ajustes-tema-ronda-2-2026-12-02.md` (D1 a D5 y D10).
