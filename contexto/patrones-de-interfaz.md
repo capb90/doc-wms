@@ -72,10 +72,10 @@ El origen cita el archivo de hallazgos (`H-F0n` = `planes/sprint-11/qa-manual/ha
 
 | # | Regla | Origen |
 | --- | --- | --- |
-| PI-29 | **El menú de un módulo, de un solo nivel.** Un submenú solo si P-TR-01 lo dibuja y el usuario lo confirma (Báscula quedó sin «Historial») | H-UI-F03 1; H-int-F03 1; ajustes de la QA de F03 (D18) |
+| PI-29 | **El menú de un módulo, de un solo nivel.** Un submenú solo si P-TR-01 lo dibuja y el usuario lo confirma (Báscula quedó sin «Historial»). Reportes y Configuración van en grupos por tema (plan de ajustes previos a la QA, D24 a D26); un grupo con un solo ítem visible para el rol no se muestra como grupo | H-UI-F03 1; H-int-F03 1; ajustes de la QA de F03 (D18); ajustes previos a la QA (D24 a D27) |
 | PI-30 | **Números y PDF.** Formato es-CO en pantallas, PDF y Excel (§3, `DEC-082`); los PDF, con el encabezado y el pie del cliente (`Wms.Application/Common/Pdf/`) | H-int-F05 7 y 8; planes de formato numérico, de formatos de PDF del cliente y de su encabezado y pie |
 | PI-31 | **El mockup del usuario manda.** Si el usuario entrega un mockup (`planes/sprint-11/qa-manual/<carpeta>/` o `levantamiento_staging/mockups/`), la pantalla sigue su estructura, orden y jerarquía, y la ubicación de sus botones, por encima del wireframe propio. Sus colores y medidas pasan a clases y tokens del proyecto, con tema claro y oscuro; sus datos no se copian, porque son de ejemplo | AF-45; H-f01-f02 (nota); H-int-F05 8 (notas); ajustes de la QA de F06 (D9) |
-| PI-32 | **Las pantallas de un mismo patrón se ven iguales.** Antes de dibujar una tabla interna, un drawer, un modal de cobro o una barra, se copia la que ya quedó aprobada (la galería `/dev/components`, Levantes, la cola de Báscula, el drawer de Terceros) en lugar de hacer una variante | H-f01-f02 10; H-UI-F05 etapas («tomar de modelo…»); H-UI-F06 1 |
+| PI-32 | **Las pantallas de un mismo patrón se ven iguales.** Antes de dibujar una tabla interna, un drawer, un modal de cobro o una barra, se copia la que ya quedó aprobada (la galería `/dev/components`, Levantes, la cola de Báscula, el drawer de Terceros) en lugar de hacer una variante. En las barras de las listas con panel, el número de resultados y «Limpiar» (con borde e ícono) van al extremo derecho | H-f01-f02 10; H-UI-F05 etapas («tomar de modelo…»); H-UI-F06 1; ajustes previos a la QA (D35) |
 
 ---
 
@@ -128,5 +128,6 @@ Se pasa por cada pantalla al cerrar cada fase de maquetación y otra vez en la i
 | F07 | Igual | D45: el diálogo «Agregar tarifa» no dice dónde va el contexto (PI-20) | El cliente (en modo acuerdo) o el servicio (en modo tarifa base) en la segunda línea del encabezado |
 | F08 | Planeado y ejecutado (fusionado en `fase-2` el 2026-12-01) | — | Aplica este documento por pantalla (plan de F08, §1.5). Excepciones aprobadas: las de `DEC-088` (PI-03, PI-12 y PI-13 en Pendientes y Facturas: lista con panel de detalle, chips y búsqueda en el detalle, y el detalle de una factura en página) y D18 de la ronda 2 de ajustes (orden de las columnas de dinero en Facturación). Las de antes, D7 y D12 del plan de F08 y D21 de los ajustes de la maquetación (`DEC-087`), quedaron reemplazadas por `DEC-088` |
 | F09 | Por planear | — | Igual |
+| Ajustes previos a la QA completa (`planes/sprint-11/plan-cerrado-f2-ajustes-pre-qa-2026-12-01.md`) | Aprobado con §10 y ejecutado (fusionado en `fase-2` el 2026-12-01) | PI-29: el usuario pidió Reportes y Configuración en grupos (D24 a D27) | PI-29 suma los grupos por tema y la regla del grupo de un solo ítem; PI-32 suma el contador y «Limpiar» a la derecha en las barras de las listas con panel (D35). Trazabilidad e Ingreso y Salida de Vigilancia siguen los mockups del usuario (PI-31) |
 
 Los cambios a un plan aprobado los decide el usuario; con su «sí», el plan los registra como Dn con la fecha. Los de F07: D56 (ciclo), D57 (pestañas de estado) y D58 (encabezado del diálogo), del 2026-11-28.
