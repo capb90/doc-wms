@@ -46,8 +46,8 @@
 ## 3. Hallazgos para el despliegue final
 
 1. **Los depósitos migrados no tienen peso de mercancía.** El peso sale de las entradas del depósito, y los migrados no traen ninguna.
-   - **«Por tonelada o kilo con mínimo»:** 13 primeros períodos quedan en $0 y solo cobran la papelería, porque su mínimo es 0.
-   - **«Por umbral de peso»:** 1 período cae al mínimo de la modalidad.
+   - **«Por tonelada o kilo con mínimo»:** 12 primeros períodos quedan en $0 y solo cobran la papelería, porque su mínimo es 0.
+   - **Corrección del 2026-12-03 (F2 del despliegue final):** este informe decía «13» y atribuía 1 período a «Por umbral de peso». El período número 13 en $0 es de un depósito con tarifa «Por vehículo»: un migrado no tiene vehículos, así que cae al valor mínimo de la modalidad, $0. Ningún depósito tiene «Por umbral de peso». Ver `informe-despliegue-final-f2-2026-12-03.md`.
    - **Antes de staging hay que decidir** de dónde sale ese peso: el importador, el legacy o una tarifa con mínimo.
 2. **106 de 128 depósitos quedan sin tipo de mercancía.** La propuesta solo traía tipo para 22. Facturación muestra el aviso «… sin cliente o tipo». Se asigna en «Asignar cliente y tipo», y sirve como ejercicio de la capacitación.
 3. **Faltan datos de Facturación** antes de staging:
