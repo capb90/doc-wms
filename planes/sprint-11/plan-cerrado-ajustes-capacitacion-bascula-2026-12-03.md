@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la capacitación en el registro de báscula y barrido de peticiones en ciclo
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Propuesto; preguntas de §6 respondidas el 2026-12-03 (D1, D2 y D6 ya las recogen); espera la aprobación del usuario.
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 en D1, D2 y D6. En ejecución: BE-1 cerrada (BE `92be27a9`).
 > **Origen:** pedido del usuario del 2026-12-03, con cuatro hallazgos de la capacitación sobre el ambiente local `wms_capacitacion` (5296/3016) en `/operations/weighbridge/process/{entryLogId}?paso=registro&tipo=ingreso`:
 > 1. la sección «Camión y conductor» se cierra sola al llenar el conductor;
 > 2. los depósitos listados deben mostrar su fecha de creación y ser de máximo un mes de antigüedad;
@@ -234,7 +234,7 @@ GET /api/v1/weighbridge/storage/document-candidates
 
 | Fase | Estado | Commit |
 | --- | --- | --- |
-| BE-1 | Pendiente | — |
+| BE-1 | Cerrada el 2026-12-03. `dotnet build` sin errores ni avisos nuevos; `StorageDocumentRecencyTests` + `StorageDocumentMatcherTests` 27 de 27; `DocumentCandidatesTests`, `EntryPerDocumentTests` y `EntryTicketsEndpointTests` 22 de 22, con los dos casos nuevos. El orden de la lista sigue por `CreatedAt`, como antes | BE `92be27a9` en `ac/ajustes-capacitacion-bascula` |
 | FE-1 | Pendiente | — |
 | FE-2 | Pendiente | — |
 | I | Pendiente | — |
