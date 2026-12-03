@@ -12,7 +12,7 @@
 1. **La v2 calcula bien con la tarifa dada.** En la parte B, la facturación real de cuatro depósitos migrados (tres períodos cada uno, con renovaciones hechas por el proceso automático) dio **Δ = $0 en las 12 facturas** frente al simulador de la parte A. Los períodos salieron con las mismas fechas que en el legacy.
 2. **Los períodos de la v2 son los del legacy.** En las 2.486 facturas, el legacy usa el mismo calendario que la v2: inicio = ingreso + (k − 1)(N + 1) y fin = inicio + N.
 3. **Las diferencias de valor vienen del legacy y de la hoja de convenios, no del cálculo.** De las 1.080 facturas comparables, el 26,7 % es igual, el 33,2 % cercana (≤ 5 %) y el 40,1 % distinta. En la revisión a mano de las 20 mayores diferencias no apareció ningún error de cálculo de la v2. Las causas son valores digitados, mínimos de convenios anteriores y convenios que el legacy no aplicó como dice la hoja.
-4. **Hay un punto de la v2 para decidir:** en las fórmulas por peso, las renovaciones cobran con el peso de todas las entradas, aunque el saldo haya bajado (§6, hallazgo 2).
+4. **Hay un punto de la v2 para decidir:** en «Por umbral de peso (perecederos)», las renovaciones cobraban con el peso de todas las entradas, aunque el saldo hubiera bajado. Las otras dos fórmulas por peso ya prorrateaban. Se decidió en `DEC-093` (§6, hallazgo 2).
 
 ## 2. Método
 
@@ -70,7 +70,7 @@
 | La v2 sube al mínimo de la hoja; el legacy cobró menos (mínimos de convenios anteriores) | 126 |
 | Sin causa clara; 34 de ellas son de un cliente al que el legacy cobró por tonelada aunque su convenio dice porcentaje del valor | 99 |
 | Renovación: el legacy cobró una cantidad distinta del saldo | 48 |
-| Fórmula por peso en una renovación con saldo parcial (hallazgo 2) | 12 |
+| «Por umbral de peso» en una renovación con saldo parcial (hallazgo 2) | 12 |
 | Tarifa «fija» que el legacy cobró por camión (hallazgo 3) | 6 |
 
 **Las 20 mayores diferencias, revisadas a mano:**
@@ -102,7 +102,10 @@ Ninguna muestra un error de cálculo de la v2.
 ## 6. Hallazgos para decidir
 
 1. **Papelería dentro del valor del legacy:** está en 94 de las facturas comparables. No afecta a la v2, que la cobra en una línea aparte, pero explica parte de las diferencias de las cifras históricas.
-2. **Peso en las renovaciones:** en las fórmulas por peso, la v2 cobra con el peso de todas las entradas del depósito en cada período. Lo hace en `StorageBillingService` (`Backend/wms-api/Wms.Application/Billing/Common/Services/StorageBillingService.cs:104-108`, F01 D41), aunque el saldo haya bajado. Las fórmulas por cantidad y por valor sí usan el saldo. No hay una decisión registrada; en el cotejo afecta a 12 facturas. Si se decide prorratear el peso por el saldo, va en un plan aparte.
+2. **Peso en las renovaciones:** «Por umbral de peso (perecederos)» cobraba en cada período el peso de todas las entradas del depósito, aunque el saldo hubiera bajado. Afecta a 12 facturas del cotejo, todas de esa fórmula.
+   - **Las otras fórmulas por peso:** «Por tonelada o kilo con mínimo» y «Por tramos» ya prorrateaban por saldo, con «Prorratear por saldo» activo por omisión (F07 D13).
+   - **Corrección:** la primera versión de este informe decía «las fórmulas por peso»; el error se corrigió el 2026-12-03.
+   - **Seguimiento:** se decidió en `DEC-093`: prorratear por saldo, activo por omisión, y comparar el umbral con el peso prorrateado. Plan: `planes/sprint-11/plan-cerrado-f2-umbral-peso-prorrateo-2026-12-03.md`.
 3. **Convenios por camión escritos como fijos:** varios textos de la hoja dicen «$X + papelería + IVA» sin unidad, y el legacy los cobró por camión. Conviene revisarlos al cargar los acuerdos de 2026.
 4. **Clientes sin convenio:** 774 facturas (31 %) de 53 clientes no tienen fila en la hoja 2023-2024. Con la tarifa base T1 (0,295 % + IVA, mínimo $50.000 con IVA) quedarían 41 iguales y 189 cercanas.
 5. **Mínimos de convenios anteriores:** 126 facturas distintas lo son porque el legacy cobró un mínimo menor ($75.000 u $80.000) que el de la hoja ($175.000). La v2 aplicará el de la hoja vigente.

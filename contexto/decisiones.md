@@ -16,7 +16,7 @@
 | DEC-050…059 | Respuestas a la auditoría de paridad (2026-10-23) |
 | DEC-060…069 | Documentos impresos |
 | DEC-070…079 | Notificaciones |
-| DEC-080…092 | Levantamiento de noviembre de 2026 |
+| DEC-080…093 | Levantamiento de noviembre de 2026 |
 
 ## 1. Forma de trabajo
 
@@ -422,3 +422,11 @@ El parámetro `minimumPerCargoUnit` nació en el sistema (WMS-32, D31) y no tien
 - **Pendiente:** confirmar con Facturación si algún cliente tiene pactado de palabra un mínimo por contenedor, por tanquero o por bultos. Si alguno lo tiene, se vuelve a ofrecer.
 
 Fuente: el usuario, 2026-12-03 («Plan para ocultarlo»; «Apruebo el plan»). Plan: `planes/sprint-11/plan-cerrado-f2-ocultar-piso-unidad-carga-2026-12-03.md` (D1 a D8).
+
+**DEC-093 — «Por umbral de peso (perecederos)» prorratea el peso por saldo y compara el umbral con el peso prorrateado** (2026-12-03). El cotejo con el legacy (`analisis/cotejo-facturacion-legacy-v2-2026-12-03.md`) mostró que esta fórmula cobraba en cada renovación el peso de todas las entradas del depósito, aunque el saldo hubiera bajado. Las otras dos fórmulas por peso, «Por tonelada o kilo con mínimo» y «Por tramos», ya prorrateaban (F07 D13).
+- **Parámetro nuevo:** «Prorratear por saldo» (`prorated`), activo por omisión. El peso del período es el peso de mercancía del depósito × saldo ÷ ingresado. Desmarcado, se cobra el peso completo.
+- **Tarifas existentes:** prorratean sin editarlas. En la carga de acuerdos de 2026 ningún modelo usa esta fórmula.
+- **Umbral:** se compara con el peso prorrateado. Si con el saldo el peso queda por debajo del umbral, se cobra el mínimo.
+- **Primer período:** saldo = ingresado, así que cobra igual que antes. Sin saldo o sin ingresado (el simulador sin esos datos), el peso completo.
+
+Fuente: el usuario, 2026-12-03 («Sí, prepara el plan»; «Activo (Recomendado)»; «Peso prorrateado (Recomendado)»; «Apruebo el plan»). Plan: `planes/sprint-11/plan-cerrado-f2-umbral-peso-prorrateo-2026-12-03.md` (D1 a D7).
