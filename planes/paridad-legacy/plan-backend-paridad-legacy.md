@@ -2884,12 +2884,13 @@ Cada paso primero en simulación y luego en firme:
      nro_deposito; fecha_deposito; modalidad; id_cliente; id_importador; id_exportador; id_sia;
      nro_doccomercial; fecha_doccomercial; nro_manifiestodian; fecha_manifiestodian;
      id_producto; id_embalaje; ingresan; nacionalizados; salen; saldo;
-     ultimo_fin_facturado; trm_ingreso; valor_mercancia; moneda; prorroga
+     ultimo_fin_facturado; trm_ingreso; valor_mercancia; moneda; prorroga; peso_mercancia
      ```
 
-     - Las tres últimas columnas, `valor_mercancia`, `moneda` y `prorroga`, son **opcionales**: un CSV con las 19 columnas anteriores se sigue aceptando y el depósito queda sin CIF y sin prórroga (DEF-MIG-004, BR-08-003).
+     - Las cuatro últimas columnas, `valor_mercancia`, `moneda`, `prorroga` y `peso_mercancia`, son **opcionales**: un CSV con las 19 columnas anteriores se sigue aceptando y el depósito queda sin CIF y sin prórroga (DEF-MIG-004, BR-08-003); uno de 22, sin peso de mercancía (`DEC-094`).
      - **Identidad del depósito (BR-08-005).** El legacy reinicia la serie cada año: el depósito es el par (`nro_deposito`, año de `fecha_deposito` en hora de Colombia). Las filas se agrupan por ese par y los mensajes lo muestran como «BA0042 (2023)». Se guarda en `WarehouseStorage.LegacyYear`; los migrados antes de esa columna quedan con el año nulo y se reconocen por el año de su fecha de ingreso.
      - **Prórroga (BR-08-003).** `prorroga` (columna 22) vale `1` o `0`, vacía = `0`; cualquier otro valor → "Fila {n}: La prórroga (prorroga) «x» debe ser 1 o 0." Con `1` en un depósito de importación se registra la prórroga (`RegisterExtension`, nota «Prórroga registrada en el legacy (depósito {clave}); migrada.»): plazo de 60 días y una segunda prórroga responde 409. En otra modalidad se ignora con la advertencia "Fila {n}: advertencia: la prórroga solo aplica a importación; se ignora en el depósito {clave}." Es parte de los datos de cabecera: todas las filas del depósito deben coincidir.
+     - **Peso de mercancía (`DEC-094`).** `peso_mercancia` (columna 23) es el peso del depósito en kg. Vacía = sin peso. Negativo → "Fila {n}: el peso de mercancía (peso_mercancia) no puede ser negativo."; ilegible → "Fila {n}: El peso de mercancía (peso_mercancia) «x» no es un número válido." Es parte de los datos de cabecera: si difiere entre las filas del depósito, se rechaza entero.
      - `modalidad` acepta, sin distinguir mayúsculas ni tildes (DEF-MIG-001):
        - el código v2: `IMP`, `EXP` o `INSP`;
        - el nombre de `modalidad.nom_modalidad` del legacy: «Entrada por Importación» → `IMP` y «Entrada por Exportación» → `EXP`. El legacy no tiene modalidad de inspección; «Entrada por Otros», las «Salida por …» y «Solo servicio de pesaje» no crean depósito;
@@ -2911,6 +2912,7 @@ Cada paso primero en simulación y luego en firme:
        - `Confirmed`, `IsMigrated = true`, `LegacyNumber = nro_deposito`;
        - número v2 tomado de la secuencia actual (se conserva la numeración de la v2), `EntryDate = fecha_deposito`, `Trm = trm_ingreso`;
        - `CargoValue = valor_mercancia` y `Currency = moneda` (DEF-MIG-004). Con moneda distinta de COP y sin `trm_ingreso`, el depósito queda con la TRM pendiente (WMS-24): `open-billing` la consulta a la DIAN y, si no llega, Facturación registra la TRM manual antes de numerar la factura. COP no requiere TRM;
+       - `LegacyMerchandiseWeightKg = peso_mercancia` (`DEC-094`). La facturación lo suma al peso de las entradas del depósito, en las fórmulas por peso. Una recarga no lo cambia;
        - `BillingStartDate = ultimo_fin_facturado + 1 día`, o `fecha_deposito` si no hay período facturado;
        - `CargoHandling = LooseGoods`.
        - En importación también `ImportWarehouseStorage` con manifiesto y fecha.
@@ -2947,7 +2949,8 @@ Cada paso primero en simulación y luego en firme:
      - `modalidad` sale como el código de la v2 con un `CASE` por `id_modalidad` (DEF-MIG-001);
      - `saldo` y `trm_ingreso` salen calculados;
      - se agregan `valor_mercancia` (`ingreso.preciomercancia`) y `moneda` (`ingreso.id_paismonedaprecio`), solo cuando el valor es mayor que cero (DEF-MIG-004);
-     - se agrega `prorroga` (`deposito.prorroga`, 0 o 1), la columna 22 del CSV (BR-08-003). Los depósitos de exportación e inspección la traen en 0 o se ignora con advertencia.
+     - se agrega `prorroga` (`deposito.prorroga`, 0 o 1), la columna 22 del CSV (BR-08-003). Los depósitos de exportación e inspección la traen en 0 o se ignora con advertencia;
+     - se agrega `peso_mercancia`, la columna 23 (`DEC-094`): la suma de `pesaje.peso_mercancia` de los pesajes activos del ingreso, sin contar un pesaje que otro activo reemplazó (`pesaje_origen`, repesaje); si da 0 o nada, `ingreso.pesobruto`; si tampoco hay, vacía. Es del depósito: igual en todas sus filas.
 
      Con el dump del 2024-06-10 da 133 filas (128 depósitos), con las mismas 19 primeras columnas que el CSV congelado de la fase 1.
 
@@ -2959,7 +2962,7 @@ Cada paso primero en simulación y luego en firme:
             X.ingresan, X.nacionalizados, X.salen, X.ingresan - X.salen AS saldo, X.ultimo_fin_facturado,
             (SELECT T.valor FROM tasa_cambio T WHERE T.fecha_inicio <= DATE(X.fecha_ingreso) AND T.fecha_fin >= DATE(X.fecha_ingreso)
                AND T.estado <> 'eliminado' AND T.valor > 0 ORDER BY (T.id_pais = 'ECU') DESC, T.id_tasacambio DESC LIMIT 1) AS trm_ingreso,
-            X.valor_mercancia, X.moneda, X.prorroga
+            X.valor_mercancia, X.moneda, X.prorroga, X.peso_mercancia
      FROM (
        SELECT D.id_deposito, I.id_modalidad, M.nom_modalidad AS modalidad, D.nro_deposito, D.fecha_deposito,
               I.fechahora_ingreso AS fecha_ingreso, I.id_importador AS id_cliente, I.id_importador, I.id_exportador, I.id_sia,
@@ -2975,7 +2978,12 @@ Cada paso primero en simulación y luego en firme:
               (SELECT MAX(F.fechafin_periodo) FROM facturaciigo F WHERE F.id_deposito = D.id_deposito AND F.estado = 'facturada') AS ultimo_fin_facturado,
               CASE WHEN I.preciomercancia > 0 THEN CAST(I.preciomercancia AS DECIMAL(18,2)) END AS valor_mercancia,
               CASE WHEN I.preciomercancia > 0 THEN I.id_paismonedaprecio END AS moneda,
-              D.prorroga
+              D.prorroga,
+              CAST(COALESCE(
+                NULLIF((SELECT SUM(P.peso_mercancia) FROM pesaje P
+                        WHERE P.id_ingreso = I.id_ingreso AND P.estado = 'activo'
+                          AND NOT EXISTS (SELECT 1 FROM pesaje R WHERE R.pesaje_origen = P.id_pesaje AND R.estado = 'activo')), 0),
+                NULLIF(I.pesobruto, 0)) AS DECIMAL(18,3)) AS peso_mercancia
        FROM deposito D JOIN ingreso I ON I.id_ingreso = D.id_ingreso JOIN modalidad M ON M.id_modalidad = I.id_modalidad
        JOIN producto_en_bodega PB ON PB.id_deposito = D.id_deposito AND PB.estado <> 'eliminado'
        WHERE D.estado <> 'eliminado' AND I.estado <> 'eliminado' AND I.id_importador <> 70

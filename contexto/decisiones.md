@@ -16,7 +16,7 @@
 | DEC-050…059 | Respuestas a la auditoría de paridad (2026-10-23) |
 | DEC-060…069 | Documentos impresos |
 | DEC-070…079 | Notificaciones |
-| DEC-080…093 | Levantamiento de noviembre de 2026 |
+| DEC-080…094 | Levantamiento de noviembre de 2026 |
 
 ## 1. Forma de trabajo
 
@@ -430,3 +430,12 @@ Fuente: el usuario, 2026-12-03 («Plan para ocultarlo»; «Apruebo el plan»). P
 - **Primer período:** saldo = ingresado, así que cobra igual que antes. Sin saldo o sin ingresado (el simulador sin esos datos), el peso completo.
 
 Fuente: el usuario, 2026-12-03 («Sí, prepara el plan»; «Activo (Recomendado)»; «Peso prorrateado (Recomendado)»; «Apruebo el plan»). Plan: `planes/sprint-11/plan-cerrado-f2-umbral-peso-prorrateo-2026-12-03.md` (D1 a D7).
+
+**DEC-094 — Los depósitos migrados traen su peso de mercancía del legacy y la facturación lo usa** (2026-12-03). El ensayo local de la capacitación (`planes/migracion-staging/resultados/ensayo-local-capacitacion-2026-12-03.md`, hallazgo 1) mostró que los migrados no tenían peso de mercancía, porque el peso sale de las entradas del depósito y ellos no traen ninguna. Por eso 13 primeros períodos «Por tonelada o kilo con mínimo» quedaban en $0, y uno «Por umbral de peso» caía al mínimo de la modalidad.
+- **De dónde sale:** la suma de `pesaje.peso_mercancia` de los pesajes activos del ingreso del depósito, sin contar un pesaje que otro activo reemplazó (`pesaje_origen`, repesaje). Si da 0 o nada, `ingreso.pesobruto`. Es un valor por depósito. En el volcado del 2024-06-10 los 128 depósitos vivos tienen peso: 16 de pesajes y 112 del bruto del ingreso.
+- **Dónde se guarda:** `WarehouseStorage.LegacyMerchandiseWeightKg` (`legacy_merchandise_weight_kg numeric(18,3)`, nulo). Solo lo llena la importación del legacy al crear el depósito, y una recarga no lo cambia. No se usa `GrossDeclaredWeight`, que Báscula y Bodega leen como el peso declarado del documento.
+- **Cómo factura:** el peso del depósito es la suma del de sus entradas no anuladas más el del legacy. El prorrateo por saldo (`DEC-093`, F07 D13) y la advertencia de camiones sin peso (`DEC-020`) no cambian; la advertencia cuenta solo entradas.
+- **CSV de depósitos:** columna 23 opcional, `peso_mercancia`. Un CSV de 22 columnas sigue valiendo, sin peso. Vacía es nula. Negativa o ilegible es error de fila. Es dato de cabecera: si difiere entre las filas del depósito, se rechaza entero. La consulta F6-03 está en `planes/paridad-legacy/plan-backend-paridad-legacy.md`; con esa columna, el conjunto es el v5.
+- **Pantallas:** ninguna cambia. El peso del legacy no se muestra; se nota en el monto de las facturas de los migrados.
+
+Fuente: el usuario, 2026-12-03 («Traer el peso (Recomendado)»; «Apruebo el plan»; «Sigue con F1»). Plan: `planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md` (D1, D7 a D10).

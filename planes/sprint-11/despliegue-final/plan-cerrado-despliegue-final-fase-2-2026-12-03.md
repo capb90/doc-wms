@@ -1,6 +1,6 @@
 # Plan cerrado — Despliegue final de la fase 2 (M25)
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Propuesto.
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo el plan»). F1 cerrada el 2026-12-03 y fusionada en `develop`; sigue F2, cuando el usuario la pida.
 > **Origen:** plan maestro de la fase 2 (`planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md`), §6.4 y §7.3 (M25). Sale del ensayo local del 2026-12-03 (`planes/migracion-staging/resultados/ensayo-local-capacitacion-2026-12-03.md`).
 > **Pedido:** «Sí, prepáralo» (2026-12-03). El usuario respondió la ronda de preguntas ese mismo día (§1.1).
 > **Base:**
@@ -284,7 +284,7 @@ Sin prompts aparte. El usuario pide cada fase en la sesión («Sigue con F1», �
 
 | Fase | Estado | Commits |
 | --- | --- | --- |
-| F1 | Propuesta | — |
+| F1 | Cerrada el 2026-12-03. `Wms.Tests` 3.467 → 3.482; `Wms.IntegrationTests` 1.180/1.181 → 1.181/1.182 (la falla es `ExchangeRate_List_SortsByToDate`, que depende del orden y pasa sola). Consulta F6-03 probada en el volcado: 133 filas, 128 depósitos con peso (4.179.420 kg), las 22 primeras columnas iguales al v4 | BE `7f8648da`, fusión `b1559357` |
 | F2 | Propuesta | — |
 | F3 | Propuesta: espera a Facturación | — |
 | F4 | Propuesta | — |
