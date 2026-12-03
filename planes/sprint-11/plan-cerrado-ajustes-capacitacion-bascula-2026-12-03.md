@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la capacitación en el registro de báscula y barrido de peticiones en ciclo
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Propuesto; espera las respuestas de §6 y la aprobación del usuario.
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Propuesto; preguntas de §6 respondidas el 2026-12-03 (D1, D2 y D6 ya las recogen); espera la aprobación del usuario.
 > **Origen:** pedido del usuario del 2026-12-03, con cuatro hallazgos de la capacitación sobre el ambiente local `wms_capacitacion` (5296/3016) en `/operations/weighbridge/process/{entryLogId}?paso=registro&tipo=ingreso`:
 > 1. la sección «Camión y conductor» se cierra sola al llenar el conductor;
 > 2. los depósitos listados deben mostrar su fecha de creación y ser de máximo un mes de antigüedad;
@@ -39,16 +39,27 @@
 - Lo que llega de afuera no la deja abierta: la precarga de Vigilancia, la memoria del turno y la entrada guardada. Si esos datos llegan completos, se ve el resumen, como hoy.
 - Sigue abriéndose sola si falta un dato, o si hay errores al guardar.
 - «Listo» se ve siempre que la sección está abierta y abierta por el operario; está deshabilitado mientras falte un dato. Al pulsarlo, la sección se cierra.
-- El mismo arreglo va en `F/app/features/warehouse/components/DirectReceptionTruckSection.vue:42-46,200` (recepción directa de Bodega, copia del mismo patrón), según la respuesta a P3.
+- El mismo arreglo va en `F/app/features/warehouse/components/DirectReceptionTruckSection.vue:42-46,200` (recepción directa de Bodega, copia del mismo patrón). Respuesta a P3: «Sí, también».
 
-### D2 — Fecha de creación en las tarjetas y depósitos de máximo un mes en Báscula (hallazgo 2)
+### D2 — Fecha de creación en las tarjetas y depósitos de los últimos 3 meses en Borrador o Confirmado (hallazgo 2)
 
-- **Contrato:** `StorageDocumentCandidateDto` suma `CreatedAt`, la fecha de creación del depósito (definición en P1). `GET /weighbridge/storage/document-candidates` suma el parámetro opcional `recent` (bool, `false` por omisión).
-- **Filtro:** con `recent=true`, solo los depósitos cuya fecha de creación es igual o posterior al inicio del mismo día del mes anterior, en hora de Colombia (`ColombiaTime.StartOfDayUtc(ColombiaTime.Today.AddMonths(-1))`). Aplica a la lista exacta y a las sugerencias (`partial`). Alcance según P2.
-- **Quién lo pide:** el registro de báscula (`RegistrationEntrySection.vue`) envía `recent=true` en las dos búsquedas. La corrección de la entrada de Comercio Exterior (`EntryEditForm.vue`) no lo envía y sigue viendo todos los depósitos abiertos. Así, un camión que debía sumarse a un depósito de más de un mes se puede mover allí desde Comercio Exterior.
-- **Regla pura:** el corte y la fecha de creación salen de una clase pura con sus pruebas en `Wms.Tests`, por ejemplo `StorageDocumentRecency` en `B/Wms.Application/Weighbridge/Common/Services/`.
-- **Pantalla:** cada tarjeta, abierta o cerrada, muestra «Creado» con la fecha en hora de Colombia (`formatColombiaDate`). Las sugerencias del número muestran la fecha en la línea secundaria. Los mensajes de la sección no cambian.
-- **Guardado:** `GetOpenTargetAsync` (`B/…/StorageDocumentLookup.cs`) no filtra por fecha. Báscula no puede elegir un depósito que no ve, y Comercio Exterior sí puede elegir uno viejo.
+- **Fecha de creación** (respuesta a P1, «los depósitos migrados deberían conservar su fecha de ingreso original»):
+  - depósito v2: `CreatedAt`;
+  - depósito migrado: su fecha de ingreso del legacy (`EntryDate`), que la migración conserva. El `CreatedAt` de un migrado es el día de la carga y no se usa.
+
+  No cambia la migración ni los datos.
+- **Contrato:** `StorageDocumentCandidateDto` suma `CreatedAt` con esa fecha. `GET /weighbridge/storage/document-candidates` suma el parámetro opcional `recent` (bool, `false` por omisión).
+- **Filtro** con `recent=true` (respuesta a P2: «los últimos 3 meses que estén en estado Borrador o Confirmado; no es posible que llegue un camión con tanto retraso»):
+  - solo depósitos en Borrador o Confirmado. Los cerrados ya no se listan; los anulados ya no se listaban;
+  - solo los creados desde el inicio del mismo día de hace tres meses, en hora de Colombia (`ColombiaTime.StartOfDayUtc(ColombiaTime.Today.AddMonths(-3))`);
+  - aplica a la lista exacta y a las sugerencias (`partial`). Las sugerencias ya excluían los migrados y los cerrados; suman el corte de 3 meses.
+- **Caso borde de los migrados:** un migrado está en Confirmado pero no recibe camiones (F01, D27). Con la regla de P2, uno de los últimos 3 meses sigue saliendo como tarjeta no elegible, «Migrado». Así el operario sabe que el documento ya tiene depósito en el sistema anterior. El texto de esa sección pasa a «Los depósitos de este documento no reciben camiones: al guardar se crea un depósito nuevo.».
+- **Quién lo pide:**
+  - el registro de báscula (`RegistrationEntrySection.vue`) envía `recent=true` en las dos búsquedas;
+  - la corrección de la entrada de Comercio Exterior (`EntryEditForm.vue`) no lo envía y sigue viendo todos los depósitos abiertos.
+- **Regla pura:** el corte, la fecha de creación y los estados que se listan salen de una clase pura con sus pruebas en `Wms.Tests`, por ejemplo `StorageDocumentRecency` en `B/Wms.Application/Weighbridge/Common/Services/`.
+- **Pantalla:** cada tarjeta muestra «Creado» con la fecha en hora de Colombia (`formatColombiaDate`). Las sugerencias del número muestran la fecha en la línea secundaria.
+- **Guardado:** `GetOpenTargetAsync` (`B/…/StorageDocumentLookup.cs`) no filtra por fecha. Báscula no puede elegir un depósito que no ve, y Comercio Exterior sí puede elegir uno anterior.
 
 ### D3 — Ciclo infinito del número de documento (hallazgo 3)
 
@@ -107,7 +118,7 @@ Revisados todos los `watch`, `watchDebounced`, `watchEffect`, intervalos, sondeo
 ### D6 — Ambiente de capacitación
 
 - Tras la fusión en `develop` (fase I), el frontend de 3016 toma los cambios solo, porque corre `nuxt dev` sobre el checkout principal.
-- El API de 5296 necesita reinicio para tomar D2: menos de un minuto sin servicio. Cuándo, según P4.
+- El API de 5296 necesita reinicio para tomar D2: menos de un minuto sin servicio. Respuesta a P4: se reinicia al terminar la fase I, con un aviso de una línea antes.
 - El frontend del túnel (3017) es un build de producción en un worktree del scratchpad de otra sesión: necesita un build nuevo para tener los arreglos.
 
 ---
@@ -130,7 +141,7 @@ GET /api/v1/weighbridge/storage/document-candidates
 
 ## 3. Fases
 
-### BE-1 — Fecha de creación y filtro de un mes (backend)
+### BE-1 — Fecha de creación y filtro de 3 meses (backend)
 
 **Archivos:**
 - `B/Wms.Application/Weighbridge/Common/Dtos/StorageDocumentCandidateDto.cs`
@@ -141,9 +152,11 @@ GET /api/v1/weighbridge/storage/document-candidates
 
 **Pruebas:**
 - `Wms.Tests`: el corte por mes (fin de mes, 31 → 30, cambio de año) y la fecha de creación de un migrado.
+- `Wms.Tests`: los estados que se listan (Borrador y Confirmado sí; Cerrado y Anulado no).
 - `B/Wms.IntegrationTests/Weighbridge/DocumentCandidatesTests.cs`:
-  - con `recent=true` no sale un depósito de más de un mes. Se envejece con `ExecuteUpdateAsync` sobre `CreatedAt`, en la base de Testcontainers;
-  - sin `recent` sí sale;
+  - con `recent=true` no sale un depósito de más de 3 meses. Se envejece con `ExecuteUpdateAsync` sobre `CreatedAt`, en la base de Testcontainers;
+  - con `recent=true` no sale un depósito cerrado;
+  - sin `recent`, los dos salen, como hoy;
   - `createdAt` viene en la respuesta;
   - las sugerencias también filtran.
 
@@ -152,14 +165,14 @@ GET /api/v1/weighbridge/storage/document-candidates
 ### FE-1 — Hallazgos 1 a 4 en el registro y en el selector (frontend)
 
 **Archivos:**
-- `RegistrationTruckSection.vue` (D1) y, según P3, `DirectReceptionTruckSection.vue`
+- `RegistrationTruckSection.vue` y `DirectReceptionTruckSection.vue` (D1)
 - `RegistrationEntrySection.vue` (D2 y D3)
 - `contracts/registration.ts` (§2)
 - `EntryEditForm.vue:214` (D4, fila 2)
 - `AppSearchSelect.vue` (D5)
 
 **Pruebas** (specs de lo tocado):
-- `RegistrationTruckSection.spec.ts`: queda abierta tras elegir el último dato y se cierra con «Listo»; con datos completos que llegan de afuera muestra el resumen.
+- `RegistrationTruckSection.spec.ts` y el de `DirectReceptionTruckSection` (si no existe, uno nuevo): queda abierta tras elegir el último dato y se cierra con «Listo»; con datos completos que llegan de afuera muestra el resumen.
 - `RegistrationEntrySection.spec.ts`:
   - una sola consulta por cambio, y ninguna más en 2 s sin cambios (temporizadores falsos);
   - envía `recent=true`;
@@ -191,8 +204,8 @@ GET /api/v1/weighbridge/storage/document-candidates
 
    | Caso | Qué se comprueba |
    | --- | --- |
-   | QA-AC-01 | «Camión y conductor» sigue abierta al elegir el conductor y se cierra con «Listo» |
-   | QA-AC-02 | Las tarjetas muestran «Creado». Un depósito de más de un mes no sale en Báscula y sí en la corrección de Comercio Exterior |
+   | QA-AC-01 | «Camión y conductor» sigue abierta al elegir el conductor y se cierra con «Listo», en Báscula y en la recepción directa de Bodega |
+   | QA-AC-02 | Las tarjetas muestran «Creado». Un depósito de más de 3 meses y uno cerrado no salen en Báscula; el de más de 3 meses abierto sí sale en la corrección de Comercio Exterior |
    | QA-AC-03 | Al escribir el número: una consulta por cambio y cero peticiones en 15 s sin tocar nada, contadas con `read_network_requests` |
    | QA-AC-04 | Con «ARROZ» en la primera línea, escribir «arroz» en la segunda y hacer clic en «ARROZ BLANCO» deja «ARROZ BLANCO», y el guardado pasa |
    | QA-AC-05 | En la corrección de la entrada de Comercio Exterior, escribir un número hace una sola consulta tras la espera |
@@ -200,9 +213,9 @@ GET /api/v1/weighbridge/storage/document-candidates
 3. **Fusión** `--no-ff` en `develop` de cada repo y push.
 4. **Docs:**
    - estado en §5 y en `D/planes/README.md`;
-   - decisión nueva `DEC-095` en `D/contexto/decisiones.md`: Báscula muestra los depósitos de máximo un mes, con la fecha de creación;
+   - decisión nueva `DEC-095` en `D/contexto/decisiones.md`: Báscula lista solo los depósitos en Borrador o Confirmado de los últimos 3 meses, con su fecha de creación (la de ingreso del legacy en los migrados);
    - `D/contexto/estado.md` si cambia algo.
-5. **Capacitación:** según P4 (D6).
+5. **Capacitación** (D6): aviso de una línea y reinicio del API de 5296.
 
 ---
 
@@ -210,7 +223,7 @@ GET /api/v1/weighbridge/storage/document-candidates
 
 | Riesgo | Mitigación |
 | --- | --- |
-| Un camión de un documento con depósito abierto de más de un mes crea un depósito nuevo desde Báscula | Es lo pedido (P2). Comercio Exterior lo mueve al depósito viejo con la corrección de la entrada, que no filtra |
+| Un camión de un documento con depósito abierto de más de 3 meses crea un depósito nuevo desde Báscula | El usuario lo descarta (P2: «no es posible que llegue un camión con tanto retraso»). Si pasara, Comercio Exterior lo mueve con la corrección de la entrada, que no filtra |
 | `preventDefault` en el `mousedown` de las opciones cambia la interacción del selector | Solo afecta a las opciones: la barra de desplazamiento y el arrastre táctil quedan en el contenedor. El toque en el celular sigue llegando como clic. Se prueba en QA-AC-04 |
 | Las fuentes múltiples dejan de disparar cuando los valores no cambian | Es el comportamiento buscado. Se revisó cada sitio de D4: ninguno dependía de dispararse con valores iguales |
 | Editar el checkout principal llegaría en caliente a la capacitación | Worktrees (§0.3) |
@@ -228,11 +241,11 @@ GET /api/v1/weighbridge/storage/document-candidates
 
 ---
 
-## 6. Preguntas para el usuario
+## 6. Preguntas y respuestas del usuario (2026-12-03)
 
-| # | Pregunta | Recomendación |
-| --- | --- | --- |
-| P1 | ¿Qué fecha es la «fecha de creación»? En los depósitos v2, `CreatedAt`. En los migrados, `CreatedAt` es el día de la migración: después del despliegue todos se verían «creados» ese día y pasarían el filtro durante un mes | `CreatedAt` en los v2 y la fecha de ingreso del legacy (`EntryDate`) en los migrados |
-| P2 | ¿El límite de un mes aplica también a los depósitos abiertos, o solo a los cerrados y migrados? | A todos, como se pidió. Comercio Exterior conserva la lista completa para mover un camión a un depósito viejo |
-| P3 | ¿El arreglo de «Listo» va también en «Camión y conductor» de la recepción directa de Bodega, que tiene el mismo comportamiento? | Sí |
-| P4 | ¿Cuándo se reinicia el API de capacitación (5296) para tomar D2, tras la fusión? | Al terminar la fase I, avisando antes; el frontend de 3016 se actualiza solo |
+| # | Pregunta | Respuesta | Dónde |
+| --- | --- | --- | --- |
+| P1 | ¿Qué fecha es la «fecha de creación»? El `CreatedAt` de un migrado es el día de la migración | «Los depósitos migrados deberían conservar su fecha de ingreso original; en un escenario de paso a producción no se puede cambiar esa fecha» | D2 |
+| P2 | ¿El límite de un mes aplica también a los depósitos abiertos? | «Ampliar el rango a 3 meses: muestra los depósitos de los últimos 3 meses que estén en estado Borrador o Confirmado. No es posible que llegue un camión con tanto retraso» | D2 |
+| P3 | ¿El arreglo de «Listo» va también en la recepción directa de Bodega? | «Sí, también» | D1 |
+| P4 | ¿Cuándo se reinicia el API de capacitación (5296)? | «Al fusionar, avisando» | D6 |
