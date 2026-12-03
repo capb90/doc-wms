@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la capacitación en el registro de báscula y barrido de peticiones en ciclo
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 en D1, D2 y D6. En ejecución: BE-1 cerrada (BE `92be27a9`).
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 en D1, D2 y D6. En ejecución: BE-1 cerrada (BE `92be27a9`); FE-1 cerrada (FE `f98d242`).
 > **Origen:** pedido del usuario del 2026-12-03, con cuatro hallazgos de la capacitación sobre el ambiente local `wms_capacitacion` (5296/3016) en `/operations/weighbridge/process/{entryLogId}?paso=registro&tipo=ingreso`:
 > 1. la sección «Camión y conductor» se cierra sola al llenar el conductor;
 > 2. los depósitos listados deben mostrar su fecha de creación y ser de máximo un mes de antigüedad;
@@ -235,7 +235,7 @@ GET /api/v1/weighbridge/storage/document-candidates
 | Fase | Estado | Commit |
 | --- | --- | --- |
 | BE-1 | Cerrada el 2026-12-03. `dotnet build` sin errores ni avisos nuevos; `StorageDocumentRecencyTests` + `StorageDocumentMatcherTests` 27 de 27; `DocumentCandidatesTests`, `EntryPerDocumentTests` y `EntryTicketsEndpointTests` 22 de 22, con los dos casos nuevos. El orden de la lista sigue por `CreatedAt`, como antes | BE `92be27a9` en `ac/ajustes-capacitacion-bascula` |
-| FE-1 | Pendiente | — |
+| FE-1 | Cerrada el 2026-12-03. Specs de lo tocado 24 de 24 en 5 archivos (`RegistrationTruckSection`, `DirectReceptionTruckSection` nuevo, `RegistrationEntrySection`, `AppSearchSelect` y `EntryEditForm`), con 7 casos nuevos; los 5 que cubren un hallazgo fallan si se quita su arreglo (el del ciclo contó 7 consultas en vez de 1). `eslint` de los 12 archivos tocados sin errores. En `EntryEditForm` la elección se limpia al instante con un `watch` de fuentes múltiples y la consulta va en el `watchDebounced` de 300 ms | FE `f98d242` en `ac/ajustes-capacitacion-bascula` |
 | FE-2 | Pendiente | — |
 | I | Pendiente | — |
 
