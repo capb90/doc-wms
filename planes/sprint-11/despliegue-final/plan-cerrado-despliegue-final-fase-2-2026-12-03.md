@@ -240,7 +240,7 @@ Cada paso lleva el «sí» del usuario. El usuario fija la ventana del día `R` 
 2. **Restaurar el respaldo del paso F4.11** (D16), con su «sí», y comprobar que los conteos vuelven a los de F4.10.
 3. **Apertura:**
    - `planes/migracion-staging/resultados/guia-pruebas-operarios.md` actualizada para la fase 2: cuentas sin contraseñas, avisos y PRF-002 con un camión del operario;
-   - una nota para los operarios con lo que cambió;
+   - una nota para los operarios con lo que cambió. Para Facturación incluye el depósito migrado con tarifa «Por vehículo»: factura el mínimo de $0 porque no tiene vehículos, y Facturación corrige la línea a mano en cada período (decisión del usuario del 2026-12-03; informe de F2, hallazgo 1);
    - la lista de videos y manuales desactualizados.
 4. **Cierre:**
    - `D/contexto/estado.md`: §3, y los pendientes 8, 8c y 13 en lo que toque;

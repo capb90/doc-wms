@@ -64,7 +64,7 @@
    - La fórmula cuenta los vehículos del depósito, y un migrado no tiene vehículos. El período cae al valor mínimo de Importación, que es $0, con la advertencia de la línea.
    - Es 1 depósito, el mismo en el ensayo y en F2; es la misma causa raíz que el peso: los migrados no tienen camiones.
    - El informe del ensayo lo había atribuido a «Por umbral de peso». Quedó corregido allí y en `DEC-094`: eran 12 períodos por peso en $0, no 13.
-   - **Queda por decidir** si Facturación corrige esa línea a mano o si la fórmula toma un valor del legacy para los migrados.
+   - **Decisión del usuario (2026-12-03, «Facturación a mano»):** sin cambio de código. Facturación corrige a mano el valor de esa línea en la factura en Borrador, guiada por la advertencia que la marca. Pasa en cada período de ese depósito, mientras tenga saldo. Va en la nota para Facturación de F5.
 2. **La base local del legacy (`legacy-mariadb`, base `bodegas`) ya no es el volcado de junio de 2024.**
    - Tiene registros de noviembre de 2026: 11 pesajes, 4 ingresos, 4 salidas, 1 producto de salida y 4.256 filas de `facturaciigo`.
    - En un depósito vivo, lo despachado cambió de 30 a 10.
