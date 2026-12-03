@@ -161,6 +161,18 @@ No propongas diseños que hagan esperar a Comercio Exterior por Bodega, ni que c
 - **Fuente:** el usuario, en la sesión del 2026-10-27, opción por opción.
 - **Ejecución:** fase 4 hecha el 2026-10-27 en staging. La base se recreó con 19 migraciones y el legacy se cargó con conteos idénticos al ensayo local. Quedaron las tarifas T1 a T4 y de montacargas, las 5 cuentas `operario.*` y los respaldos `local-staging` y `s3-externo`. Respaldos: `b88fdf98` antes del reinicio y `bf7bf952` «listo para operarios v2». Sin hoja validada, los convenios y `open-billing` quedan para la fase 4b (`planes/migracion-staging/resultados/informe-staging-limpio-fase-4.md`).
 
+**DEC-044 — Staging sin buckets de Lightsail: ni respaldo externo ni videos** (2026-12-02). El usuario retira los dos buckets de Lightsail Object Storage de staging.
+- **Respaldo externo (`s3-externo`, privado, `us-east-2`):** en staging no tiene sentido. Staging es un ambiente de pruebas y se recrea en el despliegue final (M25). Los respaldos siguen a diario en el destino local (`/opt/wms/backups`). Las copias manuales de `DEC-043` («antes del reinicio» y «listo para operarios v2») no las borra la retención; deberían seguir allí, aunque no se ha comprobado en el servidor.
+- **Videos del centro de ayuda (`wms-ayuda-videos`):** están desactualizados con la fase 2 y hay que regrabarlos. Se conserva la copia local en `video-tutoriales-trabajo/salida/publicacion/` (`catalogo.json` y los MP4), y `tools/video-tutoriales` los regenera.
+- **Antes de borrar cada bucket**, con la aprobación del usuario sobre staging:
+  - **respaldo:** desactivar o borrar el destino `s3-externo` en Administración › Destinos de respaldo. Si no, el respaldo de las 02:00 queda en fallo parcial y envía cada noche el correo «[WMS] Falló el respaldo…». Después, quitar `BACKUP_S3_ACCESS_KEY_ID` y `BACKUP_S3_SECRET_ACCESS_KEY` de `.env.staging` y borrar la clave de acceso en Lightsail;
+  - **videos:** vaciar `NUXT_PUBLIC_AYUDA_BASE_URL` en el `.env` de staging y recrear el frontend, para que `/ayuda` diga que aún no hay videos publicados en lugar de fallar al cargar el catálogo.
+- **El borrado lo hace el usuario en la consola de Lightsail.** El agente no tiene acceso a AWS.
+- **Producción sí necesita respaldo externo (BR-08-001)**, con su propio bucket. Los videos se publican de nuevo cuando se regraben con la fase 2.
+- **Afecta al despliegue final (M25):** el paso 1 de §7.3 del plan maestro respalda solo en el destino local.
+
+Fuente: el usuario, 2026-12-02 («hoy no tiene sentido tener respaldo en staging y los videos estan desactualizados»).
+
 ## 6. Respuestas a la auditoría de paridad (2026-10-23)
 
 Respuestas del usuario a las diferencias con el legacy que no tenían decisión, en `analisis/auditoria-paridad-integral-2026-10-23/06-brechas-priorizadas.md` §3.1. Lo marcado **«Se construye»** necesita un plan cerrado antes del código (`DEC-001`). Lo demás confirma el comportamiento actual de V2.

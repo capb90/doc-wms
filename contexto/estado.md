@@ -74,7 +74,7 @@ El WMS está **en pruebas en staging con los operarios**, sobre los datos migrad
   - **sin convenios y sin `open-billing`**: los depósitos migrados no tienen factura de almacenamiento hasta la fase 4b (S11);
   - sin operaciones, sin datos de QA (`QA-…`) y sin datos de práctica (`PRAC-…`). Lo que aparezca después lo crean los operarios.
 - **Cuentas:** `admin` y las 5 `operario.<rol>`, con cambio obligatorio al primer ingreso. No hay cuentas `qa.*`. Las credenciales están en `db_legacy/trabajo/`; no las copies.
-- **Respaldos:** diarios a las 02:00 en dos destinos activos: `local-staging` (`/opt/wms/backups`) y `s3-externo` (bucket privado de Lightsail en `us-east-2`, prefijo `staging`), con correo de fallo a los Admin y a `Notifications:AdminEmails` (verificados de nuevo el 2026-10-27, después del reinicio). Punto «listo para operarios v2»: `wms_20261027_134951_bf7bf952.dump`, que reemplaza al `wms_20261007_020011_a564692e.dump` de `DEC-042`.
+- **Respaldos:** *(`DEC-044`, 2026-12-02: se retiran el destino `s3-externo` y su bucket; queda solo `local-staging`. Ver pendiente 13.)* Diarios a las 02:00 en dos destinos activos: `local-staging` (`/opt/wms/backups`) y `s3-externo` (bucket privado de Lightsail en `us-east-2`, prefijo `staging`), con correo de fallo a los Admin y a `Notifications:AdminEmails` (verificados de nuevo el 2026-10-27, después del reinicio). Punto «listo para operarios v2»: `wms_20261027_134951_bf7bf952.dump`, que reemplaza al `wms_20261007_020011_a564692e.dump` de `DEC-042`.
 
 **Commits posteriores al último despliegue registrado:** ninguno. BE `aa69633` y FE `efaabdf` están en staging desde el 2026-10-27; los commits que se listaban aquí (los fixes del 08-oct, el centro de ayuda, el plan de brechas P1, `DEC-029`, `DEC-057` y `DEC-058`) quedaron desplegados.
 
@@ -96,6 +96,7 @@ El WMS está **en pruebas en staging con los operarios**, sobre los datos migrad
 | 10 | Video tutoriales: F7 entregada para revisión; etiquetas de Trazabilidad en inglés (H1) | `videos/guiones/plan-produccion-videos.md` | |
 | 11 | Permisos por usuario | `planes/plan-cerrado-permisos-por-usuario-2026-10-07.md` | **Diferido** después del corte |
 | 12 | **Dominio definitivo del frontend antes de imprimir etiquetas v2 con QR en producción** (`DEC-061`): el QR lleva `{Frontend:BaseUrl}`; si el dominio cambia después, la cámara del celular ya no abre los QR impresos (el lector de la app sí, porque ignora el dominio). Hoy staging usa un dominio `sslip.io` con la IP | `planes/sprint-11/plan-cerrado-f2-qr-etiquetas-ficha-deposito-2026-12-02.md` §5 | Antes de pasar `LABEL_FORMAT` a `V2` en producción |
+| 13 | **Retirar los buckets de Lightsail de staging (`DEC-044`, 2026-12-02):** el de respaldos (`s3-externo`) y el de videos (`wms-ayuda-videos`). Antes de borrarlos: desactivar el destino `s3-externo` en la aplicación y vaciar `NUXT_PUBLIC_AYUDA_BASE_URL`, con aprobación sobre staging | `contexto/decisiones.md` DEC-044 | El borrado en la consola lo hace el usuario. Producción necesitará su propio bucket de respaldo externo |
 
 Los documentos con estado atrasado se pusieron al día el 2026-10-23: la fase 6 del plan backend de paridad (E19 cumplida), la cabecera del plan de corrección, el informe final de QA (153 fichas) y la ficha `DEF-MIG-007` (verificada).
 
@@ -131,5 +132,5 @@ Ya resueltas, aunque documentos antiguos las den por abiertas:
 No se pudieron confirmar desde el código ni los documentos:
 
 - ~~Si hubo despliegues a staging después del 2026-10-08 que no quedaron registrados.~~ *Resuelto el 2026-10-27:* staging ya tenía `AddForkliftUseEntryLog` (BE `83de58a`), así que hubo al menos uno sin registrar; desde la fase 13 staging está en BE `911399c` / FE `33fbeba`, y la pregunta ya no aplica.
-- Si los 81 videos ya están publicados en el bucket del centro de ayuda y si el usuario aprobó la serie F7.
+- ~~Si los 81 videos ya están publicados en el bucket del centro de ayuda y si el usuario aprobó la serie F7.~~ *Sin efecto el 2026-12-02 (`DEC-044`):* el bucket de videos se retira y los videos se regraban con la fase 2.
 - Si los fixes del 2026-10-08 (`83de58a`/`2eeaaad`, `704dcef`…) pasaron por QA.

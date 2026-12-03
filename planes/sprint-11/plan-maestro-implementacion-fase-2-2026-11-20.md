@@ -522,7 +522,7 @@ Toda fase informa las cifras antes y después: pruebas, errores de lint y casos 
 
 Lleva su propio plan cerrado, que se escribe mientras corre F09, a partir de `D/planes/plan-cerrado-staging-limpio-legacy-2026-10-27.md`. Sus pasos, todos con el «sí» del usuario:
 
-1. Respaldo de staging en los dos destinos.
+1. Respaldo de staging en el destino local. *(Antes «en los dos destinos»; `DEC-044`, 2026-12-02: staging ya no tiene bucket externo.)*
 2. Despliegue de `develop` (con F01 a F09) y reinicio de la base con todas las migraciones.
 3. Carga del legacy con la herramienta adaptada; conteos frente al ensayo local.
 4. Datos de arranque: prefijos y tasa de la semana (pendiente 4 del cliente), umbrales de Bodega (pendiente 1), acuerdos cargados con la plantilla (AF-114), con los modelos de las fórmulas poco usadas creados antes en pantalla (`DEC-086`), tarifas base y de montacargas (`DEC-041`), cuentas `operario.*`. La fase 2 de P0 (staging) va en este mismo despliegue.
