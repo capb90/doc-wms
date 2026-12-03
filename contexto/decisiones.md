@@ -439,3 +439,11 @@ Fuente: el usuario, 2026-12-03 («Sí, prepara el plan»; «Activo (Recomendado)
 - **Pantallas:** ninguna cambia. El peso del legacy no se muestra; se nota en el monto de las facturas de los migrados.
 
 Fuente: el usuario, 2026-12-03 («Traer el peso (Recomendado)»; «Apruebo el plan»; «Sigue con F1»). Plan: `planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md` (D1, D7 a D10).
+
+**DEC-095 — Báscula lista solo los depósitos en Borrador o Confirmado de los últimos 3 meses, con su fecha de creación** (2026-12-03). En la capacitación en báscula los operarios pidieron ver cuándo se creó cada depósito del documento y no ver los viejos. Ese mismo día se encontró un ciclo de consultas a `document-candidates` en el registro.
+- **Qué lista Báscula:** al escribir el número de documento, en la lista exacta y en las sugerencias, solo los depósitos en Borrador o Confirmado creados desde el inicio del mismo día de hace 3 meses, en hora de Colombia. Los cerrados, anulados y más antiguos no salen; si no queda ninguno, al guardar se crea un depósito nuevo.
+- **Fecha de creación:** cada tarjeta y cada sugerencia muestran «Creado». En un depósito migrado es su fecha de ingreso del legacy (`EntryDate`), que se conserva tal cual en el paso a producción; en los demás, `CreatedAt`.
+- **Contrato:** `GET weighbridge/storage/document-candidates` suma `recent` (solo Báscula lo envía) y cada candidato trae `createdAt`. Sin `recent`, la corrección de la entrada en Comercio Exterior sigue viendo todos los depósitos abiertos del documento; por ahí se mueve un camión si llegara a un depósito de más de 3 meses.
+- **Peticiones en ciclo:** la fuente de un `watch` no puede ser una función que devuelve un arreglo u objeto nuevo; se usan fuentes múltiples. Lo vigila la guardia `test/unit/guards/watch-sources.spec.ts` del frontend.
+
+Fuente: el usuario, 2026-12-03 («Ampliar el rango a 3 meses, muestra los depósitos de los últimos 3 meses que estén en estado Borrador o Confirmado»; «Los depósitos migrados deberían conservar su fecha de ingreso original»; «Apruebo, arranca BE-1»). Plan: `planes/sprint-11/plan-cerrado-ajustes-capacitacion-bascula-2026-12-03.md` (D2 a D4).
