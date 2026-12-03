@@ -1,0 +1,374 @@
+# Plan cerrado — Destinatarios del cobro y de «Facturar», y alta de terceros con rol y contacto
+
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 (P2 cambiada: se borra la lista de contactos; P1, P3 y P4 como propone el plan) y la parte B ampliada a toda la app. En ejecución: BE-1 cerrada (BE `3acad15c`).
+> **Origen:** pedidos del usuario del 2026-12-03:
+> 1. **Conductor en el cobro.** Es una solicitud anterior que no se implementó y no quedó escrita en los planes. En el cobro de Báscula, montacargas y guía de salida, «Conductor del vehículo» no se bloquea. Muestra un selector con los conductores registrados:
+>    - si la pantalla le pasa el conductor del camión, sale precargado y el operario puede cambiarlo;
+>    - si no se lo pasa, sale vacío;
+>    - el operario puede buscar o crear un conductor.
+> 2. **Alta de terceros con rol y contacto.** En «Nuevo tercero» el usuario elige el rol; hoy todos quedan como Cliente aunque sean importadores u otros. Se suman dos datos opcionales de contacto, correo y teléfono, que Facturación necesita para facturar. Ampliación del mismo día:
+>    - los dos datos se piden en **toda alta de tercero de la app**, no solo en Facturación ni solo en `/admin/stakeholders`;
+>    - el rol solo se elige cuando el alta no tiene contexto; si lo tiene (una transportadora, un cliente, etc.), el campo no aparece;
+>    - los datos van en el tercero, y la lista «Contactos» se elimina del backend y del frontend.
+> 3. **Destinatario en «Facturar».** El modal de Facturación solo deja elegir un tercero registrado; también debe poder facturarse al conductor o a una persona no registrada.
+>
+> **Base:**
+> - **Backend:** `develop` `72d97bb3` (al arrancar BE-1; el plan se escribió sobre `b1559357`).
+> - **Frontend:** `develop` `b6480b6` (el plan se escribió sobre `2aada2d`).
+> - **Docs:** `main` `8a74636`.
+>
+> **Migración:** una (D7: correo y teléfono del tercero; se borra la tabla `stakeholder_contacts_info`).
+> **Rutas:** relativas a `code_workspace/`. `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`.
+> **Cambia:**
+> - D4 del plan de ajustes de la QA de F06 (conductor con datos precargados y editables);
+> - D9 de los ajustes de UI de F04 («Conductor del vehículo» deshabilitado en el montacargas);
+> - D13 del plan de F02 y D1 de F03 (rol `CUSTOMER` fijo en el alta rápida del cobro);
+- CHG-84 (DEF-F7-011: contacto impreso desde la lista de contactos) y los planes que dieron la lista «Contactos» del tercero (D2 y D11 de F01);
+> - D13 y D43 de F08 («Facturar» solo con terceros).
+>
+> Donde chocan, gana este plan.
+
+---
+
+## 0. Instrucciones para el ejecutor
+
+1. **Una fase por instrucción del usuario,** en orden: BE-1 → BE-2 → FE-1 → FE-2 → FE-3 → I. Al cerrar cada fase: commit y push de la rama, estado en §5 y en `D/planes/README.md`, y reporte.
+2. **Git** (`DEC-081`, fuera de la fase 2): rama `ac/destinatarios-y-alta-terceros` desde `develop` en cada repo. Vuelve a `develop` con `--no-ff` en la fase I, después de sus compuertas. Los documentos van en `main`.
+3. **Worktrees obligatorios** mientras dure la capacitación (mismo motivo que el §0.3 de `plan-cerrado-ajustes-capacitacion-bascula-2026-12-03.md`): el frontend de 3016 corre `nuxt dev` sobre `F/`. No se cambia de rama ni se compila en los checkouts principales hasta la fusión.
+4. **Convivencia con los ajustes de la capacitación:** ese plan toca `AppSearchSelect` (su D5). Ya está en `develop` (BE `72d97bb3`, FE `b6480b6`) y las ramas de este plan salen de ahí. Antes de la fase I se fusiona de nuevo `develop` en la rama y se corren otra vez los specs de `AppSearchSelect`, `AppChargeForm` y `StakeholderQuickDialog`.
+5. **Migración** solo con `dotnet ef … --project Wms.Infrastructure --startup-project Wms.Api` y solo contra la base local; va en el commit de BE-2. Nada se aplica a `wms_capacitacion` ni a staging sin aprobación del usuario.
+6. **Pruebas acotadas** en cada fase: solo los specs y el lint de lo tocado. La suite completa va en la fase I.
+7. **Antes de editar,** confirma con grep las líneas citadas. Si el código no coincide, detente y pregunta con todas las dudas en un solo mensaje. Si un caso borde choca con una `Dn`, gana la `Dn` (`DEC-002`).
+
+---
+
+## 1. Decisiones
+
+### Parte A — Conductor en el cobro
+
+#### D1 — «Conductor del vehículo» siempre disponible, con selector
+
+- La opción deja de depender de que la pantalla pase el conductor: siempre está habilitada (`F/app/components/app/AppChargeForm.vue:110`).
+- Al elegirla, en lugar del formulario de persona no registrada se muestra un `AppSearchSelect` «Conductor»:
+  - lista los conductores activos;
+  - busca por nombre o documento;
+  - muestra el nombre completo y, en la línea secundaria, el documento (`formatDocument`).
+- El selector tiene «+» con la etiqueta «Registrar conductor». Abre `DriverQuickDialog` (`F/app/features/entries/components/DriverQuickDialog.vue`) con lo que el operario escribió. Al crear, el conductor queda elegido.
+- Sin conductor elegido, al cobrar sale «Elija el conductor a facturar.» y no se envía.
+- El destinatario con que abre el formulario no cambia: «Tercero registrado».
+
+#### D2 — Precarga desde la pantalla
+
+- El prop `driver` de `AppChargeForm` pasa a ser `{ id } | null`. Si llega, el selector abre con ese conductor elegido; el operario puede cambiarlo o limpiarlo.
+- **Báscula:** `chargeDriver` (`F/app/features/weighbridge/utils/charge-step.ts:50`) pasa el `id` de `registration.driver`.
+- **Guía de salida:** `ExitConfirmDialog` (`F/app/features/exits/components/ExitConfirmDialog.vue:112`) pasa `exit.driver.id`.
+- **Montacargas:** pasa el `driverId` nuevo del uso (D4). Si el uso no tiene conductor, el selector abre vacío.
+
+#### D3 — Cómo se factura al conductor
+
+- Sin cambio en el backend de facturación. El cobro se sigue enviando con:
+  - `recipientMode: "unregistered"`;
+  - `unregisteredRecipient` con el nombre completo, el tipo y el número de documento del conductor elegido (`F/app/features/billing/contracts/billing-recipient.ts`).
+- La factura lo muestra como hoy («No registrado»).
+- Los datos del conductor ya no se editan en el cobro: sale el texto «Datos del conductor del vehículo; puede corregirlos.». Bajo el selector se ve el nombre y el documento del elegido, solo lectura. Si el operario necesita otros datos, usa «Persona no registrada». Ver P1 en §6.
+
+#### D4 — El uso del montacargas informa el id del conductor (backend)
+
+- `ForkliftUseDto` suma `DriverId` (`Guid?`), del mismo origen que `DriverName` (`B/Wms.Application/Warehouse/Common/Services/ForkliftUseReader.cs:67-72`): el conductor del `EntryLog` del uso o, si no tiene, el del primer `EntryLog` del servicio con conductor.
+- Campo nuevo y opcional: los clientes actuales no cambian.
+
+#### D5 — Fuentes de datos del conductor por pantalla
+
+`AppChargeForm` no llama al API (como hoy con los terceros). Recibe tres props nuevos, que cada pantalla pasa desde su composable de catálogos, donde ya existen:
+- `fetchDrivers` → `searchDrivers`;
+- `fetchDriverById` → `driverById`;
+- `createDriver` → `createDriver`.
+
+| Pantalla | Composable |
+| --- | --- |
+| Báscula | `F/app/features/weighbridge/composables/useCatalogSearch.ts:34-36, 61` |
+| Montacargas | `F/app/features/warehouse/composables/useWarehouseCatalogSearch.ts:33-35, 62` |
+| Guía de salida | `F/app/features/exits/composables/catalog.queries.ts:54-57` |
+
+Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `DriverConfigurationAccess`, que ya tienen Admin, Recepción, Báscula, Comercio Exterior, Bodega y Facturación (`B/Wms.Domain/Security/WmsPolicyRoles.cs:123`). Los roles que cobran no pierden ni ganan nada (`DEC-005`).
+
+### Parte B — Alta de terceros con rol y contacto
+
+#### D6 — El rol se elige solo en un alta sin contexto
+
+- **Regla:** un alta de tercero muestra «Roles» solo si la pantalla no fija el rol. Si lo fija (una transportadora, un cliente, un importador, etc.), el campo no aparece y el tercero se crea con ese rol, como hoy.
+- **Altas sin contexto de hoy:** el «+» del tercero registrado del cobro (`AppChargeForm`, en Báscula, montacargas y guía de salida).
+  - Muestra «Roles», un selector múltiple con los roles de negocio (`useBusinessRoleList`).
+  - Abre con «Cliente» marcado y pide al menos uno.
+- **Altas con contexto, sin «Roles»:**
+
+  | Alta | Rol fijo |
+  | --- | --- |
+  | Transportadora (Báscula, recepción directa, salidas y edición del ingreso) | `TRANSPORT_COMPANY` |
+  | Tercero de solo báscula | `CUSTOMER` |
+  | Clientes y «Facturar a» de Tarifas | `CUSTOMER` |
+  | Clasificación del depósito | `CUSTOMER` |
+  | «Nuevo cliente» del destinatario de «Facturar» (`InvoiceRecipientSelect`) | `CUSTOMER` |
+
+  Así se cumple la regla de `InvoiceRecipientAssigner` (`B/Wms.Application/Billing/Common/Services/InvoiceRecipientAssigner.cs`), que solo acepta en «Facturar» a un tercero con rol Cliente o relacionado con la factura.
+- **`/admin/stakeholders`** ya pide los roles en su alta; no cambia.
+- **Cobro:** el formulario deja su diálogo propio (`AppChargeForm.vue:330-360`) y usa `StakeholderQuickDialog`, para que el alta rápida sea una sola.
+  - El diálogo sigue aceptando `roleCode` fijo.
+  - Sin `roleCode`, muestra «Roles».
+- **Si el documento ya existe,** el API le agrega los roles que le falten (hoy lo hace con uno). Si ya los tiene todos, responde como hoy con un rol repetido: devuelve el tercero y no falla.
+
+#### D7 — Correo y teléfono en el tercero; sale la lista «Contactos» (backend y migración)
+
+- **Datos nuevos:** `Stakeholder` suma `Email` (`string?`, hasta 150) y `PhoneNumber` (`string?`, hasta 30). Son el contacto del tercero.
+- **Validación:**
+  - el correo, con formato de correo;
+  - el teléfono, con el patrón de `UnregisteredRecipientDtoValidator` (`B/Wms.Application/Billing/Common/Validators/UnregisteredRecipientDtoValidator.cs:40-51`).
+
+  Los dos son opcionales; vacío = `null`.
+- **Los reciben:**
+  - el alta rápida (C-F01-141, `QuickCreateStakeholderAnyRoleCommand`);
+  - el alta (`CreateStakeholderCommand`);
+  - la edición (`UpdateStakeholderCommand`);
+  - la importación de terceros (D8).
+- **Los devuelve** `StakeholderDto`.
+- **Tercero que ya existe en el alta rápida:** se llenan solo los datos vacíos; no se pisa lo que ya tiene.
+- **Se elimina `StakeholderContactInfo`** (respuesta a P2): la entidad, su configuración, el `DbSet`, los métodos de `Stakeholder` (`AddContactInfo`, `UpdateContactInfo`, `RemoveContactInfo`), los comandos y la consulta de contactos, su DTO y mapper, y los endpoints `POST|GET|DELETE stakeholder/{id}/contact` (`B/Wms.Api/Controllers/v1/StakeholderController.cs:267-318`). `CreateStakeholderCommand` pierde `Contacts`. La migración borra la tabla `stakeholder_contacts_info`.
+- **Datos que hoy hay:** ninguno. Revisado el 2026-12-03:
+  - la tabla está vacía en `wmsdb` y en `wms_capacitacion`;
+  - ni la migración del legacy ni la importación de terceros la llenan.
+
+  Antes de migrar staging o producción se cuenta de nuevo (§4).
+- **Documentos que leían los contactos:** pasan a leer el tercero. `StakeholderContactPicker` se elimina.
+
+  | Documento o consulta | Hoy | Con este plan |
+  | --- | --- | --- |
+  | PDF de la factura (`InvoicePdfService.cs:41-68`) | teléfono y dirección del primer contacto | teléfono del tercero; dirección «N/A» |
+  | Tiquete de báscula (`WeighbridgeTicketPdfService.cs:47-71, 167-210`) | teléfono y dirección del primer contacto | teléfono del tercero; dirección «N/A» |
+  | Guía de salida (`DispatchGuidePdfService.cs:314, 385-390`) | país y dirección del contacto | país «COL»; dirección vacía |
+  | PDF del depósito (`DepositPdfService.cs:79-119`) | dirección y país del importador | sin dirección; país como en el fallback de hoy |
+  | Detalle del depósito (`GetImportDepositDetailHandler.cs:55-191`) | teléfono de la transportadora | teléfono del tercero |
+
+  Como la tabla está vacía, los documentos ya imprimen hoy esos fallbacks: no cambia lo que se ve. La dirección no se pide (el usuario fijó solo correo y teléfono).
+
+#### D8 — Correo y teléfono en toda alta de tercero (frontend)
+
+- **Altas que los piden** («Correo» y «Teléfono», opcionales):
+  - `StakeholderQuickDialog`, en todos sus usos, con contexto o sin él (D6);
+  - el modal de alta y el de edición de `/admin/stakeholders` (`F/app/pages/admin/stakeholders/index.vue:224-231`);
+  - la importación de terceros (`/admin/stakeholders/import`): la plantilla suma dos columnas opcionales al final, «Correo» y «Teléfono», y la vista previa las muestra.
+- **El drawer del tercero** muestra correo y teléfono, y deja de mostrar la sección «Contactos».
+- **Se elimina del frontend:**
+  - `ContactsList.vue` y `composables/useContacts.ts`;
+  - las llamadas y tipos de contactos de `services/stakeholder-service.ts` y `types/requests.ts`;
+  - `contacts` de `contracts/stakeholder.ts:49-53`;
+  - la sección de contactos de `StakeholderDetailSections.vue`;
+  - la etiqueta de auditoría de la entidad (`features/audit/utils/entity-labels.ts` y su spec), que se conserva solo si la auditoría vieja la sigue mostrando.
+- **Fuera de alcance:** `QuickCreateTransportCompanyCommand` y `useQuickCreateStakeholder` (`/weighbridge/stakeholders/quick`), que no usa ninguna pantalla. Se anotan en el reporte de BE-2 y FE-2.
+
+### Parte C — Destinatario en «Facturar»
+
+#### D9 — «Facturar» ofrece los cuatro destinatarios
+
+- **Qué cambia:** en el modal «Facturar» (`F/app/features/billing/components/InvoiceIssueDialog.vue:254-262`), sobre el selector actual va «¿A quién se factura?», con las mismas cuatro tarjetas del cobro:
+  - «Tercero registrado»;
+  - «Conductor del vehículo»;
+  - «Persona no registrada»;
+  - «Consumidor final».
+- **Destinatario con que abre:**
+
+  | El borrador trae | Abre en |
+  | --- | --- |
+  | `Registered` | «Tercero registrado» |
+  | `Unregistered` | «Persona no registrada», con sus datos |
+  | `FinalConsumer` | «Consumidor final» |
+  | `Pending` | «Tercero registrado», vacío |
+
+- **Conductor:**
+  - selector de conductores con «+», como D1, precargado con el conductor de la operación si la factura lo tiene;
+  - el conductor llega en el borrador, C-F08-07 modificado (§2);
+  - se envía como persona no registrada.
+- **Persona no registrada:** nombre, tipo y número de documento, como en el cobro.
+- **Consumidor final:** se envía como persona no registrada con los datos canónicos («Consumidor Final», NIT `222222222222`, `InvoiceRecipient.FinalConsumer`).
+  - El backend ya lo reconoce por el número (`GetInvoiceIssueDraftHandler.cs:112`), así que el cuerpo de C-F08-08 no cambia.
+  - Ver el riesgo de §4.
+- **Backend:** «Facturar» (C-F08-08) ya acepta `unregisteredRecipient` (`IssueInvoiceCommand.cs`, `InvoiceRecipientAssigner`), y el contrato del frontend también (`F/app/features/billing/contracts/invoice-issue.ts:43-50`). Solo falta la pantalla.
+- **Almacenamiento:** solo «Tercero registrado», como hoy. La factura es del cliente del depósito, con su «Facturar a», su plazo y sus retenciones. Ver P3.
+- **Pie del destinatario:** con un destinatario que no es tercero registrado:
+  - el NIT de la línea de plazo es el documento escrito;
+  - las retenciones se mantienen como las calcula el borrador.
+
+  Ver P4.
+
+#### D10 — Componente compartido de destinatario
+
+- Las tarjetas y los tres formularios (tercero, conductor y persona) salen de `AppChargeForm` a un componente `AppRecipientPicker` (`F/app/components/app/`).
+- Lo usan `AppChargeForm` y `InvoiceIssueDialog`.
+- Emite el destinatario en la forma de `BillingRecipientInput` (modo, `customerId` y `unregisteredRecipient`).
+- El aspecto del cobro no cambia, salvo lo de D1.
+
+---
+
+## 2. Contrato
+
+- **C-F04-18 (modificado):**
+  - `ForkliftUseDto` y la lista de usos suman `driverId: guid | null`;
+  - en el front, `forkliftUseSchema` (`F/app/features/warehouse/contracts/forklift.ts:20`) suma `driverId: guidSchema.nullable()`.
+- **C-F01-141 (modificado):** `POST /stakeholder/quick` acepta `roleCodes: string[]` (uno o más), además de `roleCode`, que se conserva por compatibilidad.
+  - Exactamente uno de los dos. Sin ninguno → 400 «Elija al menos un rol.».
+  - Suma `email?` y `phoneNumber?`.
+  - La respuesta no cambia de forma.
+- **Alta y edición del tercero (modificados):** suman `email?` y `phoneNumber?`; el alta pierde `contacts`. `StakeholderDto` devuelve `email` y `phoneNumber` (nulos si no hay) y deja de devolver contactos.
+- **Importación de terceros (modificada):** la plantilla y la vista previa suman `email` y `phoneNumber`, opcionales.
+- **Contactos (eliminados):** `POST /stakeholder/{id}/contact`, `GET /stakeholder/{id}/contact` y `DELETE /stakeholder/{id}/contact/{contactId}` dejan de existir.
+- **C-F08-07 (modificado):** el borrador de «Facturar» suma `driver: { id, fullName, idType, idNumber } | null`, el conductor de la operación:
+  - báscula: el del pesaje;
+  - guía: el de la salida;
+  - montacargas: el de D4;
+  - almacenamiento: `null`.
+- **Cobro y C-F08-08:** sin cambios.
+
+---
+
+## 3. Fases
+
+### BE-1 — Conductor de la operación (backend)
+
+- `ForkliftUseReader`: `DriverId` en la fila y en `ToDto`, con la misma regla que `DriverName` (D4).
+- `GetInvoiceIssueDraftHandler`: `driver` del borrador (C-F08-07), según la categoría.
+- **Pruebas:**
+  - uso con conductor en su entrada → su id;
+  - uso sin entrada propia → el del primer `EntryLog` con conductor;
+  - sin conductor → `null`;
+  - borrador de báscula, guía y montacargas con conductor;
+  - borrador de almacenamiento → `null`.
+- **Compuertas:** `dotnet build Wms.sln`; specs de la fase.
+- **Commit:** `feat(billing): conductor de la operación en el uso del montacargas y en el borrador de «Facturar»`.
+
+### BE-2 — Roles y contacto del tercero (backend, con migración)
+
+- `Stakeholder`: `Email` y `PhoneNumber`, con su configuración EF.
+- Borrar `StakeholderContactInfo` y todo lo que lista D7, y pasar los documentos y el detalle del depósito al teléfono del tercero (tabla de D7).
+- Migración `StakeholderEmailPhoneDropContacts` con `dotnet ef`: suma las dos columnas y borra `stakeholder_contacts_info`.
+- `QuickCreateStakeholderAnyRoleCommand` y su handler: `RoleCodes`, `Email` y `PhoneNumber`. Agregar los roles que falten y llenar los datos vacíos (D6, D7). El validador cubre la regla de `roleCode`/`roleCodes`, el correo y el teléfono.
+- `CreateStakeholderCommand`, `UpdateStakeholderCommand` y sus validadores; `StakeholderDto` y su mapper.
+- Importación de terceros (`B/Wms.Application/Stakeholders/Import/`): columnas opcionales «Correo» y «Teléfono» con la misma validación.
+- **Pruebas:**
+  - alta rápida con dos roles;
+  - documento existente con un rol nuevo y uno repetido;
+  - correo inválido → 400;
+  - datos vacíos se llenan y los existentes no se pisan;
+  - alta y edición con correo y teléfono;
+  - `roleCode` solo sigue funcionando;
+  - importación con y sin las dos columnas;
+  - PDF de la factura y tiquete con el teléfono del tercero;
+  - las pruebas de contactos se borran junto con su código.
+- **Compuertas:** `dotnet build Wms.sln`; specs de la fase; `has-pending-model-changes` limpio.
+- **Commit:** `feat(stakeholders): roles a elegir, correo y teléfono en el tercero; sale la lista de contactos`.
+
+### FE-1 — Selector de conductor en el cobro (frontend)
+
+- **`AppRecipientPicker` (D10)** con el selector de conductor (D1 a D3). `AppChargeForm` lo usa y recibe los props de D5.
+- **Pantallas:**
+  - `charge-step.ts` (`chargeDriver`), `WeighbridgeChargeStep.vue`, `ForkliftChargeDialog.vue` y `ExitConfirmDialog.vue` pasan `driver` y las tres fuentes;
+  - `forklift.ts`: `driverId`.
+- **Galería** `F/app/pages/dev/components.vue`: el cobro con conductor precargado y sin él.
+- **Pruebas** (`F/test/unit/components/AppChargeForm.spec.ts`, el spec nuevo del picker y los de las tres pantallas que ya cubran el cobro):
+  - opción habilitada sin conductor;
+  - precarga;
+  - cambiar de conductor;
+  - el «+» deja elegido al nuevo;
+  - sin conductor no envía;
+  - el cuerpo lleva los datos del elegido.
+- **Commit:** `feat(billing): conductor del vehículo con selector de conductores en el cobro`.
+
+### FE-2 — Alta de terceros con roles y contacto (frontend)
+
+- **`StakeholderQuickDialog`:**
+  - `roleCode` pasa a opcional; sin él muestra «Roles» múltiple con «Cliente» marcado (D6);
+  - «Correo» y «Teléfono» en todos sus usos;
+  - envía `roleCodes` o `roleCode` según el modo.
+- **Cobro:** `AppChargeForm`/`AppRecipientPicker` usan `StakeholderQuickDialog` sin `roleCode`. Los demás usos siguen con su rol fijo.
+- **`/admin/stakeholders`:** alta, edición y drawer con correo y teléfono; la importación con las dos columnas en la vista previa (D8).
+- **Contratos** `stakeholder.ts`: `email`, `phoneNumber`, `roleCodes`; sale `contacts`.
+- **Borrar** la lista «Contactos» del frontend (D8).
+- **Pruebas:**
+  - el diálogo sin contexto muestra «Roles» y con contexto no;
+  - correo inválido;
+  - alta y edición en admin con los dos datos;
+  - el drawer sin la sección «Contactos»;
+  - la vista previa de la importación con las dos columnas.
+- **Commit:** `feat(stakeholders): roles a elegir, correo y teléfono en el tercero; sale la lista de contactos`.
+
+### FE-3 — Destinatario en «Facturar» (frontend)
+
+- **`InvoiceIssueDialog`:** `AppRecipientPicker` con los cuatro destinatarios, salvo almacenamiento (D9). Arma `recipient` con `customerId` o con `unregisteredRecipient` (consumidor final con los datos canónicos).
+- **`invoice-issue.ts`:** `driver` del borrador.
+- **Pruebas:**
+  - abre según el `kind` del borrador;
+  - conductor precargado;
+  - persona no registrada y consumidor final envían `unregisteredRecipient`;
+  - almacenamiento solo con tercero.
+- **Commit:** `feat(billing): conductor, persona no registrada y consumidor final en «Facturar»`.
+
+### Compuertas de las fases de frontend
+
+- specs tocados en verde;
+- `yarn lint` sin subir errores ni errores en lo tocado;
+- `yarn build` con código 0.
+
+### I — Integración, QA y fusión
+
+- **Suite completa:** fusionar `develop` en la rama (§0.4); `dotnet test` en los dos proyectos, `yarn test`, `yarn lint` y `yarn build`, con cifras antes y después.
+- **QA en navegador** contra `wmsdb` con la migración aplicada (API y frontend del worktree en otros puertos, como en el plan de la capacitación):
+  1. Báscula: conductor precargado; cobro inmediato al conductor; la factura muestra su nombre y documento.
+  2. Montacargas: precargado con el conductor del camión; cambiar a otro; cobrar.
+  3. Guía de salida: limpiar el conductor, crear uno con «+» y cobrar.
+  4. Sin conductor: el aviso y no se envía.
+  5. Cobro: «+» de tercero con «Importador» y «Cliente», correo y teléfono; en admin queda con los dos roles y los datos.
+  6. Alta con contexto (transportadora en Báscula, «Nuevo cliente» en «Facturar»): sin «Roles», con correo y teléfono; queda con su rol.
+  7. `/admin/stakeholders`: alta y edición con correo y teléfono; correo inválido rechazado; el drawer sin «Contactos»; importación de un Excel con las dos columnas.
+  8. PDF de una factura y un tiquete de un tercero con teléfono: lo imprimen.
+  9. «Facturar» una factura pendiente de báscula:
+     - al conductor;
+     - otra a persona no registrada;
+     - otra a consumidor final.
+
+     El detalle muestra a cada destinatario.
+  10. «Facturar» almacenamiento: solo «Tercero registrado».
+- **Evidencias:** capturas en `D/planes/sprint-11/evidencias-destinatarios-y-alta-terceros/`; casos en `D/qa/`.
+- **Fusión:** `--no-ff` en `develop` y push. La migración y el reinicio del API de capacitación (5296) solo con aviso y aprobación del usuario.
+
+---
+
+## 4. Riesgos
+
+- **Conductor sin tipo de documento:** si algún conductor migrado no lo tiene, el envío fallaría la validación de `unregisteredRecipient`. Mitigación: al elegirlo se muestra «El conductor no tiene documento completo; corríjalo en Conductores o use "Persona no registrada".» y no se envía.
+- **Consumidor final en «Facturar»:** depende de que el backend lo reconozca por el número `222222222222`. Si `UnregisteredRecipientDtoValidator` rechaza ese cuerpo, BE-1 suma la excepción y se avisa en el reporte.
+- **Choque con los ajustes de la capacitación** en `AppSearchSelect`: §0.4.
+- **Contactos en staging o producción:** antes de aplicar la migración fuera de local, contar las filas de `stakeholder_contacts_info`. Si hay alguna, detenerse y preguntar al usuario: la migración las borra.
+- **Migración pendiente en capacitación y staging:** el despliegue final (M25) debe llevarla. Se anota en el plan del despliegue al cerrar I.
+
+---
+
+## 5. Estado
+
+| Fase | Estado | Commits |
+| --- | --- | --- |
+| BE-1 | **Cerrada el 2026-12-03.** `ForkliftUseDto.driverId` (mismo camión que `driverName`) y `driver` en el borrador de «Facturar» (`InvoiceOperationDriver`: pesaje, salida de la guía o camión del montacargas; nulo en almacenamiento). Pruebas: `ForkliftUseTruckTests` (+2 y `driverId` en las aserciones del camión) e `InvoiceIssueDriverTests` (4: báscula, guía, montacargas, almacenamiento y factura sin operación); 17/17 con `InvoiceIssueTests`. `dotnet build` con 0 errores y sin advertencias nuevas; `Wms.Tests` 3492/3492; `has-pending-model-changes` limpio. La suite de integración completa va en I | BE `3acad15c` |
+| BE-2 | Pendiente | — |
+| FE-1 | Pendiente | — |
+| FE-2 | Pendiente | — |
+| FE-3 | Pendiente | — |
+| I | Pendiente | — |
+
+---
+
+## 6. Preguntas y respuestas del usuario (2026-12-03)
+
+| # | Pregunta | Respuesta | Dónde |
+| --- | --- | --- | --- |
+| P1 | ¿Los datos del conductor elegido se pueden corregir en el cobro y en «Facturar»? | Como propone el plan: no, se ven solo lectura; para otros datos, «Persona no registrada» | D3 |
+| P2 | ¿Correo y teléfono van como dos datos del tercero o como un contacto de la lista «Contactos»? | «Datos del tercero, la lista de contactos no es necesario, eliminar esa entidad y en el frontend» | D7, D8 |
+| P2 bis | ¿Dónde se piden correo y teléfono, y cuándo el rol? | En toda alta de tercero de la app; el rol solo sin contexto («cuando se va a crear una transportadora, o un cliente» no se muestra) | D6, D8 |
+| P3 | ¿Una factura de almacenamiento se puede facturar a una persona no registrada o a consumidor final? | Como propone el plan: no, solo a un tercero registrado | D9 |
+| P4 | Si «Facturar» va a una persona no registrada, ¿se quitan las retenciones del borrador? | Como propone el plan: no se tocan; el usuario las ajusta si hace falta | D9 |
