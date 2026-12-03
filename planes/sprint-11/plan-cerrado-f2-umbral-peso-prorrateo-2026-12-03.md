@@ -1,6 +1,6 @@
 # Plan cerrado — Fase 2 · Prorrateo por saldo en «Por umbral de peso (perecederos)»
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo el plan»). BE-1 ejecutada (§6).
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo el plan»). Ejecutado: BE-1 y FE-1 fusionadas en `fase-2` (§6).
 > **Origen:** hallazgo del cotejo de la facturación con el legacy (`analisis/cotejo-facturacion-legacy-v2-2026-12-03.md` §6). El usuario pidió el plan («Sí, prepara el plan») y decidió las dos reglas el 2026-12-03:
 > - prorrateo **activo por omisión**;
 > - el umbral se compara con el **peso prorrateado**.
@@ -140,7 +140,7 @@
 | Fase | Estado | Commits |
 | --- | --- | --- |
 | BE-1 | Ejecutada y fusionada en `fase-2` el 2026-12-03 | BE `74ccb0eb` (rama `f2/bill-umbral-peso-prorrateo`); fusión `4933a281` |
-| FE-1 | Propuesto | — |
+| FE-1 | Ejecutada y fusionada en `fase-2` el 2026-12-03 | FE `6a847ad` (rama `f2/bill-umbral-peso-prorrateo`); fusión `88d4c08` |
 
 ---
 
@@ -153,3 +153,21 @@
   - `GET FormulaType` trae `prorated` (por omisión `true`), y el simulador de la fórmula pide `merchandiseWeightKg`, `quantity` y `baseQuantity`.
   - El caso del cotejo (75.110 kg, saldo 993 de 1.493, umbral 12.000 kg, $2,5/kg) da $124.889,87 netos, $148.618,95 con IVA, con la explicación «Se cobró $ 3 por kg sobre 49.956 kg, prorrateado por saldo (66,5104 %)». Antes daba $223.452,25.
 - **Observación fuera del plan:** la explicación redondea la tarifa por kilo a pesos enteros («$ 3» por $2,5), igual que antes del cambio. El importe sí usa $2,5.
+
+---
+
+## 8. Resultados de FE-1
+
+- **Cambios:**
+  - En `formula-guide.ts`, la entrada «Por umbral de peso» trae el prorrateo en «Cómo cobra», el «peso del período» en el cálculo y la renovación en el ejemplo.
+  - La ayuda del parámetro `prorated` añade que el umbral se compara con el peso prorrateado.
+  - El ⓘ del formulario muestra solo la primera frase, como todos los parámetros (D47 de F07). El texto completo está en la guía.
+  - **Fuera de la lista del §2:** el fixture `FT/fixtures/rates/data/formula-types.ts` copia la semilla del backend. Se le añadieron las entradas `quantity` y `baseQuantity` y el parámetro `prorated`, que la prueba nueva necesita.
+- **Pruebas:** `yarn test` pasó de 1.399 a 1.400, todas en verde (220 archivos). La nueva comprueba el texto, el ejemplo y la ayuda del parámetro.
+- **Compilación y lint:** `yarn build` terminó con código 0. `yarn lint` da 413 errores y 566 avisos, igual que en `cfb228d`, y ninguno en los archivos tocados.
+- **Navegador** (localhost:3000 con el API 5281, a 1440 px, tema claro; capturas en `evidencias-umbral-peso-prorrateo/`):
+  - **Formulario:** un modelo nuevo «Por umbral de peso» muestra «Prorratear por saldo» encendido. El simulador pide peso, saldo e ingresado.
+  - **Simulador:** con 12.000 kg de umbral, $ 50.000 de mínimo, $ 2,5 por kg, 75.110 kg, saldo 993 e ingresado 1.493, da $ 124.889,87 de subtotal y $ 148.618,95 en total. Es lo mismo que en BE-1 (`fe1-01-modelo-y-simulador.jpg`).
+  - **Guía de fórmulas:** la entrada trae el texto, el ejemplo de la renovación y el parámetro nuevos (`fe1-02-guia-de-formulas.jpg`).
+  - El modelo de prueba no se guardó.
+
