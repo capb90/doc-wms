@@ -16,7 +16,7 @@
 | DEC-050…059 | Respuestas a la auditoría de paridad (2026-10-23) |
 | DEC-060…069 | Documentos impresos |
 | DEC-070…079 | Notificaciones |
-| DEC-080…091 | Levantamiento de noviembre de 2026 |
+| DEC-080…092 | Levantamiento de noviembre de 2026 |
 
 ## 1. Forma de trabajo
 
@@ -408,3 +408,17 @@ La barra, el primary y el menú se eligen en el panel de apariencia como los dem
   - app móvil aparte: no hay necesidades nativas documentadas y duplicaría la interfaz. Si aparecen, Capacitor puede empaquetar esta misma app.
 
 Fuente: el usuario, 2026-12-02 («Sí, apruebo la opción A y agrega el PWA»). Plan: `planes/sprint-11/plan-cerrado-f2-vistas-moviles-vigilancia-bodega-2026-12-02.md` (D1 a D5, D8 y D12 a D16).
+
+**DEC-092 — El «Mínimo por unidad de carga» se oculta en el formulario de tarifas; el motor lo conserva** (2026-12-03). Al preparar la capacitación de facturación se revisó la hoja de convenios. Ningún convenio pacta un mínimo por contenedor, por tanquero o por bultos:
+- los textos «X CONTENEDOR» y «X Tanquero» son tarifas por unidad (`PER_CARGO_UNIT`);
+- los montos entre paréntesis, «(… TODO INCLUIDO)», son la tarifa más la papelería, no un mínimo.
+
+El parámetro `minimumPerCargoUnit` nació en el sistema (WMS-32, D31) y no tiene respaldo en la hoja.
+- **Formulario:** el campo ya no se ofrece al crear ni al editar una tarifa. Solo se ve si la tarifa abierta ya trae un valor, y no desaparece si se borra en esa edición. Así no se pierde el piso de las tarifas que lo tienen.
+- **Casilla de IVA:** en «Tarifa fija», «Por cantidad (embalaje)» y «Por unidad de carga», «El mínimo incluye IVA» sigue al piso, porque esas fórmulas no tienen mínimo propio y la casilla solo lo gobierna a él. En las fórmulas de porcentaje y de peso se queda.
+- **Guía de fórmulas:** no lista el piso ni su aviso.
+- **Motor sin cambios:** el backend, la semilla, el reajuste anual y los datos no cambian. Una tarifa que ya trae el piso lo sigue cobrando.
+- **Para volver a ofrecerlo:** se vacían las constantes `HIDDEN_UNLESS_SET` y `VAT_FOLLOWS_FLOOR` de `Frontend/wms/app/features/rates/utils/formula-form.ts`.
+- **Pendiente:** confirmar con Facturación si algún cliente tiene pactado de palabra un mínimo por contenedor, por tanquero o por bultos. Si alguno lo tiene, se vuelve a ofrecer.
+
+Fuente: el usuario, 2026-12-03 («Plan para ocultarlo»; «Apruebo el plan»). Plan: `planes/sprint-11/plan-cerrado-f2-ocultar-piso-unidad-carga-2026-12-03.md` (D1 a D8).
