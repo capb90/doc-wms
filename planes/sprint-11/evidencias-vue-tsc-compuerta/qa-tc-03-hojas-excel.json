@@ -1,0 +1,15 @@
+{
+  "caso": "QA-TC-03",
+  "archivo": "kardex_2026BA00010_20261203.xlsx",
+  "origen": "descarga interceptada en el frontend 3018 (rama chore/vue-tsc-compuerta, FE 6711905) y leída en memoria con exceljs",
+  "hojas": [
+    { "nombre": "Productos", "fila_titulo": "BODEGAS ASOCIADAS — Kardex del depósito 2026BA00010",
+      "encabezados": ["Producto", "Ingreso", "Nacionalizado", "Por nacionalizar", "Nacionalizado disponible", "Despachado", "Existencias"],
+      "filas": [["Arroz", 4, 0, 4, 0, 0, 4]], "totales": [null, 4, 0, 4, 0, 0, 4] },
+    { "nombre": "Levantes", "encabezados": ["Levante", "Aceptación", "Fecha", "Peso (kg)", "Valor en aduanas (USD)", "Arroz"], "filas": [] },
+    { "nombre": "Despachos", "encabezados": ["Salida", "Fecha de salida", "Placa", "Guía", "Tiquete", "Arroz"], "filas": [] },
+    { "nombre": "Movimientos",
+      "encabezados": ["Producto", "Fecha", "Tipo", "Origen", "Cantidad", "Stock anterior", "Stock nuevo", "Placa", "Tiquete", "Guía", "Usuario", "Motivo"],
+      "filas": 1 }
+  ]
+}

@@ -50,6 +50,7 @@ Toda fase cierra con:
 - `dotnet build Wms.sln` sin errores.
 - `dotnet test` en verde: `Wms.Tests` y `Wms.IntegrationTests` (este último necesita Docker).
 - En el frontend, `yarn build` con código 0 y `yarn test` en verde.
+- En el frontend, `yarn typecheck` sin errores (`vue-tsc`; los specs quedan fuera).
 - `yarn lint` con igual o menos errores que al cierre de la fase anterior, y cero errores en archivos nuevos.
 - Los casos QA de la fase en PASA, si el plan los define.
 

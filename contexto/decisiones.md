@@ -447,3 +447,11 @@ Fuente: el usuario, 2026-12-03 («Traer el peso (Recomendado)»; «Apruebo el pl
 - **Peticiones en ciclo:** la fuente de un `watch` no puede ser una función que devuelve un arreglo u objeto nuevo; se usan fuentes múltiples. Lo vigila la guardia `test/unit/guards/watch-sources.spec.ts` del frontend.
 
 Fuente: el usuario, 2026-12-03 («Ampliar el rango a 3 meses, muestra los depósitos de los últimos 3 meses que estén en estado Borrador o Confirmado»; «Los depósitos migrados deberían conservar su fecha de ingreso original»; «Apruebo, arranca BE-1»). Plan: `planes/sprint-11/plan-cerrado-ajustes-capacitacion-bascula-2026-12-03.md` (D2 a D4).
+
+**DEC-096 — Los tipos del frontend se comprueban con `vue-tsc` y la compuerta es cero errores** (2026-12-03). En los ajustes de la capacitación en báscula (`DEC-095`) un `watchDebounced` mal tipado le pasaba al callback las funciones en vez de los valores, y nadie lo vio hasta la fase siguiente porque los `.vue` no se comprobaban en ninguna compuerta.
+- **Compuerta:** `yarn typecheck` (`nuxi typecheck`, con `vue-tsc` en `devDependencies`) sale con código 0 en toda fase que toque el frontend, junto a `yarn build`, `yarn test` y `yarn lint` (`procesos/flujo-de-trabajo-agentes.md` §5; plan maestro §6.2). Sin línea base: al adoptarla se corrigieron los 85 errores que había.
+- **Alcance:** la app, los módulos y `nuxt.config.ts`, como `nuxi typecheck` por omisión. Los specs quedan fuera hasta un plan propio (78 errores en 26 archivos medidos el 2026-12-03).
+- **Dónde corre:** a mano, al cerrar cada fase. No va dentro de `nuxt dev` ni de `yarn build` (`typescript.typeCheck`) ni en un hook de git.
+- **Props requeridas de accesibilidad:** una prop requerida no se llama `ariaLabel`. `vue-tsc` no traduce `aria-label` a esa prop y el componente queda sin ella; por eso `AppListDetail` usa `listLabel` y `AppDataTableFilter`, `filterLabel`.
+
+Fuente: el usuario, 2026-12-03 («¿Se puede agregar vue-tsc para evitar estos errores?»; aprobó el plan con las recomendaciones de P1 a P3). Plan: `planes/sprint-11/plan-cerrado-vue-tsc-compuerta-tipos-2026-12-03.md` (D1 a D7).

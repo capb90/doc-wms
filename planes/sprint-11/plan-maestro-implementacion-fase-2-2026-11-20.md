@@ -467,6 +467,7 @@ Toda fase informa las cifras antes y después: pruebas, errores de lint y casos 
 ### 6.2 Frontend, maquetación (parte 2)
 
 - `yarn build` con código 0 y `yarn test` en verde.
+- `yarn typecheck` sin errores (`vue-tsc`; los specs quedan fuera). Rige desde el 2026-12-03, con el plan `plan-cerrado-vue-tsc-compuerta-tipos-2026-12-03.md`.
 - `yarn lint` con igual o menos errores que en la base, y ninguno en archivos nuevos.
 - **Sin llamadas reales:** el código nuevo no importa `useApi` ni `$api`; solo los archivos `*.http.ts` podrán hacerlo, y en la maquetación no existen. Lo vigila una guardia en `FT/unit/guards/` que F02 agrega.
 - Los datos simulados pasan sus esquemas Zod.
