@@ -1,6 +1,6 @@
 # Plan cerrado — `vue-tsc` como compuerta de tipos del frontend
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Propuesto; espera las respuestas de §6 y la aprobación del usuario.
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Actua como orquestador y lanza las fases en una sesion nueva con Opus 5.5 Alto»), con las recomendaciones de P1 a P3 (§6). Las fases las ejecuta una sesión aparte; la sesión que escribió el plan las orquesta y revisa cada cierre.
 > **Origen:** pregunta del usuario del 2026-12-03, durante la fase I de `plan-cerrado-ajustes-capacitacion-bascula-2026-12-03.md`: «¿Se puede agregar vue-tsc para evitar estos errores?». En FE-1 de ese plan, un `watchDebounced` con una tupla `as const` le pasaba al callback las funciones en vez de los valores. Nadie lo vio hasta FE-2, porque el proyecto no tiene `vue-tsc` y los tipos de los `.vue` no se comprueban en ninguna compuerta.
 >
 > **Base:**
@@ -85,7 +85,7 @@ Los `tsconfig` de Nuxt solo incluyen `test/nuxt/**`, así que ninguno cubre los 
 
 ## 2. Decisiones
 
-### D1 — Cero errores, sin línea base (pendiente de P1)
+### D1 — Cero errores, sin línea base (P1)
 
 FE-1 corrige los 85 errores y la compuerta exige `yarn typecheck` con código 0. No hay archivo de línea base.
 
@@ -138,11 +138,11 @@ Las props `ariaLabel` opcionales de `AppDataTable`, `AppDataTableCards` y `Weigh
 - `typescript.typeCheck` en `nuxt.config.ts`: correría dentro de `nuxt dev` (también en el 3016 de la capacitación) y alargaría `yarn build`.
 - Un hook de git: el proyecto no usa hooks ni CI, y las compuertas las corre el agente al cerrar cada fase.
 
-### D6 — Los specs, fuera por ahora (pendiente de P2)
+### D6 — Los specs, fuera por ahora (P2)
 
 La compuerta cubre la app, los módulos y `nuxt.config.ts`, como `nuxi typecheck` por omisión. Los 78 errores de los specs (§1.4) quedan para un plan propio, si el usuario lo pide.
 
-### D7 — El checkout principal y la capacitación (pendiente de P3)
+### D7 — El checkout principal y la capacitación (P3)
 
 La fusión de la fase I actualiza `F/` en `develop`, como en `DEC-095`, y los archivos tocados llegan en caliente a 3016. `nuxt dev` no carga `vue-tsc`, así que el 3016 sigue igual sin reinstalar. El `yarn install` en `F/` (su `postinstall` corre `nuxt prepare`, que regenera `.nuxt/` debajo de `nuxt dev`) se hace al terminar la capacitación. Hasta entonces, `yarn typecheck` se corre en los worktrees.
 
@@ -208,9 +208,11 @@ La fusión de la fase I actualiza `F/` en `develop`, como en `DEC-095`, y los ar
 
 ---
 
-## 6. Preguntas para el usuario
+## 6. Preguntas y respuestas del usuario (2026-12-03)
 
-| # | Pregunta | Recomendación | Dónde |
+El usuario aprobó el plan con las tres recomendaciones al pedir que se lanzaran las fases.
+
+| # | Pregunta | Respuesta (la recomendación) | Dónde |
 | --- | --- | --- | --- |
 | P1 | ¿Se corrigen los 85 errores y la compuerta exige cero, o se deja una línea base que no puede crecer, como el lint? | Cero errores: dos causas explican 76 de los 85 | D1 |
 | P2 | ¿Los specs entran ahora en la compuerta (78 errores más en 26 archivos, casi todos de tipado de `@vue/test-utils`) o quedan para después? | Después, en un plan propio | D6 |
