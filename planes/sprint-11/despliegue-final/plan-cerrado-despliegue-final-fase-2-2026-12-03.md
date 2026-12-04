@@ -121,6 +121,12 @@ Sin endpoints nuevos ni cambios de respuesta. El CSV de C-F6-03 (`POST administr
 
 En staging va dentro del script idempotente, con las otras 50.
 
+**`StakeholderEmailPhoneDropContacts`** (nota del 2026-12-03, posterior a este plan; `DEC-097`, plan `planes/sprint-11/plan-cerrado-destinatarios-y-alta-terceros-2026-12-03.md`; en `develop` desde BE `7dbffddf`):
+- agrega `email` (150) y `phone_number` (30), nulas, a `stakeholders`;
+- **borra la tabla `stakeholder_contacts_info`**, sin pasar sus filas al tercero.
+
+Con ella son 52 migraciones. Antes de aplicarla en una base que ya existe, se cuentan las filas de `stakeholder_contacts_info`; si hay alguna, se pregunta al usuario. En un staging recreado (D5) la tabla nace vacía, y la carga del legacy no la llena: 0 filas en los conteos del v4, en `db_legacy/trabajo/evidencias/v4/local/`. Aun así, antes de recrear staging se cuentan sus filas en la base actual, por si alguien cargó contactos a mano.
+
 ---
 
 ## 5. Pruebas

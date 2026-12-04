@@ -455,3 +455,12 @@ Fuente: el usuario, 2026-12-03 («Ampliar el rango a 3 meses, muestra los depós
 - **Props requeridas de accesibilidad:** una prop requerida no se llama `ariaLabel`. `vue-tsc` no traduce `aria-label` a esa prop y el componente queda sin ella; por eso `AppListDetail` usa `listLabel` y `AppDataTableFilter`, `filterLabel`.
 
 Fuente: el usuario, 2026-12-03 («¿Se puede agregar vue-tsc para evitar estos errores?»; aprobó el plan con las recomendaciones de P1 a P3). Plan: `planes/sprint-11/plan-cerrado-vue-tsc-compuerta-tipos-2026-12-03.md` (D1 a D7).
+
+**DEC-097 — Destinatarios del cobro y de «Facturar», y el contacto en el tercero** (2026-12-03). Cambia lo que lista la cabecera del plan: D13 y D43 de F08, D13 de F02, D1 de F03, CHG-84 y la lista «Contactos» de F01.
+- **Conductor en el cobro:** «Conductor del vehículo» siempre está disponible en Báscula, montacargas y guía de salida. Es un selector de conductores con «+», precargado con el conductor del camión cuando la pantalla lo conoce. Se factura como persona no registrada, con el nombre y el documento del conductor.
+- **«Facturar»:** ofrece tercero registrado, conductor, persona no registrada y consumidor final (NIT 222222222222). Almacenamiento sigue solo con tercero registrado. Las retenciones no cambian.
+- **Contacto en el tercero:** el correo (150) y el teléfono (30) son datos opcionales del tercero. Se piden en toda alta de tercero de la app. El rol se elige solo en un alta sin contexto (el «+» del cobro); con contexto (transportadora, cliente) queda fijo. Los PDF imprimen el teléfono del tercero.
+- **Sale la lista «Contactos»:** se eliminan la entidad `StakeholderContactInfo`, sus endpoints y su pantalla. La migración `StakeholderEmailPhoneDropContacts` borra `stakeholder_contacts_info` sin pasar sus filas al tercero. Antes de aplicarla en una base se cuentan sus filas; si hay alguna, se pregunta.
+- **Importación de terceros:** suma las columnas de correo y teléfono, y solo llena los que están vacíos.
+
+Fuente: el usuario, 2026-12-03 (pedidos del plan; «Apruebo, arranca BE-1»; P1 a P9 en §6 del plan; «Sí, fusiona»). Plan: `planes/sprint-11/plan-cerrado-destinatarios-y-alta-terceros-2026-12-03.md` (D1 a D10). Fusión en `develop`: BE `7dbffddf`, FE `d2b4f42`.
