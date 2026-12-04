@@ -1,6 +1,6 @@
 # Plan cerrado — Destinatarios del cobro y de «Facturar», y alta de terceros con rol y contacto
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 (P2 cambiada: se borra la lista de contactos; P1, P3 y P4 como propone el plan) y la parte B ampliada a toda la app. En ejecución: BE-1 cerrada (BE `3acad15c`).
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo, arranca BE-1»), con las respuestas de §6 (P2 cambiada: se borra la lista de contactos; P1, P3 y P4 como propone el plan) y la parte B ampliada a toda la app. En ejecución: BE-1 cerrada (BE `3acad15c`) y BE-2 cerrada (BE `562da634`), con las respuestas P5 a P8 de §6.
 > **Origen:** pedidos del usuario del 2026-12-03:
 > 1. **Conductor en el cobro.** Es una solicitud anterior que no se implementó y no quedó escrita en los planes. En el cobro de Báscula, montacargas y guía de salida, «Conductor del vehículo» no se bloquea. Muestra un selector con los conductores registrados:
 >    - si la pantalla le pasa el conductor del camión, sale precargado y el operario puede cambiarlo;
@@ -115,7 +115,10 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
 - **Cobro:** el formulario deja su diálogo propio (`AppChargeForm.vue:330-360`) y usa `StakeholderQuickDialog`, para que el alta rápida sea una sola.
   - El diálogo sigue aceptando `roleCode` fijo.
   - Sin `roleCode`, muestra «Roles».
-- **Si el documento ya existe,** el API le agrega los roles que le falten (hoy lo hace con uno). Si ya los tiene todos, responde como hoy con un rol repetido: devuelve el tercero y no falla.
+- **Si el documento ya existe,** el API le agrega los roles que le falten (hoy lo hace con uno) y responde 200 con `outcome: "RoleAdded"`.
+- **Si ya los tiene todos,** devuelve el tercero sin error: 200 con `outcome: "DuplicateRole"` (P5).
+  - Hasta BE-2 el alta rápida respondía 409 «El tercero {nombre} ya tiene el rol {rol}.»; el plan decía «como hoy» por error.
+  - FE-2 suma `DuplicateRole` al contrato del front y elige al tercero.
 
 #### D7 — Correo y teléfono en el tercero; sale la lista «Contactos» (backend y migración)
 
@@ -131,7 +134,12 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
   - la edición (`UpdateStakeholderCommand`);
   - la importación de terceros (D8).
 - **Los devuelve** `StakeholderDto`.
-- **Tercero que ya existe en el alta rápida:** se llenan solo los datos vacíos; no se pisa lo que ya tiene.
+- **Tercero que ya existe en el alta rápida:** se llenan solo los datos vacíos; no se pisa lo que ya tiene. Vale también si ya tenía todos los roles (D6).
+- **Tercero que ya existe en la importación:** igual, se llenan solo el correo y el teléfono vacíos (P6).
+  - La fila dice qué suma: «Suma Importador, correo».
+  - Cuenta como actualizada (`AddsRoles`, `applied.rolesAdded`).
+- **Edición:** un campo ausente o nulo no cambia; uno vacío lo borra (P7).
+- **Búsqueda libre de terceros** (WMS-7, `GetStakeholdersHandler`): buscaba en el correo y el teléfono de los contactos; ahora busca en los del tercero (P8).
 - **Se elimina `StakeholderContactInfo`** (respuesta a P2): la entidad, su configuración, el `DbSet`, los métodos de `Stakeholder` (`AddContactInfo`, `UpdateContactInfo`, `RemoveContactInfo`), los comandos y la consulta de contactos, su DTO y mapper, y los endpoints `POST|GET|DELETE stakeholder/{id}/contact` (`B/Wms.Api/Controllers/v1/StakeholderController.cs:267-318`). `CreateStakeholderCommand` pierde `Contacts`. La migración borra la tabla `stakeholder_contacts_info`.
 - **Datos que hoy hay:** ninguno. Revisado el 2026-12-03:
   - la tabla está vacía en `wmsdb` y en `wms_capacitacion`;
@@ -156,6 +164,8 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
   - `StakeholderQuickDialog`, en todos sus usos, con contexto o sin él (D6);
   - el modal de alta y el de edición de `/admin/stakeholders` (`F/app/pages/admin/stakeholders/index.vue:224-231`);
   - la importación de terceros (`/admin/stakeholders/import`): la plantilla suma dos columnas opcionales al final, «Correo» y «Teléfono», y la vista previa las muestra.
+    - Una plantilla anterior, sin las dos columnas, se sigue importando.
+    - Con un documento que ya existe solo se llenan los datos vacíos, y el mensaje de la fila lo dice (D7).
 - **El drawer del tercero** muestra correo y teléfono, y deja de mostrar la sección «Contactos».
 - **Se elimina del frontend:**
   - `ContactsList.vue` y `composables/useContacts.ts`;
@@ -214,7 +224,8 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
   - `ForkliftUseDto` y la lista de usos suman `driverId: guid | null`;
   - en el front, `forkliftUseSchema` (`F/app/features/warehouse/contracts/forklift.ts:20`) suma `driverId: guidSchema.nullable()`.
 - **C-F01-141 (modificado):** `POST /stakeholder/quick` acepta `roleCodes: string[]` (uno o más), además de `roleCode`, que se conserva por compatibilidad.
-  - Exactamente uno de los dos. Sin ninguno → 400 «Elija al menos un rol.».
+  - Exactamente uno de los dos. Sin ninguno → 400 «Elija al menos un rol.». Con los dos → 400 «Envíe roleCode o roleCodes, no los dos.» (P7).
+  - Con un tercero que ya tiene todos los roles: 200 con `outcome: "DuplicateRole"`; ya no responde 409 (D6).
   - Suma `email?` y `phoneNumber?`.
   - La respuesta no cambia de forma.
 - **Alta y edición del tercero (modificados):** suman `email?` y `phoneNumber?`; el alta pierde `contacts`. `StakeholderDto` devuelve `email` y `phoneNumber` (nulos si no hay) y deja de devolver contactos.
@@ -355,7 +366,7 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
 | Fase | Estado | Commits |
 | --- | --- | --- |
 | BE-1 | **Cerrada el 2026-12-03.** `ForkliftUseDto.driverId` (mismo camión que `driverName`) y `driver` en el borrador de «Facturar» (`InvoiceOperationDriver`: pesaje, salida de la guía o camión del montacargas; nulo en almacenamiento). Pruebas: `ForkliftUseTruckTests` (+2 y `driverId` en las aserciones del camión) e `InvoiceIssueDriverTests` (4: báscula, guía, montacargas, almacenamiento y factura sin operación); 17/17 con `InvoiceIssueTests`. `dotnet build` con 0 errores y sin advertencias nuevas; `Wms.Tests` 3492/3492; `has-pending-model-changes` limpio. La suite de integración completa va en I | BE `3acad15c` |
-| BE-2 | Pendiente | — |
+| BE-2 | **Cerrada el 2026-12-03.** `Stakeholder.Email` (150) y `PhoneNumber` (30) con `StakeholderContactRules`, en el alta, la edición, el alta rápida, la importación y `StakeholderDto`. El alta rápida acepta `roleCodes` y responde `DuplicateRole` (200) en vez de 409 (P5); la importación llena solo los vacíos (P6). Sale `StakeholderContactInfo` (endpoints, comandos, consulta, DTO, mapper) y `StakeholderContactPicker`; los PDF y el detalle del depósito leen el teléfono del tercero (D7). Migración `StakeholderEmailPhoneDropContacts`, probada en una base local aparte (Up, Down y Up). Pruebas: `StakeholderContactTests` (nuevo), `StakeholderImportRulesTests` (+2 y la plantilla), `QuickStakeholder_RoleCodesEmailAndPhone`, `Stakeholders_CreateAndEditWithEmailAndPhone`, `EmailAndPhone_WithAndWithoutTheColumns`; sale `StakeholderContactPickerTests`. `dotnet build` con 0 errores y 202 advertencias (antes 203, ninguna nueva); `Wms.Tests` 3492 → 3510; `Wms.IntegrationTests` completa 1189/1190: la falla (`SettingsContractTests.ExchangeRate_List_SortsByToDate`) es previa, depende del orden por una tasa de 2095 que crea `WeeklyRateBillingTests` y pasa sola; `has-pending-model-changes` limpio. Fuera de alcance: `QuickCreateTransportCompanyCommand` y `/weighbridge/stakeholders/quick` (D8) | BE `562da634` |
 | FE-1 | Pendiente | — |
 | FE-2 | Pendiente | — |
 | FE-3 | Pendiente | — |
@@ -372,3 +383,7 @@ Sin `createDriver`, el «+» no aparece. Permisos: crear conductores usa `Driver
 | P2 bis | ¿Dónde se piden correo y teléfono, y cuándo el rol? | En toda alta de tercero de la app; el rol solo sin contexto («cuando se va a crear una transportadora, o un cliente» no se muestra) | D6, D8 |
 | P3 | ¿Una factura de almacenamiento se puede facturar a una persona no registrada o a consumidor final? | Como propone el plan: no, solo a un tercero registrado | D9 |
 | P4 | Si «Facturar» va a una persona no registrada, ¿se quitan las retenciones del borrador? | Como propone el plan: no se tocan; el usuario las ajusta si hace falta | D9 |
+| P5 | (BE-2) D6 decía «como hoy» para el rol repetido, pero el alta rápida respondía 409. ¿Error o tercero? | «Elegirlo sin error»: 200 con el tercero y `DuplicateRole`; se llenan el correo y el teléfono vacíos | D6, §2 |
+| P6 | (BE-2) En la importación, un documento que ya existe y trae correo o teléfono: ¿se llenan o se ignoran? | «Llenar solo los vacíos»; la fila lo dice y cuenta como actualizada | D7, D8 |
+| P7 | (BE-2) Reglas propuestas por el ejecutor: en la edición, ausente no cambia y vacío borra; `roleCode` y `roleCodes` juntos → 400 | Aprobadas | D7, §2 |
+| P8 | (BE-2) La búsqueda libre de terceros pasa al correo y el teléfono del tercero | Aprobada | D7 |
