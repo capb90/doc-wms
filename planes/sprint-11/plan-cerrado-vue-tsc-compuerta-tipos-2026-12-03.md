@@ -203,7 +203,7 @@ La fusión de la fase I actualiza `F/` en `develop`, como en `DEC-095`, y los ar
 
 | Fase | Estado | Commit |
 | --- | --- | --- |
-| FE-1 | Pendiente | — |
+| FE-1 | Cerrada el 2026-12-03. `yarn typecheck`: 85 errores en 17 archivos → 0 (código 0, unos 10 s). Vitest de los specs tocados y cercanos: 98 archivos y 586 pruebas en verde, incluidas `test/unit/guards`. `eslint` de los 20 archivos tocados: 0 errores y 4 avisos previos (`vue/attributes-order` en `ChangePaymentModeDialog.vue`). Desvíos: `excelSheet` envuelve también la hoja «Movimientos» (antes, un `as`), y `useEntryFormMemory.ts` cambia `delete state[key]` por `Reflect.deleteProperty` para quitar un error previo de `no-dynamic-delete` del archivo tocado | FE `6711905` (`chore/vue-tsc-compuerta`) |
 | I | Pendiente | — |
 
 ---
