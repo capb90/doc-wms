@@ -1,6 +1,6 @@
 # Plan cerrado — Pendientes de Facturación en pestañas por servicio
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada el 2026-12-07 (BE `fe4b0f4b`, rama `ac/pendientes-pestanas-por-servicio`, en un worktree del scratchpad). FE-1 espera la orden.
 > **Origen:** pedido del usuario del 2026-12-07: «Dividir en tabs por tipo de servicio. Depósitos por facturar poner el nombre de Almacenamiento y el tab de "Otros servicios por facturar" se divide por cada servicio "Báscula", "Guía de salida", "Montacargas" como en /billing/invoices».
 >
 > **Respuestas del usuario (2026-12-07):**
@@ -60,7 +60,7 @@
 
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
-| BE-1 | D7 | `dotnet build` sin errores; pruebas de Billing de `Wms.Tests` y `Wms.IntegrationTests` en verde (suite completa en I); `has-pending-model-changes` limpio |
+| BE-1 | D7 | `dotnet build` sin errores; pruebas de Billing de `Wms.Tests` y `Wms.IntegrationTests` en verde (suite completa en I); `has-pending-model-changes` limpio. **Cerrada** el 2026-12-07 (BE `fe4b0f4b`): `dotnet build` sin errores; Billing en `Wms.Tests` 928 en verde (sin cambios) y en `Wms.IntegrationTests` 303 en verde, con `Counts_ByService_MatchEachCategoryOfTheList` nueva en `PendingQueuesTests` (cada campo de D7 igual a `totalCount` de C-F08M-02 con su `category`, suma igual a `otherServices`, `total` sin cambio); modelo sin cambios |
 | FE-1 | D1 a D6, D8, D9 | Specs de Facturación, componentes tocados y guardias en verde; `yarn typecheck` sin errores; `eslint` de los archivos tocados sin errores |
 | I | QA local en navegador, suite completa, docs y fusión | Casos de §5 en PASA; `yarn build`, `yarn test`, `yarn lint` (igual o menos errores que `develop`), `dotnet test` completo; fusión `--no-ff` a `develop` con tu aprobación |
 
