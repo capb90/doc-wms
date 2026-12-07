@@ -1,6 +1,6 @@
 # Plan cerrado — Peso del resumen del depósito de Facturación (C-F08-31)
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). BE-1 cerrada el 2026-12-07 (BE `3c3065f9`); FE-1 cerrada el 2026-12-07 (FE `da1f0b8`); fase I hecha el 2026-12-07 (§8: QA-PRD-01 a 07 PASA, suite completa en verde, `DEC-101`), sin cambios de código. **Falta** la QA del usuario y la fusión en `develop`, juntas con las de Facturas como tabla.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). BE-1 cerrada el 2026-12-07 (BE `3c3065f9`); FE-1 cerrada el 2026-12-07 (FE `da1f0b8`); fase I hecha el 2026-12-07 (§8: QA-PRD-01 a 07 PASA, suite completa en verde, `DEC-101`), sin cambios de código. **Cerrado:** QA del usuario hecha y fusionado en `develop` el 2026-12-07 (BE `2706c969`, FE `99fa34e`), junto con Facturas como tabla.
 >
 > **Respuesta del usuario (2026-12-07):**
 > - P1 (depósitos migrados): **A.** El peso del depósito del resumen suma el del legacy, como la facturación (`StorageMerchandiseWeight.Of`); cambia la línea «Pantallas» de `DEC-094` solo para este resumen.
