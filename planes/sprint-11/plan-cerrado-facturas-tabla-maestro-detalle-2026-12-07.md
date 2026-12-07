@@ -1,6 +1,6 @@
 # Plan cerrado — Facturas como tabla con fila expandible (integración de la maqueta)
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto, espera tu aprobación.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada (BE `d3498c93`).
 > **Origen:** hallazgo «Facturación › En `/billing/invoices`» de `D/planes/sprint-11/qa-manual/hallazgos-INT.md`: Facturas pasa a una tabla con fila expandible (maestro-detalle), dividida por pestañas, con las columnas y el detalle de cada servicio, «Pagar» a la vista, el resto en ⋮ y los filtros en la columna; la vista actual no se borra.
 > **Maqueta aprobada** el 2026-12-07 («Apruebo la maqueta, arma el plan cerrado de la integración»): FE rama `ac/facturas-tabla-maestro-detalle`, commits `2762cdc` (maqueta) y `367bf96` (revisión del usuario), ruta `/billing/invoices-v2` con datos de ejemplo. Revisión pedida y aplicada: «Entrada de báscula» repartida a lo ancho; saldo en ámbar si debe y en verde si está pagada; en Guía de salida, los depósitos con su información relevante y filtros; en Almacenamiento, sin columna «Tipo de mercancía», con el depósito y sus entradas al expandir y sus filtros; el buscador solo con lo que no tiene filtro de columna y del alto de los chips.
 >
@@ -69,7 +69,7 @@
 | --- | --- | --- |
 | D17 | **C-FTMD-01, las cuatro listas:** `invoiceDateFrom`/`invoiceDateTo` (en `ApplyTabFilters`, con D7) y la columna de orden `invoiceDate`, que pasa a ser el orden por omisión (D7); la fila suma `approvedAt` y `hasPayments` (D14). `InvoiceDepositRefDto` suma `warehouseStorageId`. **Guía de salida:** `entryDateFrom`/`entryDateTo` (algún depósito de la guía con `WarehouseStorage.EntryDate` en el rango, día en Colombia); `deposit` busca número o CPI. **Almacenamiento:** `StorageDepositPeriodDto` y `StorageOperationDepositDto` suman `warehouseStorageId`; la fila suma por depósito `modalityName`, `merchandiseTypeName`, `currency`, `cargoValue`, `trm` y `trmPending` (ya calculados en `InvoiceOperations.StorageAsync`); filtros `merchandiseType` (id del catálogo y `none`, D12) y `entryDateFrom`/`entryDateTo`. Los filtros y el orden de hoy no cambian | D6 a D12 |
 | D18 | **Búsqueda (D11):** Guía de salida suma el manifiesto DIAN de sus depósitos (`ImportWarehouseStorage.ManifestNumber`); Almacenamiento suma la placa y el tiquete de las entradas vigentes de sus depósitos y el manifiesto DIAN. `searchMatch` no cambia para los campos de hoy; para los nuevos, el área `Entries` (placa y tiquete) y `Header` (manifiesto) | D11 |
-| D19 | **C-FTMD-02, resumen del depósito (C-F08-31):** el encabezado suma `merchandiseTypeName`; cada entrada suma `merchandise: [{ productName, packagingName, quantity }]`, de sus líneas vigentes (la cantidad declarada). Lo demás no cambia (Pendientes lo sigue usando igual) | D15 |
+| D19 | **C-FTMD-02, resumen del depósito (C-F08-31):** el encabezado suma `merchandiseTypeName`; cada entrada suma `merchandise: [{ productName, packagingName, quantity }]`, de sus líneas (la cantidad declarada, nula si la línea no la tiene). Lo demás no cambia (Pendientes lo sigue usando igual) | D15 |
 | D20 | El esquema del frontend de los cambios de D17 y D19 se actualiza en `contracts/invoice.ts` y `contracts/pending-deposit.ts`, con sus simulados (los guardas de simulados lo exigen) | Guardas de `F/test/unit/guards/` |
 
 ## 3. Contratos
@@ -93,7 +93,7 @@ storage.deposits[]  + warehouseStorageId, modalityName, merchandiseTypeName, cur
 ```
 GET /billing/pending-deposits/{warehouseStorageId}/summary
 header      + merchandiseTypeName: string | null
-entries[]   + merchandise: [{ productName: string, packagingName: string | null, quantity: number }]
+entries[]   + merchandise: [{ productName: string, packagingName: string | null, quantity: number | null }]
 ```
 
 Errores: un `merchandiseType` que no es guid ni `none`, o una fecha inválida, responden 400 con el mensaje de los filtros de lista de hoy (`ListFilters`).
@@ -122,7 +122,7 @@ Errores: un `merchandiseType` que no es guid ni `none`, o una fecha inválida, r
 
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
-| BE-1 | D17 a D19 (C-FTMD-01 y C-FTMD-02) | `dotnet build` sin errores; pruebas de Billing de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio |
+| BE-1 | D17 a D19 (C-FTMD-01 y C-FTMD-02) | `dotnet build` sin errores; pruebas de Billing de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio. **Cerrada** el 2026-12-07 (BE `d3498c93`, rama `ac/facturas-tabla-maestro-detalle` con push): `dotnet build` sin errores; `Wms.Tests` 3518 → 3522 y `Wms.IntegrationTests` 1192 → 1195, en verde; `has-pending-model-changes` limpio. Pruebas nuevas: `InvoiceTableListsTests` (3), el resumen en `PendingDepositsTests`, `ListSortingTests`, `InvoiceListRulesTests` (2) y `DetailSearchTests`. Notas: el orden por fecha de la factura desempata dentro del día por la hora de creación (`ListSorting` admite un segundo criterio por columna); el día de creación en Colombia se calcula en SQL como UTC − 5 h (Colombia no tiene horario de verano); la cantidad de cada línea de la entrada es nula si no se declaró (D19) |
 | FE-1 | Rama actualizada con `develop`; D1 a D14 y D20: rutas, tabla con datos reales, columnas, filtros, orden, franja, acciones y contratos | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores; la tabla de las cuatro pestañas se ve en local con el API de la rama |
 | FE-2 | D15 y D16: la fila expandida con el detalle y los resúmenes de depósito | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores |
 | I | QA local en navegador (§6), suite completa, docs y fusión | Casos de §6 en PASA; `yarn build`, `yarn test`, `yarn lint` (igual o menos errores que `develop`), `dotnet test` completo; fusión `--no-ff` a `develop` con tu aprobación |
