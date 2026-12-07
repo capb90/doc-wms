@@ -464,3 +464,13 @@ Fuente: el usuario, 2026-12-03 («¿Se puede agregar vue-tsc para evitar estos e
 - **Importación de terceros:** suma las columnas de correo y teléfono, y solo llena los que están vacíos.
 
 Fuente: el usuario, 2026-12-03 (pedidos del plan; «Apruebo, arranca BE-1»; P1 a P9 en §6 del plan; «Sí, fusiona»). Plan: `planes/sprint-11/plan-cerrado-destinatarios-y-alta-terceros-2026-12-03.md` (D1 a D10). Fusión en `develop`: BE `7dbffddf`, FE `d2b4f42`.
+
+**DEC-098 — El método de pago del cobro en tarjetas y «Facturar» para la de contado ya pagada** (2026-12-07). Cambia D5 y D27 de la ronda 2 de F08 (`planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md`) y PI-19 de F08 en lo que toca a la de contado.
+- **Método de pago en tarjetas:** en el cobro compartido (`AppChargeForm`: Báscula, montacargas, guía de salida), «Método de pago» se elige con tarjetas de opción única, con el aspecto de «¿A quién se le cobra?». Las dos usan el componente común `AppOptionCards`. «Registrar pago → Otro valor» y «Cambiar modo de pago» siguen con lista desplegable.
+- **Toda factura pasa por «Facturar»:** la de contado por facturar es fiscal, sin N.º SIIGO, sin `ApprovedAt` y en Pagada o Pago parcial. En Pendientes conserva el motivo «Pagada sin N.º SIIGO», pero su botón es «Facturar» (`action: Issue` en todos los motivos). En el menú ⋮ sale «Asignar N.º SIIGO» para ella y entra «Facturar». «Corregir N.º SIIGO» sigue para las que ya tienen número.
+- **Qué se edita en la de contado:** el destinatario (las mismas opciones del borrador, `DEC-097`), el N.º SIIGO, la fecha, el detalle y las observaciones. Las líneas se ven sin edición, sin retenciones, y el diálogo avisa «Factura de contado ya pagada: los valores no se modifican.». El backend rechaza líneas cambiadas con 400.
+- **Qué no cambia al facturarla:** el estado, los pagos, los totales y el vencimiento. `ApprovedAt` sigue nulo (`Invoice.IssuePaidCashSale`), así que el regreso a Borrador sin pagos (D47) y el bloqueo de anular el último pago con número (D48) se mantienen. La auditoría registra «Facturar».
+- **Siguen fuera de Pendientes:** las de $0 y el montacargas «No aplica factura».
+- **Compatibilidad:** la acción `AssignNumber` y el diálogo «Asignar N.º SIIGO» quedan en el código sin uso para la de contado.
+
+Fuente: el usuario, 2026-12-07 (pedidos 1 y 2 del plan; «Solo el cobro», «Fijos», «Siguen fuera»; «Apruebo, arranca BE-1»). Plan: `planes/sprint-11/plan-cerrado-metodo-pago-y-facturar-contado-2026-12-07.md` (D1 a D9).
