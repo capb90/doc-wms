@@ -1,6 +1,6 @@
 # Plan cerrado — Peso del resumen del depósito de Facturación (C-F08-31)
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). Ninguna fase arrancada: BE-1 espera la orden del usuario.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). BE-1 cerrada el 2026-12-07 (BE `3c3065f9`); FE-1 espera la orden del usuario.
 >
 > **Respuesta del usuario (2026-12-07):**
 > - P1 (depósitos migrados): **A.** El peso del depósito del resumen suma el del legacy, como la facturación (`StorageMerchandiseWeight.Of`); cambia la línea «Pantallas» de `DEC-094` solo para este resumen.
@@ -112,7 +112,7 @@ Lo demás no cambia. El cambio no es aditivo: un frontend con el contrato de hoy
 
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
-| BE-1 | D1 a D7 y D9 (C-PRD-01) | `dotnet build Wms.sln` sin errores; pruebas de Billing y de ForeignTrade de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio. Commit y push de la rama de P2 |
+| BE-1 | D1 a D7 y D9 (C-PRD-01) | `dotnet build Wms.sln` sin errores; pruebas de Billing y de ForeignTrade de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio. Commit y push de la rama de P2. **Cerrada el 2026-12-07** (BE `3c3065f9` en `ac/facturas-tabla-maestro-detalle`, con push): build sin errores; `Wms.Tests` 3522 → 3528 y `Wms.IntegrationTests` 1195 → 1197, completas y en verde; `has-pending-model-changes` limpio; `ReleaseDepositRulesTests` sin cambios. Notas: la semilla de `SeedExitDepositAsync` no trae peso de mercancía, y la prueba lo pone (12.000 kg); el caso del legacy se prueba anulando la entrada y poniendo `LegacyMerchandiseWeightKg` en la base, sin una migración del legacy; la suma «si todos se conocen» de D5 y D6 queda en `DepositSummaryMerchandise.SumIfAllKnown`; una línea de salida de un producto ajeno al depósito sigue contando 0, como antes. El API de 5281 no se reinició: la QA de §6 lo pide |
 | FE-1 | D8 | Specs de Facturación, componentes de Facturación y guardias en verde; lint sin errores en lo tocado; `yarn typecheck` sin errores. Commit y push de la rama de P2 |
 | I | QA local en navegador (§6), suite completa y docs | Casos de §6 en PASA; `yarn test`, `yarn typecheck`, `yarn lint` (igual o menos errores que `develop`), `yarn build`, `dotnet test` completo. Con P2 = A, la fusión en `develop` va con la de Facturas como tabla, tras tu QA; con P2 = B, después de ella |
 
