@@ -1,0 +1,187 @@
+# Plan cerrado — Ajustes de la capacitación de Facturación y Comercio Exterior
+
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto, espera la aprobación del usuario.
+> **Origen:** hallazgos de la demo al operario de Facturación y a Comercio Exterior (`D/planes/sprint-11/qa-manual/hllazgos-capacitacion.md`, con el formato del reporte en `qa-manual/formatos-pdf/formato_repore.jpeg`).
+>
+> **Respuestas del usuario (2026-12-07):**
+> - P1 (hallazgos 3 y 7): el «Consecutivo Tiquete» es **la parte numérica del tiquete** (`2026T00021` → 21). No se captura nada nuevo.
+> - P2 (hallazgo 6): se agrupan **solo las facturas de contado** pagadas sin N.º SIIGO, a consumidor final o a un destinatario común.
+> - P3 (hallazgo 1): el SKU es un **consecutivo que pone el sistema** (`PRD-00001`), editable después en Configuración › Productos.
+> - P4 (hallazgo 10): el barrido de reportes va en **un análisis aparte**, después de este plan (§8).
+>
+> **Base:** BE `develop` `7fefe96e`; FE `develop` `2a3bbfb`; docs `main` `38f9dda`. Los dos repos de código están limpios en `develop`.
+> **Migración:** una, `AddInvoiceGroups` (BE-3).
+> **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`.
+> **Cambia:** `DEC-024` y el índice único del N.º SIIGO (los cobros de un grupo comparten número, D20); AF-136 (con la tasa vencida, CE y Facturación no siguen sin registrarla, D11); el alta de productos de CHG-49 (el SKU ya no se escribe, D1).
+
+## 1. Estado actual (con su fuente)
+
+| # | Hallazgo | Hoy | Fuente |
+| --- | --- | --- | --- |
+| 1 | SKU automático | Cinco altas de producto. Configuración › Productos y el alta rápida de CE piden el SKU, obligatorio. Báscula pone `BAS-` + 8 hexadecimales y la lista de empaque, el código del documento. La importación del legacy usa el alias o `LEG-{id}` | `B/Wms.Application/Products/Commands/CreateProduct/CreateProductValidator.cs:14`; `B/Wms.Application/Weighbridge/Common/Services/WeighbridgeProductResolver.cs:51`; `B/Wms.Application/ForeignTrade/PackingLists/Commands/ImportPackingList/ImportPackingListCommandHandler.cs:106-121`; `F/app/pages/admin/products/index.vue:237`; `F/app/features/foreign-trade/components/ProductQuickDialog.vue:27,53` |
+| 2 | Facturas archivadas | Facturas muestra los seis estados menos Borrador, en las cuatro pestañas | `B/Wms.Application/Billing/Common/Services/InvoiceTabs.cs:71-90`; `F/app/pages/billing/invoices/index.vue` |
+| 3 | Tiquete y consecutivo | La pestaña Báscula de Facturas tiene una columna «Tiquete» con el número completo (`2026T00021`). El tiquete es año + `T` + 5 dígitos | `F/app/features/billing/utils/invoice-table.ts:101-109`; `B/Wms.Domain/Services/DocumentNumberFormat.cs:14-15` |
+| 4 | Tasa de la fecha de ingreso | **Ya funciona así.** La factura del período toma la tasa de la semana de la fecha de ingreso del depósito en Colombia; sin tasa de esa semana, la última anterior con aviso (AF-136); los migrados conservan la del legacy (D7 de F01). Hay pruebas puras; falta una de punta a punta | `B/Wms.Application/Billing/Common/Services/StorageBillingService.cs:855-875`; `B/Wms.Domain/Services/StorageTrmResolver.cs`; `B/Wms.Tests/Billing/StorageTrmResolverTests.cs` |
+| 5 | Alerta de tasa | No hay aviso de tasa por vencer ni vencida. Solo los avisos «Semana sin tasa registrada» y «TRM pendiente» cuando una factura ya la usó | `B/Wms.Application/Billing/Common/Services/StorageBillingNotifier.cs:237-305` |
+| 6 | Agrupar consumidor final | Cada cobro (tiquete, guía, uso de montacargas) es una factura. «Facturar» numera una a una, y el N.º SIIGO es único (`idx_invoice_number_unique`) | `B/Wms.Infrastructure/Persistence/Configurations/Billing/InvoiceConfiguration.cs:66`; `B/Wms.Application/Billing/Commands/IssueInvoice/IssueInvoiceHandler.cs:67`; `B/Wms.Application/Billing/Commands/AssignInvoiceNumber/AssignInvoiceNumberHandler.cs:31` |
+| 7 | Formato del reporte por servicio | Cobros por servicio va en dos bloques (Báscula y Guía: «Contado (pagado)» y «Por cobrar»; Montacargas: «Facturado» y «No facturado»), cada uno con su suma, y el contado con el total por método | `B/Wms.Application/Reports/Queries/GetServiceCharges/ServiceChargesBlocks.cs`; `B/Wms.Application/Reports/Pdf/ServiceChargesPdfService.cs`; `F/app/features/billing/components/ServiceChargesBlock.vue` |
+| 8 | Hoy / Ayer en Pendientes | La lista no agrupa. `AppListDetail` ya agrupa con `groupBy` (Notificaciones: «Hoy», «Ayer», mes) | `F/app/components/app/AppListDetail.vue:35,68,111`; `F/app/features/users/utils/notification-display.ts:47-55` |
+| 9 | PDF del reporte de báscula | El PDF dice «Cliente». El neto de cada fila y el «Peso Neto Total» salen solo de `PhysicalNetWeight`, que se llena con dos pesajes. El pesaje único de la fase 2 guarda el peso de la mercancía en `MerchandiseWeight` (F01 D21), así que el neto sale vacío y el total en 0 kg (también en la página) | `B/Wms.Application/Weighbridge/Common/Services/DailyBillingPdfService.cs:113,138,171`; `B/Wms.Application/Weighbridge/Common/Services/DailyBillingReportBuilder.cs:105`; `B/Wms.Application/Weighbridge/Queries/GetDailyBillingReport/GetDailyBillingReportHandler.cs:68-72` |
+| 9 bis | Mismo defecto en otros dos lugares | El neto de los cobros de báscula (fila expandida de Facturas, página de la factura, Cobros por servicio) y el detalle de Ingresos por agencia usan la regla de dos pesajes, `WeighingTotals.From(pesos)`, y no la del pesaje único que ya usa el detalle del ciclo | `B/Wms.Application/Billing/Common/Services/InvoiceOperations.cs:77`; `B/Wms.Application/Reports/Queries/GetCustomsAgencyEntryDetail/GetCustomsAgencyEntryDetailHandler.cs:77`; `B/Wms.Application/Weighbridge/Queries/GetWeighbridgeCycle/GetWeighbridgeCycleHandler.cs:164` |
+
+## 2. Decisiones
+
+### Hallazgo 1 — SKU automático
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | Ningún alta de producto pide el SKU: lo pone el servidor con la serie **`PRD-00001`**, sin año y sin reinicio. Aplica a Configuración › Productos (`CreateProduct`), al alta rápida de CE (`ProductQuickDialog`, mismo endpoint), al producto nuevo de báscula (reemplaza `BAS-`) y al de la lista de empaque (reemplaza el código del documento; el código sigue guardado en el artículo de la lista, que es con lo que la lista reconoce el producto la próxima vez: `ImportPackingListCommandHandler.cs:43-51`). La importación del legacy y la semilla no cambian. Los SKU existentes (`BAS-`, `LEG-`, alias, los escritos a mano) no cambian | P3; pedido |
+| D2 | La serie usa el generador de consecutivos: `DocumentSequenceType.Product` con un formato propio sin año (`PRD-` + 5 dígitos, 6 o más si pasa de 99.999), en la fila `document_sequences` del año 0. Sin migración: `document_type` es texto. Como el generador exige transacción (`DocumentNumberGenerator.cs`), `CreateProduct` abre una. Si el número ya lo tiene otro producto (un SKU corregido a mano), toma el siguiente libre | D1 |
+| D3 | `CreateProductCommand.Sku` sale del contrato de creación (C-ACF-01, no aditivo: el frontend deja de mandarlo en la misma entrega; si llega, se ignora). La edición sigue aceptando el SKU, con la unicidad de CHG-49. Configuración › Productos quita el campo del alta y lo deja en la edición; el alta rápida de CE quita «Código (SKU)». El toast del alta dice el SKU asignado: «Producto creado con el SKU PRD-00012.» | P3 |
+
+### Hallazgo 2 — Facturas archivadas
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D4 | **Facturas** muestra solo las por cobrar: Aprobada, Pago parcial y Vencida. Una página nueva, **Archivadas** (`/billing/invoices/archived`, en el menú de Facturación después de Facturas, para Admin y Facturación), muestra las **Pagadas y Anuladas**, con la misma tabla: las cuatro pestañas por servicio, sus columnas, filtros, orden, «Exportar», la fila expandible y el ⋮ con las acciones que hoy da cada estado. El filtro «Estado» de cada página ofrece solo sus estados. Archivadas no tiene contadores en las pestañas ni «Vista con panel» | Pedido |
+| D5 | Las cuatro consultas de las pestañas (`GetWeighbridgeInvoices`, `GetExitGuideInvoices`, `GetForkliftInvoices`, `GetStorageInvoices`) aceptan `scope` (C-ACF-02, aditivo): `active` (Aprobada, Pago parcial, Vencida), `archived` (Pagada, Anulada) o sin él, todas como hoy. `status` filtra dentro del alcance. Facturas y su vista con panel mandan `active`; Archivadas, `archived`. Un enlace a Facturas con `?status=Paid` o `Cancelled` lleva a Archivadas con ese estado. La página de una factura pagada o anulada tiene «Archivadas» en la miga | D4 |
+| D6 | Una factura de contado pagada que aún espera su N.º SIIGO sale en Archivadas como Pagada, con «Pendiente de número», y en Pendientes, como hoy | D4; `DEC-098` |
+
+### Hallazgos 3 y 7 — Consecutivo del tiquete y reporte por servicio
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D7 | **Consecutivo del tiquete** = el número de 5 dígitos del tiquete, sin ceros a la izquierda y como número (`2026T00021` → 21). Lo calcula `DocumentNumberFormat.TryParseNumber` (nuevo, puro); un tiquete con otro formato da nulo y se muestra «—». Lo traen la fila de la pestaña Báscula de Facturas y la fila del reporte de cobros, en un campo nuevo `ticketConsecutive` (C-ACF-03, aditivo) | P1 |
+| D8 | La pestaña Báscula de Facturas (y de Archivadas) separa «Tiquete» (el número completo, con su filtro) y «Consecutivo» (sin filtro ni orden). «Exportar» lleva las dos columnas | Hallazgo 3; D7 |
+| D9 | **Cobros por servicio en una sola tabla** (página, PDF y Excel), los cobros en orden de fecha y hora. Columnas de **Báscula**: N.º SIIGO, Tiquete, Consecutivo, Fecha y hora, Modalidad, Placa, Conductor, Neto (kg), Destinatario, Método, Valor crédito, Valor contado. **Guía de salida**: N.º SIIGO, Fecha y hora, Guía, Salida, Depósitos, CPI, Placa, Mercancía, Destinatario, Método, Valor crédito, Valor contado. **Montacargas**: N.º SIIGO, Fecha y hora, Placa, Tipo de vehículo, Horas, Destinatario, Método, IVA, Valor crédito, Valor contado. Un cobro de contado (`ServicePaymentMode.Immediate`) pone su valor en «Valor contado» y su método en «Método»; uno a crédito, en «Valor crédito», con «—» en «Método». En montacargas, el uso que no requiere factura lleva «No aplica» en el N.º SIIGO | Hallazgo 7; formato del operario |
+| D10 | Al pie de la tabla, como en el formato: la fila **«Totales:»** con la suma de «Valor crédito» y la de «Valor contado», y la fila **«Total:»** con la suma de las dos. Debajo, en una línea, el contado por método («Efectivo $ … · Transferencia $ …»), que AF-132 pidió para cuadrar el efectivo. El contrato del reporte (C-ACF-04, **no aditivo**) cambia `blocks` por `rows` (cada una con `mode`: `Credit` o `Cash`), `creditTotal`, `cashTotal`, `grandTotal` y `totalsByMethod`; las anuladas siguen fuera. El rango sigue en 31 días como máximo | Hallazgo 7; AF-132 |
+
+### Hallazgos 4 y 5 — Tasa de cambio
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D11 | **Hallazgo 4, verificación:** sin cambio de código. Se agrega una prueba de integración: un depósito en USD con ingreso en la semana A y tasas registradas para A y B, facturado en la semana B, factura con la tasa de A; si después se corrige la fecha de ingreso a la semana B (`DEC-012`), un borrador se recalcula con la de B. Y un caso de QA en el navegador (QA-ACF-06) | Pedido; AF-85 |
+| D12 | **Estado de la tasa** (C-ACF-05, nuevo): `GET settings/exchange-rates/status`, con la política `ExchangeRateAccess` (Admin, CE, Facturación). Devuelve el día de hoy en Colombia, la tasa que cubre hoy (desde, hasta, valor) o nula, la fecha desde la que falta tasa y el estado, que decide una regla pura nueva (`ExchangeRateStatusRules`): **`Expired`** si ninguna tasa cubre hoy (también sin ninguna registrada); **`ExpiringSoon`** si la que cubre hoy termina hoy o mañana y ninguna cubre el día siguiente a su «hasta»; **`Ok`** en otro caso | Hallazgo 5 |
+| D13 | **Aviso previo (`ExpiringSoon`):** a quien tenga el rol de **Comercio Exterior o Facturación**, en toda página del diseño por omisión, una franja `warn` arriba del contenido: «La tasa de cambio vence el {hasta}. Registre la de la semana siguiente.», con «Registrar tasa» (abre el formulario de D15) y una X que la oculta hasta el día siguiente en ese equipo | Hallazgo 5 |
+| D14 | **Tasa vencida (`Expired`):** a esos mismos usuarios, un diálogo que **no se cierra** (sin X, sin Esc, sin clic afuera) sobre cualquier página: «La tasa de cambio está vencida desde el {fecha}. Regístrela para continuar.», con el formulario de D15 y, abajo, «Cerrar sesión», para quien no tenga el dato. Al registrarla, el diálogo se cierra y se refrescan las consultas de tasas. Quien solo es Admin no ve ni la franja ni el diálogo. El estado se consulta al entrar, al volver a la pestaña y cada 30 minutos, para el cambio de día | Hallazgo 5 («no dejar seguir») |
+| D15 | El formulario es el de Configuración › Tasas de cambio (`POST settings/exchange-rates`, C-F01-11, sin cambios) con «Desde» = el día siguiente al último «hasta» registrado, «Hasta» = «Desde» + 6 días y el valor vacío; las fechas se pueden cambiar y rigen las reglas de siempre (1 a 7 días, sin cruces) | AF-86 |
+
+### Hallazgo 6 — Facturar en grupo
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D16 | **Qué se agrupa:** dos o más facturas del mismo servicio (Báscula, Guía de salida o Montacargas) y del mismo día de cobro en Colombia, todas de contado, pagadas, sin N.º SIIGO y no «No aplica» (el motivo «Pagada sin N.º SIIGO» de Pendientes, `PendingCoverage.OtherServiceReason`), y que no estén en otro grupo. Regla pura `InvoiceGroupRules`, con sus mensajes en español | P2; hallazgo 6 |
+| D17 | **Modelo:** entidad nueva `InvoiceGroup` (tabla `invoice_groups`, `IAuditable`): N.º SIIGO (único), servicio, día de cobro, destinatario (los mismos campos que la factura: tercero, persona no registrada o consumidor final), quién y cuándo. `Invoice.InvoiceGroupId` (nulo). Cada factura del grupo guarda el mismo N.º SIIGO y el destinatario del grupo, así que los listados, los reportes y las reglas que leen `InvoiceNumber` (como `DispatchGuideInvoicedRule`) no cambian. El total del grupo se calcula: la suma de sus facturas no anuladas. Migración `AddInvoiceGroups` con `dotnet ef` | D16 |
+| D18 | **Facturar en grupo** (C-ACF-06): `POST billing/invoice-groups` con las facturas, el N.º SIIGO y el destinatario. Valida D16 y que el número no lo tenga otra factura ni otro grupo; pone el número y el destinatario en cada una, como «Facturar» de contado (`DEC-098`: cambia el destinatario, las líneas no cambian, sin aprobar). 400 si no cumple D16, 409 si el número existe | D16, D17 |
+| D19 | **Corregir y deshacer:** `PUT billing/invoice-groups/{id}/number` (C-ACF-07) cambia el número de todo el grupo, con motivo obligatorio, como la corrección de `DEC-024`. `DELETE billing/invoice-groups/{id}` (C-ACF-08), con motivo, deshace el grupo: sus facturas vuelven a «Pagada sin N.º SIIGO» en Pendientes, conservan el destinatario y el grupo queda en la auditoría. En una factura del grupo, «Corregir N.º SIIGO» no se ofrece y su ayuda dice «Corrija el número desde el grupo». Anular una factura del grupo sigue igual: queda en el grupo y deja de sumar | `DEC-024`; D17 |
+| D20 | **Unicidad:** `idx_invoice_number_unique` pasa a filtrado (`WHERE invoice_group_id IS NULL`) y `invoice_groups` lleva su propio índice único. `AssignInvoiceNumberHandler`, `IssueInvoiceHandler` y los comandos de grupo validan el número contra las facturas sueltas y contra los grupos | D17 |
+| D21 | **Pantalla:** en Pendientes, en las pestañas Báscula, Guía de salida y Montacargas, un botón **«Facturar en grupo»** en la barra de la lista abre el diálogo `InvoiceGroupIssueDialog`: «Día» (por omisión, el más antiguo con dos o más candidatas), «Facturar a» con tarjetas (`AppOptionCards`): Consumidor final (por omisión), Tercero registrado o Persona no registrada; la lista de las facturas de contado sin número de ese día (de C-F08M-02 con `category`, motivo y fecha, `all=true`), con casillas: vienen marcadas las que ya van a ese destinatario y se puede marcar o desmarcar cualquiera; el total de las marcadas; «N.º SIIGO»; y «Facturar {n} cobros · {total}». Al terminar, las filas salen de Pendientes y bajan los contadores | Hallazgo 6 («se hace por día») |
+| D22 | **Cómo se ve:** en Facturas y Archivadas, el N.º SIIGO de una factura del grupo lleva un icono de grupo con la ayuda «Facturada en grupo: {n} cobros · {total}». La fila expandida y la página de la factura muestran el bloque «Factura en grupo»: número, día, destinatario, total y sus cobros (con enlace), con «Corregir N.º SIIGO» y «Deshacer grupo». Cobros por servicio muestra cada cobro con el número del grupo. Facturación anual (`GetBillingAnnualHandler.cs:24-58`) cuenta y lista **un renglón por grupo** (número, fecha, destinatario, servicio y el total del grupo), porque en SIIGO es una sola factura | D17 |
+
+### Hallazgo 8 — Hoy / Ayer en Pendientes
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D23 | En Pendientes, pestañas Báscula, Guía de salida y Montacargas, la lista se agrupa por la fecha de la fila (`date`): **«Hoy»**, **«Ayer»** y, para los días anteriores, uno por día con su fecha, «Jueves 03/12/2026». Se prefiere un grupo por día a uno solo de «Anteriores» porque Facturación consolida por día (D21). Los grupos siguen el chip «Orden» (por omisión, el más antiguo primero, así que «Hoy» queda al final). Almacenamiento no cambia. Se usa el `groupBy` de `AppListDetail` con un ayudante nuevo de Facturación; el día en Colombia sale de la utilidad que hoy usa Notificaciones, que se mueve a `F/app/utils/colombia-date.ts` | Hallazgo 8 |
+
+### Hallazgo 9 — Reporte de báscula y neto
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D24 | En el PDF del reporte de báscula, la columna «Cliente» pasa a **«Destinatario»** (la página ya lo dice) | Hallazgo 9 |
+| D25 | **Neto efectivo**, una sola regla para los cuatro lugares de §1 (9 y 9 bis): el neto de un camión (entrada de depósito) es el que ya muestra el detalle del ciclo, su neto efectivo (`ManifestDeducedWeights`: dos pesajes, o el peso de mercancía con un solo pesaje); el de un ciclo sin entradas (Solo báscula, Salida) sale de `WeighingTotals.From(pesajes, completo, …)` (CHG-76: con un solo pesaje, ese peso). Lo usan el reporte diario de báscula (filas, «Peso Neto Total» de la página y del PDF), `InvoiceOperations` (Facturas, página de la factura y Cobros por servicio) y el detalle de Ingresos por agencia. Sin peso conocido, «—», y no suma | Hallazgo 9; F01 D21; DEC-057 D12 |
+
+## 3. Contratos
+
+| Código | Endpoint | Cambio | ¿Aditivo? |
+| --- | --- | --- | --- |
+| C-ACF-01 | `POST product` (`ProductController`) | Sin `sku`; la respuesta trae el asignado | No (el FE deja de mandarlo en la misma entrega) |
+| C-ACF-02 | `GET billing/invoices/{weighbridge,exit-guides,forklift,storage}` | `scope=active\|archived` | Sí |
+| C-ACF-03 | Fila de Báscula de Facturas y fila del reporte de cobros | `ticketConsecutive` (entero, nulo) | Sí |
+| C-ACF-04 | `GET reports/service-charges` y su PDF | `rows` con `mode`, `creditTotal`, `cashTotal`, `grandTotal`, `totalsByMethod`; salen `blocks` | No |
+| C-ACF-05 | `GET settings/exchange-rates/status` | Nuevo (D12) | Sí |
+| C-ACF-06 a 08 | `POST`, `PUT …/number` y `DELETE billing/invoice-groups` | Nuevos (D18, D19) | Sí |
+| C-ACF-09 | Detalle y filas de factura | `invoiceGroup` (id, número, día, cobros, total) o nulo | Sí |
+
+Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`BillingController`, `SettingsController`, `BillingReportsController`) y quedan en el reporte de cierre de cada fase.
+
+## 4. Archivos
+
+**BE-1 (reportes y neto: D7, D9, D10, D24, D25):**
+- `B/Wms.Domain/Services/DocumentNumberFormat.cs` (`TryParseNumber`).
+- `B/Wms.Application/Weighbridge/Common/Services/WeighingTotals.cs` o una regla nueva al lado (neto efectivo de D25), `DailyBillingReportBuilder.cs`, `DailyBillingPdfService.cs`, `B/Wms.Application/Weighbridge/Queries/GetDailyBillingReport/GetDailyBillingReportHandler.cs`.
+- `B/Wms.Application/Billing/Common/Services/InvoiceOperations.cs`; la fila de Báscula de Facturas (`GetWeighbridgeInvoices`, C-ACF-03).
+- `B/Wms.Application/Reports/Queries/GetCustomsAgencyEntryDetail/GetCustomsAgencyEntryDetailHandler.cs`.
+- `B/Wms.Application/Reports/Common/DTOs/ServiceChargesDtos.cs`, `Queries/GetServiceCharges/*` (sale `ServiceChargesBlocks`, entra la regla de modo y totales), `Pdf/ServiceChargesPdfService.cs`.
+- Pruebas: `Wms.Tests` (`TryParseNumber`, neto efectivo, totales de C-ACF-04, reporte diario) y `Wms.IntegrationTests` (reporte diario y de cobros con un pesaje único y con dos; Ingresos por agencia).
+
+**BE-2 (SKU, archivadas y tasa: D1 a D3, D5, D11, D12):**
+- `B/Wms.Domain/Enums/DocumentSequenceType.cs`, `DocumentNumberFormat.cs`, `B/Wms.Application/Common/Services/DocumentNumberGenerator.cs` (serie sin año).
+- `B/Wms.Application/Products/Commands/CreateProduct/*`, `WeighbridgeProductResolver.cs`, `ImportPackingListCommandHandler.cs`.
+- `B/Wms.Application/Billing/Common/Services/InvoiceTabs.cs` (alcance) y las cuatro consultas de pestaña.
+- `B/Wms.Domain/Services/ExchangeRateStatusRules.cs` (nuevo), `B/Wms.Application/Settings/ExchangeRates/WeeklyExchangeRates.cs`, `B/Wms.Api/Controllers/v1/SettingsController.cs`.
+- Pruebas: reglas de estado de la tasa y de la serie; las cuatro altas de producto que cambian; alcance de las pestañas; la de punta a punta de D11.
+
+**BE-3 (grupos: D16 a D20, D22 del lado del API):**
+- `B/Wms.Domain/Entities/Billing/InvoiceGroup.cs` (nuevo), `Invoice.cs`; `B/Wms.Infrastructure/Persistence/Configurations/Billing/*`; migración `AddInvoiceGroups`.
+- `B/Wms.Application/Billing/Commands/InvoiceGroups/*` (nuevos), `AssignInvoiceNumberHandler.cs`, `IssueInvoiceHandler.cs`, `InvoiceGroupRules` (puro).
+- Detalle y filas de factura (C-ACF-09); `GetBillingAnnualHandler.cs` y su PDF (un renglón por grupo).
+- Pruebas: `InvoiceGroupRules`; integración de crear, corregir, deshacer, número repetido, anular un miembro, reporte anual y cobros.
+
+**FE-1 (Facturas, Pendientes y reportes: D4 a D10, D23):**
+- `F/app/pages/billing/invoices/index.vue` (alcance), página nueva `F/app/pages/billing/invoices/archived.vue`, `F/app/components/layout/menu-model.ts`, `F/app/features/billing/utils/invoice-table.ts`, `invoice-display.ts`, `invoice-export.ts`, contratos y simulados.
+- `F/app/pages/billing/reports/service-charges.vue`, `ServiceChargesBlock.vue` (pasa a tabla única), `billing-report-export.ts`, contrato `billing-report.ts`.
+- `OtherServicesPendingTab.vue` (`groupBy`), ayudante de grupo por día, `F/app/utils/colombia-date.ts`, `notification-display.ts`.
+
+**FE-2 (SKU y tasa: D3, D13 a D15):**
+- `F/app/pages/admin/products/index.vue`, `ProductQuickDialog.vue`, contratos de productos.
+- `F/app/features/settings/components/ExchangeRateGuard.vue` (nuevo: franja y diálogo), su consulta, `F/app/layouts/default.vue`.
+
+**FE-3 (grupos: D19, D21, D22):**
+- `F/app/features/billing/components/InvoiceGroupIssueDialog.vue` (nuevo), `OtherServicesPendingTab.vue` (botón), fila expandida e `invoice-page` (bloque «Factura en grupo»), `InvoiceActionHost.vue` y `invoice-action-rules.ts` (acciones del grupo), contratos.
+
+**I:** este plan, `D/planes/README.md`, `D/contexto/decisiones.md` (`DEC-103`), `D/contexto/estado.md`, casos de QA en §6.
+
+## 5. Fases
+
+| Fase | Qué | Criterio de salida |
+| --- | --- | --- |
+| BE-1 | D7, D9, D10, D24, D25 | `dotnet build` sin errores; pruebas de Billing, Reports y Weighbridge en verde; modelo sin cambios |
+| BE-2 | D1 a D3, D5, D11, D12 | Ídem, más Products, Settings y ForeignTrade; modelo sin cambios |
+| BE-3 | D16 a D20, D22 (API) | Ídem; migración `AddInvoiceGroups` aplicada en `wmsdb` y `has-pending-model-changes` limpio |
+| FE-1 | D4 a D10, D23 (depende de BE-1 y BE-2) | Specs de Facturación, reportes y guardias en verde; `yarn typecheck` sin errores; `eslint` de lo tocado sin errores |
+| FE-2 | D3, D13 a D15 (depende de BE-2) | Ídem, más productos, configuración y layout |
+| FE-3 | D19, D21, D22 (depende de BE-3) | Ídem |
+| I | QA local en navegador, suite completa, docs y fusión | Casos de §6 en PASA; `dotnet test` completo; `yarn build`, `yarn test`, `yarn typecheck` y `yarn lint` (igual o menos errores que `develop`); fusión `--no-ff` a `develop` con tu aprobación |
+
+**Ramas:** `ac/ajustes-capacitacion-facturacion` desde `develop`, en BE y FE; los dos checkouts están limpios en `develop`, así que se trabaja en ellos. Commit al cerrar cada fase y push de la rama. Una fase por turno. La fusión en `develop` espera tu QA. Si llegan antes otros cambios a `develop` en los mismos archivos, la rama se actualiza desde `develop` antes de I.
+
+## 6. QA (local, navegador)
+
+| Caso | Pasos | Esperado |
+| --- | --- | --- |
+| QA-ACF-01 | Crear un producto en Configuración, en el alta rápida de CE, en báscula y con una lista de empaque | Ninguna pide SKU; cada uno sale con `PRD-` seguido del consecutivo; el SKU se puede corregir en la edición |
+| QA-ACF-02 | Abrir Facturas y Archivadas | Facturas solo con Aprobada, Pago parcial y Vencida; Archivadas solo con Pagada y Anulada, con sus pestañas, filtros, exportar y fila expandible |
+| QA-ACF-03 | Pestaña Báscula de Facturas y su Excel | «Tiquete» `2026T00021` y «Consecutivo» 21 en columnas separadas |
+| QA-ACF-04 | Cobros por servicio de Báscula, un día con contado y crédito, en pantalla, PDF y Excel | Una sola tabla con las columnas de D9, «Totales:» con crédito y contado, «Total:» con la suma y la línea por método; neto con valor en los de pesaje único |
+| QA-ACF-05 | Lo mismo en Guía de salida y Montacargas | Sus columnas de D9 y los mismos totales |
+| QA-ACF-06 | Depósito en USD con ingreso en una semana anterior y tasas de las dos semanas; facturarlo hoy | La factura usa la tasa de la semana de ingreso; el panel muestra esa tasa |
+| QA-ACF-07 | Dejar la última tasa terminando mañana y entrar como CE y como Facturación | La franja de D13; la X la oculta hasta el otro día; como solo Admin no sale |
+| QA-ACF-08 | Dejar sin tasa el día de hoy y entrar como CE y como Facturación | El diálogo de D14 no se cierra; al registrar la tasa se cierra y la app sigue; «Cerrar sesión» funciona |
+| QA-ACF-09 | Pendientes › Báscula con cobros de hoy, ayer y de días anteriores | Grupos «Hoy», «Ayer» y uno por día anterior, en el orden del chip |
+| QA-ACF-10 | «Facturar en grupo» con 9 cobros a consumidor final de un día y uno al conductor | Un grupo con un N.º SIIGO para los 9 y la suma de sus valores; el del conductor queda en Pendientes y se factura aparte; el reporte de cobros muestra los 9 con el mismo número |
+| QA-ACF-11 | Intentar agrupar cobros de dos días, de otro servicio, uno a crédito o con un número ya usado | Mensaje de D16 o 409 de D18, sin cambios |
+| QA-ACF-12 | Corregir el número del grupo y luego deshacerlo; anular un cobro de otro grupo | El número cambia en todos con motivo; al deshacer vuelven a Pendientes; la anulada deja de sumar al total del grupo; Facturación anual muestra un renglón por grupo |
+| QA-ACF-13 | Reporte de báscula del día (página y PDF) con pesajes únicos, de dos pesajes, Solo báscula y Salida | Columna «Destinatario»; neto en cada fila con peso conocido; «Peso Neto Total» igual a su suma |
+
+## 7. Riesgos
+
+- **Diálogo que bloquea (D14):** si nadie tiene la tasa a primera hora, CE y Facturación no trabajan hasta registrarla. Por eso el aviso previo de D13 sale dos días antes, el diálogo ofrece «Cerrar sesión» y Admin no se bloquea. Si hace falta más margen, el número de días de D12 es una constante.
+- **N.º SIIGO repetido entre facturas (D20):** el índice filtrado deja que solo las del mismo grupo compartan número; cualquier otro camino que asigne número debe validar contra los grupos. Se buscan todos con `grep` de `InvoiceNumber` en los comandos de BE-3.
+- **Contratos no aditivos (C-ACF-01 y C-ACF-04):** el FE y el API de esta rama van juntos; un frontend viejo contra el API nuevo rompe el alta de productos y la página de cobros. El despliegue final lleva los dos.
+- **Neto (D25):** cambia lo que muestran Facturas, Cobros por servicio e Ingresos por agencia en los cobros de pesaje único (de «—» a un valor). Es la corrección, pero conviene cotejar un día real en QA-ACF-04 y 13.
+- **SKU (D2):** un SKU escrito a mano con forma `PRD-` hace saltar la serie; no hay choque, solo un hueco.
+
+## 8. Fuera de este plan
+
+- **Hallazgo 10, barrido de reportes (P4):** va en un análisis propio, `D/analisis/analisis-barrido-reportes-legacy-v2-AAAA-MM-DD.md`. Parte del mapeo de la paridad (`D/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.5) y de los 15 reportes del menú; corre cada uno sobre datos migrados y de la fase 2, busca columnas vacías por cambios del modelo (como D25) y compara con lo que mostraba el legacy, sin copiar datos reales al informe. Su resultado es la lista de defectos y brechas, y después, su plan de corrección. El defecto del neto de §1 (9 bis) ya queda corregido aquí.
