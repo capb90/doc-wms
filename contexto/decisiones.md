@@ -474,3 +474,10 @@ Fuente: el usuario, 2026-12-03 (pedidos del plan; «Apruebo, arranca BE-1»; P1 
 - **Compatibilidad:** la acción `AssignNumber` y el diálogo «Asignar N.º SIIGO» quedan en el código sin uso para la de contado.
 
 Fuente: el usuario, 2026-12-07 (pedidos 1 y 2 del plan; «Solo el cobro», «Fijos», «Siguen fuera»; «Apruebo, arranca BE-1»). Plan: `planes/sprint-11/plan-cerrado-metodo-pago-y-facturar-contado-2026-12-07.md` (D1 a D9).
+
+**DEC-099 — Rótulos cortos de los motivos de «Depósitos por facturar»** (2026-12-07). Cambia los rótulos de D9 de F08 (`planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-operacion-facturas-2026-11-28.md`). «Período cumplido» se leía como un período ya terminado cuando es el que está en curso, y «Borrador sin SIIGO» no distinguía nada porque los dos motivos son borradores sin N.º SIIGO.
+- **Rótulos:** «Anulada sin refacturar» pasa a «Anulada» (`Cancelled`), «Borrador sin SIIGO» a «Período cerrado» (`DraftClosedPeriod`: un período cerrado o un depósito cerrado) y «Período cumplido» a «Período en curso» (`CurrentPeriod`). Valen para la etiqueta, el chip «Motivo» y la exportación.
+- **Tooltip:** la etiqueta lo muestra siempre, en el panel y en la lista. Dice el motivo completo («Factura anulada sin refacturar.», «Período cerrado sin facturar.», «Período en curso sin facturar.») y, si el depósito tiene otros motivos, «También: …» con sus rótulos cortos.
+- **No cambia:** la regla del motivo, su orden de prioridad ni los valores del contrato (`PendingReason`).
+
+Fuente: el usuario, 2026-12-07 («Que rotulos se pueden utilizar para hacerlos mas entendibles, deben ser autoexplicativos»; «Usar versión corta»; «Sí, commit y fusión»). Sin plan cerrado (cambio de textos). Fusión en `develop`: FE `9d1a0a0` (commit `2ca0ca1`).
