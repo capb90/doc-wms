@@ -173,9 +173,9 @@ QA en local el 2026-12-07 sobre `wmsdb` (Docker, 5433), con el API de la rama en
 **Defecto del plan, corregido (FE `5785935`).** A 1280 y 1440 px, con una fila expandida, la celda fija de «Acciones» de la fila siguiente quedaba transparente (la regla D40 de `AppDataTable` le ponía `transparent` a la fila sin raya desfasada por la expansión), y al desplazar a lo ancho se veía el texto que pasaba por debajo de ⋮ y «Pagar». Ahora hereda el fondo de su fila (`inherit`), en claro y en oscuro; prueba nueva en `AppDataTable.spec.ts`. Antes: `qa-09-antes-celda-acciones-transparente-1280.png`; después: `qa-02-guia-acciones-fija-desplazada.jpg` y `qa-09-oscuro-1280-corregido.jpg`.
 
 **Observaciones menores (no bloquean; para la QA del usuario):**
-- «+1 depósitos» en plural cuando sobra un depósito (debería decir «+1 depósito»).
-- En la fila de una consolidada, «Valor mercancía» muestra solo el del primer depósito.
-- En Guía y Montacargas, a 1440 px con el menú abierto, «Estado» queda bajo «Acciones» hasta desplazar a lo ancho (esperado, §7 «Ancho»).
+- «+1 depósitos» en plural cuando sobra un depósito (debería decir «+1 depósito»). **Corregido** (FE `7d5805b`, rama `ac/facturas-tabla-ajustes-menores`).
+- En la fila de una consolidada, «Valor mercancía» muestra solo el del primer depósito. **Corregido** (FE `7d5805b`): la suma ya incluía todos los depósitos, pero con uno en pesos y otro en dólares solo se veía el monto en dólares. Ahora va un monto por moneda, «Total COP» cuando hay más de una y la TRM solo si es una sola.
+- En Guía y Montacargas, a 1440 px con el menú abierto, «Estado» queda bajo «Acciones» hasta desplazar a lo ancho (esperado, §7 «Ancho»). **Corregido** (FE `7d5805b`): filtros de la tabla de 5.5rem, placeholder «Vence», y el número pendiente, el destinatario, la fecha de salida y el período pueden partirse en dos líneas. Guía, Montacargas y Báscula caben a 1440 px con el menú abierto. Almacenamiento sigue desbordando unos 125 px, porque tiene más columnas con montos.
 - Los filtros de la franja se conservan por pestaña al cambiar de pestaña.
 
 **«Ingresó» y «Saldo en bodega» en 0 kg (preexistente, no se corrige aquí).** En la fila expandida de Almacenamiento y Guía (y en el detalle del depósito de Pendientes, que usa el mismo resumen), el depósito 2026BA00002 muestra «Ingresó 8 · 0 kg» y «Saldo 2 · 0 kg», aunque sus entradas suman 14.800 kg; 2026BA00013 muestra «935 · 0 kg» con tres entradas de 32.020, 32.020 y 32.010 kg; 2026EXP00001, «20 · 0 kg».
