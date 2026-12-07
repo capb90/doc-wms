@@ -1,6 +1,6 @@
 # Plan cerrado — Método de pago en tarjetas y «Facturar» para la de contado pagada
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). En ejecución: BE-1 cerrada el 2026-12-07 (BE `4ea50ad3`, rama `ac/metodo-pago-y-facturar-contado`).
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). En ejecución: BE-1 cerrada el 2026-12-07 (BE `4ea50ad3`, rama `ac/metodo-pago-y-facturar-contado`). FE-1 cerrada el 2026-12-07 (FE `4178bdd`, en un worktree del scratchpad: el checkout principal del frontend tiene un `nuxt dev` en 3000 y el `yarn install` pendiente de D7 de la compuerta de tipos).
 > **Origen:** pedidos del usuario del 2026-12-07:
 > 1. En el formulario de cobro compartido (Báscula, montacargas, guía de salida), el **método de pago** se elige con tarjetas del mismo estilo que «¿A quién se le cobra?».
 > 2. En `/billing`, la factura de contado ya pagada (p. ej. de báscula) solo ofrece «Asignar N.º SIIGO». Toda factura, pagada o no, debe pasar por la revisión de Facturación y permitir cambiar el destinatario, porque en ese momento se factura.
@@ -63,7 +63,7 @@
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
 | BE-1 | D4, D7, D8 y `ActionFor` | `dotnet build` sin errores; `Wms.Tests` y `Wms.IntegrationTests` en verde (pruebas acotadas a Billing durante la fase, suite completa en I); `has-pending-model-changes` limpio. **Cerrada** el 2026-12-07 (BE `4ea50ad3`): Billing en `Wms.Tests` 928 en verde, en `Wms.IntegrationTests` 343 en verde (2 nuevas en `InvoicePaidCashIssueTests`); modelo sin cambios. Además de lo listado, `AssignCustomer` y `AssignUnregisteredRecipient` aceptan la de contado por facturar (D6); las validaciones de número, fecha, notas y detalle de `Issue` pasan a `ValidateIssueData`, compartida con `IssuePaidCashSale` |
-| FE-1 | D1, D2, D5, D6 | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores |
+| FE-1 | D1, D2, D5, D6 | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores. **Cerrada** el 2026-12-07 (FE `4178bdd`): `test/unit/billing`, `test/unit/components` y `test/components` en verde (29 + 92 archivos; 241 y 458 pruebas, con `AppOptionCards.spec.ts` nueva y dos casos nuevos de «Facturar» de contado); `yarn typecheck` 0 → 0; `eslint` de los 15 archivos tocados sin errores ni avisos. `OtherServicePanel.vue` no cambió: su botón ya sigue a `action`, que el backend manda siempre `Issue`. El resumen de «Facturar» de contado suma «Pagado» y toma el saldo del detalle (C-F08-06), porque la vista previa no conoce los pagos |
 | I | QA local en navegador, suite completa, docs y fusión | Casos de §5 en PASA; `yarn build`, `yarn test`, `yarn lint` (igual o menos errores), `dotnet test` completo; fusión `--no-ff` a `develop` con tu aprobación |
 
 **Ramas:** `ac/metodo-pago-y-facturar-contado` desde `develop`, en BE y FE (como el plan de destinatarios). Commit al cerrar cada fase y push de la rama. La fusión en `develop` espera tu QA.
