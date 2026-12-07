@@ -1,6 +1,12 @@
 # Plan cerrado — Peso del resumen del depósito de Facturación (C-F08-31)
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario y sus respuestas a P1 a P3 (§2).
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). Ninguna fase arrancada: BE-1 espera la orden del usuario.
+>
+> **Respuesta del usuario (2026-12-07):**
+> - P1 (depósitos migrados): **A.** El peso del depósito del resumen suma el del legacy, como la facturación (`StorageMerchandiseWeight.Of`); cambia la línea «Pantallas» de `DEC-094` solo para este resumen.
+> - P2 (ramas): **A.** Va en las ramas `ac/facturas-tabla-maestro-detalle` (BE y FE), con la QA y la fusión de Facturas como tabla.
+> - P3 (total de varios productos): **A.** El total «Ingresó» es el peso del depósito, como Levantes; cada producto, y el saldo y lo despachado del total, «—».
+>
 > **Origen:** fase I del plan de Facturas como tabla (`D/planes/sprint-11/plan-cerrado-facturas-tabla-maestro-detalle-2026-12-07.md` §8, «“Ingresó” y “Saldo en bodega” en 0 kg»). Es un defecto previo a ese plan: el resumen del depósito (C-F08-31) da 0 kg en lo ingresado, lo despachado, el por nacionalizar, la existencia y el peso de cada salida. Se ve en la fila expandida de Facturas y en el panel del depósito de Pendientes.
 > **Base:** BE `ac/facturas-tabla-maestro-detalle` `d3498c93` (sobre `develop` `a50a8a61`); FE `ac/facturas-tabla-maestro-detalle` `5785935` (sobre `develop` `9d1a0a0`); docs `main` `8e2154f`. Las líneas de §1 son de esas ramas.
 > **Migración:** ninguna.
