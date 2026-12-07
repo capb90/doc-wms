@@ -1,0 +1,152 @@
+# Plan cerrado — Facturas como tabla con fila expandible (integración de la maqueta)
+
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto, espera tu aprobación.
+> **Origen:** hallazgo «Facturación › En `/billing/invoices`» de `D/planes/sprint-11/qa-manual/hallazgos-INT.md`: Facturas pasa a una tabla con fila expandible (maestro-detalle), dividida por pestañas, con las columnas y el detalle de cada servicio, «Pagar» a la vista, el resto en ⋮ y los filtros en la columna; la vista actual no se borra.
+> **Maqueta aprobada** el 2026-12-07 («Apruebo la maqueta, arma el plan cerrado de la integración»): FE rama `ac/facturas-tabla-maestro-detalle`, commits `2762cdc` (maqueta) y `367bf96` (revisión del usuario), ruta `/billing/invoices-v2` con datos de ejemplo. Revisión pedida y aplicada: «Entrada de báscula» repartida a lo ancho; saldo en ámbar si debe y en verde si está pagada; en Guía de salida, los depósitos con su información relevante y filtros; en Almacenamiento, sin columna «Tipo de mercancía», con el depósito y sus entradas al expandir y sus filtros; el buscador solo con lo que no tiene filtro de columna y del alto de los chips.
+>
+> **Respuesta del usuario (2026-12-07):**
+> - P1 (ruta y menú): **la tabla queda en el menú.** `/billing/invoices` abre la tabla, también desde los enlaces de vuelta; la vista con panel pasa a `/billing/invoices/panel`, sin entrada en el menú, con un botón «Vista con panel» en la barra de la tabla.
+>
+> **Base:** BE `develop` `a50a8a61`; FE `develop` `9d1a0a0` (la rama de la maqueta parte de `fee11c3` y se actualiza con `develop` al empezar FE-1); docs `main` `15c2775`.
+> **Migración:** ninguna.
+> **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`.
+> **Reglas de interfaz:** PI-01 a PI-08, PI-13, PI-14, PI-32 (`D/contexto/patrones-de-interfaz.md`). Excepción que el usuario pidió en el hallazgo y que este plan mantiene: «Buscar en el detalle» fuera de las columnas (PI-03), para lo que no tiene columna (D11).
+> **Cambia:** D13 y D37 de la ronda 2 de F08 (`D/planes/sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md`): la lista con panel deja de ser la vista de entrada de Facturas, pero sigue igual en su nueva ruta.
+
+## 1. Estado actual (con su fuente)
+
+**Frontend**
+- Facturas es una lista con panel (`AppListDetail`) en `F/app/pages/billing/invoices/index.vue` (244 líneas): pestañas con contador por cobrar, franja `InvoiceListFilters` (buscar, Estado, Fecha, Modalidad, Cliente, Destinatario, Vencimiento, Orden), páginas de 25 que se cargan al desplazar (D40) y ruta `?tab=`, `?status=`, `?id=` (D37, línea 17).
+- El menú «Facturas» va a `/billing/invoices` (`F/app/components/layout/menu-model.ts:137`). Vuelven a la lista: `F/app/features/billing/components/invoice-page/InvoicePageHeader.vue:29` y las migas y el enlace de `F/app/pages/billing/invoices/[id].vue:43, 73-74, 96`.
+- Las acciones corren en `InvoiceActionHost`. Su tipo `ActionInvoice` (`F/app/features/billing/components/InvoiceActionHost.vue:31-38`) lo cumple una fila de la lista. Las reglas del menú (`F/app/features/billing/utils/invoice-action-rules.ts`) piden `approvedAt` (de contado por facturar, `isPaidCashSaleToIssue`) y los pagos (`hasPayments`, para «Anular»): la fila no trae ninguno de los dos.
+- El resumen del depósito de Pendientes ya se lee con `usePendingDepositSummary` (`F/app/features/billing/composables/pending-deposit.queries.ts:29`; contrato `F/app/features/billing/contracts/pending-deposit.ts:62-106`): encabezado, mercancía con saldo, entradas, salidas y terceros con el cliente primero.
+- La maqueta aprobada (rama `ac/facturas-tabla-maestro-detalle`): `F/app/pages/billing/invoices-v2/index.vue`, `F/app/features/billing/components/invoice-table/` (`InvoiceTableExpansion`, `InvoiceTableOutsideFilters`, `InvoiceTableRowActions`), `F/app/features/billing/utils/invoice-table.ts` (columnas, filtros de fuera y campos del buscador) e `invoice-table.mock.ts` (datos de ejemplo). `AppDataTable` suma el slot aditivo `subToolbar`.
+
+**Backend**
+- Las cuatro listas (C-F08-01 a C-F08-04): `GET /billing/invoices/{weighbridge|exit-guides|forklift|storage}` (`B/Wms.Api/Controllers/v1/BillingController.cs:97-145`), con `ApplyTabFilters` (sin Borrador, `status`, `due`, `invoiceNumber`, `recipient`; `B/Wms.Application/Billing/Common/Services/InvoiceTabs.cs:64-80`) y los filtros propios de cada pestaña. Ninguna filtra ni ordena por la fecha de la factura.
+- Almacenamiento ya calcula, por depósito, modalidad, tipo de mercancía, moneda, valor y TRM (`B/Wms.Application/Billing/Common/Services/InvoiceOperations.cs:204-276`), pero la fila solo devuelve número, documento, período y fecha límite (`B/Wms.Application/Billing/Queries/GetStorageInvoices/GetStorageInvoicesQuery.cs:154-162`; `StorageDepositPeriodDto`, `B/Wms.Application/Billing/Common/DTOs/InvoiceTabDtos.cs:16-23`).
+- Las referencias de depósito de la fila no llevan el id del depósito: `InvoiceDepositRefDto(Number, DocumentNumber)` (`InvoiceTabDtos.cs:10`); tampoco `StorageOperationDepositDto` (`InvoiceTabDtos.cs:135`).
+- En Guía de salida, `deposit` busca solo el número del depósito y `document`, el CPI (`B/Wms.Application/Billing/Queries/GetExitGuideInvoices/GetExitGuideInvoicesQuery.cs:28-30`); en Almacenamiento, `deposit` busca número o carta porte.
+- El resumen del depósito (C-F08-31, `GET /billing/pending-deposits/{id}/summary`, `BillingController.cs:822`, política `BillingAccess`) trae manifiesto DIAN, fecha de ingreso, modalidad y valor (`B/Wms.Application/Billing/Queries/GetDepositSummary/DepositSummary.cs:23-39`) y las entradas con tiquete, placa, fecha y peso neto (`GetDepositSummaryHandler.cs:105-116`), sin el tipo de mercancía ni la mercancía de cada entrada (las líneas ya se cargan, `GetDepositSummaryHandler.cs:36-37`).
+- Facturación lee el catálogo de tipos de mercancía (`GET /administration/merchandise-types`, `B/Wms.Api/Controllers/v1/AdministrationController.cs:207-215`).
+
+## 2. Decisiones
+
+**Ruta, página y fuente**
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | La tabla pasa a `F/app/pages/billing/invoices/index.vue` (a partir de la maqueta `invoices-v2`). La lista con panel de hoy se mueve sin cambios a `F/app/pages/billing/invoices/panel.vue` (ruta `/billing/invoices/panel`; la ruta estática gana a `[id].vue`), con la miga «Facturación › Facturas › Vista con panel». El menú, las migas y «Volver» siguen en `/billing/invoices` | P1 |
+| D2 | La barra de la tabla lleva, a la derecha y antes de «Exportar», «Vista con panel» (`secondary`, `outlined`, `small`, icono `pi pi-objects-column`), que abre la otra vista con la misma pestaña (`?tab=`). La vista con panel lleva el inverso, «Vista de tabla». Sale la etiqueta «Maqueta · datos de ejemplo» | P1; PI-02 |
+| D3 | Ruta de la tabla: `?tab=` (la pestaña); `?status=` precarga el filtro «Estado» de la columna (el Borrador se ignora); `?id=` abre la página de la factura (`/billing/invoices/{id}`, con `replace`), porque la tabla no tiene panel para elegirla | D37 de la ronda 2 de F08 |
+| D4 | La tabla usa `AppDataTable` en modo `server` con paginador (10, 25 o 50 filas, como Pagos), no las páginas que se cargan al desplazar (D40 queda solo para la vista con panel). Fuente: las cuatro listas de hoy con una consulta paginada nueva, `useInvoiceTabPage(tab, query)` en `invoice.queries.ts` (los mismos `LIST_FETCHERS`, `placeholderData` con la página anterior). Contadores por cobrar (C-F08R-07) y «Exportar» (`INVOICE_EXPORT_COLUMNS`, `all=true` con los filtros de la pestaña) como hoy | Maqueta; PI-32 |
+| D5 | Se borran `invoices-v2/index.vue` e `invoice-table.mock.ts`. Los componentes de `invoice-table/` y `utils/invoice-table.ts` se quedan y pasan de los tipos de la maqueta (`InvoiceTableRow`) a las filas del contrato (`WeighbridgeInvoiceRow`, `ExitGuideInvoiceRow`, `ForkliftInvoiceRow`, `StorageInvoiceRow`) | Maqueta |
+
+**Columnas, filtros y orden** (los de la maqueta; el nombre entre paréntesis es el parámetro del contrato)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D6 | Columnas comunes: «N.º SIIGO» (`invoiceNumber`, orden); «Creación · Vencimiento» con «Creada» y «Vence» en dos líneas, la fecha vencida en rojo; filtro de rango por la fecha de la factura (`invoiceDateFrom`/`invoiceDateTo`, nuevo) y, debajo, «Vencimiento» (`due`); orden `invoiceDate` (nuevo); «Destinatario» nombre y NIT (`recipient`); «Valor · Saldo» (orden `pendingAmount`); «Estado» (`status`, varios, sin Borrador) | Hallazgo; maqueta |
+| D7 | «Creada» y su filtro usan la fecha de la factura: `invoiceDate` (D15 de F08) o, sin ella, el día de `createdAt` en Colombia. El orden por omisión de las cuatro pestañas es `invoiceDate` descendente | Maqueta (columna «Creada») |
+| D8 | Por pestaña: **Báscula** «Tiquete» (`ticketNumber`) y «Placa» (`vehiclePlate`, `VehiclePlateTag` con la «D»). **Guía de salida** «Salida · Guía» (`exitNumber` y `guideNumber`), «Fecha de salida» (`issuedAtFrom`/`To`, orden `issuedAt`), «Placa · Tiquete» (`vehiclePlate` y `ticketNumber`), «Depósito» con su CPI (`deposit`, que también busca el CPI, D17). **Montacargas** «N.º SIIGO» con «No aplica», «Placa», «Tipo de vehículo» (`vehicleType`), «Horas» (orden `hours`), «Fecha del servicio» (`usedAtFrom`/`To`, orden `usedAt`). **Almacenamiento** «Depósito» con su carta porte (`deposit`; con «+N depósitos» en la consolidada), «Modalidad» (`modalityType`), «Período · Fecha límite» (`periodFrom`/`To`, orden `periodStart`), «Valor mercancía» (dólares, pesos y TRM en tres líneas; «TRM pendiente» en rojo) | Hallazgo; revisión de la maqueta (sin «Tipo de mercancía») |
+| D9 | El saldo de «Valor · Saldo» va en ámbar (`--p-orange-600`, en oscuro `-400`) si es mayor que cero y en verde (`--p-green-600`/`-400`) si está en cero; en la anulada, atenuado | Revisión de la maqueta, punto 2 |
+| D10 | Filtros sin columna, en la franja entre las pestañas y la tabla (`InvoiceTableOutsideFilters`, en el slot `subToolbar`): Báscula «Fecha» (`weighedAtFrom`/`To`), «Modalidad» y «Cliente»; Guía de salida «Modalidad», «Cliente» y «Fecha de ingreso» (nuevo); Montacargas «Modalidad» y «Cliente»; Almacenamiento «Cliente» (`depositCustomer`), «Tipo de mercancía» (nuevo) y «Fecha de ingreso» (nuevo). Con alguno, «{n} resultados» y «Limpiar» a la derecha. El chip «Orden» sale: el orden va en los encabezados (D6 a D8) | Hallazgo, punto 3; revisión, puntos 3 y 4 |
+| D11 | «Buscar en el detalle» va en la franja, del alto de los chips, sin la línea de ayuda, y solo nombra lo que no tiene filtro de columna: Báscula «conductor, depósito o carta porte»; Guía de salida «mercancía o manifiesto DIAN»; Almacenamiento «placa, tiquete o manifiesto DIAN»; Montacargas sin buscador. El backend conserva los campos de hoy (la vista con panel los sigue usando) y suma los nuevos (D16) | Revisión de la maqueta, punto 5 |
+| D12 | «Tipo de mercancía» ofrece el catálogo activo (`GET /administration/merchandise-types?isActive=true`) más «Sin tipo»; manda los id separados por coma y `none` para «Sin tipo» | Revisión, punto 4; D55 de F07 |
+
+**Acciones y fila expandida**
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D13 | «Acciones»: «Pagar» (con borde, `small`) cuando la factura se puede pagar, que abre `InvoiceRegisterPaymentMenu`; el resto en ⋮ con `invoiceMenuActions` sin «Registrar pago». Columna fija a la derecha (`stickyActions`). Cada acción va a `InvoiceActionHost` con la fila (cumple `ActionInvoice`); «Ver detalle» abre la página. Tras una acción, el `invalidate` de hoy refresca la página de la tabla y la fila expandida | Hallazgo, puntos 1 y 2 |
+| D14 | Para que el menú de la fila aplique las reglas de hoy sin leer el detalle, la fila suma `approvedAt` y `hasPayments` (algún pago recibido o verificado). `InvoiceForRules` acepta `hasPayments` como alternativa a `payments`; la regla «Anular» no cambia | `invoice-action-rules.ts`; evita una lectura por fila |
+| D15 | La fila expandida lee, al abrirse, el detalle de la factura (C-F08-06, `useInvoiceDetail`: retenciones, pagos, cliente del depósito y operación) y, en Guía de salida y Almacenamiento, el resumen de cada depósito (C-F08-31, `usePendingDepositSummary`). Mientras carga, `Skeleton` como Levantes; si falla, un `Message` de una línea. Contenido, el de la maqueta: encabezado con las retenciones y su total (y el cliente del depósito en Almacenamiento); Báscula «Entrada de báscula» (seis datos en partes iguales); Guía «Depósitos» (depósito y CPI, modalidad, cliente con NIT, fecha de ingreso, manifiesto DIAN, tipo de mercancía y saldo en bodega) y «Mercancía despachada» con su total; Almacenamiento «Depósito» (o la tabla «Depósitos» de la consolidada, con período y valor) y «Entradas del depósito» (fecha, placa, tiquete, mercancía, cantidad y peso neto, con los totales); y «Pagos» con «Anular pago», lo pagado y el pendiente | Maqueta aprobada; PI-13, PI-14 |
+| D16 | En el resumen, el cliente es el primero de `parties` (ya viene primero); «Ingresó» y «Saldo en bodega» salen de `merchandiseTotals.received` y `merchandiseTotals.stock` (cantidad y kg). La fecha de cada entrada es el día (el resumen no trae la hora; la maqueta mostraba fecha y hora) | C-F08-31 |
+
+**Contrato del backend (BE-1, todo aditivo)**
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D17 | **C-FTMD-01, las cuatro listas:** `invoiceDateFrom`/`invoiceDateTo` (en `ApplyTabFilters`, con D7) y la columna de orden `invoiceDate`, que pasa a ser el orden por omisión (D7); la fila suma `approvedAt` y `hasPayments` (D14). `InvoiceDepositRefDto` suma `warehouseStorageId`. **Guía de salida:** `entryDateFrom`/`entryDateTo` (algún depósito de la guía con `WarehouseStorage.EntryDate` en el rango, día en Colombia); `deposit` busca número o CPI. **Almacenamiento:** `StorageDepositPeriodDto` y `StorageOperationDepositDto` suman `warehouseStorageId`; la fila suma por depósito `modalityName`, `merchandiseTypeName`, `currency`, `cargoValue`, `trm` y `trmPending` (ya calculados en `InvoiceOperations.StorageAsync`); filtros `merchandiseType` (id del catálogo y `none`, D12) y `entryDateFrom`/`entryDateTo`. Los filtros y el orden de hoy no cambian | D6 a D12 |
+| D18 | **Búsqueda (D11):** Guía de salida suma el manifiesto DIAN de sus depósitos (`ImportWarehouseStorage.ManifestNumber`); Almacenamiento suma la placa y el tiquete de las entradas vigentes de sus depósitos y el manifiesto DIAN. `searchMatch` no cambia para los campos de hoy; para los nuevos, el área `Entries` (placa y tiquete) y `Header` (manifiesto) | D11 |
+| D19 | **C-FTMD-02, resumen del depósito (C-F08-31):** el encabezado suma `merchandiseTypeName`; cada entrada suma `merchandise: [{ productName, packagingName, quantity }]`, de sus líneas vigentes (la cantidad declarada). Lo demás no cambia (Pendientes lo sigue usando igual) | D15 |
+| D20 | El esquema del frontend de los cambios de D17 y D19 se actualiza en `contracts/invoice.ts` y `contracts/pending-deposit.ts`, con sus simulados (los guardas de simulados lo exigen) | Guardas de `F/test/unit/guards/` |
+
+## 3. Contratos
+
+**C-FTMD-01 — Listas de Facturas (extiende C-F08-01 a C-F08-04)**
+
+```
+GET /billing/invoices/{weighbridge|exit-guides|forklift|storage}
+  + invoiceDateFrom, invoiceDateTo: yyyy-MM-dd           (las cuatro; D7)
+  + sortField=invoiceDate                                 (las cuatro; orden por omisión, desc)
+  + entryDateFrom, entryDateTo: yyyy-MM-dd               (exit-guides, storage)
+  + merchandiseType: "<guid>,<guid>,none"                (storage)
+  ~ deposit: número o CPI                                (exit-guides)
+fila (todas)        + approvedAt: string | null, hasPayments: boolean
+depositRef          + warehouseStorageId: guid           (weighbridge.deposits, exit-guides.deposits)
+storage.deposits[]  + warehouseStorageId, modalityName, merchandiseTypeName, currency, cargoValue, trm, trmPending
+```
+
+**C-FTMD-02 — Resumen del depósito (extiende C-F08-31)**
+
+```
+GET /billing/pending-deposits/{warehouseStorageId}/summary
+header      + merchandiseTypeName: string | null
+entries[]   + merchandise: [{ productName: string, packagingName: string | null, quantity: number }]
+```
+
+Errores: un `merchandiseType` que no es guid ni `none`, o una fecha inválida, responden 400 con el mensaje de los filtros de lista de hoy (`ListFilters`).
+
+## 4. Archivos
+
+**Backend (BE-1):**
+- `B/Wms.Application/Billing/Common/DTOs/InvoiceTabDtos.cs`: D17 (`warehouseStorageId`, campos de almacenamiento, `approvedAt`, `hasPayments`).
+- `B/Wms.Application/Billing/Common/Services/InvoiceTabs.cs`: rango `invoiceDate` en `ApplyTabFilters`; `Core` y `Fill` con `approvedAt` y `hasPayments`.
+- `B/Wms.Application/Billing/Common/Services/InvoiceOperations.cs`: `warehouseStorageId` en guía y almacenamiento.
+- `B/Wms.Application/Billing/Common/Services/InvoiceTabSearch.cs` y `DetailSearch.cs` si hace falta: D18.
+- `B/Wms.Application/Billing/Queries/Get{Weighbridge,ExitGuide,Forklift,Storage}Invoices/*Query.cs`: parámetros, orden `invoiceDate` y filtros de D17; búsqueda de D18.
+- `B/Wms.Application/Billing/Queries/GetDepositSummary/DepositSummary.cs` y `GetDepositSummaryHandler.cs`: D19.
+- `B/Wms.Api/Controllers/v1/BillingController.cs`: solo si los parámetros nuevos no llegan por `[FromQuery]` del objeto de consulta.
+- Pruebas: `B/Wms.IntegrationTests/Billing/F08/InvoiceTabListsTests.cs` (rango y orden por fecha de la factura en las cuatro; `approvedAt` y `hasPayments`; `entryDate` y `deposit` por CPI en guía; `merchandiseType` con id y `none`, `entryDate` y campos nuevos de almacenamiento; búsqueda por manifiesto, placa y tiquete de entrada; 400 por `merchandiseType` inválido); `PendingDepositsTests.cs` (tipo de mercancía y mercancía por entrada del resumen).
+
+**Frontend (FE-1 y FE-2, dependen de BE-1):**
+- `F/app/pages/billing/invoices/index.vue` (la tabla, D1 a D4), `F/app/pages/billing/invoices/panel.vue` (la vista de hoy movida, con «Vista de tabla»); se borran `F/app/pages/billing/invoices-v2/index.vue` y `F/app/features/billing/utils/invoice-table.mock.ts` (D5).
+- `F/app/features/billing/utils/invoice-table.ts` (columnas con los parámetros del contrato, consulta de la tabla con la franja, D6 a D12), `components/invoice-table/InvoiceTableOutsideFilters.vue` (D10 a D12), `InvoiceTableRowActions.vue` (D13), `InvoiceTableExpansion.vue` (D15, D16).
+- `F/app/features/billing/composables/invoice.queries.ts` (`useInvoiceTabPage`, D4); `utils/invoice-action-rules.ts` (`hasPayments`, D14); `contracts/invoice.ts`, `contracts/pending-deposit.ts` y sus simulados (D20).
+- Pruebas: `F/test/unit/billing/invoice-table.spec.ts` (nuevo: columnas por pestaña, parámetros de la consulta con columnas y franja, campos del buscador), `invoice-action-rules.spec.ts` (`hasPayments`), `F/test/components/billing/invoice-table-expansion.spec.ts` (nuevo: bloques por pestaña, carga y error), `invoice-table-row-actions.spec.ts` (nuevo: «Pagar» y ⋮), y las pruebas de la página de Facturas de hoy pasan a la ruta `panel` (mismos casos). Si la guardia de rutas de listados (`F/test/unit/guards/list-pattern-routes.ts`) nombra `/billing/invoices`, se actualiza con la ruta nueva.
+
+**Docs (I):** este plan, `D/planes/README.md`, `D/contexto/decisiones.md` (`DEC-100`), `D/contexto/estado.md`, y una línea en `D/planes/sprint-11/qa-manual/hallazgos-INT.md` con el estado del hallazgo.
+
+## 5. Fases
+
+| Fase | Qué | Criterio de salida |
+| --- | --- | --- |
+| BE-1 | D17 a D19 (C-FTMD-01 y C-FTMD-02) | `dotnet build` sin errores; pruebas de Billing de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio |
+| FE-1 | Rama actualizada con `develop`; D1 a D14 y D20: rutas, tabla con datos reales, columnas, filtros, orden, franja, acciones y contratos | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores; la tabla de las cuatro pestañas se ve en local con el API de la rama |
+| FE-2 | D15 y D16: la fila expandida con el detalle y los resúmenes de depósito | Specs y lint de lo tocado en verde; `yarn typecheck` sin errores |
+| I | QA local en navegador (§6), suite completa, docs y fusión | Casos de §6 en PASA; `yarn build`, `yarn test`, `yarn lint` (igual o menos errores que `develop`), `dotnet test` completo; fusión `--no-ff` a `develop` con tu aprobación |
+
+**Ramas:** BE `ac/facturas-tabla-maestro-detalle` desde `develop`; FE sigue en `ac/facturas-tabla-maestro-detalle` (la de la maqueta), actualizada con `develop` al empezar FE-1. Commit al cerrar cada fase y push de la rama. La fusión en `develop` espera tu QA. El checkout principal del frontend tiene el `nuxt dev` de 3000: si hace falta otra rama a la vez, las fases trabajan en un worktree del scratchpad, como en el plan de método de pago.
+
+## 6. QA (local, navegador)
+
+| Caso | Pasos | Esperado |
+| --- | --- | --- |
+| QA-FTMD-01 | Menú «Facturas»; «Vista con panel» y «Vista de tabla»; «Volver» desde la página de una factura | El menú abre la tabla; los botones cambian de vista con la misma pestaña; «Volver» llega a la tabla en la pestaña de la factura |
+| QA-FTMD-02 | Las cuatro pestañas con datos reales | Columnas de D6 y D8 con una línea por valor; contador por cobrar en cada pestaña; paginador; «Acciones» fija al desplazar a lo ancho |
+| QA-FTMD-03 | Filtros de columna y de la franja en cada pestaña; «Limpiar filtros» y «Limpiar» | Cada filtro reduce las filas según su campo; «Creación» por la fecha de la factura; «Vencimiento» como el chip de hoy; «Tipo de mercancía» con «Sin tipo»; «Fecha de ingreso» por el ingreso del depósito |
+| QA-FTMD-04 | Orden por los encabezados | Por omisión, la factura más reciente primero; ordena por N.º SIIGO, fecha, saldo y las fechas y horas de cada pestaña |
+| QA-FTMD-05 | «Buscar en el detalle» | Mismo alto que los chips; Báscula por conductor; Guía por mercancía y manifiesto; Almacenamiento por placa o tiquete de una entrada; Montacargas sin buscador |
+| QA-FTMD-06 | «Pagar» → «Pago completo en efectivo» en una factura con saldo | El pago se registra; la fila pasa a «Pagada», el saldo a verde en cero y desaparece «Pagar» |
+| QA-FTMD-07 | Menú ⋮ de una de contado sin N.º SIIGO, de una con pagos y de una anulada | Las mismas acciones que el panel de hoy («Facturar», sin «Anular» si tiene pagos, «Ver detalle» y «Descargar PDF» en la anulada) |
+| QA-FTMD-08 | Expandir una de cada pestaña y una consolidada de almacenamiento | Bloques de D15 con datos reales; retenciones y cliente del depósito en el encabezado; totales al pie; «Anular pago» como hoy |
+| QA-FTMD-09 | Tema oscuro y ventana de 1280 px | Colores de saldo y estados legibles; la fila expandida del ancho visible |
+| QA-FTMD-10 | `/billing/invoices/panel` | La vista con panel funciona como hoy (filtros, panel, acciones, `?id=`) |
+
+## 7. Riesgos
+
+- **Rendimiento de la fila expandida:** cada depósito pide su resumen; una guía o una consolidada con muchos depósitos hace varias lecturas. Se piden solo al abrir la fila y quedan en caché de la consulta; si una factura pasa de cinco depósitos, se revisa en I.
+- **Filtros nuevos sobre los depósitos de la factura (D17):** van por las líneas y sus períodos o guías, con `EXISTS`; se revisan los planes de consulta en la base local con la carga del legacy antes de cerrar BE-1.
+- **Dos vistas sobre las mismas acciones:** las dos usan `InvoiceActionHost` y las mismas reglas; un cambio futuro en las acciones se prueba en las dos.
+- **Ancho:** Guía de salida y Almacenamiento se desplazan a lo ancho a 1440 px con el menú abierto (visto en la maqueta); «Acciones» queda fija y la fila expandida toma el ancho visible.
