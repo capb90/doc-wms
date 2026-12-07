@@ -1,6 +1,6 @@
 # Plan cerrado — Pendientes de Facturación en pestañas por servicio
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada el 2026-12-07 (BE `fe4b0f4b`, rama `ac/pendientes-pestanas-por-servicio`, en un worktree del scratchpad). FE-1 cerrada el 2026-12-07 (FE `3dd6558`, misma rama, en un worktree del scratchpad). Fase I hecha el 2026-12-07 («Sí, arranca la fase I»): QA-PPS-01 a 08 PASA (§7), suite completa en verde, `DEC-102`. La fusión en `develop` espera la aprobación del usuario.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada el 2026-12-07 (BE `fe4b0f4b`, rama `ac/pendientes-pestanas-por-servicio`, en un worktree del scratchpad). FE-1 cerrada el 2026-12-07 (FE `3dd6558`, misma rama, en un worktree del scratchpad). Fase I hecha el 2026-12-07 («Sí, arranca la fase I»): QA-PPS-01 a 08 PASA (§7), suite completa en verde, `DEC-102`. **Fusionado en `develop`** el 2026-12-07 con el «sí» del usuario («Sí, fusiona»): BE `7fefe96e`, FE `a11e936`.
 > **Origen:** pedido del usuario del 2026-12-07: «Dividir en tabs por tipo de servicio. Depósitos por facturar poner el nombre de Almacenamiento y el tab de "Otros servicios por facturar" se divide por cada servicio "Báscula", "Guía de salida", "Montacargas" como en /billing/invoices».
 >
 > **Respuestas del usuario (2026-12-07):**
@@ -101,5 +101,7 @@
 | QA-PPS-08 | **PASA.** El menú sigue en `total`: 36 con el borrador (35 de las pestañas + 1 del aviso) y 35 después de facturarlo |
 
 **Suite completa:** BE `dotnet build` sin errores; `Wms.Tests` 3518 y `Wms.IntegrationTests` 1193 en verde (1192 de `develop` más la nueva de BE-1). FE `yarn test` 226 archivos y 1449 pruebas en verde (1447 de `develop` más las dos nuevas de FE-1); `yarn typecheck` 0 errores; `yarn build` correcto; `yarn lint` 207 problemas (57 errores, 150 avisos), igual que `develop` `9d1a0a0`.
+
+**Fusión (2026-12-07):** `--no-ff` sobre `develop`, que ya traía Facturas como tabla y el peso del resumen (BE `2706c969`, FE `99fa34e`), sin conflictos de texto. Un choque de semántica: la prueba C-PRD-01 de `pending-page.spec.ts` (plan del peso) montaba `/billing` sin `?tab=` esperando Depósitos; ahora abre Báscula, así que monta `?tab=storage` (en el mismo commit de la fusión). Después de fusionar: BE `dotnet build` sin errores, Billing de `Wms.Tests` 936 y de `Wms.IntegrationTests` 308 en verde; FE `yarn typecheck` 0 errores, `yarn test` 229 archivos y 1480 pruebas en verde, `yarn lint` 207 problemas (57 errores, 150 avisos), igual que antes.
 
 Observación sin cambio: con un borrador abierto, Escape cierra el menú ⋮ y también el diálogo de borradores (comportamiento de PrimeVue con el diálogo modal).
