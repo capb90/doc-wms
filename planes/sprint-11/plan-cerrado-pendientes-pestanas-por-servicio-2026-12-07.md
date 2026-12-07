@@ -1,6 +1,6 @@
 # Plan cerrado — Pendientes de Facturación en pestañas por servicio
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada el 2026-12-07 (BE `fe4b0f4b`, rama `ac/pendientes-pestanas-por-servicio`, en un worktree del scratchpad). FE-1 cerrada el 2026-12-07 (FE `3dd6558`, misma rama, en un worktree del scratchpad). La fase I espera la orden.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Apruebo, arranca BE-1»). BE-1 cerrada el 2026-12-07 (BE `fe4b0f4b`, rama `ac/pendientes-pestanas-por-servicio`, en un worktree del scratchpad). FE-1 cerrada el 2026-12-07 (FE `3dd6558`, misma rama, en un worktree del scratchpad). Fase I hecha el 2026-12-07 («Sí, arranca la fase I»): QA-PPS-01 a 08 PASA (§7), suite completa en verde, `DEC-102`. La fusión en `develop` espera la aprobación del usuario.
 > **Origen:** pedido del usuario del 2026-12-07: «Dividir en tabs por tipo de servicio. Depósitos por facturar poner el nombre de Almacenamiento y el tab de "Otros servicios por facturar" se divide por cada servicio "Báscula", "Guía de salida", "Montacargas" como en /billing/invoices».
 >
 > **Respuestas del usuario (2026-12-07):**
@@ -54,7 +54,7 @@
 - `F/app/pages/billing/index.vue` (D1, D2, D5, D8) y `F/app/pages/billing/pending-deposits/index.vue` (redirección de D2).
 - Pruebas: `test/unit/billing/pending-queues.spec.ts`, `test/components/billing/pending-page.spec.ts` (pestañas, orden, contadores, `?tab=` y retirados, aviso solo en Almacenamiento), `test/components/billing/invoices-list-page.spec.ts` (expectativa de `PENDING_TAB_ICONS`), `test/components/billing/StorageDraftsDialog.spec.ts` (nuevo), `test/unit/billing/mocks.spec.ts` y las guardias de simulados si cambia el contrato.
 
-**Docs (I):** este plan, `D/planes/README.md`, `D/contexto/decisiones.md` (`DEC-101`), `D/contexto/estado.md`.
+**Docs (I):** este plan, `D/planes/README.md`, `D/contexto/decisiones.md` (`DEC-102`; `DEC-101` lo tomó el plan del peso del resumen), `D/contexto/estado.md`.
 
 ## 4. Fases
 
@@ -84,3 +84,22 @@
 - **Contadores distintos:** la suma de las pestañas no da el número del menú cuando hay borradores de D5 (D8). Es intencional: el menú avisa de todo lo pendiente y el aviso de Almacenamiento lo muestra.
 - **Cuatro consultas de lista:** con `KeepAlive`, cada pestaña visitada mantiene su consulta. Solo se pide la de la pestaña abierta; las demás se piden al visitarlas.
 - **Enlaces externos a `?tab=`:** solo `pending-deposits` y `deposits` en el frontend; los retirados se reescriben (D2).
+
+## 7. Resultado de la fase I (2026-12-07)
+
+**Entorno:** copia `wmsdb_pps` de `wmsdb` (en el mismo contenedor; `wmsdb` no se tocó), API de la rama en 5298 (`wms-api-pps`, script `iniciar-api-pps.sh` del scratchpad) y frontend de la rama en 3019 (`wms-frontend-pps`), con el usuario de Facturación. En la copia no había borradores de almacenamiento sin cola de depósito, y la app no los produce: anular un depósito anula también sus borradores, y el borrador de período pendiente que había era de $0 (no lleva N.º SIIGO). Para QA-PPS-05 y 06 se creó en la copia un borrador de almacenamiento sin período (caso D54 «sin período», 120.000 + IVA), con los mismos métodos de dominio de la semilla de las pruebas F08 (`Invoice.CreateForPeriod` y `InvoiceItem.Create`, script `qa-pps-seed/seed.cs` del scratchpad, que solo corre contra `wmsdb_pps`). Evidencias en `evidencias-pendientes-pestanas-por-servicio/`.
+
+| Caso | Resultado |
+| --- | --- |
+| QA-PPS-01 | **PASA.** Cuatro pestañas Báscula 23, Guía de salida 10, Montacargas 0, Almacenamiento 2, con los iconos de Facturas; abre en Báscula. Por API, cada contador es igual al `totalCount` de C-F08M-02 con su `category` (23, 10, 0 y 1 en `storageDrafts`), y `otherServices` 34 = 23 + 10 + 0 + 1 |
+| QA-PPS-02 | **PASA.** Guía de salida: «Mostrando 10 de 10», solo guías y sin la etiqueta del servicio; el panel y «Facturar» abren como antes (cancelado sin facturar) |
+| QA-PPS-03 | **PASA.** La búsqueda «2026T00009» en Báscula se conserva al ir a Guía (vacía) y volver; `?tab=` cambia y `?id=` se suelta |
+| QA-PPS-04 | **PASA, con un cambio de caso.** Montacargas no tiene filas en la copia: «Exportar» avisa «No hay datos para exportar», como antes. Se probó con Guía de salida: `guia-de-salida-por-facturar_20261207.xlsx`, título «Guía de salida por facturar», sin la columna «Servicio», 10 guías y ningún tiquete |
+| QA-PPS-05 | **PASA.** En Almacenamiento, el aviso «1 borrador de almacenamiento sin depósito por facturar.» con «Ver borradores»; no sale en las otras pestañas |
+| QA-PPS-06 | **PASA.** El diálogo con Depósitos («—», sin período), Período, Facturar a con NIT, Fecha, Desde con los días, Valor $142.800 y «Facturar» con ⋮ («Ver factura», «Anular»). «Facturar» abrió el diálogo de siempre, con las retenciones del cliente; con N.º `QA-PPS-0001` quedó facturada: la fila salió, el aviso desapareció y el menú bajó de 36 a 35 |
+| QA-PPS-07 | **PASA.** `?tab=deposits` → `storage`; `other-services` y `to-number` → `weighbridge`; `assignments` → `storage` con el diálogo de asignación; `/billing/pending-deposits` → `?tab=storage`; `/billing/deposits` → `?tab=storage` con el diálogo |
+| QA-PPS-08 | **PASA.** El menú sigue en `total`: 36 con el borrador (35 de las pestañas + 1 del aviso) y 35 después de facturarlo |
+
+**Suite completa:** BE `dotnet build` sin errores; `Wms.Tests` 3518 y `Wms.IntegrationTests` 1193 en verde (1192 de `develop` más la nueva de BE-1). FE `yarn test` 226 archivos y 1449 pruebas en verde (1447 de `develop` más las dos nuevas de FE-1); `yarn typecheck` 0 errores; `yarn build` correcto; `yarn lint` 207 problemas (57 errores, 150 avisos), igual que `develop` `9d1a0a0`.
+
+Observación sin cambio: con un borrador abierto, Escape cierra el menú ⋮ y también el diálogo de borradores (comportamiento de PrimeVue con el diálogo modal).
