@@ -1,6 +1,6 @@
 # Plan cerrado — Peso del resumen del depósito de Facturación (C-F08-31)
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). BE-1 cerrada el 2026-12-07 (BE `3c3065f9`); FE-1 cerrada el 2026-12-07 (FE `da1f0b8`); la fase I espera la orden del usuario.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Sí, A en las tres»). BE-1 cerrada el 2026-12-07 (BE `3c3065f9`); FE-1 cerrada el 2026-12-07 (FE `da1f0b8`); fase I hecha el 2026-12-07 (§8: QA-PRD-01 a 07 PASA, suite completa en verde, `DEC-101`), sin cambios de código. **Falta** la QA del usuario y la fusión en `develop`, juntas con las de Facturas como tabla.
 >
 > **Respuesta del usuario (2026-12-07):**
 > - P1 (depósitos migrados): **A.** El peso del depósito del resumen suma el del legacy, como la facturación (`StorageMerchandiseWeight.Of`); cambia la línea «Pantallas» de `DEC-094` solo para este resumen.
@@ -114,7 +114,7 @@ Lo demás no cambia. El cambio no es aditivo: un frontend con el contrato de hoy
 | --- | --- | --- |
 | BE-1 | D1 a D7 y D9 (C-PRD-01) | `dotnet build Wms.sln` sin errores; pruebas de Billing y de ForeignTrade de `Wms.Tests` y `Wms.IntegrationTests` en verde (las nuevas de §4 incluidas); `has-pending-model-changes` limpio. Commit y push de la rama de P2. **Cerrada el 2026-12-07** (BE `3c3065f9` en `ac/facturas-tabla-maestro-detalle`, con push): build sin errores; `Wms.Tests` 3522 → 3528 y `Wms.IntegrationTests` 1195 → 1197, completas y en verde; `has-pending-model-changes` limpio; `ReleaseDepositRulesTests` sin cambios. Notas: la semilla de `SeedExitDepositAsync` no trae peso de mercancía, y la prueba lo pone (12.000 kg); el caso del legacy se prueba anulando la entrada y poniendo `LegacyMerchandiseWeightKg` en la base, sin una migración del legacy; la suma «si todos se conocen» de D5 y D6 queda en `DepositSummaryMerchandise.SumIfAllKnown`; una línea de salida de un producto ajeno al depósito sigue contando 0, como antes. El API de 5281 no se reinició: la QA de §6 lo pide |
 | FE-1 | D8 | Specs de Facturación, componentes de Facturación y guardias en verde; lint sin errores en lo tocado; `yarn typecheck` sin errores. Commit y push de la rama de P2. **Cerrada el 2026-12-07** (FE `da1f0b8` en `ac/facturas-tabla-maestro-detalle`, con push): specs de Facturación, componentes de Facturación y guardias 39 archivos y 280 pruebas en verde (2 nuevas); `eslint` sin errores en los 5 archivos tocados; `yarn typecheck` 0 errores. Solo cambió el contrato (`pending-deposit.ts`); el panel y la fila expandida no pidieron ajustes de tipo. Notas: el simulado deja sin peso el producto de 2026BE00010 (exportación, sin levantes ni salidas); como no tiene un peso del depósito aparte, su total «Ingresó» con un producto sin peso queda nulo (D4 se prueba en BE-1); el nacionalizado del simulado sigue en 0 kg, nunca nulo. La comprobación en el navegador queda para la fase I: el API de 5281 sigue con el código anterior a BE-1, porque no se pudo detener desde la sesión |
-| I | QA local en navegador (§6), suite completa y docs | Casos de §6 en PASA; `yarn test`, `yarn typecheck`, `yarn lint` (igual o menos errores que `develop`), `yarn build`, `dotnet test` completo. Con P2 = A, la fusión en `develop` va con la de Facturas como tabla, tras tu QA; con P2 = B, después de ella |
+| I | QA local en navegador (§6), suite completa y docs | Casos de §6 en PASA; `yarn test`, `yarn typecheck`, `yarn lint` (igual o menos errores que `develop`), `yarn build`, `dotnet test` completo. Con P2 = A, la fusión en `develop` va con la de Facturas como tabla, tras tu QA; con P2 = B, después de ella. **Hecha el 2026-12-07** (§8): QA-PRD-01 a 07 PASA, sin defectos ni cambios de código; los depósitos que no están en Pendientes ni tienen facturas (2026BA00001, 2026BA00009) se vieron con la respuesta real del API redirigida en el navegador, y el peso del legacy con un valor puesto y quitado en `wmsdb`. `yarn test` 1476 → 1478, `yarn typecheck` sin errores, `yarn lint` 57 errores como `develop`, `yarn build` correcto; `Wms.Tests` 3528 e `IntegrationTests` 1197 en verde; `DEC-101` registrada. **Falta** la QA del usuario y la fusión en `develop` con la de Facturas como tabla |
 
 **Mensajes sugeridos:** `fix(billing): peso del resumen del depósito con la regla de Comercio Exterior (plan del peso del resumen, BE-1)` y `fix(billing): peso nulo del resumen del depósito como «—» (plan del peso del resumen, FE-1)`.
 
@@ -141,3 +141,39 @@ Sobre `wmsdb`, con el API de la rama en 5281 (reiniciado tras BE-1) y `nuxt dev`
 - **La regla depende del respaldo:** como ninguna línea tiene peso, todo sale del peso del depósito, y los de varios productos quedan con «—» por producto. Si un flujo futuro llena `NetWeight` por línea, la regla ya lo prefiere, igual que Comercio Exterior.
 - **Peso del legacy (P1 = A):** el resumen mostraría un peso que Comercio Exterior no muestra para el mismo depósito migrado. Queda escrito en `DEC-101`.
 - **Cambio en Levantes (D4):** la extracción de `DepositEntryWeight` toca `ReleaseDepositRules`; sus pruebas de hoy deben quedar iguales, sin editarlas.
+
+## 8. Resultados de la QA (fase I)
+
+QA en local el 2026-12-07 sobre `wmsdb` (Docker, 5433), con el API de la rama en 5281 (BE `3c3065f9`, arrancado tras BE-1) y `nuxt dev` en 3000 (FE `da1f0b8`), como Administrador. Evidencias en `evidencias-peso-resumen-deposito/` (prefijo `qa-NN-`).
+
+**Cómo se vieron los depósitos que no están en Pendientes.** En `wmsdb`, «Depósitos por facturar» lista solo 2026EXP00001 y 2026INSP00001 (los demás no tienen cliente o tipo de mercancía), y el panel no abre un depósito que no esté en la lista (`?id=` lo ignora). 2026BA00002 y 2026BA00013 se vieron en la fila expandida de sus facturas de almacenamiento. 2026BA00001 y 2026BA00009 no tienen facturas ni están pendientes: se vieron con la respuesta real del API para ese depósito, redirigida en el navegador desde la petición del resumen del depósito que la pantalla abría (2026EXP00001 en Pendientes; 2026BA00002 en la fila de la factura 234234, con el `warehouseStorageId` de la respuesta igualado al de la fila). El código y la base no cambiaron para eso. En esas capturas el título del panel sigue siendo el de la fila de la lista (2026EXP00001); el cuerpo, el manifiesto y las entradas son los del depósito redirigido.
+
+| Caso | Resultado | Evidencia y notas |
+| --- | --- | --- |
+| QA-PRD-01 | PASA | Fila expandida de la factura de almacenamiento 234234 (2026BA00002): «Ingresó 8 · 14.800 kg» y «Saldo en bodega 2 · 3.700 kg». Comercio Exterior, «Entrada 14.800» kg; Levantes, «8 · 14.800,00 kg». Por el API: despachado 6 · 11.100 kg; salidas 5.550, 1.850, 1.850 y 1.850 kg. `qa-01-facturas-almacenamiento-ba00002.jpg`, `qa-01-comercio-exterior-ba00002.jpg`, `qa-01-02-levantes-ba00002-ba00013.jpg`. No está en Pendientes (arriba) |
+| QA-PRD-02 | PASA | Fila expandida de la factura 234234234 (2026BA00013): «Ingresó 1.920 · 96.050 kg», «Saldo en bodega 935 · 46.774,35 kg». Comercio Exterior, «Entrada 96.050»; Levantes, «1.920 · 96.050,00 kg». `qa-02-facturas-almacenamiento-ba00013.jpg`, `qa-02-comercio-exterior-ba00013.png`. No está en Pendientes |
+| QA-PRD-03 | PASA | Fila expandida de la guía 2026S00009 (salida 2026SM00013, 2026EXP00001): «Saldo en bodega 2 · 2.000 kg». En Pendientes, «Mercancía» con «Ingresado 20 · 20.000 kg» y existencia «2 · 2.000 kg» (nacionalizado y por nacionalizar en «—» por ser exportación, como antes); «Salidas» con 5.000, 12.000 y 1.000 kg. `qa-03-*.jpg` |
+| QA-PRD-04 | PASA | 2026BA00001 (respuesta real redirigida): en el panel, «—» en el peso de cada producto (Arroz 8, Cebolla 2), total «Ingresado 17.700 kg» sin la entrada anulada, por nacionalizar y existencia del total en «—», nacionalizado «0 kg». En la fila expandida de Facturas, «Ingresó 17.700 kg» y «Saldo en bodega —». `qa-04-*` |
+| QA-PRD-05 | PASA | 2026BA00009, un producto sin peso de mercancía (respuesta real redirigida): en el panel, «5 · —» en ingresado, por nacionalizar y existencia, y en sus totales; en la fila expandida, «Ingresó 5 · —» y «Saldo en bodega 5 · —». Ningún peso en «0 kg» salvo el nacionalizado («0 · 0 kg»: sin levantes, D5 lo deja conocido). `qa-05-*` |
+| QA-PRD-06 | PASA | `LegacyMerchandiseWeightKg` = 5.000 puesto un momento en 2026EXP00001 de `wmsdb` (`UPDATE` directo) y quitado después (vuelve a nulo; ningún depósito de `wmsdb` queda con peso del legacy). Pendientes: «Ingresado 20 · 25.000 kg» (20.000 de entradas + 5.000) y existencia «2 · 2.500 kg»; por el API, despachado 22.500 kg y salidas 6.250, 15.000 y 1.250 kg. Tras revertir, 20.000 kg. `qa-06-pendientes-exp00001-con-peso-legacy.jpg`. No se usó `wms_capacitacion` |
+| QA-PRD-07 | PASA | Tema oscuro a 1280 px. Panel (2026BA00001): los «—» de peso con `text-align: right` y `align-items: flex-end`, como los números; la tabla mide 601 px en su contenedor de 601 px. Fila expandida (2026BA00009): «5 · —»; la página mide 1265 px de ancho en 1280, sin desplazamiento horizontal. `qa-04-07-pendientes-ba00001-oscuro-1280.jpg`, `qa-05-07-facturas-fila-ba00009-oscuro-1280.jpg` |
+
+Sin defectos del plan; no hubo correcciones de código en la fase I.
+
+**Observaciones (no bloquean; para la QA del usuario):**
+- Con los datos de `wmsdb`, el usuario no puede ver en Pendientes los depósitos de varios productos ni los sin peso: no están por facturar. Para verlos sin redirección haría falta asignarles cliente y tipo de mercancía en Comercio Exterior, lo que abre su período.
+- En la fila expandida de 2026BA00009, el pie de «Entradas del depósito» dice «Peso neto 0 kg» porque su entrada no tiene peso neto ni físico. Es el peso de «Entradas» (`DEC-057`), que D9 deja igual.
+
+**Suite completa (rama `ac/facturas-tabla-maestro-detalle`).**
+
+| Compuerta | Antes (cierre de Facturas como tabla, fase I) | Ahora (BE `3c3065f9`, FE `da1f0b8`) |
+| --- | --- | --- |
+| FE `yarn test` | 229 archivos, 1476 pruebas en verde | 229 archivos, 1478 pruebas en verde |
+| FE `yarn typecheck` | sin errores | sin errores (solo el aviso conocido de `vue-router/volar`) |
+| FE `yarn lint` | 207 problemas (57 errores, 150 avisos); `develop` 57 errores | 207 problemas (57 errores, 150 avisos) |
+| FE `yarn build` | correcto | correcto |
+| BE `dotnet build Wms.sln` | sin errores (34 avisos) | sin errores (34 avisos) |
+| BE `Wms.Tests` | 3522 en verde | 3528 en verde |
+| BE `Wms.IntegrationTests` | 1195 en verde | 1197 en verde (7 min 45 s) |
+
+La suite del frontend corrió en un worktree del scratchpad sobre FE `da1f0b8`, para no tocar el `nuxt dev` de 3000. **Falta:** la QA del usuario en local, junto con la de Facturas como tabla, y con su aprobación la fusión `--no-ff` de las dos ramas en `develop` (BE y FE juntos: el contrato C-PRD-01 no es aditivo).
