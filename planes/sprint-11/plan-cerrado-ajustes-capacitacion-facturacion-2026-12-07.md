@@ -146,7 +146,7 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
-| BE-1 | D7, D9, D10, D24, D25 | `dotnet build` sin errores; pruebas de Billing, Reports y Weighbridge en verde; modelo sin cambios |
+| BE-1 | D7, D9, D10, D24, D25 | `dotnet build` sin errores; pruebas de Billing, Reports y Weighbridge en verde; modelo sin cambios. **Cerrada** el 2026-12-07 (BE `aa19b730`, rama `ac/ajustes-capacitacion-facturacion`): `dotnet build` sin errores; `Wms.Tests` 3528 → 3556 y `Wms.IntegrationTests` 1198 → 1201, todo en verde; modelo sin cambios. Regla nueva `EffectiveNetWeights`; `ServiceChargesTable` reemplaza a `ServiceChargesBlocks`. Desvíos: un contado cuyo único pago se anuló va en «Valor crédito» (regla de I-08 (2), así el total por método cuadra con `cashTotal`); en `InvoiceOperations` el bruto y la tara también siguen la regla del pesaje único (CHG-76). Contratos en §9 |
 | BE-2 | D1 a D3, D5, D11, D12 | Ídem, más Products, Settings y ForeignTrade; modelo sin cambios |
 | BE-3 | D16 a D20, D22 (API) | Ídem; migración `AddInvoiceGroups` aplicada en `wmsdb` y `has-pending-model-changes` limpio |
 | FE-1 | D4 a D10, D23 (depende de BE-1 y BE-2) | Specs de Facturación, reportes y guardias en verde; `yarn typecheck` sin errores; `eslint` de lo tocado sin errores |
@@ -187,3 +187,72 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 ## 8. Fuera de este plan
 
 - **Hallazgo 10, barrido de reportes (P4):** va en un análisis propio, `D/analisis/analisis-barrido-reportes-legacy-v2-AAAA-MM-DD.md`. Parte del mapeo de la paridad (`D/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.5) y de los 15 reportes del menú; corre cada uno sobre datos migrados y de la fase 2, busca columnas vacías por cambios del modelo (como D25) y compara con lo que mostraba el legacy, sin copiar datos reales al informe. Su resultado es la lista de defectos y brechas, y después, su plan de corrección. El defecto del neto de §1 (9 bis) ya queda corregido aquí.
+
+## 9. Contratos fijados en las fases
+
+**BE-1** (BE `aa19b730`):
+
+JSON en camelCase y enums como texto (`JsonStringEnumConverter`).
+
+### C-ACF-03 (aditivo) — `ticketConsecutive`
+
+- `GET billing/invoices/weighbridge`: cada fila (`WeighbridgeInvoiceRowDto`) trae `ticketConsecutive` (entero o `null`), al lado de `ticketNumber`.
+- `GET reports/service-charges` (Báscula): cada fila de `rows` trae `ticketConsecutive`.
+- Regla: `DocumentNumberFormat.TryParseNumber(Ticket, ticketNumber)` → la parte numérica (`2026T00021` → `21`); otro formato → `null` (el FE muestra «—»).
+
+```json
+{ "ticketNumber": "2026T00021", "ticketConsecutive": 21, "netWeightKg": 13700 }
+```
+
+### C-ACF-04 (no aditivo) — `GET reports/service-charges` y `…/pdf`
+
+Sale `blocks` (y `ServiceChargeBlockKind`). Entra:
+
+```json
+{
+  "service": "Bascula",
+  "from": "2026-12-07",
+  "to": "2026-12-07",
+  "generatedAt": "2026-12-07T15:00:00-05:00",
+  "rows": [
+    {
+      "chargedAt": "2026-12-07T08:10:00-05:00",
+      "invoiceNumber": "FE-1234",
+      "fiscalNumberNotApplicable": false,
+      "recipientName": "Consumidor Final",
+      "mode": "Cash",
+      "paymentMethod": "Cash",
+      "vehiclePlate": "ABC123",
+      "total": 45000,
+      "ticketNumber": "2026T00021",
+      "ticketConsecutive": 21,
+      "modalityName": "Importación",
+      "driverName": "Conductor QA",
+      "netWeightKg": 13700,
+      "guideNumber": null,
+      "exitNumber": null,
+      "vehicleTypeLabel": null,
+      "hours": null,
+      "subTotal": null,
+      "taxAmount": null
+    }
+  ],
+  "creditTotal": 45000,
+  "cashTotal": 90000,
+  "grandTotal": 135000,
+  "totalsByMethod": [
+    { "method": "Cash", "label": "Efectivo", "total": 45000 },
+    { "method": "BankTransfer", "label": "Transferencia", "total": 45000 }
+  ]
+}
+```
+
+- `mode`: `Cash` → el `total` va en «Valor contado» y `paymentMethod` en «Método»; `Credit` → en «Valor crédito», con `paymentMethod: null` («—»).
+- `Cash` = operación de contado (`ServicePaymentMode.Immediate`) **con un pago efectivo**; un contado cuyo único pago se anuló (Borrador, I-08 (2)) va como `Credit`.
+- Filas en orden de `chargedAt`; anuladas fuera. `grandTotal = creditTotal + cashTotal`. `totalsByMethod` solo suma el contado.
+- Guía: `deposits`, `documents`, `merchandise` (se omiten fuera de la guía). Montacargas: `subTotal`, `taxAmount` (la columna «IVA» es `taxAmount`), `hours`, `vehicleTypeLabel`; el uso sin factura trae `fiscalNumberNotApplicable: true` («No aplica»).
+- PDF: columnas de D9 por servicio, filas «Totales:» (crédito, contado) y «Total:» (suma), y debajo la línea «Efectivo $ … · Transferencia $ …».
+
+### D25 — Neto efectivo
+
+`netWeightKg` (filas de Facturas › Báscula, `operation` del detalle de la factura, cobros) y `netWeight`/`totalNetWeight` del reporte diario usan `EffectiveNetWeights`: camión = neto efectivo del detalle del ciclo (dos pesajes o la mercancía con un pesaje); ciclo sin entradas = `WeighingTotals.From(pesajes, completo, …)`. Sin peso → `null`, y no suma.
