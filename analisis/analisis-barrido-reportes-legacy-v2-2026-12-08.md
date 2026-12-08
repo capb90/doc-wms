@@ -1,6 +1,6 @@
 # Análisis — Barrido de reportes legacy ↔ v2 (hallazgo 10)
 
-> **Fecha:** 8 de diciembre de 2026. **Estado:** análisis terminado. La propuesta de plan (§8) **espera la aprobación del usuario** y sus respuestas a §7. No se cambió código.
+> **Fecha:** 8 de diciembre de 2026. **Estado:** análisis terminado. El usuario respondió P1 a P6 el 2026-12-08 («Sí, apruebo» a las opciones recomendadas). El plan de corrección quedó cerrado en `D/planes/sprint-11/plan-cerrado-barrido-reportes-2026-12-08.md`, aprobado y no ejecutado. No se cambió código.
 > **Origen:** hallazgo 10 de la demo a Facturación y Comercio Exterior (`D/planes/sprint-11/qa-manual/hllazgos-capacitacion.md`). El usuario pidió revisar que ningún reporte quede vacío por errores, que cada uno muestre al menos lo que mostraba el legacy y que el barrido cubra todos los reportes del legacy. Lo decidió como «análisis aparte primero» (P4 de `D/planes/sprint-11/plan-cerrado-ajustes-capacitacion-facturacion-2026-12-07.md`; el alcance está en su §8).
 > **Base:** BE `develop` `a82dff3a`; FE `develop` `2e2944e`; docs `main` `ce3cb1d`.
 > **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`, `L/` = `bodegas-legacy/`.
@@ -257,9 +257,11 @@ En el PDF de Báscula, el rótulo «Consecutivo» se parte en dos líneas («Con
 - **Copia local:** `wms_barrido_cap` queda en el contenedor y se puede borrar. `wms_migracion` no se tocó.
 - **Los vacíos de los datos de QA no son defectos.** En `wmsdb` no hay terceros UAP, hay productos sin embalaje y hay recepciones sin báscula. En los migrados sí hay 44 UAP.
 
-## 7. Preguntas para el usuario
+## 7. Preguntas para el usuario (respondidas)
 
-| # | Pregunta | Opción recomendada |
+> **Respondidas el 2026-12-08:** a «¿Apruebas las opciones recomendadas de P1 a P6 para cerrar el plan de corrección?», el usuario respondió «Sí, apruebo». Rige la opción recomendada de cada una (P6 queda como fase opcional). Ver `D/planes/sprint-11/plan-cerrado-barrido-reportes-2026-12-08.md`.
+
+| # | Pregunta | Opción recomendada (aprobada) |
 | --- | --- | --- |
 | P1 | Inventario nacionalizado (BR-03): ¿el rango de levantes pasa a ser opcional y, sin rango, el reporte lista todo lo nacionalizado con existencias, como el legacy? Cambia F05 D33 | Sí: sin fechas por defecto, y con rango cuando se quiera acotar |
 | P2 | Báscula (BR-09): ¿amplío el «Reporte de báscula» a un rango con filtros, pesos (bruto, tara, neto y repesa) y totales, con Excel, o basta con Báscula › Entradas y Cobros por servicio? | Ampliarlo (fase FE-2), con un tope de 31 días como Cobros por servicio |
@@ -268,7 +270,9 @@ En el PDF de Báscula, el rótulo «Consecutivo» se parte en dos líneas («Con
 | P5 | Borradores en Inventario general (BR-07): ¿se marcan como «Borrador» y, sin importador, se muestra el cliente? | Sí |
 | P6 | Facturación anual (BR-10): ¿agrego el resumen por día dentro de cada mes? | Opcional; solo si Facturación lo usa |
 
-## 8. Propuesta de plan de corrección (para aprobar aparte)
+## 8. Propuesta de plan de corrección (superada por el plan cerrado)
+
+> **Superada:** el plan aprobado es `D/planes/sprint-11/plan-cerrado-barrido-reportes-2026-12-08.md`, que reordena las decisiones y las fases. Esta sección queda como registro de la propuesta.
 
 > Sigue el formato de los planes cerrados de `D/planes/sprint-11/`. Al aprobarlo se convierte en `D/planes/sprint-11/plan-cerrado-barrido-reportes-AAAA-MM-DD.md`, con las respuestas de §7. Hay una rama por repo (`ac/barrido-reportes` desde `develop`), cada fase en su propia sesión, y la fusión `--no-ff` a `develop` con la aprobación del usuario (`DEC-081`). Sin migraciones de esquema.
 

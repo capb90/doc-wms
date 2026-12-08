@@ -1,0 +1,216 @@
+# Plan cerrado — Barrido de reportes legacy ↔ v2 (hallazgo 10)
+
+> **Fecha:** 8 de diciembre de 2026. **Estado:** Aprobado el 2026-12-08 (P1 a P6, «Sí, apruebo»). **No ejecutado:** lanzar las fases es otra decisión del usuario.
+> **Origen:** hallazgo 10 de la demo a Facturación y Comercio Exterior (`D/planes/sprint-11/qa-manual/hllazgos-capacitacion.md`) y su análisis, `D/analisis/analisis-barrido-reportes-legacy-v2-2026-12-08.md` (defectos BR-01 a BR-16, cobertura de 22 reportes del legacy: 19 con par y 3 parciales).
+>
+> **Respuestas del usuario (2026-12-08):** a la pregunta «¿Apruebas las opciones recomendadas de P1 a P6 para cerrar el plan de corrección?», respondió «Sí, apruebo». Quedan así:
+> - P1 (BR-03): «Inventario nacionalizado» sin fechas lista todo lo nacionalizado con existencias, como el legacy; el rango queda para acotar. **Cambia F05 D33** (C-F05-34).
+> - P2 (BR-09): el «Reporte de báscula» pasa a un rango de hasta 31 días, con filtros, bruto, tara, neto, repesa, totales y Excel.
+> - P3 (BR-13): una columna «Por nacionalizar» en Inventario general (IMP), no un reporte propio.
+> - P4 (BR-08): la bodega entra en el export y en la carga de los migrados, antes de la F3 del despliegue final.
+> - P5 (BR-07): en Inventario general, los borradores se marcan «Borrador» y, si no tienen importador, muestran el cliente.
+> - P6 (BR-10): el resumen por día de Facturación anual es **opcional** y queda fuera del alcance base. Se hace solo si el usuario confirma que Facturación lo usa (fase OP).
+>
+> **Base:** BE `develop` `a82dff3a`; FE `develop` `2e2944e` (los dos confirmados contra `origin/develop` el 2026-12-08, con los checkouts limpios); docs `main` `49920af`.
+> **Migración:** ninguna de esquema. BE-3 cambia el export del legacy y el importador de depósitos, no el modelo.
+> **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`, `L/` = `bodegas-legacy/`, `T/` = `db_legacy/trabajo/` (fuera de git; solo los scripts de export, nunca datos).
+> **Cambia:** F05 D33 y C-F05-34 (el rango de levantes deja de ser obligatorio, D4); el contrato de `GET weighbridge/reports/daily-billing` crece con el rango (D12, aditivo).
+
+## 1. Estado actual (con su fuente)
+
+| # | Defecto o brecha | Hoy | Fuente |
+| --- | --- | --- | --- |
+| BR-01 | Pesos de Facturación por CPI | Ingreso, despachados y existencias salen siempre en 0 kg, en pantalla, PDF y Excel. El reporte suma `WarehouseStorageEntryProduct.NetWeight`, que ningún flujo llena: los cuatro que llaman a `AddEntryProduct` le pasan `null`. El despachado y las existencias se prorratean de ese 0 | `B/Wms.Application/Reports/Queries/GetDepositBilling/GetDepositBillingHandler.cs:63-66,207-215`; `B/Wms.Application/Warehouse/Commands/Reception/CreateReceptionWithoutWeighbridgeCommandHandler.cs:195`; `B/Wms.Application/Weighbridge/Commands/Storage/Initiate/InitiateStorageWeighingHandler.cs:394`; `B/Wms.Application/ForeignTrade/Common/Services/DepositProductEditing.cs:281`; `B/Wms.Application/Weighbridge/Common/Services/EntryCorrectionService.cs:810` |
+| — | La regla de peso que sí funciona | El resumen del depósito saca el peso del depósito con `StorageMerchandiseWeight.Of(entradas vigentes, LegacyMerchandiseWeightKg)` (`DEC-094`) y el de cada producto con `NationalizationRules.EntryWeight(líneas, n.º de productos, peso del depósito)` | `B/Wms.Application/Billing/Queries/GetDepositSummary/GetDepositSummaryHandler.cs:80-110`; `B/Wms.Application/Billing/Common/Services/StorageMerchandiseWeight.cs`; `B/Wms.Application/ForeignTrade/Common/Services/NationalizationRules.cs` |
+| BR-02 | Excel de CPI | La fila del total de «Facturas» dice «Pendiente de número»: la fila de totales pasa por la función del N.º. La hoja «Productos» no tiene totales y su encabezado trae solo la carta porte y el importador | `F/app/features/billing/utils/billing-report-export.ts:141-155,170,182` |
+| BR-03 | Inventario nacionalizado | El rango de levantes es obligatorio (hasta 366 días) y el FE pone por defecto el mes en curso. En los migrados salen 1 de 71 depósitos con mercancía nacionalizada en bodega. El legacy no filtraba por fecha | `B/Wms.Application/Reports/NationalizedInventory/NationalizedInventoryRange.cs:10-20`; `F/app/pages/reports/nationalized-inventory.vue:29-30`; `L/modulos/mod_inventario/reportenacionalizados.php` |
+| BR-04 | PDF del diario de salidas | Sin fila de totales, sin firmas y con el manifiesto, el levante y la aceptación partidos en dos líneas (14 columnas, anchos relativos). El diario de ingresos sí tiene firmas | `B/Wms.Application/Warehouse/Common/Services/DailyOutgoingGoodsPdfService.cs:92-107`; `B/Wms.Application/Warehouse/Common/Services/DailyIncomingGoodsPdfService.cs:124-128` |
+| BR-05 | Modalidad del diario de salidas | La consulta no filtra por modalidad: mezcla IMP, EXP e INSP. El legacy tenía un reporte por modalidad | `B/Wms.Application/Warehouse/Queries/GetDailyOutgoingGoodsReport/GetDailyOutgoingGoodsReportQuery.cs:11-15`; `B/Wms.Api/Controllers/v1/ReportController.cs:94-105` |
+| BR-06 | Kardex | Sin el peso de ingreso, de las salidas ni de las existencias; sin la tasa del levante ni el total del valor en aduanas. `DeclaredWeightKg` lee `NetDeclaredWeight`, que nunca se llena, y no se muestra | `B/Wms.Application/Warehouse/Queries/GetWarehouseStorageMovements/GetWarehouseStorageMovementsHandler.cs:259`; `B/Wms.Application/Warehouse/Common/DTOs/WarehouseStorageMovementsReportDto.cs:54-73`; `L/modulos/mod_inventario/kardex.php:348-371,530-547` |
+| BR-07 | Borradores en Inventario general | Se listan todos los que no están anulados; el importador sale solo del rol IMPORTER. Los borradores sin terceros dejan en blanco Importador, Agencia y Bodega(s), sin marca. El Excel no tiene totales ni el resumen de filtros | `B/Wms.Application/Reports/Queries/GetGeneralInventory/GetGeneralInventoryHandler.cs:23,111-118`; `F/app/pages/reports/general-inventory.vue:116-143,344-350` |
+| BR-08 | Bodega de los migrados | 136 de 137 productos migrados sin ubicación: el export no trae la sección del legacy y el importador no la asigna | `T/consultas/v2/11_depositos.sql`; `B/Wms.Application/Administration/LegacyImport/Common/LegacyDepositRowParser.cs:56-120`; `B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs`; `L/modulos/mod_inventario/reportegeneral.php:619-636` |
+| BR-09 | Reporte de báscula | Cubre un solo día (`date`), sin filtros, sin tara ni repesa en columnas propias y sin Excel | `B/Wms.Api/Controllers/v1/WeighbridgeController.cs:902-925`; `B/Wms.Application/Weighbridge/Queries/GetDailyBillingReport/GetDailyBillingReportHandler.cs:21,103`; `B/Wms.Application/Weighbridge/Common/Dtos/DailyBillingReportDto.cs`; `F/app/pages/operations/weighbridge/reports.vue`; `L/modulos/mod_bascula/reporteingresos.php`, `reportecpi.php` |
+| BR-10 | Facturación anual por día | Del mes se pasa a la lista de facturas; no hay un resumen por día | `L/modulos/mod_facturacion/informefacturacion.php`; `F/app/pages/billing/reports/annual.vue` |
+| BR-11 | Póliza, detalle | Los totales solo traen `FobUsd`; no está el valor de la mercancía del ingreso | `B/Wms.Application/Reports/Common/DTOs/PolicyReportDtos.cs:12,34`; `B/Wms.Application/Reports/Queries/GetPoliciesDetail/GetPoliciesDetailHandler.cs` |
+| BR-12 | Salidas a destino de abandono | Lista paginada sin totales, ni en pantalla ni en Excel | `B/Wms.Application/Reports/Queries/GetAbandonmentExits/GetAbandonmentExitsQuery.cs:13`; `F/app/pages/reports/abandonment-exits.vue` |
+| BR-13 | Sin nacionalizar | No hay columna ni reporte; ya existe la regla `NationalizationBalance.PendingToNationalize` | `B/Wms.Application/ForeignTrade/Common/Services/NationalizationBalance.cs:34`; `B/Wms.Application/Reports/Common/DTOs/GeneralInventoryRowDto.cs:38-42` |
+| BR-16 | PDF de Cobros por servicio | «Consecutivo» se parte en dos líneas (ancho relativo 0,9) | `B/Wms.Application/Reports/Pdf/ServiceChargesPdfService.cs:130` |
+
+## 2. Decisiones
+
+### Pesos (BR-01, BR-06)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | **Una sola regla de peso por producto del depósito.** Se extrae a un servicio puro y compartido (`DepositProductWeights` o un nombre parecido, en `B/Wms.Application/ForeignTrade/Common/Services/`) la regla de `GetDepositSummaryHandler.cs:80-110`: el peso del depósito es `StorageMerchandiseWeight.Of(entradas vigentes, LegacyMerchandiseWeightKg)`, y el de cada producto es `NationalizationRules.EntryWeight(líneas vigentes, n.º de productos, peso del depósito)`. El resumen del depósito pasa a usarla sin cambiar su resultado. Sin peso conocido queda nulo («—»), no 0 | BR-01; `DEC-094`; D25 de `plan-cerrado-ajustes-capacitacion-facturacion-2026-12-07.md` (mismo patrón que `EffectiveNetWeights`) |
+| D2 | **Facturación por CPI** saca el peso de ingreso por producto de D1. El despachado se sigue prorrateando por cantidad (`GetDepositBillingHandler.cs:207-215`), y las existencias son ingreso − despachado. Con peso nulo, las tres columnas muestran «—» y no suman | BR-01 |
+| D3 | **Kardex:** (a) el peso de ingreso por producto, de D1; (b) el peso de cada salida (`goods_exits.dispatched_weight`; si es de varios productos, el `allocated_weight` de cada línea) y su total; (c) el peso de las existencias (ingreso − despachado) y del saldo por nacionalizar (ingreso − peso levantado); (d) la tasa de cambio de cada levante (`import_releases.exchange_rate`); (e) el total del valor en aduanas de los levantes. `DeclaredWeightKg` sale del DTO (el FE no lo usa) | BR-06; `L/…/kardex.php` |
+
+### Inventario nacionalizado (BR-03)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D4 | **El rango de levantes pasa a ser opcional.** Sin fechas, el reporte lista toda la mercancía de importación con al menos un levante y existencias mayores que 0, con todos sus levantes, como el legacy. Con fechas se mantiene lo de hoy (mercancías con algún levante en el rango, máximo 366 días, inicial ≤ final). Si viene una sola fecha, es un 400 con «Indique las dos fechas o ninguna.». El FE abre sin fechas; el subtítulo del PDF y el resumen del Excel dicen «Todos los levantes» cuando no hay rango. **Cambia F05 D33 y C-F05-34**: al cerrar el plan se registra como decisión | P1; `L/…/reportenacionalizados.php` |
+
+### Diario de salidas (BR-04, BR-05)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D5 | `GET reports/daily-outgoing-goods` y su PDF aceptan `operationModalityCode` (IMP, EXP o INSP; opcional, sin él todos, como hoy). El FE tiene el selector de modalidad del diario de ingresos, con IMP por defecto. Fuera de IMP, la pantalla, el PDF y el Excel no muestran «Levante» ni «Aceptación DIAN» | BR-05; `L/…/reportediariosalidasexp.php` |
+| D6 | El PDF del diario de salidas trae la fila de totales («Totales (n filas)» y la suma de la cantidad), las tres firmas del diario de ingresos («Jefe de Bodega», «Recibí conforme DIAN», «Firma Funcionario», con el mismo `SignatureCell`) y anchos fijos que dejan el manifiesto, el levante y la aceptación en una sola línea. La pantalla muestra el total de la cantidad junto al conteo de filas | BR-04; `L/…/reportediariosalidas.php` |
+
+### Excel y totales (BR-02, BR-07, BR-11, BR-12, BR-16)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D7 | **Excel de CPI:** la fila de totales de «Facturas» dice «Total» en la primera columna (no pasa por la función del N.º); «Productos» tiene su fila de totales; el resumen del encabezado agrega el manifiesto, el ingreso, la tasa, el valor de la mercancía y la agencia, como el PDF | BR-02 |
+| D8 | **Excel de Inventario general:** la fila de totales de la API (`totals`) y el resumen de los filtros aplicados | BR-07 |
+| D9 | **Póliza, detalle:** cada fila trae el valor de la mercancía del ingreso (`cargoValueUsd`, de `warehouse_storages.cargo_value`, en la moneda del depósito, con su `currency`), y los totales agregan el ingreso, lo nacionalizado, lo despachado, las existencias y el número de levantes. Pantalla y Excel los muestran. Los rótulos de FOB y CIF siguen `DEC-029` | BR-11; `L/…/reportepolizadetalle.php` |
+| D10 | **Salidas a destino de abandono:** la API trae `totals` con la suma de la cantidad (`ReportResult`, como Inventario general); pantalla y Excel la muestran | BR-12; `L/…/reporteabandonos.php` |
+| D11 | **PDF de Cobros por servicio:** «Consecutivo» con un ancho mínimo que no lo parta | BR-16 |
+
+### Inventario general (BR-07, BR-13)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D12 | **Columna «Por nacionalizar»** en las filas de importación, con `NationalizationBalance.PendingToNationalize(recibido, levantado)`, y su total. En EXP e INSP va vacía («—») y no suma. Pantalla y Excel. No hay reporte propio | P3; `L/…/reportesinnacionalizar.php` |
+| D13 | **Borradores:** cada fila trae `storageStatus`; un borrador muestra la etiqueta «Borrador» junto al número del depósito (en el Excel, «(Borrador)» en la misma celda). Si no hay importador, la columna muestra el cliente del servicio (`service_records.customer_id`) con la marca «(cliente)»; si tampoco hay cliente, «—» | P5 |
+
+### Reporte de báscula (BR-09)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D14 | `GET weighbridge/reports/daily-billing` (y `/pdf`) acepta `from` y `to` (hasta **31 días**, como Cobros por servicio; inicial ≤ final). `date` sigue valiendo y equivale a `from = to = date`. Filtros opcionales: modalidad, cliente (destinatario), placa y N.º de documento comercial (CPI), que cubre `L/…/reportecpi.php` | P2 |
+| D15 | Cada fila agrega la fecha (además de la hora), el peso bruto, la tara, el neto (regla `EffectiveNetWeights` de D25) y la repesa (el peso de la repesa, o «—»), y los totales de bruto, tara, neto, subtotal, IVA y total. La página tiene «Desde / Hasta», los filtros, «Exportar Excel» y el PDF. El título del PDF dice el rango. El menú y los roles no cambian | P2; `L/…/reporteingresos.php` |
+
+### Migración (BR-08)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D16 | El export `T/consultas/v2/11_depositos.sql` agrega una **columna 24 opcional, `secciones`**, con las secciones activas de cada producto del depósito y sus unidades (`productodetalle_x_seccion` → `seccion`, como `L/…/reportegeneral.php:621-630`), en el formato que fije BE-3 (por ejemplo `id_seccion:unidades|…`). El importador de depósitos la lee: la sección con más unidades es la ubicación principal (`WarehouseStorageProduct.WarehouseLocationId`), y las demás quedan como asignaciones (`warehouse_storage_product_placements`, con su cantidad). Las secciones se resuelven con la correspondencia de `Locations` (`04_ubicaciones`). Un CSV de 23 columnas sigue valiendo, sin ubicación, como D10 del despliegue final. Debe estar antes de la F3 del despliegue final | P4; `D/planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md` D10 y paso 2 de F3 |
+
+### Opcional (BR-10)
+
+| N.º | Decisión | Fuente |
+| --- | --- | --- |
+| D17 | **Solo si el usuario confirma que Facturación lo usa:** en Facturación anual, el bloque de cada mes trae un resumen por día (día, número de facturas y total), en pantalla, PDF y Excel. Sin esa confirmación, la fase OP no se lanza y el plan se cierra sin ella | P6; `L/…/informefacturacion.php` |
+
+## 3. Contratos
+
+| Código | Endpoint | Cambio | ¿Aditivo? |
+| --- | --- | --- | --- |
+| C-BR-01 | `GET reports/deposit-billing` (y PDF) | Los pesos de `products` son nulos cuando no hay peso (hoy 0) | Sí en la forma; cambia el valor (de 0 a nulo o al peso real) |
+| C-BR-02 | `GET warehouse/movements-report` (y PDF) | Por producto: `receivedWeightKg`, `dispatchedWeightKg`, `currentWeightKg` y `pendingWeightKg`; por levante: `exchangeRate`; por salida: `weightKg`; en `totals`: los pesos y `releasesValueUsd`. Sale `declaredWeightKg` | Sí, salvo la salida de `declaredWeightKg` (el FE no lo usa) |
+| C-BR-03 | `GET reports/nationalized-inventory` (y PDF) | `releaseDateFrom` y `releaseDateTo` opcionales (las dos o ninguna); la respuesta los trae nulos sin rango | Sí |
+| C-BR-04 | `GET reports/daily-outgoing-goods` (y PDF) | `operationModalityCode` opcional; la respuesta trae la modalidad aplicada y `totalQuantity` | Sí |
+| C-BR-05 | `GET reports/policies/detail` | En las filas, `cargoValue` y `currency`; en `totals`, `receivedQuantity`, `nationalizedQuantity`, `dispatchedQuantity`, `currentStock` y `releaseCount` | Sí |
+| C-BR-06 | `GET reports/abandonment-exits` | `totals` con `quantity`, junto a la página | Sí, si `ReportResult` serializa como la página más `totals`. BE-2 lo confirma y, si no, lo marca como no aditivo para que FE-1 lo tome en la misma entrega |
+| C-BR-07 | `GET reports/general-inventory` | En las filas, `pendingToNationalize` (nulo fuera de IMP), `storageStatus` y `customerName`; en `totals`, `pendingToNationalize` | Sí |
+| C-BR-08 | `GET weighbridge/reports/daily-billing` (y PDF) | `from`, `to`, `operationModalityCode`, `customerId`, `vehiclePlate` y `documentNumber` opcionales (`date` sigue); por fila, `grossWeight`, `tareWeight`, `reweighWeight` y la fecha; totales de pesos | Sí |
+| C-BR-09 (OP) | `GET reports/billing-annual` (y PDF) | Por mes, `days` (día, número de facturas, total) | Sí |
+
+Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan en el reporte de cierre de cada fase.
+
+## 4. Archivos
+
+**BE-1 (pesos y nacionalizado: D1 a D4):**
+- `B/Wms.Application/ForeignTrade/Common/Services/` (servicio nuevo de D1); `B/Wms.Application/Billing/Queries/GetDepositSummary/GetDepositSummaryHandler.cs` (usa D1).
+- `B/Wms.Application/Reports/Queries/GetDepositBilling/GetDepositBillingHandler.cs`; `B/Wms.Application/Reports/Common/DTOs/BillingReportDtos.cs` (`DepositBillingProductDto`); el PDF de CPI.
+- `B/Wms.Application/Warehouse/Queries/GetWarehouseStorageMovements/GetWarehouseStorageMovementsHandler.cs`, `B/Wms.Application/Warehouse/Common/Services/KardexAggregator.cs`, `B/Wms.Application/Warehouse/Common/DTOs/WarehouseStorageMovementsReportDto.cs` y el PDF del kardex.
+- `B/Wms.Application/Reports/NationalizedInventory/NationalizedInventoryRange.cs`, `GetNationalizedInventoryQuery.cs` (handler), `NationalizedInventoryPdfService.cs`; `B/Wms.Api/Controllers/v1/NationalizedInventoryReportController.cs`.
+- Pruebas: `Wms.Tests` (regla D1: un producto, varios, migrado con `LegacyMerchandiseWeightKg`, sin peso; rango opcional) y `Wms.IntegrationTests` (CPI y kardex con pesos; nacionalizado sin rango).
+
+**BE-2 (diarios, póliza, abandono, inventario general y PDF de cobros: D5, D6, D9 a D13 en la API):**
+- `B/Wms.Application/Warehouse/Queries/GetDailyOutgoingGoodsReport/*`, `B/Wms.Application/Warehouse/Common/DTOs/DailyOutgoingGoodsReportRowDto.cs` (y el DTO del reporte), `B/Wms.Application/Warehouse/Common/Services/DailyOutgoingGoodsPdfService.cs`, `B/Wms.Api/Controllers/v1/ReportController.cs`.
+- `B/Wms.Application/Reports/Queries/GetPoliciesDetail/*`, `B/Wms.Application/Reports/Common/DTOs/PolicyReportDtos.cs`.
+- `B/Wms.Application/Reports/Queries/GetAbandonmentExits/*`.
+- `B/Wms.Application/Reports/Queries/GetGeneralInventory/GetGeneralInventoryHandler.cs`, `B/Wms.Application/Reports/Common/DTOs/GeneralInventoryRowDto.cs`.
+- `B/Wms.Application/Reports/Pdf/ServiceChargesPdfService.cs` (D11).
+- Pruebas: los handlers tocados y los PDF (texto con totales y firmas).
+
+**BE-3 (bodega de los migrados: D16):**
+- `T/consultas/v2/11_depositos.sql` (la columna 24; fuera de git: el cambio del script se describe en el cierre de la fase, sin datos).
+- `B/Wms.Application/Administration/LegacyImport/Common/LegacyDepositRowParser.cs`, `B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs`.
+- Pruebas: el parser (23 y 24 columnas, formato inválido) y el importador (principal y asignaciones).
+- Si el formato del CSV cambia, se anota en el plan del despliegue final (D10 y paso 2 de F3).
+
+**BE-4 (reporte de báscula: D14, D15, API):**
+- `B/Wms.Api/Controllers/v1/WeighbridgeController.cs:902-925`, `B/Wms.Application/Weighbridge/Queries/GetDailyBillingReport/*`, `B/Wms.Application/Weighbridge/Common/Services/DailyBillingReportBuilder.cs`, `DailyBillingPdfService.cs`, `B/Wms.Application/Weighbridge/Common/Dtos/DailyBillingReportDto.cs`.
+- Pruebas: el rango (tope y orden), los filtros, los totales y que `date` siga respondiendo igual.
+
+**FE-1 (D2, D3, D4, D5 a D10, D12, D13 en pantalla, PDF y Excel; depende de BE-1 y BE-2):**
+- `F/app/pages/billing/reports/deposit-billing.vue`, `F/app/features/billing/utils/billing-report-export.ts` y su contrato.
+- `F/app/pages/reports/warehouse-movements.vue`, `F/app/features/reports/utils/kardex-movements.ts`, `F/app/features/reports/types/index.ts`.
+- `F/app/pages/reports/nationalized-inventory.vue`, `F/app/features/reports/contracts/nationalized-inventory.ts`, `F/app/features/reports/services/nationalized-inventory.http.ts` y `nationalized-inventory.source.ts`.
+- `F/app/pages/reports/daily-outgoing-goods.vue`, `F/app/features/reports/types/daily-outgoing-goods.ts`.
+- `F/app/pages/reports/policies.vue`, `F/app/features/reports/types/policies.ts`.
+- `F/app/pages/reports/abandonment-exits.vue`, `F/app/features/reports/types/abandonment-reports.ts`.
+- `F/app/pages/reports/general-inventory.vue`, `F/app/features/reports/types/general-inventory.ts`, `F/app/features/reports/services/reports-service.ts`.
+- Specs de cada página o util tocada.
+
+**FE-2 (D14, D15; depende de BE-4 y de FE-1):**
+- `F/app/pages/operations/weighbridge/reports.vue`, `F/app/features/weighbridge/composables/useDailyBillingReport.ts` y sus tipos.
+
+**OP (D17; solo si se confirma P6):** `B/Wms.Application/Reports/Queries/GetBillingAnnual/*` y su PDF; `F/app/pages/billing/reports/annual.vue` y `billing-report-export.ts`.
+
+**I:** este plan, `D/planes/README.md`, `D/contexto/decisiones.md` (decisión nueva por D4, que cambia F05 D33), `D/contexto/estado.md`, el análisis (estado) y los casos de §6.
+
+## 5. Fases
+
+| Fase | Qué | Depende de | Criterio de salida |
+| --- | --- | --- | --- |
+| BE-1 | D1 a D4 | — | `dotnet build` sin errores; pruebas de Reports, Billing, Warehouse y ForeignTrade en verde; modelo sin cambios (`has-pending-model-changes` limpio). En la API local sobre `wmsdb`, el CPI de un depósito con camiones pesados trae pesos distintos de 0 |
+| BE-2 | D5, D6, D9 a D13 (API) | BE-1 (misma rama) | Ídem. PDF del diario de salidas verificado con `pdftotext`: totales, firmas y números sin partir |
+| BE-3 | D16 | BE-2 (misma rama) | Ídem, más la simulación y la carga del CSV nuevo en una base aparte (copia de `wms_capacitacion` o `wms_ensayo_df`), con «Bodega(s)» llena en Inventario general para los migrados. **Debe cerrar antes de la F3 del despliegue final** |
+| BE-4 | D14, D15 (API) | BE-3 (misma rama) | Ídem, más las pruebas de Weighbridge |
+| FE-1 | D2 a D10, D12, D13 (FE) | BE-1 y BE-2 | Specs de reportes y de Facturación en verde; `yarn typecheck` 0; `eslint` de lo tocado 0 |
+| FE-2 | D14, D15 (FE) | BE-4 y FE-1 | Ídem |
+| OP (opcional) | D17 | FE-1; solo con la confirmación de P6 | Ídem en BE y FE |
+| I | QA local en navegador, suite completa, docs y fusión | Todas las anteriores que se lancen | Casos de §6 en PASA sobre `wmsdb` y sobre una base con migrados (copia de `wms_capacitacion`, con su API aparte); `dotnet test` completo; `yarn build`, `yarn test`, `yarn typecheck` y `yarn lint` (igual o menos errores que `develop`); fusión `--no-ff` a `develop` con la aprobación del usuario |
+
+**Orquestación:** una sesión por fase, lanzada por la sesión orquestadora, que verifica cada cierre y lo registra en este plan y en `planes/README.md`. Las sesiones de fase no editan `docs/`. Dos carriles, uno por repo, una fase a la vez en cada uno:
+- BE: BE-1 → BE-2 → BE-3 → BE-4.
+- FE: FE-1 empieza cuando cierra BE-2; FE-2, cuando cierran BE-4 y FE-1.
+- OP, solo si el usuario confirma P6, después de FE-1.
+- I va al final.
+- Si la F3 del despliegue final se acerca antes de que llegue el turno de BE-3, BE-3 puede ir primero: no depende de BE-1 ni de BE-2.
+
+**Ramas:** `ac/barrido-reportes` desde `develop` (BE `a82dff3a`, FE `2e2944e`), en BE y FE. Hoy los dos checkouts están limpios en `develop`. Commit al cerrar cada fase y push de la rama. La fusión en `develop` espera la QA del usuario (`DEC-081`). Si antes llegan a `develop` otros cambios en los mismos archivos, la rama se actualiza desde `develop` al empezar la fase siguiente.
+
+**Base de migrados para la QA:** `wms_migracion` no sube a `develop` (falla `ReplaceLoadingOrderWithGoodsExit`, análisis §6). Se usa una copia de `wms_capacitacion` (carga v5) con su API aparte, en una configuración de `.claude/launch.json` que agrega la sesión dueña de la carpeta.
+
+## 6. QA (local, navegador)
+
+| Caso | Pasos | Esperado |
+| --- | --- | --- |
+| QA-BR-01 | CPI de un depósito con 3 camiones pesados, en pantalla, PDF y Excel | Pesos de ingreso, despachados y existencias distintos de 0, iguales al resumen del depósito en Facturación |
+| QA-BR-02 | CPI de un migrado | El peso de ingreso es el del legacy (`LegacyMerchandiseWeightKg`) |
+| QA-BR-03 | CPI de un depósito con varios productos sin peso por línea | «—» en los pesos, sin 0 |
+| QA-BR-04 | Excel de CPI | «Facturas» cierra con «Total»; «Productos» con su fila de totales; el encabezado con el manifiesto, el ingreso, la tasa, el valor y la agencia |
+| QA-BR-05 | Kardex de un depósito con salidas pesadas y dos levantes | Peso de ingreso, de cada salida, de las existencias y por nacionalizar; tasa de cada levante; total del valor en aduanas; igual en el PDF y el Excel |
+| QA-BR-06 | Inventario nacionalizado sin fechas, sobre los migrados | Salen todos los depósitos con mercancía nacionalizada y existencias; con un rango, solo los de levantes en el rango; con una sola fecha, el mensaje de D4 |
+| QA-BR-07 | Diario de salidas en IMP y en EXP | Cada uno con sus filas; en EXP no salen «Levante» ni «Aceptación DIAN» |
+| QA-BR-08 | PDF del diario de salidas | Fila de totales, las tres firmas, y el manifiesto, el levante y la aceptación en una línea |
+| QA-BR-09 | Inventario general con borradores y con importación y exportación | «Borrador» en los borradores; el cliente marcado si no hay importador; «Por nacionalizar» en IMP y «—» en EXP; Excel con totales y filtros |
+| QA-BR-10 | Inventario general sobre los migrados (después de BE-3) | «Bodega(s)» llena; el filtro por ubicación los encuentra |
+| QA-BR-11 | Póliza, detalle de un mes | El valor de la mercancía por fila y los totales de cantidades y levantes, en pantalla y Excel |
+| QA-BR-12 | Salidas a destino de abandono con datos | La suma de la cantidad en pantalla y Excel |
+| QA-BR-13 | Reporte de báscula de una semana, con y sin filtros, en pantalla, PDF y Excel | Bruto, tara, neto y repesa por fila; totales que cuadran con el historial de báscula; un rango de 32 días da el mensaje del tope; con una sola fecha responde como hoy |
+| QA-BR-14 | PDF de Cobros por servicio › Báscula | «Consecutivo» en una línea |
+| QA-BR-15 (OP) | Facturación anual con P6 confirmada | Resumen por día en cada mes, en pantalla, PDF y Excel |
+
+## 7. Riesgos
+
+- **D1 cambia lo que se ve en CPI y en el kardex** (de 0 a un peso o a «—»). Es la corrección. No cambia ningún cobro: la facturación ya usa `StorageMerchandiseWeight`. Conviene cotejar un depósito real en QA-BR-01.
+- **D4 cambia una decisión de F05 (D33):** sin rango, el reporte puede ser largo (los 71 migrados con nacionalizados y existencias). Se pagina en pantalla; el PDF y el Excel van completos.
+- **D16 toca la carga del despliegue final:** el CSV con 24 columnas se ensaya en una base aparte antes de F3. Las secciones sin correspondencia en `Locations` se reportan como aviso de fila, no como error, para no rechazar el depósito.
+- **C-BR-06:** si `ReportResult` no conserva la forma de la página, el cambio no es aditivo y FE-1 debe ir en la misma entrega (las dos fases van en la misma fusión).
+- **D14:** un rango de 31 días con todos los ciclos puede pesar; el tope y los filtros lo acotan.
+
+## 8. Fuera de este plan
+
+- **Historia anterior al corte (P13):** los migrados no traen camiones, salidas ni facturas viejas. Los diarios, las salidas del kardex y las facturas de CPI de antes del corte se siguen consultando en el legacy.
+- **Portal externo para las agencias** (el legacy tenía `L/reportesweb/` con acceso para la SIA): «Ingresos por agencia» sigue siendo una consulta interna.
+- **Colmotores** y sus reportes (no se migra).
+- **El resumen por día de Facturación anual (D17)**, si el usuario no confirma P6.
+- **Recrear `wms_migracion`** con la carga v5: es un tema de entorno local, no de reportes.
