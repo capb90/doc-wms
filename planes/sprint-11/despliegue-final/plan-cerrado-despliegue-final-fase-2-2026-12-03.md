@@ -264,7 +264,7 @@ Cada paso lleva el «sí» del usuario. El usuario fija la ventana del día `R` 
 2. **Restaurar el respaldo del paso F4.11** (D16), con su «sí», y comprobar que los conteos vuelven a los de F4.10.
 3. **Apertura:**
    - `planes/migracion-staging/resultados/guia-pruebas-operarios.md` actualizada para la fase 2: cuentas sin contraseñas, avisos y PRF-002 con un camión del operario;
-   - una nota para los operarios con lo que cambió. Para Facturación incluye el depósito migrado con tarifa «Por vehículo»: factura el mínimo de $0 porque no tiene vehículos, y Facturación corrige la línea a mano en cada período (decisión del usuario del 2026-12-03; informe de F2, hallazgo 1);
+   - una nota para los operarios con lo que cambió. Para Facturación incluye el depósito migrado con tarifa «Por vehículo»: no tiene vehículos y factura el mínimo de Importación, $ 257.600 con IVA incluido, con la advertencia en la línea; Facturación la corrige a mano en cada período si no corresponde (decisión del usuario del 2026-12-03; informe de F2, hallazgo 1; informe de F3, hallazgo 3);
    - la lista de videos y manuales desactualizados;
    - el documento de dudas y preguntas para los operarios (D27).
 4. **Cierre:**
@@ -311,6 +311,6 @@ Sin prompts aparte. El usuario pide cada fase en la sesión («Sigue con F1», �
 | --- | --- | --- |
 | F1 | Cerrada el 2026-12-03. `Wms.Tests` 3.467 → 3.482; `Wms.IntegrationTests` 1.180/1.181 → 1.181/1.182 (la falla es `ExchangeRate_List_SortsByToDate`, que depende del orden y pasa sola). Consulta F6-03 probada en el volcado: 133 filas, 128 depósitos con peso (4.179.420 kg), las 22 primeras columnas iguales al v4 | BE `7f8648da`, fusión `b1559357` |
 | F2 | Cerrada el 2026-12-03. v5 desde `bodegas_junio2024` (el volcado restaurado: la base `bodegas` local ya no es el volcado); 128 de 128 depósitos con peso; QA-DF-01 y 03 PASA; QA-DF-02 no aplica (ningún depósito con «Por umbral de peso»); almacenamiento de los primeros períodos $ 44.895.982,23 → $ 53.697.712,74. Informe: `D/planes/migracion-staging/resultados/informe-despliegue-final-f2-2026-12-03.md` | docs |
-| F3 | En ejecución desde el 2026-12-08, sin esperar a Facturación (§1.4, `DEC-106`) | — |
+| F3 | **Cerrada el 2026-12-08: PASA.** `wms_ensayo_df` (46 migraciones) cargada con `T/despliegue-final/cargar-despliegue.sh`: legacy idéntico a F2, 260 terceros y 659 filas de acuerdos sin errores, D21 sin hallazgos, mínimos de D22 y tarifas de 2026 de D30 verificados, 128 períodos «Opened» y ninguno en $0. Primer período de almacenamiento: $ 53.914.183,33. Hallazgos: `open-billing` solo abre el día `R`, así que el script se corre ese día (sale con 5 si no); el migrado «Por vehículo» ahora factura el mínimo de Importación ($ 257.600); F4.6 y F4.7 van en un solo comando. Informe: `D/planes/migracion-staging/resultados/informe-despliegue-final-f3-2026-12-08.md` | docs |
 | F4 | Propuesta | — |
 | F5 | Propuesta | — |
