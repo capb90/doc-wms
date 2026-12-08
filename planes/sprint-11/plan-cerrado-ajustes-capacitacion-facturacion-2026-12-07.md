@@ -64,7 +64,7 @@
 | D12 | **Estado de la tasa** (C-ACF-05, nuevo): `GET settings/exchange-rates/status`, con la política `ExchangeRateAccess` (Admin, CE, Facturación). Devuelve el día de hoy en Colombia, la tasa que cubre hoy (desde, hasta, valor) o nula, la fecha desde la que falta tasa y el estado, que decide una regla pura nueva (`ExchangeRateStatusRules`): **`Expired`** si ninguna tasa cubre hoy (también sin ninguna registrada); **`ExpiringSoon`** si la que cubre hoy termina hoy o mañana y ninguna cubre el día siguiente a su «hasta»; **`Ok`** en otro caso | Hallazgo 5 |
 | D13 | **Aviso previo (`ExpiringSoon`):** a quien tenga el rol de **Comercio Exterior o Facturación**, en toda página del diseño por omisión, una franja `warn` arriba del contenido: «La tasa de cambio vence el {hasta}. Registre la de la semana siguiente.», con «Registrar tasa» (abre el formulario de D15) y una X que la oculta hasta el día siguiente en ese equipo | Hallazgo 5 |
 | D14 | **Tasa vencida (`Expired`):** a esos mismos usuarios, un diálogo que **no se cierra** (sin X, sin Esc, sin clic afuera) sobre cualquier página: «La tasa de cambio está vencida desde el {fecha}. Regístrela para continuar.», con el formulario de D15 y, abajo, «Cerrar sesión», para quien no tenga el dato. Al registrarla, el diálogo se cierra y se refrescan las consultas de tasas. Quien solo es Admin no ve ni la franja ni el diálogo. El estado se consulta al entrar, al volver a la pestaña y cada 30 minutos, para el cambio de día | Hallazgo 5 («no dejar seguir») |
-| D15 | El formulario es el de Configuración › Tasas de cambio (`POST settings/exchange-rates`, C-F01-11, sin cambios) con «Desde» = el día siguiente al último «hasta» registrado, «Hasta» = «Desde» + 6 días y el valor vacío; las fechas se pueden cambiar y rigen las reglas de siempre (1 a 7 días, sin cruces) | AF-86 |
+| D15 | El formulario es el de Configuración › Tasas de cambio (`POST settings/exchange-rates`, C-F01-11, sin cambios) con «Desde» = `missingFrom` de C-ACF-05, el primer día sin tasa (*enmienda del orquestador, 2026-12-07, tras FE-2: con una tasa futura ya registrada, «el día siguiente al último hasta» caía después de ella y el diálogo de D14 no se cerraba nunca*); «Hasta» no pasa del día anterior a la siguiente tasa registrada, «Hasta» = «Desde» + 6 días y el valor vacío; las fechas se pueden cambiar y rigen las reglas de siempre (1 a 7 días, sin cruces) | AF-86 |
 
 ### Hallazgo 6 — Facturar en grupo
 
@@ -148,9 +148,9 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 | --- | --- | --- |
 | BE-1 | D7, D9, D10, D24, D25 | `dotnet build` sin errores; pruebas de Billing, Reports y Weighbridge en verde; modelo sin cambios. **Cerrada** el 2026-12-07 (BE `aa19b730`, rama `ac/ajustes-capacitacion-facturacion`): `dotnet build` sin errores; `Wms.Tests` 3528 → 3556 y `Wms.IntegrationTests` 1198 → 1201, todo en verde; modelo sin cambios. Regla nueva `EffectiveNetWeights`; `ServiceChargesTable` reemplaza a `ServiceChargesBlocks`. Desvíos: un contado cuyo único pago se anuló va en «Valor crédito» (regla de I-08 (2), así el total por método cuadra con `cashTotal`); en `InvoiceOperations` el bruto y la tara también siguen la regla del pesaje único (CHG-76). Contratos en §9 |
 | BE-2 | D1 a D3, D5, D11, D12 | Ídem, más Products, Settings y ForeignTrade; modelo sin cambios. **Cerrada** el 2026-12-07 (BE `f46a0d08`): `dotnet build` sin errores; `Wms.Tests` 3556 → 3600 y `Wms.IntegrationTests` 1201 → 1217, todo en verde; modelo sin cambios. D11 verificada sin cambio de código (`EntryWeekRateEndToEndTests`: factura con la tasa de la semana de ingreso; al corregir la fecha a otra semana, el Borrador se recalcula con la suya). Desvíos: C-ACF-05 suma `lastToDate` (para precargar «Desde», D15); sin ninguna tasa, `Expired` con `missingFrom` = hoy; la vista previa de la lista de empaque ya no consume números de la serie (el SKU se asigna al crear en firme). Contratos en §9 |
-| BE-3 | D16 a D20, D22 (API) | Ídem; migración `AddInvoiceGroups` aplicada en `wmsdb` y `has-pending-model-changes` limpio |
+| BE-3 | D16 a D20, D22 (API) | Ídem; migración `AddInvoiceGroups` aplicada en `wmsdb` y `has-pending-model-changes` limpio. **Cerrada** el 2026-12-07 (BE `c867f2db`): `dotnet build` sin errores; `Wms.Tests` 3600 → 3623 y `Wms.IntegrationTests` 1217 → 1222, todo en verde; modelo sin cambios pendientes; migración `20261208020909_AddInvoiceGroups` aplicada en `wmsdb`. Desvíos: los tres cobros de báscula que reciben el N.º SIIGO al cobrar (`ProcessWeighingOnly`, `ProcessStorage` y `ProcessOutput` `PaymentHandler`) también validan contra los grupos (`InvoiceNumberGuard`); «Corregir N.º SIIGO» sobre un miembro responde 400 «Corrija el número desde el grupo.» (el API no expone acciones; FE-3 la oculta con `invoiceGroup`); agrupar no fija `invoiceDate` (el día es `chargeDate`); entran también las de contado en Pago parcial que Pendientes lista como «Pagada sin N.º SIIGO»; el anual omite un grupo con todas sus facturas anuladas. **Defecto previo encontrado, fuera de este plan:** un cobro de contado con IVA que no divide exacto (45.000 al 19 %) queda en Borrador con el pago completo, porque `InvoiceItem.Create` no redondea el total de la línea; Pendientes lo muestra como «Borrador a crédito» y no se puede agrupar. Contratos en §9 |
 | FE-1 | D4 a D10, D23 (depende de BE-1 y BE-2) | Specs de Facturación, reportes y guardias en verde; `yarn typecheck` sin errores; `eslint` de lo tocado sin errores. **Cerrada** el 2026-12-07 (FE `f991d7b`, rama `ac/ajustes-capacitacion-facturacion` desde `develop` `2a3bbfb`): suite completa 1480 → 1502 pruebas (229 → 232 archivos) en verde; `yarn typecheck` 0 → 0; `eslint` de lo tocado 0 → 0. Facturas y Archivadas comparten `InvoiceTablePage.vue`; `ServiceChargesBlock.vue` pasa a `ServiceChargesTable.vue`; el día de Colombia, en `app/utils/colombia-date.ts`. Desvíos: `exportRowsToExcel` acepta varias filas de totales (en el Excel, «Total:» va en la columna «Valor contado»); un `?status=` mixto se queda en Facturas; con el orden «Mayor pendiente» Pendientes no agrupa por día; la lista ordena por `since` y agrupa por `date` (revisar en I que un día no salga partido). **Sin vista en el navegador** (el arranque del API pedía aprobación en la app): queda para I |
-| FE-2 | D3, D13 a D15 (depende de BE-2) | Ídem, más productos, configuración y layout |
+| FE-2 | D3, D13 a D15 (depende de BE-2) | Ídem, más productos, configuración y layout. **Cerrada** el 2026-12-07 (FE `dc55f19`): suite completa 1502 → 1530 pruebas (232 → 235 archivos) en verde; `yarn typecheck` 0 → 0; `eslint` de los 23 archivos tocados 0 → 0. `ExchangeRateGuard` en `app/layouts/default.vue`; el formulario de la tasa pasa a `features/settings` (`ExchangeRateFormFields`, `exchange-rate-form.ts`) y lo comparte la página; `AppCrudDialog` admite `closable` en falso. Pendiente para FE-3: «Desde» = `missingFrom` (enmienda de D15). **Sin vista en el navegador** (la sesión no podía agregar entradas a `.claude/launch.json`): QA-ACF-01, 07 y 08 quedan para I. El mensaje del commit quedó sin línea en blanco tras el asunto; no se reescribe |
 | FE-3 | D19, D21, D22 (depende de BE-3) | Ídem |
 | I | QA local en navegador, suite completa, docs y fusión | Casos de §6 en PASA; `dotnet test` completo; `yarn build`, `yarn test`, `yarn typecheck` y `yarn lint` (igual o menos errores que `develop`); fusión `--no-ff` a `develop` con tu aprobación |
 
@@ -336,3 +336,89 @@ Textos: D13 «La tasa de cambio vence el {currentRate.toDate}…»; D14 «…est
   "lastToDate": "2026-11-30"
 }
 ```
+
+**BE-3** (BE `c867f2db`):
+
+Rama `ac/ajustes-capacitacion-facturacion` de `Backend/wms-api`. JSON en camelCase, enums como texto, `DateOnly` como `"yyyy-MM-dd"`, respuestas en `ApiResponse` (`{ "data": … }`), errores como ProblemDetails (`description`). Política `BillingAccess` (la de `BillingController`). Migración `AddInvoiceGroups`.
+
+### C-ACF-06 — `POST billing/invoice-groups`
+
+Cuerpo (el destinatario como «Facturar»: exactamente uno; el consumidor final va como persona no registrada con `Consumidor Final` / `Nit` / `222222222222`):
+
+```json
+{
+  "invoiceIds": ["9b0d…", "3c4e…"],
+  "invoiceNumber": "FE-2041",
+  "recipient": { "unregisteredRecipient": { "name": "Consumidor Final", "idType": "Nit", "idNumber": "222222222222" } }
+}
+```
+
+o `"recipient": { "customerId": "6f1a…" }`.
+
+200 con `InvoiceGroupDto`:
+
+```json
+{
+  "id": "a1f3…",
+  "invoiceNumber": "FE-2041",
+  "service": "Bascula",
+  "chargeDate": "2026-12-07",
+  "chargeCount": 2,
+  "total": 95200.00,
+  "recipient": { "kind": "FinalConsumer", "customerId": null, "name": "Consumidor Final", "idNumber": "222222222222" },
+  "createdAt": "2026-12-07T21:14:21.58+00:00",
+  "createdById": "0c2d…",
+  "createdByName": "Facturación QA",
+  "charges": [
+    { "invoiceId": "9b0d…", "reference": "2026T00021", "referenceDetail": "ABC123", "chargedAt": "2026-12-07T13:10:00+00:00", "status": "Paid", "total": 47600.00 },
+    { "invoiceId": "3c4e…", "reference": "2026T00022", "referenceDetail": "XYZ987", "chargedAt": "2026-12-07T14:02:00+00:00", "status": "Paid", "total": 47600.00 }
+  ]
+}
+```
+
+- `service`: `Bascula` | `GuiaSalida` | `Montacargas`. `chargeDate`: el `date` de la fila de Pendientes (día de la operación en Colombia).
+- `reference`/`referenceDetail`: los de Pendientes (tiquete y placa; guía y placa; placa y tipo de vehículo). Sin pesaje aún, `reference` es nulo.
+- `charges`: todas las facturas, también las anuladas (`status: "Cancelled"`, no suman); `chargeCount` y `total` solo las no anuladas.
+- 400 (en este orden): «Seleccione dos o más cobros para facturar en grupo.» · «Un cobro está repetido en la selección.» · «El cobro {ref} ya está en otro grupo.» · «Solo se agrupan cobros de contado pagados sin N.º SIIGO: el cobro {ref} no lo es.» · «Los cobros deben ser del mismo servicio.» · «Los cobros deben ser del mismo día.» (`{ref}` = referencia o «seleccionado» si no tiene). Sin destinatario: «Seleccione a quién se factura.» (error de validación).
+- 404 si una factura no existe. 409 «Ya existe una factura con el número 'FE-2041'.» si lo tiene otra factura u otro grupo.
+- Efecto: cada factura toma el número y el destinatario; líneas, pagos, estado, aprobación y `invoiceDate` no cambian. Salen de Pendientes.
+
+### C-ACF-07 — `PUT billing/invoice-groups/{id}/number`
+
+```json
+{ "invoiceNumber": "FE-2042", "reason": "Número digitado mal en SIIGO" }
+```
+
+200 con `InvoiceGroupDto` (el número nuevo; cambia en todas sus facturas, también las anuladas). 400 «El número nuevo es igual al actual.» · «Digite el motivo, de 10 a 500 caracteres.» 404 si no existe. 409 «Ya existe una factura con el número '…'.».
+
+### C-ACF-08 — `DELETE billing/invoice-groups/{id}` (motivo en el cuerpo)
+
+```json
+{ "reason": "Se agruparon cobros de otro cliente" }
+```
+
+200:
+
+```json
+{ "releasedInvoiceIds": ["9b0d…", "3c4e…"] }
+```
+
+400 «Digite el motivo, de 10 a 500 caracteres.»; 404 si no existe. Las facturas quedan sin número y vuelven a «Pagada sin N.º SIIGO» en Pendientes, con el destinatario del grupo. El grupo se borra y queda en `audit_logs` (Create y Delete con el motivo).
+
+### C-ACF-09 — `invoiceGroup`
+
+Filas de `GET billing/invoices/{weighbridge,exit-guides,forklift,storage}` (`InvoiceGroupSummaryDto` o `null`):
+
+```json
+"invoiceGroup": { "id": "a1f3…", "invoiceNumber": "FE-2041", "service": "Bascula", "chargeDate": "2026-12-07", "chargeCount": 9, "total": 428400.00 }
+```
+
+Detalle `GET billing/invoices/{id}`: `invoiceGroup` = el `InvoiceGroupDto` completo de C-ACF-06, o `null`.
+
+- `PATCH billing/invoices/{id}/number` en una factura del grupo → 400 «Corrija el número desde el grupo.» (el API no expone acciones: FE-3 oculta «Corregir N.º SIIGO» si `invoiceGroup != null`).
+
+### D22 — Facturación anual
+
+`GET reports/billing-annual` (y su PDF): un renglón por grupo. Cada `invoices[]` del mes trae dos campos nuevos: `invoiceGroupId` (nulo en las sueltas) y `chargeCount` (1 en las sueltas). En el renglón del grupo: `invoiceNumber` del grupo, `effectiveDate` = `chargeDate`, `billedTo` = destinatario del grupo, `serviceCategory` = servicio, `total` = suma de las no anuladas, `invoiceId` = la primera no anulada (para el enlace). Un grupo con todas sus facturas anuladas no sale.
+
+Cobros por servicio (`reports/service-charges`) no cambia: cada cobro trae el número del grupo en `invoiceNumber`.
