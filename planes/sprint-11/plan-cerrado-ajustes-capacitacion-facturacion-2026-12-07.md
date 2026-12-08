@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la capacitación de Facturación y Comercio Exterior
 
-> **Fecha:** 7 de diciembre de 2026. **Estado:** Propuesto, espera la aprobación del usuario.
+> **Fecha:** 7 de diciembre de 2026. **Estado:** Aprobado el 2026-12-07 («Tu eres el orquestador lanza cada fase en una nueva sesion con opus 5.5 alto»): cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
 > **Origen:** hallazgos de la demo al operario de Facturación y a Comercio Exterior (`D/planes/sprint-11/qa-manual/hllazgos-capacitacion.md`, con el formato del reporte en `qa-manual/formatos-pdf/formato_repore.jpeg`).
 >
 > **Respuestas del usuario (2026-12-07):**
@@ -153,6 +153,8 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 | FE-2 | D3, D13 a D15 (depende de BE-2) | Ídem, más productos, configuración y layout |
 | FE-3 | D19, D21, D22 (depende de BE-3) | Ídem |
 | I | QA local en navegador, suite completa, docs y fusión | Casos de §6 en PASA; `dotnet test` completo; `yarn build`, `yarn test`, `yarn typecheck` y `yarn lint` (igual o menos errores que `develop`); fusión `--no-ff` a `develop` con tu aprobación |
+
+**Orquestación:** una sesión por fase. Dos carriles, uno por repo, una fase a la vez en cada uno: BE-1 → BE-2 → BE-3 y, cuando BE-2 cierra, FE-1 → FE-2 → FE-3 (FE-3 espera también a BE-3). I va al final. Las sesiones de fase no editan `docs/`: el orquestador verifica cada cierre y lo registra en este plan y en `planes/README.md`.
 
 **Ramas:** `ac/ajustes-capacitacion-facturacion` desde `develop`, en BE y FE; los dos checkouts están limpios en `develop`, así que se trabaja en ellos. Commit al cerrar cada fase y push de la rama. Una fase por turno. La fusión en `develop` espera tu QA. Si llegan antes otros cambios a `develop` en los mismos archivos, la rama se actualiza desde `develop` antes de I.
 
