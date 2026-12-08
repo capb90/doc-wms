@@ -575,3 +575,20 @@ Fuente: el usuario, 2026-12-08: P1 a P6 («Sí, apruebo»), la orquestación («
 - FE-1 `14e72cf`, FE-2 `8430d79`.
 
 Fusionada en `develop` el 2026-12-08: BE `c46eec7b`, FE `47f86ad`.
+
+**DEC-105 — Redondeo del IVA en los cobros con «Total a pagar»: la línea guarda la base y el IVA del flujo** (2026-12-08; fusión el 2026-12-08). Cierra el pendiente 15 de `estado.md`, un defecto previo hallado por BE-3 de `DEC-103`. Aplica la regla de CHG-11 (`VatMath`) sin reglas nuevas.
+- **Causa:** el operario digita el «Total a pagar» con IVA incluido y `VatMath.SplitTotal` lo parte bien (base + IVA = total). Pero la línea se creaba con `InvoiceItem.Create(unitPrice: base, taxRate)`, que volvía a calcular el IVA sin redondear. Con 45.000 al 19 %, la línea quedaba en 37.815,13 + 7.184,8747 = 45.000,0047. El pago de 45.000 dejaba un saldo de 0,0047: el contado cubierto se quedaba en Borrador, Pendientes lo mostraba como «Borrador a crédito» y no se podía agrupar.
+- **D1:** `InvoiceItem.CreateWithAmounts` guarda la base y el IVA como llegan; el total es su suma y el precio unitario es `round2(base ÷ cantidad)` con `AwayFromZero`, como `Override`. Valida igual que `Create` y, además, rechaza un IVA negativo.
+- **D2:** los nueve flujos crean su línea con D1 y los importes que ya calcularon:
+  - báscula, con `SplitTotal`: Solo báscula, entrada y salida, de contado (`Process*PaymentHandler`) y a crédito (`Start*PendingBillingHandler`);
+  - guía de salida (`ExitGuideIssuer`), con `SplitTotal`;
+  - montacargas (`EndForkliftUseCommandHandler`), con `charge.SubTotal` y `charge.TaxAmount` de `ForkliftChargeRules.Compute`.
+- **D3:** `InvoiceItem.Create` no cambia. Lo siguen usando las líneas que salen de una tarifa (`StorageBillingService`) y la factura en cero (`WeighbridgeZeroInvoice`). `InvoiceItem.Update` tampoco redondea, pero nadie lo llama.
+- **D4:** sin migración y sin cambio de contrato del API ni del frontend: solo cambian los valores del IVA y del total, que ahora cuadran al centavo con lo digitado.
+- **QA en local sobre `wmsdb` (QA-RI-01 a 04):** Solo báscula, entrada y salida de contado por 45.000 quedan Pagadas con 37.815,13 + 7.184,87 = 45.000,00. Pendientes las muestra como «Pagada sin N.º SIIGO» y «Facturar en grupo» las acepta; el grupo de prueba se deshizo. El crédito de 45.000 queda con total 45.000,00 exacto. Desvíos aceptados al aprobar la fusión:
+  - la guía de contado quedó Pagada con 45.000 + 0, porque `GUIA_SALIDA` tiene IVA 0 % en `wmsdb`; el caso al 19 % lo cubren las pruebas unitarias;
+  - el montacargas con factura es a crédito por F04 D3, así que queda en Borrador y no Pagada: 37.815,13 + 7.184,87 = 45.000,00 al centavo.
+- **Pruebas:** `Wms.Tests` 3698 → 3721 (la fábrica, una propiedad sobre 773 totales y los casos de báscula, guía y montacargas) e `Wms.IntegrationTests` 1233 → 1237 (`CashVatRoundingTests`). Ninguna prueba existente esperaba el IVA sin redondear.
+- **Fuera de este cambio:** las facturas ya afectadas en las bases locales (`wmsdb`, `wms_capacitacion`) siguen en Borrador con el pago completo y no se repararon. En el despliegue final no hay ninguna, porque staging se crea vacío.
+
+Fuente: el usuario, 2026-12-08: el plan («Sí, corrígelo») y la fusión («Sí, fusiona», después de ver el resumen de la QA). Plan: `planes/sprint-11/plan-cerrado-redondeo-iva-contado-2026-12-08.md` (D1 a D4). Rama `ac/redondeo-iva-contado`: BE-1 `ba8ed192`. Fusionada en `develop` el 2026-12-08: BE `67c572f2`. El frontend no cambia.
