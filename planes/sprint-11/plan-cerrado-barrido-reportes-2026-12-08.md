@@ -1,6 +1,6 @@
 # Plan cerrado — Barrido de reportes legacy ↔ v2 (hallazgo 10)
 
-> **Fecha:** 8 de diciembre de 2026. **Estado:** Aprobado el 2026-12-08 (P1 a P6, «Sí, apruebo»). **No ejecutado:** lanzar las fases es otra decisión del usuario.
+> **Fecha:** 8 de diciembre de 2026. **Estado:** Aprobado el 2026-12-08 (P1 a P6, «Sí, apruebo»). **En ejecución** desde el 2026-12-08 («Sí, lanza BE-1»; «Encargate de orquestar las fases con Opus 5.5 Alto»): cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí cada cierre.
 > **Origen:** hallazgo 10 de la demo a Facturación y Comercio Exterior (`D/planes/sprint-11/qa-manual/hllazgos-capacitacion.md`) y su análisis, `D/analisis/analisis-barrido-reportes-legacy-v2-2026-12-08.md` (defectos BR-01 a BR-16, cobertura de 22 reportes del legacy: 19 con par y 3 parciales).
 >
 > **Respuestas del usuario (2026-12-08):** a la pregunta «¿Apruebas las opciones recomendadas de P1 a P6 para cerrar el plan de corrección?», respondió «Sí, apruebo». Quedan así:
@@ -159,7 +159,7 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 
 | Fase | Qué | Depende de | Criterio de salida |
 | --- | --- | --- | --- |
-| BE-1 | D1 a D4 | — | `dotnet build` sin errores; pruebas de Reports, Billing, Warehouse y ForeignTrade en verde; modelo sin cambios (`has-pending-model-changes` limpio). En la API local sobre `wmsdb`, el CPI de un depósito con camiones pesados trae pesos distintos de 0 |
+| BE-1 | D1 a D4 | — | `dotnet build` sin errores; pruebas de Reports, Billing, Warehouse y ForeignTrade en verde; modelo sin cambios (`has-pending-model-changes` limpio). En la API local sobre `wmsdb`, el CPI de un depósito con camiones pesados trae pesos distintos de 0. **Cerrada** el 2026-12-08 (BE `02206b3a`, rama `ac/barrido-reportes` desde `develop` `a82dff3a`): `dotnet build` sin errores; `Wms.Tests` 3623 → 3635 y `Wms.IntegrationTests` 1223 → 1227, todo en verde; `has-pending-model-changes` limpio, sin migración. API local sobre `wmsdb`: el CPI de un depósito de un producto trae ingreso, despachado y existencias con valor (igual en el PDF); el kardex trae el peso de ingreso, la tasa de cada levante y el total del valor en aduanas; el nacionalizado sin fechas responde y con una sola fecha da 400 «Indique las dos fechas o ninguna.». Desvíos: en un depósito de varios productos sin neto por línea, D1 deja el peso de cada producto nulo («—»); el peso despachado del kardex es nulo si alguna salida no tiene peso o si las salidas no cubren lo despachado (migrados); el saldo por nacionalizar no tiene tope en 0 (D3); cada línea de salida del kardex suma `weightKg` (aditivo); el PDF sin rango se llama `inventario-nacionalizado-todos.pdf`; el asunto del commit no sigue el estilo `feat(…)` y no se reescribe. Contratos en §9 |
 | BE-2 | D5, D6, D9 a D13 (API) | BE-1 (misma rama) | Ídem. PDF del diario de salidas verificado con `pdftotext`: totales, firmas y números sin partir |
 | BE-3 | D16 | BE-2 (misma rama) | Ídem, más la simulación y la carga del CSV nuevo en una base aparte (copia de `wms_capacitacion` o `wms_ensayo_df`), con «Bodega(s)» llena en Inventario general para los migrados. **Debe cerrar antes de la F3 del despliegue final** |
 | BE-4 | D14, D15 (API) | BE-3 (misma rama) | Ídem, más las pruebas de Weighbridge |
@@ -214,3 +214,21 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 - **Colmotores** y sus reportes (no se migra).
 - **El resumen por día de Facturación anual (D17)**, si el usuario no confirma P6.
 - **Recrear `wms_migracion`** con la carga v5: es un tema de entorno local, no de reportes.
+
+## 9. Contratos fijados por las fases
+
+### BE-1 (C-BR-01 a C-BR-03, BE `02206b3a`)
+
+Nombres en camelCase, como salen en `data` de `ApiResponse`. Pesos en kg; «nulo» es `null` en el JSON y «—» en los PDF.
+
+**Regla común (D1), `DepositProductWeights`** (`B/Wms.Application/ForeignTrade/Common/Services/`): el peso del depósito es la suma del peso de mercancía de las entradas vigentes más `LegacyMerchandiseWeightKg` (nulo si da 0). El peso de ingreso de un producto es la suma del neto de sus líneas vigentes; si ninguna tiene neto y el depósito tiene un solo producto, es el peso del depósito; si no, nulo. Hoy ninguna línea trae neto: un depósito de un producto toma el peso del depósito y uno de varios queda nulo por producto. La usan el resumen del depósito (sin cambios en su resultado), CPI y el kardex.
+
+**C-BR-01, `GET reports/deposit-billing` (y PDF):** en `products[]`, `receivedWeightKg`, `dispatchedWeightKg` y `currentWeightKg` pasan a `number | null`. El despachado es `round(recibido × cantidad despachada ÷ cantidad recibida, 2)`, nulo si el recibido es nulo; existencias = recibido − despachado. La API no trae totales de pesos: el PDF suma solo los conocidos y pone «—» si no hay ninguno; FE-1 hace lo mismo en pantalla y Excel.
+
+**C-BR-02, `GET warehouse/movements-report` (y PDF):** sale `products[].declaredWeightKg`. Nuevos, todos `number | null`:
+- `products[]`: `receivedWeightKg` (D1), `dispatchedWeightKg` (suma de las líneas de sus salidas; nulo si alguna no tiene peso o si las salidas no cubren `dispatchedQuantity`; 0 sin despachos), `currentWeightKg` y `pendingWeightKg` (recibido − peso levantado; nulo fuera de importación; sin tope en 0).
+- `releases[]`: `exchangeRate`.
+- `dispatches[]`: `weightKg`, y cada línea (`KardexDispatchLineDto`) suma `weightKg` (el `dispatched_weight` si la salida es de un solo producto; si no, el `allocated_weight` de la línea).
+- `totals`: `receivedWeightKg`, `nationalizedWeightKg`, `pendingWeightKg`, `dispatchedWeightKg`, `currentWeightKg` y `releasesValueUsd` (suma de `fobUsd`, «Total valor en aduanas»).
+
+**C-BR-03, `GET reports/nationalized-inventory` (y PDF):** `releaseDateFrom` y `releaseDateTo` opcionales, las dos o ninguna; con una sola, 400 «Indique las dos fechas o ninguna.». Sin rango lista la mercancía de importación de depósitos no anulados con al menos un levante y existencias mayores que 0, con todos sus levantes; con rango, igual que antes. La respuesta trae las dos fechas nulas sin rango. El PDF dice «Todos los levantes» y se llama `inventario-nacionalizado-todos.pdf`; el Excel de FE-1 usa el mismo rótulo.
