@@ -147,7 +147,7 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 | Fase | Qué | Criterio de salida |
 | --- | --- | --- |
 | BE-1 | D7, D9, D10, D24, D25 | `dotnet build` sin errores; pruebas de Billing, Reports y Weighbridge en verde; modelo sin cambios. **Cerrada** el 2026-12-07 (BE `aa19b730`, rama `ac/ajustes-capacitacion-facturacion`): `dotnet build` sin errores; `Wms.Tests` 3528 → 3556 y `Wms.IntegrationTests` 1198 → 1201, todo en verde; modelo sin cambios. Regla nueva `EffectiveNetWeights`; `ServiceChargesTable` reemplaza a `ServiceChargesBlocks`. Desvíos: un contado cuyo único pago se anuló va en «Valor crédito» (regla de I-08 (2), así el total por método cuadra con `cashTotal`); en `InvoiceOperations` el bruto y la tara también siguen la regla del pesaje único (CHG-76). Contratos en §9 |
-| BE-2 | D1 a D3, D5, D11, D12 | Ídem, más Products, Settings y ForeignTrade; modelo sin cambios |
+| BE-2 | D1 a D3, D5, D11, D12 | Ídem, más Products, Settings y ForeignTrade; modelo sin cambios. **Cerrada** el 2026-12-07 (BE `f46a0d08`): `dotnet build` sin errores; `Wms.Tests` 3556 → 3600 y `Wms.IntegrationTests` 1201 → 1217, todo en verde; modelo sin cambios. D11 verificada sin cambio de código (`EntryWeekRateEndToEndTests`: factura con la tasa de la semana de ingreso; al corregir la fecha a otra semana, el Borrador se recalcula con la suya). Desvíos: C-ACF-05 suma `lastToDate` (para precargar «Desde», D15); sin ninguna tasa, `Expired` con `missingFrom` = hoy; la vista previa de la lista de empaque ya no consume números de la serie (el SKU se asigna al crear en firme). Contratos en §9 |
 | BE-3 | D16 a D20, D22 (API) | Ídem; migración `AddInvoiceGroups` aplicada en `wmsdb` y `has-pending-model-changes` limpio |
 | FE-1 | D4 a D10, D23 (depende de BE-1 y BE-2) | Specs de Facturación, reportes y guardias en verde; `yarn typecheck` sin errores; `eslint` de lo tocado sin errores |
 | FE-2 | D3, D13 a D15 (depende de BE-2) | Ídem, más productos, configuración y layout |
@@ -256,3 +256,83 @@ Sale `blocks` (y `ServiceChargeBlockKind`). Entra:
 ### D25 — Neto efectivo
 
 `netWeightKg` (filas de Facturas › Báscula, `operation` del detalle de la factura, cobros) y `netWeight`/`totalNetWeight` del reporte diario usan `EffectiveNetWeights`: camión = neto efectivo del detalle del ciclo (dos pesajes o la mercancía con un pesaje); ciclo sin entradas = `WeighingTotals.From(pesajes, completo, …)`. Sin peso → `null`, y no suma.
+
+**BE-2** (BE `f46a0d08`):
+
+Rama `ac/ajustes-capacitacion-facturacion` de `Backend/wms-api`. JSON en camelCase, enums como texto, fechas `DateOnly` como `"yyyy-MM-dd"`. Respuestas envueltas en `ApiResponse` (`{ "data": … }`) como siempre.
+
+### C-ACF-01 (no aditivo) — `POST product`
+
+Cuerpo: `name` (obligatorio, ≥ 3), `description`, `packaging`, `packagingTypeId`. **Sin `sku`**: si llega, se ignora (no da 400). 201 con el `ProductDto`; `sku` es el asignado de la serie `PRD-00001` (5 dígitos; 6 o más al pasar de 99.999). 409 solo por nombre repetido («Ya existe un producto con el nombre '…'.»). La edición `PATCH product/{id}` sigue aceptando `sku` con su unicidad (409 «Ya existe un producto con el SKU '…'.»).
+
+```json
+{
+  "id": "0b8f6a8e-6f0e-4a5e-9d55-0f3f7b1c2a11",
+  "name": "Cebolla roja",
+  "sku": "PRD-00012",
+  "description": null,
+  "packaging": null,
+  "packagingTypeId": null,
+  "packagingTypeName": null,
+  "isActive": true,
+  "createdFromWeighbridge": false,
+  "createdAt": "2026-12-07T15:00:00+00:00",
+  "updatedAt": null
+}
+```
+
+Toast de D3: «Producto creado con el SKU {data.sku}.». El producto rápido de báscula (`POST weighbridge/products`), el de la descripción libre y el de la lista de empaque también salen con `PRD-…` (antes `BAS-…` y el código).
+
+### C-ACF-02 (aditivo) — `scope` en `GET billing/invoices/{weighbridge,exit-guides,forklift,storage}`
+
+- `scope=active` → Aprobada, Pago parcial, Vencida (Facturas y su vista con panel).
+- `scope=archived` → Pagada, Anulada (Archivadas).
+- Sin `scope` → todas menos Borrador, como hoy.
+- `status` filtra dentro del alcance (`scope=active&status=Paid` → vacío). Sin distinguir mayúsculas.
+- Otro valor → 400 «El valor «x» no es válido para scope: use active o archived.».
+- Filas y paginación sin cambios.
+
+### C-ACF-05 (nuevo) — `GET settings/exchange-rates/status`
+
+Política `ExchangeRateAccess` (Admin, Comercio Exterior, Facturación); los demás roles reciben 403, así que el FE solo lo consulta para esos tres. Campos:
+
+- `today`: hoy en Colombia.
+- `status`: `Ok` | `ExpiringSoon` | `Expired` (regla `ExchangeRateStatusRules`).
+- `currentRate`: la tasa que cubre hoy (`id`, `fromDate`, `toDate`, `rate`) o `null`.
+- `missingFrom`: primer día sin tasa. `Expired` → el día siguiente a la última tasa anterior a hoy, o hoy si no hay ninguna anterior; `ExpiringSoon` → `currentRate.toDate + 1`; `Ok` → `null`.
+- `lastToDate`: el último «hasta» registrado (puede ser futuro), o `null` sin tasas. D15 precarga «Desde» = `lastToDate + 1` (sin tasas: hoy) y «Hasta» = «Desde» + 6.
+
+Textos: D13 «La tasa de cambio vence el {currentRate.toDate}…»; D14 «…está vencida desde el {missingFrom}…».
+
+`Ok`:
+```json
+{
+  "today": "2026-12-07",
+  "status": "Ok",
+  "currentRate": { "id": "6c1e…", "fromDate": "2026-12-07", "toDate": "2026-12-13", "rate": 4050.00 },
+  "missingFrom": null,
+  "lastToDate": "2026-12-13"
+}
+```
+
+`ExpiringSoon` (la de hoy termina hoy o mañana y ninguna cubre el día siguiente):
+```json
+{
+  "today": "2026-12-07",
+  "status": "ExpiringSoon",
+  "currentRate": { "id": "6c1e…", "fromDate": "2026-12-02", "toDate": "2026-12-08", "rate": 4050.00 },
+  "missingFrom": "2026-12-09",
+  "lastToDate": "2026-12-08"
+}
+```
+
+`Expired` (ninguna cubre hoy; también sin ninguna registrada, con `missingFrom` = hoy y `lastToDate` = null):
+```json
+{
+  "today": "2026-12-07",
+  "status": "Expired",
+  "currentRate": null,
+  "missingFrom": "2026-12-01",
+  "lastToDate": "2026-11-30"
+}
+```
