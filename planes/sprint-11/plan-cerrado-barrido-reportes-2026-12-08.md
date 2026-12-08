@@ -7,12 +7,12 @@
 > - P1 (BR-03): «Inventario nacionalizado» sin fechas lista todo lo nacionalizado con existencias, como el legacy; el rango queda para acotar. **Cambia F05 D33** (C-F05-34).
 > - P2 (BR-09): el «Reporte de báscula» pasa a un rango de hasta 31 días, con filtros, bruto, tara, neto, repesa, totales y Excel.
 > - P3 (BR-13): una columna «Por nacionalizar» en Inventario general (IMP), no un reporte propio.
-> - P4 (BR-08): la bodega entra en el export y en la carga de los migrados, antes de la F3 del despliegue final.
+> - P4 (BR-08): la bodega entra en el export y en la carga de los migrados, antes de la F3 del despliegue final. **Enmienda del 2026-12-08 («Sí, quita BE-3»):** BE-3 se quita porque el legacy no guarda la bodega de ningún depósito vivo; BR-08 se cierra como «el legacy no tiene el dato» y la ubicación de los migrados se registra en la v2 con el flujo de ubicación que ya existe.
 > - P5 (BR-07): en Inventario general, los borradores se marcan «Borrador» y, si no tienen importador, muestran el cliente.
 > - P6 (BR-10): el resumen por día de Facturación anual es **opcional** y queda fuera del alcance base. Se hace solo si el usuario confirma que Facturación lo usa (fase OP).
 >
 > **Base:** BE `develop` `a82dff3a`; FE `develop` `2e2944e` (los dos confirmados contra `origin/develop` el 2026-12-08, con los checkouts limpios); docs `main` `49920af`.
-> **Migración:** ninguna de esquema. BE-3 cambia el export del legacy y el importador de depósitos, no el modelo.
+> **Migración:** ninguna de esquema. BE-3 iba a cambiar el export del legacy y el importador de depósitos, no el modelo; se quitó el 2026-12-08 y no hay cambios en ninguno de los dos.
 > **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`, `L/` = `bodegas-legacy/`, `T/` = `db_legacy/trabajo/` (fuera de git; solo los scripts de export, nunca datos).
 > **Cambia:** F05 D33 y C-F05-34 (el rango de levantes deja de ser obligatorio, D4); el contrato de `GET weighbridge/reports/daily-billing` crece con el rango (D12, aditivo).
 
@@ -87,7 +87,7 @@
 
 | N.º | Decisión | Fuente |
 | --- | --- | --- |
-| D16 | El export `T/consultas/v2/11_depositos.sql` agrega una **columna 24 opcional, `secciones`**, con las secciones activas de cada producto del depósito y sus unidades (`productodetalle_x_seccion` → `seccion`, como `L/…/reportegeneral.php:621-630`), en el formato que fije BE-3 (por ejemplo `id_seccion:unidades|…`). El importador de depósitos la lee: la sección con más unidades es la ubicación principal (`WarehouseStorageProduct.WarehouseLocationId`), y las demás quedan como asignaciones (`warehouse_storage_product_placements`, con su cantidad). Las secciones se resuelven con la correspondencia de `Locations` (`04_ubicaciones`). Un CSV de 23 columnas sigue valiendo, sin ubicación, como D10 del despliegue final. Debe estar antes de la F3 del despliegue final | P4; `D/planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md` D10 y paso 2 de F3 |
+| D16 | **Descartada el 2026-12-08** («Sí, quita BE-3»): el legacy no guarda la bodega de ningún depósito vivo (§5, fila BE-3). Lo que decía: el export `T/consultas/v2/11_depositos.sql` agrega una **columna 24 opcional, `secciones`**, con las secciones activas de cada producto del depósito y sus unidades (`productodetalle_x_seccion` → `seccion`, como `L/…/reportegeneral.php:621-630`), en el formato que fije BE-3 (por ejemplo `id_seccion:unidades|…`). El importador de depósitos la lee: la sección con más unidades es la ubicación principal (`WarehouseStorageProduct.WarehouseLocationId`), y las demás quedan como asignaciones (`warehouse_storage_product_placements`, con su cantidad). Las secciones se resuelven con la correspondencia de `Locations` (`04_ubicaciones`). Un CSV de 23 columnas sigue valiendo, sin ubicación, como D10 del despliegue final. Debe estar antes de la F3 del despliegue final | P4; `D/planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md` D10 y paso 2 de F3 |
 
 ### Opcional (BR-10)
 
@@ -128,7 +128,7 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 - `B/Wms.Application/Reports/Pdf/ServiceChargesPdfService.cs` (D11).
 - Pruebas: los handlers tocados y los PDF (texto con totales y firmas).
 
-**BE-3 (bodega de los migrados: D16):**
+**BE-3 (bodega de los migrados: D16), quitada el 2026-12-08:**
 - `T/consultas/v2/11_depositos.sql` (la columna 24; fuera de git: el cambio del script se describe en el cierre de la fase, sin datos).
 - `B/Wms.Application/Administration/LegacyImport/Common/LegacyDepositRowParser.cs`, `B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs`.
 - Pruebas: el parser (23 y 24 columnas, formato inválido) y el importador (principal y asignaciones).
@@ -161,19 +161,19 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 | --- | --- | --- | --- |
 | BE-1 | D1 a D4 | — | `dotnet build` sin errores; pruebas de Reports, Billing, Warehouse y ForeignTrade en verde; modelo sin cambios (`has-pending-model-changes` limpio). En la API local sobre `wmsdb`, el CPI de un depósito con camiones pesados trae pesos distintos de 0. **Cerrada** el 2026-12-08 (BE `02206b3a`, rama `ac/barrido-reportes` desde `develop` `a82dff3a`): `dotnet build` sin errores; `Wms.Tests` 3623 → 3635 y `Wms.IntegrationTests` 1223 → 1227, todo en verde; `has-pending-model-changes` limpio, sin migración. API local sobre `wmsdb`: el CPI de un depósito de un producto trae ingreso, despachado y existencias con valor (igual en el PDF); el kardex trae el peso de ingreso, la tasa de cada levante y el total del valor en aduanas; el nacionalizado sin fechas responde y con una sola fecha da 400 «Indique las dos fechas o ninguna.». Desvíos: en un depósito de varios productos sin neto por línea, D1 deja el peso de cada producto nulo («—»); el peso despachado del kardex es nulo si alguna salida no tiene peso o si las salidas no cubren lo despachado (migrados); el saldo por nacionalizar no tiene tope en 0 (D3); cada línea de salida del kardex suma `weightKg` (aditivo); el PDF sin rango se llama `inventario-nacionalizado-todos.pdf`; el asunto del commit no sigue el estilo `feat(…)` y no se reescribe. Contratos en §9 |
 | BE-2 | D5, D6, D9 a D13 (API) | BE-1 (misma rama) | Ídem. PDF del diario de salidas verificado con `pdftotext`: totales, firmas y números sin partir. **Cerrada** el 2026-12-08 (BE `55659ec9`): `dotnet build` sin errores; `Wms.Tests` 3635 → 3657 y `Wms.IntegrationTests` 1227 → 1230, todo en verde; modelo sin cambios. API local sobre `wmsdb`: el diario de salidas por modalidad suma igual que sin filtro (IMP + EXP + INSP) y da 400 con una modalidad inválida; su PDF, revisado con `pdftotext`, trae «Totales (n filas)», las tres firmas y los números de 15 dígitos en una línea, y sin «Levante» ni «Aceptación DIAN» en EXP e INSP; Póliza trae sus totales; abandono responde `{ items, totals }`; Inventario general trae borradores, «Por nacionalizar» (nulo con EXP) y cliente; «Consecutivo» de Cobros en una línea. **C-BR-06 no es aditivo:** `data` pasa de lista a `{ items, totals }`, así que FE-1 va en la misma fusión (ya era así, §7). Desvíos: los totales de Póliza cuentan cada producto una vez aunque tenga varios levantes en el mes, como el legacy (FE-1 usa `totals`, no suma filas); sin total de `cargoValue` (monedas mezcladas); un valor inválido de modalidad es 400 «La modalidad debe ser IMP, EXP o INSP.»; las firmas pasan a un componente compartido, `DailyReportSignatures`. Fuera del plan y sin tocar: «Tipo doc.» del PDF del diario parte «CARTA-PORTE» (ya pasaba). Contratos en §9 |
-| BE-3 | D16 | BE-2 (misma rama) | Ídem, más la simulación y la carga del CSV nuevo en una base aparte (copia de `wms_capacitacion` o `wms_ensayo_df`), con «Bodega(s)» llena en Inventario general para los migrados. **Debe cerrar antes de la F3 del despliegue final**. **Detenida** el 2026-12-08 antes de tocar código (rama sin cambios en `55659ec9`): el legacy no guarda la bodega de ningún depósito vivo. `productodetalle_x_seccion` tiene 284 filas, todas en estado «libre», de un solo día de 2013 y sin enlace a ningún depósito; ninguna de las 133 filas del export vigente tiene sección, y el esquema no tiene otra columna de ubicación. La columna 24 saldría vacía y «Bodega(s)» no se llenaría; en el legacy también sale vacía. Además, el export vigente es `T/consultas/v5/11_depositos.sql` (23 columnas), no el de `v2`. **Decisión del usuario pendiente:** hacer igual el mecanismo, quitar BE-3 y cerrar BR-08 como «el legacy no tiene el dato», u otra fuente. Evidencia, solo con conteos, en la nota de la sesión `br-be3-bloqueo-d16-sin-datos.md` |
-| BE-4 | D14, D15 (API) | BE-3 (misma rama) | Ídem, más las pruebas de Weighbridge |
+| BE-3 | D16 | BE-2 (misma rama) | Ídem, más la simulación y la carga del CSV nuevo en una base aparte (copia de `wms_capacitacion` o `wms_ensayo_df`), con «Bodega(s)» llena en Inventario general para los migrados. **Debe cerrar antes de la F3 del despliegue final**. **Detenida** el 2026-12-08 antes de tocar código (rama sin cambios en `55659ec9`): el legacy no guarda la bodega de ningún depósito vivo. `productodetalle_x_seccion` tiene 284 filas, todas en estado «libre», de un solo día de 2013 y sin enlace a ningún depósito; ninguna de las 133 filas del export vigente tiene sección, y el esquema no tiene otra columna de ubicación. La columna 24 saldría vacía y «Bodega(s)» no se llenaría; en el legacy también sale vacía. Además, el export vigente es `T/consultas/v5/11_depositos.sql` (23 columnas), no el de `v2`. **Quitada** el 2026-12-08 por el usuario («Sí, quita BE-3»), de las tres opciones (hacer igual el mecanismo, quitarla u otra fuente): BR-08 se cierra como «el legacy no tiene el dato» y la ubicación de los migrados se registra en la v2 con el flujo de ubicación. El export, el importador y el plan del despliegue final no cambian. Evidencia, solo con conteos, en la nota de la sesión `br-be3-bloqueo-d16-sin-datos.md` |
+| BE-4 | D14, D15 (API) | BE-2 (misma rama; BE-3 se quitó) | Ídem, más las pruebas de Weighbridge |
 | FE-1 | D2 a D10, D12, D13 (FE) | BE-1 y BE-2 | Specs de reportes y de Facturación en verde; `yarn typecheck` 0; `eslint` de lo tocado 0. **Cerrada** el 2026-12-08 (FE `14e72cf`, rama `ac/barrido-reportes` desde `develop` `2e2944e`): Vitest 237 → 240 archivos y 1562 → 1575 pruebas, en verde; `yarn typecheck` 0; `eslint` de los 32 archivos tocados 0; `yarn lint` 57 → 56 errores (sin `.claude/worktrees/`); `yarn build` con código 0. Pantallas revisadas en `wms-frontend-mock` con respuestas armadas según C-BR-01 a C-BR-07, sin API real (BE-3 corría en el checkout del backend): la revisión contra el API de la rama, los Excel y los PDF quedan para I. Desvíos: la fila de totales de Inventario general tenía `colspan` 8 con 9 columnas y los totales salían corridos (pasa a 9); los Excel del diario de salidas, de la póliza y del inventario general pasan a utils propios con specs, y el del kardex a `kardex-movements.ts`; se tocó `NationalizedInventoryReport.vue`, fuera de §4, para «Todos los levantes»; con varios productos, «Despachos» del Excel del kardex lleva una columna de peso por producto; el selector de modalidad del diario de salidas no tiene «Todas», como el de ingresos |
 | FE-2 | D14, D15 (FE) | BE-4 y FE-1 | Ídem |
 | OP (opcional) | D17 | FE-1; solo con la confirmación de P6 | Ídem en BE y FE |
 | I | QA local en navegador, suite completa, docs y fusión | Todas las anteriores que se lancen | Casos de §6 en PASA sobre `wmsdb` y sobre una base con migrados (copia de `wms_capacitacion`, con su API aparte); `dotnet test` completo; `yarn build`, `yarn test`, `yarn typecheck` y `yarn lint` (igual o menos errores que `develop`); fusión `--no-ff` a `develop` con la aprobación del usuario |
 
 **Orquestación:** una sesión por fase, lanzada por la sesión orquestadora, que verifica cada cierre y lo registra en este plan y en `planes/README.md`. Las sesiones de fase no editan `docs/`. Dos carriles, uno por repo, una fase a la vez en cada uno:
-- BE: BE-1 → BE-2 → BE-3 → BE-4.
+- BE: BE-1 → BE-2 → BE-4 (BE-3 se quitó el 2026-12-08).
 - FE: FE-1 empieza cuando cierra BE-2; FE-2, cuando cierran BE-4 y FE-1.
 - OP, solo si el usuario confirma P6, después de FE-1.
 - I va al final.
-- Si la F3 del despliegue final se acerca antes de que llegue el turno de BE-3, BE-3 puede ir primero: no depende de BE-1 ni de BE-2.
+- ~~Si la F3 del despliegue final se acerca antes de que llegue el turno de BE-3, BE-3 puede ir primero: no depende de BE-1 ni de BE-2.~~ Ya no aplica: BE-3 se quitó.
 
 **Ramas:** `ac/barrido-reportes` desde `develop` (BE `a82dff3a`, FE `2e2944e`), en BE y FE. Hoy los dos checkouts están limpios en `develop`. Commit al cerrar cada fase y push de la rama. La fusión en `develop` espera la QA del usuario (`DEC-081`). Si antes llegan a `develop` otros cambios en los mismos archivos, la rama se actualiza desde `develop` al empezar la fase siguiente.
 
@@ -192,7 +192,7 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 | QA-BR-07 | Diario de salidas en IMP y en EXP | Cada uno con sus filas; en EXP no salen «Levante» ni «Aceptación DIAN» |
 | QA-BR-08 | PDF del diario de salidas | Fila de totales, las tres firmas, y el manifiesto, el levante y la aceptación en una línea |
 | QA-BR-09 | Inventario general con borradores y con importación y exportación | «Borrador» en los borradores; el cliente marcado si no hay importador; «Por nacionalizar» en IMP y «—» en EXP; Excel con totales y filtros |
-| QA-BR-10 | Inventario general sobre los migrados (después de BE-3) | «Bodega(s)» llena; el filtro por ubicación los encuentra |
+| QA-BR-10 | Inventario general sobre los migrados (después de BE-3) | «Bodega(s)» llena; el filtro por ubicación los encuentra. **Sale del plan con BE-3** (el legacy no tiene el dato) |
 | QA-BR-11 | Póliza, detalle de un mes | El valor de la mercancía por fila y los totales de cantidades y levantes, en pantalla y Excel |
 | QA-BR-12 | Salidas a destino de abandono con datos | La suma de la cantidad en pantalla y Excel |
 | QA-BR-13 | Reporte de báscula de una semana, con y sin filtros, en pantalla, PDF y Excel | Bruto, tara, neto y repesa por fila; totales que cuadran con el historial de báscula; un rango de 32 días da el mensaje del tope; con una sola fecha responde como hoy |
@@ -203,7 +203,7 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 
 - **D1 cambia lo que se ve en CPI y en el kardex** (de 0 a un peso o a «—»). Es la corrección. No cambia ningún cobro: la facturación ya usa `StorageMerchandiseWeight`. Conviene cotejar un depósito real en QA-BR-01.
 - **D4 cambia una decisión de F05 (D33):** sin rango, el reporte puede ser largo (los 71 migrados con nacionalizados y existencias). Se pagina en pantalla; el PDF y el Excel van completos.
-- **D16 toca la carga del despliegue final:** el CSV con 24 columnas se ensaya en una base aparte antes de F3. Las secciones sin correspondencia en `Locations` se reportan como aviso de fila, no como error, para no rechazar el depósito.
+- **D16 toca la carga del despliegue final:** el CSV con 24 columnas se ensaya en una base aparte antes de F3. Las secciones sin correspondencia en `Locations` se reportan como aviso de fila, no como error, para no rechazar el depósito. **Ya no aplica:** BE-3 se quitó el 2026-12-08.
 - **C-BR-06:** si `ReportResult` no conserva la forma de la página, el cambio no es aditivo y FE-1 debe ir en la misma entrega (las dos fases van en la misma fusión).
 - **D14:** un rango de 31 días con todos los ciclos puede pesar; el tope y los filtros lo acotan.
 
@@ -214,6 +214,7 @@ Los nombres exactos de los campos los fija BE siguiendo a los vecinos, y quedan 
 - **Colmotores** y sus reportes (no se migra).
 - **El resumen por día de Facturación anual (D17)**, si el usuario no confirma P6.
 - **Recrear `wms_migracion`** con la carga v5: es un tema de entorno local, no de reportes.
+- **La bodega de los migrados (BR-08, BE-3):** se quitó el 2026-12-08 porque el legacy no guarda la ubicación de ningún depósito vivo; en el legacy «Bodega(s)» también sale vacía. La ubicación se registra en la v2 con el flujo de ubicación cuando se necesite.
 
 ## 9. Contratos fijados por las fases
 
