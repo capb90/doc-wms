@@ -1,6 +1,7 @@
 # Plan cerrado — Despliegue final de la fase 2 (M25)
 
-> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo el plan»). F1 y F2 cerradas el 2026-12-03 (F1 en `develop`; F2, ambiente de capacitación con el v5). F3 espera los datos de Facturación (D11).
+> **Fecha:** 3 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-03 («Apruebo el plan»). F1 y F2 cerradas el 2026-12-03 (F1 en `develop`; F2, ambiente de capacitación con el v5). **Enmendado el 2026-12-08 (§1.4, `DEC-106`):** el despliegue ya no espera a Facturación; staging se carga con los datos simulados del ensayo y con los valores mínimos de 2026, y F3 arranca.
+> **Base al 2026-12-08:** BE `develop` `67c572f2` (46 migraciones), FE `develop` `47f86ad`, docs `main` `b3811ab`. Todo el trabajo de la fase 2 y de los ajustes posteriores está en `develop` (verificado el 2026-12-08: ninguna rama ni commit citado queda fuera).
 > **Origen:** plan maestro de la fase 2 (`planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md`), §6.4 y §7.3 (M25). Sale del ensayo local del 2026-12-03 (`planes/migracion-staging/resultados/ensayo-local-capacitacion-2026-12-03.md`).
 > **Pedido:** «Sí, prepáralo» (2026-12-03). El usuario respondió la ronda de preguntas ese mismo día (§1.1).
 > **Base:**
@@ -84,6 +85,23 @@
 | D12 | **Nada inventado llega a staging.** El script de carga se detiene antes de importar si:<br>• un número de documento empieza por `99000` o `99900`, los rangos del ensayo;<br>• una retención no trae porcentaje;<br>• queda una clave `T-…` | D2 |
 | D18 | **El ensayo final (F3) se hace en una base aparte, `wms_ensayo_df`,** con su API en 5297. `wms_capacitacion` sigue para la capacitación. Los dos usan los mismos scripts | Ensayo del 2026-12-03 |
 | D19 | **`R` es el día de F4, que fija el usuario.** Si F4 no corre el mismo día que F3, se regenera `11_depositos.csv` con el nuevo `R − 1` y se repite F3, que es corto (unos 15 minutos) | `DEC-043` S3 |
+
+### 1.4 Enmienda del 2026-12-08 (`DEC-106`)
+
+El usuario, el 2026-12-08: «Como es un ambiente de pruebas, los números de documento poner unos falsos (simulados), al igual que los porcentajes por el momento»; dio los tres mínimos; «La tasa de la semana, prefijo y umbrales los establezco en la interfaz cuando esté desplegado»; «Desplegar igual, al final entregar un documento con dudas y preguntas que hacer a los operarios»; y, de los videos, «dejar esta opción para staging».
+
+| # | Decisión | Reemplaza |
+| --- | --- | --- |
+| D20 | **Staging se carga con los datos simulados de Facturación,** los mismos del ensayo y de la capacitación:<br>• los 236 terceros sin número llevan uno inventado en los rangos `99000…` (NIT) y `99900…` (CC);<br>• las 47 retenciones llevan porcentajes de prueba: retención en la fuente 4 %, ReteICA 0,7 % y ReteIVA 15 %;<br>• las plantillas son `T/capacitacion/acuerdos/terceros-capacitacion.xlsx` y `acuerdos-capacitacion.xlsx`.<br>Los datos reales de Facturación llegan antes de producción | D2 (ya no se espera a Facturación) y D11 |
+| D21 | **D12 cambia.** La carga ya no se detiene por los rangos `99000` y `99900`, que quedan como marca del dato simulado para reemplazarlo después. Sí se detiene si una retención no trae porcentaje o queda una clave `T-…`: la plantilla estaría incompleta | D12 |
+| D22 | **Valores mínimos de almacenamiento,** todos con IVA incluido (`IncludesVat = true`):<br>• Importación, $ 257.600;<br>• Exportación, $ 168.000;<br>• Depósito por Inspección, $ 55.000 (la «tarifa mínima de perecederos», D23).<br>Los pone `cargar-despliegue.sh` con `PUT service/{almacenamiento}/minimum-values/{id}`, como Admin → Servicios → «Almacenamiento en Bodega». Fuente de los montos: columna «REDONDEADO 2026» de `D/levantamiento_staging/NUEVAS TARIFAS 2026.xlsx` | D13, en los mínimos |
+| D23 | **El mínimo «de perecederos» va a Depósito por Inspección.** Los mínimos son por modalidad y solo hay tres filas sembradas (Importación, Exportación y Depósito por Inspección). La de inspección es la de un solo pesaje, como los perecederos. Va como pregunta para Facturación en el documento de D27; si no es así, el Admin corrige el monto en pantalla | Resuelta sin preguntar (`DEC-002`) |
+| D24 | **Tasa de la semana, prefijos y umbrales de Bodega:** los pone el usuario en pantalla después del despliegue. La carga no los toca | D13, en lo demás; F4.8 en esa parte |
+| D25 | **D17 se confirma:** `NUXT_PUBLIC_AYUDA_BASE_URL` vacía y `/ayuda` avisa que aún no hay videos. Los videos están desactualizados y el bucket de videos ya está borrado | — |
+| D26 | **F3 se acorta:** la carga en `wms_ensayo_df` con D20 a D22, sus conteos de referencia y la comprobación de los mínimos. La QA en pantalla (QA-DF-04 y QA-DF-06) se hace en F5, sobre staging | F3, paso 3 |
+| D27 | **Entregable final:** un documento con dudas y preguntas para hacerles a los operarios, por rol, en `D/planes/migracion-staging/resultados/preguntas-operarios-fase-2-AAAA-MM-DD.md`, escrito en F5. Lleva aparte las preguntas para Facturación que dejan D20 y D23 | — |
+| D28 | **F3 se ensaya con `R` = 2026-12-09** (corte el 2026-12-08). F4.1 confirma `R` con el usuario; si cambia, aplica D19 | — |
+| D29 | **Cifras de migraciones corregidas.** `develop` tiene 46 (43 en `68e5d9b0`, más `AddWarehouseStorageLegacyMerchandiseWeight`, `StakeholderEmailPhoneDropContacts` y `AddInvoiceGroups` de `DEC-103`); las 50, 51 y 52 de este plan eran un conteo errado. `deploy-staging.sh migrate` compara con el conteo del repo. **`deploy/staging/artifacts/staging.sql` se regenera desde `develop` antes de F4.5:** `migrate` no lo regenera y el que había era del 2026-10-27, con 19 | §4, F4.5 |
 
 ---
 
@@ -202,19 +220,17 @@ Es este plan entero: el §7.3 del plan maestro, con D1 a D19.
 
 ### F3 · Local: ensayo final con los datos de Facturación
 
-**Empieza cuando** Facturación entregue lo de D11.
+**Empieza** el 2026-12-08, con la enmienda del §1.4 (D20 a D28).
 
-1. Escribir `T/despliegue-final/cargar-despliegue.sh`. Usa los scripts del ensayo, más la comprobación de D12, y toma como argumentos la URL del API y el archivo de credencial.
-2. Correrlo sobre `wms_ensayo_df` recién recreada (D18), con el `R − 1` del día previsto para F4.
-3. Hacer en pantalla:
-   - la QA-DF-04, con datos `QA-…`;
-   - los PDF en V2;
-   - la QA-DF-06.
+1. Escribir `T/despliegue-final/cargar-despliegue.sh`. Usa los scripts del ensayo, más la comprobación de D21 y los mínimos de D22, y toma como argumentos la URL del API y el archivo de credencial. No carga la tasa de la semana (D24).
+2. Regenerar `11_depositos.csv` del v5 con el corte en `R − 1` (D28) desde `bodegas_junio2024` y correr la carga sobre `wms_ensayo_df` recién recreada (D18).
+3. ~~Hacer en pantalla la QA-DF-04, los PDF en V2 y la QA-DF-06.~~ Pasa a F5 (D26).
 
 **Criterio de salida:**
 - las importaciones sin errores;
 - `open-billing` sin «Failed»;
-- D12 sin hallazgos.
+- D21 sin hallazgos;
+- los tres mínimos de D22 en la base, con IVA incluido.
 
 **Conteos de referencia** para F4: por entidad, terceros, acuerdos, períodos por origen y fórmula, y el total del primer período.
 
@@ -230,10 +246,10 @@ Cada paso lleva el «sí» del usuario. El usuario fija la ventana del día `R` 
 | 2 | Respaldo «antes del despliegue final» | `POST administration/backups/run` en `local-staging`, en `Succeeded`, y copia al Mac del usuario (D6) |
 | 3 | Mostrar lo que se pierde | Conteos de depósitos, facturas, operaciones y usuarios. **El «sí» de este paso autoriza el 4 y el 5** |
 | 4 | Código | `deploy-staging.sh backend`, `frontend` (con `NUXT_PUBLIC_AYUDA_BASE_URL` vacía, D17) y `config` |
-| 5 | Recrear la base | `docker compose down` sin `-v`; borrar el volumen `pgdata`; apartar `/opt/wms/data/uploads` a `uploads-antes-despliegue-final-AAAAMMDD`; `dbup`; `migrate` (51 migraciones); `up`. Se verifican el historial, los roles y el Admin. El usuario entra como Admin y cambia su contraseña |
+| 5 | Recrear la base | `docker compose down` sin `-v`; borrar el volumen `pgdata`; apartar `/opt/wms/data/uploads` a `uploads-antes-despliegue-final-AAAAMMDD`; `dbup`; `migrate` (46 migraciones, con `staging.sql` regenerado desde `develop`, D29); `up`. Se verifican el historial, los roles y el Admin. El usuario entra como Admin y cambia su contraseña |
 | 6 | Legacy v5 | El usuario corre `cargar-legacy.sh` contra staging. Los conteos deben ser **idénticos** a F3 |
 | 7 | Terceros, modelos, acuerdos, depósitos y apertura | El usuario corre `cargar-despliegue.sh`. Los conteos y totales deben ser **idénticos** a F3 |
-| 8 | Datos de arranque | Tasa de la semana, `V2` en los tres parámetros (D4), y prefijos y umbrales si los hay (D13). Destino de respaldo `local-staging` solo (D6) |
+| 8 | Datos de arranque | `V2` en los tres parámetros (D4) y destino de respaldo `local-staging` solo (D6). Los mínimos ya los puso el paso 7 (D22). La tasa de la semana, los prefijos y los umbrales los pone el usuario en pantalla (D24) |
 | 9 | Cuentas | El usuario corre `crear-cuentas-operarios-staging.sh` (D14) |
 | 10 | Verificación de solo lectura | `smoke`; conteos en pantalla con la sesión del Admin |
 | 11 | Respaldo «listo para operarios fase 2» | Una corrida en `Succeeded`. Es el punto de vuelta de D16 |
@@ -247,7 +263,8 @@ Cada paso lleva el «sí» del usuario. El usuario fija la ventana del día `R` 
 3. **Apertura:**
    - `planes/migracion-staging/resultados/guia-pruebas-operarios.md` actualizada para la fase 2: cuentas sin contraseñas, avisos y PRF-002 con un camión del operario;
    - una nota para los operarios con lo que cambió. Para Facturación incluye el depósito migrado con tarifa «Por vehículo»: factura el mínimo de $0 porque no tiene vehículos, y Facturación corrige la línea a mano en cada período (decisión del usuario del 2026-12-03; informe de F2, hallazgo 1);
-   - la lista de videos y manuales desactualizados.
+   - la lista de videos y manuales desactualizados;
+   - el documento de dudas y preguntas para los operarios (D27).
 4. **Cierre:**
    - `D/contexto/estado.md`: §3, y los pendientes 8, 8c y 13 en lo que toque;
    - el plan de P0 con su fase 2 hecha;
@@ -292,6 +309,6 @@ Sin prompts aparte. El usuario pide cada fase en la sesión («Sigue con F1», �
 | --- | --- | --- |
 | F1 | Cerrada el 2026-12-03. `Wms.Tests` 3.467 → 3.482; `Wms.IntegrationTests` 1.180/1.181 → 1.181/1.182 (la falla es `ExchangeRate_List_SortsByToDate`, que depende del orden y pasa sola). Consulta F6-03 probada en el volcado: 133 filas, 128 depósitos con peso (4.179.420 kg), las 22 primeras columnas iguales al v4 | BE `7f8648da`, fusión `b1559357` |
 | F2 | Cerrada el 2026-12-03. v5 desde `bodegas_junio2024` (el volcado restaurado: la base `bodegas` local ya no es el volcado); 128 de 128 depósitos con peso; QA-DF-01 y 03 PASA; QA-DF-02 no aplica (ningún depósito con «Por umbral de peso»); almacenamiento de los primeros períodos $ 44.895.982,23 → $ 53.697.712,74. Informe: `D/planes/migracion-staging/resultados/informe-despliegue-final-f2-2026-12-03.md` | docs |
-| F3 | Propuesta: espera a Facturación | — |
+| F3 | En ejecución desde el 2026-12-08, sin esperar a Facturación (§1.4, `DEC-106`) | — |
 | F4 | Propuesta | — |
 | F5 | Propuesta | — |
