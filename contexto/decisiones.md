@@ -531,3 +531,47 @@ Fuente: el usuario, 2026-12-07 (pedido de dividir `/billing` por servicio como e
 - **Contratos no aditivos:** C-ACF-01 (`POST product` sin `sku`) y C-ACF-04 (`rows` en lugar de `blocks` en Cobros por servicio). El frontend y el API van juntos en el despliegue final.
 
 Fuente: el usuario, 2026-12-07 (P1 a P4; «Tu eres el orquestador lanza cada fase en una nueva sesion con opus 5.5 alto») y, tras revisar la rama en el navegador, la aprobación de la integración («Aprobado, lanza la fase I en una nueva sesión con Opus 5.5 Alto»). Plan: `planes/sprint-11/plan-cerrado-ajustes-capacitacion-facturacion-2026-12-07.md` (D1 a D25). Rama `ac/ajustes-capacitacion-facturacion`: BE-1 `aa19b730`, BE-2 `f46a0d08`, BE-3 `c867f2db`, I `4cbea0cf`; FE-1 `f991d7b`, FE-2 `dc55f19`, FE-3 `d4d8d97`, I `95b00d7`. Fusionada en `develop` el 2026-12-08: BE `a82dff3a`, FE `2e2944e`.
+
+**DEC-104 — Barrido de reportes legacy ↔ v2: pesos de CPI y kardex, Inventario nacionalizado sin rango obligatorio, diario de salidas por modalidad, totales en Póliza, abandono e Inventario general, y reporte de báscula por rango** (2026-12-08; fusión el 2026-12-08). **Cambia F05 D33 y C-F05-34** (`planes/sprint-11/f05-comercio-exterior/plan-cerrado-f2-f05-comercio-exterior-2026-11-25.md`): en «Inventario de mercancía nacionalizada», el rango de levantes deja de ser obligatorio y la página ya no abre con el mes en curso. Nace del hallazgo 10 de la demo a Facturación y a Comercio Exterior (`planes/sprint-11/qa-manual/hllazgos-capacitacion.md`) y de su análisis, `analisis/analisis-barrido-reportes-legacy-v2-2026-12-08.md` (BR-01 a BR-16).
+- **Respuestas P1 a P6 («Sí, apruebo»):**
+  - P1: el nacionalizado sin fechas lista todo, como el legacy (D4).
+  - P2: el reporte de báscula pasa a un rango de hasta 31 días (D14, D15).
+  - P3: «Por nacionalizar» va como columna de Inventario general, no como reporte propio (D12).
+  - P4: la bodega de los migrados (D16), luego descartada.
+  - P5: «Borrador» y cliente en Inventario general (D13).
+  - P6: el resumen por día de Facturación anual es opcional; **la fase OP no se hizo**.
+- **Pesos (D1 a D3):** una sola regla por producto del depósito (`DepositProductWeights`):
+  - el peso del depósito es el de las entradas vigentes más `LegacyMerchandiseWeightKg`;
+  - el peso del producto es el neto de sus líneas o, si el depósito tiene un solo producto, el del depósito; si no, nulo («—»);
+  - la usan el resumen del depósito (sin cambio en su resultado), Facturación por CPI y el kardex.
+  - CPI prorratea el peso despachado por cantidad, y las existencias son la resta.
+  - El kardex suma el peso real de cada salida (`dispatched_weight` o `allocated_weight`) y muestra la tasa de cada levante y el total del valor en aduanas. Su peso despachado y el de existencias son nulos si alguna salida no tiene peso o si las salidas no cubren lo despachado (los migrados).
+- **Inventario nacionalizado (D4):** sin fechas, toda la mercancía de importación con al menos un levante y existencias, con todos sus levantes. Con fechas, como antes (hasta 366 días). Con una sola fecha, 400 «Indique las dos fechas o ninguna.». El PDF y el Excel dicen «Todos los levantes».
+- **Diario de salidas (D5, D6):** filtro `operationModalityCode` (IMP por defecto en la página). En EXP e INSP no salen «Levante» ni «Aceptación DIAN». El PDF trae «Totales (n filas)», las tres firmas del diario de ingresos y anchos fijos para el manifiesto, el levante y la aceptación.
+- **Totales y Excel (D7 a D13):**
+  - Excel de CPI con «Total» y el encabezado del PDF.
+  - Excel de Inventario general con totales y filtros.
+  - Póliza, detalle: valor de la mercancía por fila y totales de cantidades y levantes.
+  - Abandono con el total de la cantidad.
+  - «Consecutivo» de Cobros en una línea.
+  - Inventario general: «Por nacionalizar» (nulo fuera de IMP), «Borrador» y el cliente con la marca «(cliente)» cuando no hay importador.
+- **Reporte de báscula (D14, D15):** `from`/`to` hasta 31 días (`date` sigue valiendo), con filtros de modalidad, cliente, placa y N.º de documento. Trae bruto, tara, neto y repesa por fila, totales de pesos, Excel y el PDF con el rango.
+- **Migración (D16) descartada** el 2026-12-08 («Sí, quita BE-3»): el legacy no guarda la bodega de ningún depósito vivo. BR-08 se cierra como «el legacy no tiene el dato», y la ubicación de los migrados se registra en la v2 con el flujo de ubicación. Sin migraciones de esquema.
+- **Comportamientos aceptados por el usuario al aprobar la fusión** («Sí, fusiona», después de ver el resumen de la QA):
+  - CPI prorratea el peso despachado y el kardex usa el peso real con «—», así que los dos reportes pueden dar pesos distintos del mismo depósito;
+  - en los Excel, un peso desconocido es una celda vacía y no «—» (convención de las columnas numéricas);
+  - la repesa del reporte de báscula es el segundo pesaje del ciclo y, en un ciclo de dos pesajes, repite la tara.
+- **Contrato no aditivo:** C-BR-06. En `GET reports/abandonment-exits`, `data` pasa de la lista a `{ items, totals }`. El frontend y el API van juntos en el despliegue final. Los demás contratos (C-BR-01 a C-BR-05, C-BR-07 y C-BR-08) son aditivos. Excepciones:
+  - CPI devuelve `null` en vez de 0 cuando no hay peso;
+  - el kardex quita `declaredWeightKg`;
+  - el reporte de báscula sin ningún parámetro da 400.
+- **Fase I:**
+  - Suite completa en verde, sobre la rama.
+  - QA-BR-01 a 09 y 11 a 14 en PASA en el navegador, sobre `wmsdb` y sobre una copia con la carga v5 de los migrados (71 depósitos en el nacionalizado sin fechas).
+  - Corrección: la columna «Tasa» partía en dos líneas los números de levante y de aceptación en el PDF del kardex (BE `00fabd36`).
+
+Fuente: el usuario, 2026-12-08: P1 a P6 («Sí, apruebo»), la orquestación («Encargate de orquestar las fases con Opus 5.5 Alto»), la enmienda de P4 («Sí, quita BE-3») y la fusión («Sí, fusiona»). Plan: `planes/sprint-11/plan-cerrado-barrido-reportes-2026-12-08.md` (D1 a D17). Rama `ac/barrido-reportes`:
+- BE-1 `02206b3a`, BE-2 `55659ec9`, BE-4 `958610c7`, I `00fabd36`;
+- FE-1 `14e72cf`, FE-2 `8430d79`.
+
+Fusionada en `develop` el 2026-12-08: BE `c46eec7b`, FE `47f86ad`.
