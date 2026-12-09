@@ -1,6 +1,6 @@
 # Plan cerrado — Tasa semanal automática desde la TRM oficial, con switch en Tasas de cambio
 
-> **Fecha:** 8 de diciembre de 2026. **Estado:** Aprobado el 2026-12-08 («Sí, arranca BE-1»). Una sesión por fase, lanzada por la sesión orquestadora, que registra aquí cada cierre. Ajustado antes de aprobarse, el 2026-12-08: la consulta corre una vez al día a las 19:00, no cada hora (el usuario: «Sí, diaria»).
+> **Fecha:** 8 de diciembre de 2026. **Estado:** Aprobado el 2026-12-08 («Sí, arranca BE-1»). Una sesión por fase, lanzada por la sesión orquestadora, que registra aquí cada cierre. **BE-1 cerrada el 2026-12-08** (BE `43d3b604`). En pausa a pedido del usuario («Cuando termine BE-1 pausas, para continuar mañana»): FE-1 se lanza cuando el usuario lo indique. Ajustado antes de aprobarse, el 2026-12-08: la consulta corre una vez al día a las 19:00, no cada hora (el usuario: «Sí, diaria»).
 > **Origen:** pedido del usuario del 2026-12-08: «para evitar que el operario cada semana deba actualizar la tasa de cambio, se podría consultar automáticamente la API […] y ponerla en la tabla para que el operario revise», y «quiero que la consulta automática se active o desactive desde la misma página de `/settings/exchange-rates`, puede ser con un switch a lado del botón de "Nueva tasa"».
 > **Cambia:** reabre en parte AF-85 («una tasa semanal manual para todo el sistema, sin consulta a la DIAN», `D/levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md:2089`). Con el switch apagado todo sigue como hoy.
 >
@@ -71,6 +71,24 @@
   - si no registró ninguna: «No se pudo consultar la TRM. Se reintentará en la consulta diaria de las 19:00.», «La TRM del {L} aún no se publica. Se reintentará en la consulta diaria de las 19:00.» o «Las semanas en curso ya tienen tasa.», en ese orden de prioridad.
 - **C-TA-03** (amplía C-F01-10, la tasa en la lista y en las respuestas de alta y corrección): `origin: "Manual" | "Automatic"` y `trmDate: date | null`. `createdByName` sigue siendo texto: «» en las automáticas.
 
+**Tal como quedaron en BE-1** (BE `43d3b604`). Las respuestas van envueltas en `{ "data": … }`, como siempre:
+
+```json
+// C-TA-01 GET /api/v1/settings/exchange-rates/auto-fetch
+{ "enabled": false, "updatedAt": null }
+// C-TA-02 PUT /api/v1/settings/exchange-rates/auto-fetch, cuerpo { "enabled": true }
+{ "enabled": true, "updatedAt": "2026-12-09T02:51:45.398831+00:00",
+  "run": { "registered": 0, "sourceUnavailable": false, "message": "Las semanas en curso ya tienen tasa." } }
+// C-TA-02 al apagar
+{ "enabled": false, "updatedAt": "2026-12-09T02:51:45.486213+00:00", "run": null }
+// C-TA-03, una fila automática
+{ "id": "…", "fromDate": "2097-03-11", "toDate": "2097-03-17", "rate": 4123.46, "createdByName": "",
+  "createdAt": "…", "updatedByName": null, "updatedAt": null, "origin": "Automatic", "trmDate": "2097-03-08" }
+```
+
+- La frase de una semana registrada lleva el valor con formato es-CO y 2 decimales: «Se registró la tasa del 07/12/2026 al 13/12/2026: 3.772,68 (TRM del 04/12/2026).»
+- Administración › Parámetros responde 400 a otro valor: «El parámetro EXCHANGE_RATE_AUTO_FETCH solo admite true o false.»
+
 ## 5. Archivos
 
 **BE-1:**
@@ -103,7 +121,7 @@
 
 | Fase | Decisiones | Depende de | Compuertas de salida |
 | --- | --- | --- | --- |
-| BE-1 | D1 a D10, D13, D14 | — | `dotnet build` sin errores; `Wms.Tests` y `Wms.IntegrationTests` completos en verde, con las cifras de antes y después; `has-pending-model-changes` limpio y la migración en el mismo commit. En la API local sobre `wmsdb`, con la fuente real: encender registra la semana actual si estaba libre (QA-TSA-02) |
+| BE-1 | D1 a D10, D13, D14 | — | `dotnet build` sin errores; `Wms.Tests` y `Wms.IntegrationTests` completos en verde, con las cifras de antes y después; `has-pending-model-changes` limpio y la migración en el mismo commit. En la API local sobre `wmsdb`, con la fuente real: encender registra la semana actual si estaba libre (QA-TSA-02). **Cerrada** el 2026-12-08 (BE `43d3b604`, rama `ac/tasa-semanal-automatica` desde `28ebd54e`, con push y sin fusionar): `dotnet build` sin errores; `Wms.Tests` 3721 → 3778 y `Wms.IntegrationTests` 1237 → 1251, todo en verde; `has-pending-model-changes` limpio; migración `20261209024156_AddWeeklyRateAutoFetch` en el mismo commit y aplicada en `wmsdb`. QA-TSA-02 con una API de la rama (puerto 5298) sobre `wmsdb`: «Las semanas en curso ya tienen tasa.», porque la semana actual se cruza con una manual del 03/12 al 09/12; no se borró nada y el registro lo cubre la prueba de integración. La fuente real responde al filtro del cliente para L = 04/12/2026 (3.517,43). El switch quedó en «false» en `wmsdb`. Desvíos: `ITrmClient` va en `Wms.Domain/Services` y `TrmSourceUnavailableException` en `Wms.Common/Exceptions`, porque `Wms.Infrastructure` no referencia a `Wms.Application` (D1); encender reactiva el parámetro si alguien lo desactivó en Parámetros (D8); un `valor` ≤ 0 o ilegible cuenta como error de formato (D1); `NotificationTypesEndpointTests` busca `BackupFailed` por código y no como el último tipo (D10). Contratos en §4 |
 | FE-1 | D11, D12 | BE-1 | `yarn typecheck` sin errores; specs de `features/settings` en verde; `eslint` de los archivos tocados sin errores; la página vista en el navegador local con el API de BE-1 (QA-TSA-01 a 03 y 08) |
 | I | Suite completa, QA, docs y fusión | BE-1, FE-1 | Suite completa de los dos repos en verde; QA del §7 en PASA; fusión `--no-ff` a `develop` con la aprobación del usuario; la decisión nueva en `D/contexto/decisiones.md` (§9), `estado.md`, este plan y `D/planes/README.md` |
 
