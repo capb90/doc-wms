@@ -1,6 +1,6 @@
 # Plan cerrado — Correos de notificación al correo de los usuarios del rol
 
-> **Fecha:** 5 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-05 (con N2 como está: la lista queda de respaldo). Fase 1 completada el 2026-11-21 en la rama BE `p0/correos-por-rol` con QA del usuario y fusionada en `develop` (`529bda7`) el 2026-11-21. Fase 2 aplazada por el usuario el 2026-11-21: los operarios no usan staging por ahora; el cambio llega a staging con el próximo despliegue de `develop`. Prompt del ejecutor: `planes/sprint-11/prompt-correos-notificacion-por-rol-2026-11-05.md`.
+> **Fecha:** 5 de noviembre de 2026. **Estado:** Aprobado por el usuario el 2026-11-05 (con N2 como está: la lista queda de respaldo). Fase 1 completada el 2026-11-21 en la rama BE `p0/correos-por-rol` con QA del usuario y fusionada en `develop` (`529bda7`) el 2026-11-21. Fase 2 aplazada por el usuario el 2026-11-21: los operarios no usan staging por ahora; el cambio llega a staging con el próximo despliegue de `develop`. **Fase 2 hecha el 2026-12-09** con el despliegue final de la fase 2 (`DEC-106`; plan `planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md`, D15 y QA-DF-05). Prompt del ejecutor: `planes/sprint-11/prompt-correos-notificacion-por-rol-2026-11-05.md`.
 > **Origen:** pedido del usuario del 2026-11-05. En staging, al modificar un pesaje en báscula, el aviso por correo llegó a `capb.dev@gmail.com`, y el usuario esperaba que llegara al correo del administrador que tiene configurado en la aplicación.
 > **Problema:**
 > - Los avisos por correo no usan el correo de los usuarios. `NotificationOrchestrator.NotifyRoleAsync` (`B/Wms.Api/Services/NotificationOrchestrator.cs:69`) crea la notificación dentro de la aplicación para los usuarios activos del rol, pero para el correo solo pasa el nombre del rol a `NotificationService.NotifyRoleAsync`.
@@ -84,7 +84,7 @@ Los 7 llamadores con `sendEmail: true` no cambian de código, porque conservan l
 | Fase | Contenido | Estado |
 | --- | --- | --- |
 | 1 | Código, pruebas y documentación en local (§2) | Completada el 2026-11-21; QA del usuario y fusión en `develop` (`529bda7`) |
-| 2 | Despliegue y verificación en staging, con aprobación explícita | Aplazada (2026-11-21): los operarios no usan staging; va con el próximo despliegue de `develop` |
+| 2 | Despliegue y verificación en staging, con aprobación explícita | Hecha el 2026-12-09 con el despliegue final (QA-DF-05) |
 
 ### Fase 1 — Local
 
@@ -118,6 +118,12 @@ Solo con el «sí» explícito del usuario, paso a paso (`DEC-006`).
 4. No hace falta cambiar `NOTIFICATIONS_ADMIN_EMAILS` en el servidor. Queda como respaldo.
 
 **Criterio de salida:** el correo del cambio de peso llega solo a los correos de los Admin activos, y el estado queda en `contexto/estado.md`.
+
+**Estado (2026-12-09): hecha con el despliegue final** (`DEC-106`). El código de esta fase llegó a staging con BE `67c572f2` (F4, 2026-12-08) y sigue en `f1b9f98e`.
+- Paso 1: staging tiene un solo Admin activo, `admin`, con el correo del usuario.
+- Paso 2: lo cubrió el despliegue de F4; no hubo un redespliegue aparte.
+- Paso 3 (QA-DF-05): en el ciclo de prueba de AAA119 se cambió el P. indicador de 32.000 a 32.100 kg con motivo. El log del API dice «Notified 1 users for notification type WeightModified» y «Email enviado a 1 destinatarios», y el usuario confirmó que el correo llegó. Evidencia: `db_legacy/trabajo/despliegue-final/evidencias/staging/f5/qa-df-05-log.txt` (correos enmascarados). Informe: `planes/migracion-staging/resultados/informe-despliegue-final-f5-2026-12-09.md`.
+- `NOTIFICATIONS_ADMIN_EMAILS` no se tocó.
 
 ---
 
