@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la QA de Facturación (pestaña «Consolidadas», rediseños de Facturación y ajustes de Tarifas)
 
-> **Fecha:** 10 de diciembre de 2026. **Estado:** Cerrado con las respuestas del usuario del 2026-12-10 (§9: P1 = B, «Volver al general»; P2 = A, «Solo en Consolidadas»); pendiente de la aprobación para ejecutar.
+> **Fecha:** 10 de diciembre de 2026. **Estado:** Cerrado con las respuestas del usuario del 2026-12-10 (§9: P1 = B, «Volver al general»; P2 = A, «Solo en Consolidadas»); **aprobado el 2026-12-10** («Sí, lánzalas»): cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase. Notas de cierre de las fases: `code_workspace/.orquestacion/ajustes-qa-facturacion/` (fuera de git).
 >
 > **Origen:** los 9 ajustes que el usuario pidió el 2026-12-10, en su QA local de la rama `ac/ajustes-demo-facturacion`, antes de fusionarla en `develop`:
 >
