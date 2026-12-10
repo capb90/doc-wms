@@ -219,7 +219,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 | Fase | Alcance | Depende de | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
 | BE-1 | D9, D13 a D19 y el BE de D10 para el anual; C-ADF-05 y C-ADF-07; migración `FlexibleGroupsAndExitBlock` | — | Pruebas de lo tocado en verde; `has-pending-model-changes` limpio; contratos en §9 | **Cerrada el 2026-12-10** (BE `4d5b152f`; migración `20261210165907_FlexibleGroupsAndExitBlock` aplicada en `wmsdb`; `Wms.Tests` 71 e `IntegrationTests` 210 en verde, acotadas). Siete desvíos aceptados (§9) |
-| BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | Pendiente |
+| BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | **Cerrada el 2026-12-10** (BE `d19ba3dc`, sin migración; `Wms.Tests` 1178 e `IntegrationTests` 412 en verde, acotadas). Nueve desvíos aceptados (§9) |
 | BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | Pendiente |
 | FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | Pendiente |
 | FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | Pendiente |
@@ -319,3 +319,72 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 5. `ClientFinancialStatusRules` se renombró a `ClientCreditBlockRules`: compara el saldo total y no solo la deuda vencida (D17).
 6. Validación del parámetro en `UpdateSystemParameterHandler`.
 7. `EndForkliftUseCommandHandler` ya no recibe `IBillingService`.
+
+### BE-2 (BE `d19ba3dc`, 2026-12-10)
+
+**C-ADF-01 (nuevo) — `GET billing/invoices/{id}/merge-candidates`.**
+- Filtros opcionales:
+  - `service`: `Bascula`, `GuiaSalida`, `Montacargas` o `Almacenamiento`; admite varios separados por coma;
+  - `deposit`: N.º o documento, por contenido;
+  - `dateFrom` y `dateTo` (`yyyy-MM-dd`, día de Colombia).
+- Responde un arreglo sin paginar, ordenado por fecha, servicio y referencia. Cada elemento trae: `invoiceId`, `service`, `services[]`, `reference` (con el rótulo del servicio), `referenceDetail`, `date`, `deposits[]` (`number`, `documentNumber`, `warehouseStorageId`), `billTo`, `subTotal`, `taxAmount`, `total`, `fromThisDeposit` y `lines[]`.
+- Son candidatas los borradores a crédito sin N.º SIIGO, que no sean «No aplica», en cero, con pagos, agrupados ni refacturaciones, y que sean del mismo cliente (se cruzan los clientes de sus operaciones; sin operaciones, el destinatario registrado). Los períodos, solo de otro depósito.
+- Errores:
+  - 404 «Factura con ID {id} no encontrada.»;
+  - 400 «Solo se unen otros cobros a un borrador a crédito.»;
+  - 400 «La fecha inicial no puede ser posterior a la final.».
+
+**C-ADF-02 (aditivo) — `PATCH billing/invoices/{id}/issue` con `includeInvoiceIds`.**
+- Las líneas de los cobros que se unen pueden venir en `lines`, con el id que dio C-ADF-01; si no vienen, conservan su total.
+- Todo ocurre en una transacción:
+  - se clonan las líneas, con su `BillingAmountOverride`;
+  - se repuntan el período, la guía, el ciclo y la entrada de báscula y el uso del montacargas (`ForkliftUse.ReassignInvoiceItem`);
+  - se eliminan los borradores vacíos;
+  - se factura con `Invoice.Issue`.
+- Responde el detalle de la factura unida.
+- Errores 400, en este orden:
+  - «Un cobro está repetido en la selección.»
+  - «Seleccione cobros distintos de la factura que se factura.»
+  - «Solo se unen otros cobros a un borrador a crédito.»
+  - «Contado y crédito no se mezclan: el cobro {ref} es de contado.»
+  - «Solo se unen borradores a crédito sin N.º SIIGO: el cobro {ref} no lo es.»
+  - «El cobro {ref} es una refacturación: factúrelo por separado.»
+  - «El cobro {ref} es de otro cliente.»
+  - «El período {ref} es del mismo depósito: factúrelo por separado.»
+- Si cualquier regla de «Facturar» falla, la transacción se revierte entera.
+
+**C-ADF-03 (aditivo) — `issue-draft`.**
+- `withholdingsAllowed`: `true` en toda factura a crédito y `false` en la de contado.
+- `withholdings`: las del cliente del depósito o, si no hay depósito, las del destinatario registrado con el rol Cliente.
+- `withholdingsCustomerName`.
+- `withholdingsApply` se conserva con el mismo valor que `withholdingsAllowed`.
+- Sale `OnlyStorage`: la base de las retenciones es toda la factura.
+
+**C-ADF-04 (aditivo) — Listas.**
+- Una factura sale en la pestaña de cada servicio del que tenga una línea.
+- Cada fila trae `services[]`, en el orden `Bascula`, `Montacargas`, `GuiaSalida`, `Almacenamiento`.
+- Un grupo de contado es una fila por pestaña de sus servicios: la primera factura del grupo en ese servicio, con `total` igual al del grupo. `pendingAmount` y los demás campos son de esa factura.
+- `receivable-counts`, `billing/payments` (por línea) y `billing/invoices/payable` siguen la misma regla y traen `services`.
+- `GET billing/invoices/{id}` suma `services` y `operations` (un bloque por servicio, con su `kind`); `operation` y `category` siguen siendo los del servicio principal.
+
+**C-ADF-06 — Reportes por línea.**
+- Cobros por servicio suma las líneas del servicio.
+- Facturación por depósito suma las líneas de los períodos de ese depósito; si la factura no tiene ninguna, su total.
+- Facturación anual parte la factura mixta en un renglón por servicio, con el mismo `invoiceId` y número. La clave del renglón pasa a ser `invoiceId` más `serviceCategory`.
+
+**D12.**
+- Todo período abre su propia factura, y la guía que pasa a crédito queda en su propio borrador.
+- Salen `GetOrCreateConsolidatedInvoiceAsync`, `GetInvoicingPreferenceAsync` y `CalculateConsolidationPeriod`.
+- Las consolidadas en Borrador no se tocan.
+
+**Desvíos aceptados por la orquestadora.**
+1. **Las refacturaciones no se unen.** La anulada las apunta con `ReissuedAsInvoiceId` (llave Restrict). Quedan fuera de las candidatas y dan 400.
+2. **Las notificaciones que apuntaban a un borrador eliminado** quedan como enlace muerto (sin llave).
+3. **Los períodos del mismo depósito no son candidatos**, como dice D2 al hablar de «otros depósitos».
+4. Los borradores en cero no son candidatos.
+5. La lista de candidatas va sin paginar.
+6. Las líneas de las candidatas son opcionales en `lines`.
+7. Pendientes conserva una sola cola por factura.
+8. En la fila de un grupo, `pendingAmount` es el de la factura representante.
+9. `GetRatesCustomersHandler` todavía muestra la preferencia guardada; queda para BE-3 y FE-1.
+
