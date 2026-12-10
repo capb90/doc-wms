@@ -166,7 +166,7 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 | BE-1 | D1 a D5, D14 y la parte BE de D15 | — | **Cerrada el 2026-12-10** (BE `4a1608a4`, sin migración). Pruebas acotadas en verde: `Wms.Tests` 119 + 5 (nueva `ConsolidatedTabRulesTests`); `IntegrationTests` 85 de 86 en el primer lote y 64 de 64 en el segundo, ya con la QA036 corregida. Contratos en §10 |
 | FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | **Cerrada el 2026-12-10** (FE `c71392a`; 28 archivos y 285 tests de specs acotadas en verde, lint de lo tocado limpio, `yarn typecheck` en 0). Sin revisión en el navegador; queda para la fase I. Detalle en §10 |
 | FE-2 | Pendientes y modales: D6 a D9 | FE-1 | **Cerrada el 2026-12-10** (FE `64e1e88`). Specs acotadas: 22 archivos y 178 tests en verde. `yarn typecheck` en 0 y lint de lo tocado limpio. Revisada en el navegador a 1440 y 820 px, sin emitir facturas. Detalle en §10 |
-| FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | Specs y `vue-tsc` en verde |
+| FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | **Cerrada el 2026-12-10** (FE `029498a`). Specs acotadas: 10 archivos y 64 tests; barrido de Tarifas y guardias: 39 archivos y 223 tests. `yarn typecheck` en 0 y lint de lo tocado limpio. Revisada en el navegador sin guardar. Detalle en §10 |
 | I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | Todo en PASA |
 
 ## 6. QA (local, navegador)
@@ -283,3 +283,33 @@ Respondidas por el usuario el 2026-12-10:
 7. Se registró una tasa de cambio de prueba en la base local para que el modal de tasa vencida no bloqueara `/billing`.
 
 **Defecto previo, para la fase I.** En «Facturar en grupo», la segunda apertura en la misma visita deja «0 cobros marcados». `watch(visible)` vacía `selectedIds` y la preselección no vuelve a correr porque su clave no cambia. Arreglo sugerido: al abrir, `selectedIds = preselectedGroupIds(rows, target)`.
+
+### FE-3 (FE `029498a`, 2026-12-10)
+
+**Qué quedó.**
+- **Vuelve el general:**
+  - contratos con `billTo` y `billToStakeholderId`, y el filtro `billToName`;
+  - `generalBillToOf(config)` trata como «sin general» el `billTo` igual al cliente;
+  - `upsertFromConfiguration` reenvía el general en todo guardado, también en el de una excepción;
+  - el campo, con «El mismo cliente» y «+», en «Agregar cliente» (paso 2) y en «Editar ciclo y pago»;
+  - el drawer;
+  - en la lista, la columna con su filtro y su exportación;
+  - «El general: {nombre}» o «El cliente» en `CustomerImportersTable`.
+
+  Salió la conversión completa (botón, diálogo, consultas, http, contrato y spec).
+- **Los pasos** van en el slot `headerBottom` de `AppCrudDialog`, debajo del título. El título lleva el `id` de `aria-labelledby` y la X queda arriba.
+- **La casilla del encabezado** de `BulkTariffCustomerPicker` marca todo el filtro. Salen el botón y `markAll`, y hay una spec nueva.
+- **«Modelo de tarifa»** es un recuadro al final de «Cómo se cobra».
+
+**Desvíos aceptados.**
+1. «n importadores con otro pagador» vuelve bajo la columna «Facturar a», como en `develop`.
+2. El general vacío del formulario es `null`, no el id del cliente, para que se vea el placeholder.
+3. `billTo` del detalle es `.nullable()` por tolerancia.
+4. «Cómo se cobra» se marca hecha solo si el nombre del modelo es válido.
+5. Testids: `bulk-tariff-check-page` pasa a `bulk-tariff-check-all`; salen `bulk-tariff-mark-filter`; entra `app-crud-dialog-header-bottom`.
+6. Con «Solo marcados», la casilla actúa sobre los marcados de la búsqueda.
+
+**Sin probar en el navegador, para la fase I:**
+- guardar una excepción con un general puesto;
+- el alta completa con general;
+- la plantilla.
