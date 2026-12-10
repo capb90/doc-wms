@@ -218,7 +218,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 
 | Fase | Alcance | Depende de | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | D9, D13 a D19 y el BE de D10 para el anual; C-ADF-05 y C-ADF-07; migración `FlexibleGroupsAndExitBlock` | — | Pruebas de lo tocado en verde; `has-pending-model-changes` limpio; contratos en §9 | Pendiente |
+| BE-1 | D9, D13 a D19 y el BE de D10 para el anual; C-ADF-05 y C-ADF-07; migración `FlexibleGroupsAndExitBlock` | — | Pruebas de lo tocado en verde; `has-pending-model-changes` limpio; contratos en §9 | **Cerrada el 2026-12-10** (BE `4d5b152f`; migración `20261210165907_FlexibleGroupsAndExitBlock` aplicada en `wmsdb`; `Wms.Tests` 71 e `IntegrationTests` 210 en verde, acotadas). Siete desvíos aceptados (§9) |
 | BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | Pendiente |
 | BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | Pendiente |
 | FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | Pendiente |
@@ -271,3 +271,51 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 ## 9. Contratos fijados en las fases
 
 *(Cada fase agrega aquí la forma exacta de sus contratos y sus desvíos.)*
+
+### BE-1 (BE `4d5b152f`, 2026-12-10)
+
+**C-ADF-05 (no aditivo) — `POST billing/invoice-groups`.**
+- La entrada no cambia: `invoiceIds`, `invoiceNumber` y `recipient` (`customerId` o `unregisteredRecipient`).
+- Reglas: dos o más cobros de Báscula, Guía o Montacargas, de contado, **Pagados**, sin N.º SIIGO, no «No aplica», sin aprobar y sin grupo. Salen «mismo servicio» y «mismo día».
+- `InvoiceGroupDto.service` (y `InvoiceGroupSummaryDto.service` en las filas y el detalle):
+  - `Bascula`, `GuiaSalida` o `Montacargas` si todos los cobros son de un solo servicio;
+  - `null` si son de varios: el FE lo rotula «Varios».
+- `chargeDate` es el día (Colombia) del primer cobro. Nuevo: `charges[].category`.
+- 400 «Solo se agrupan cobros de contado pagados sin N.º SIIGO: el cobro {ref} no lo es.» vale también para la de Pago parcial.
+- Aditivo: `groupable: boolean` en cada fila de `GET billing/pending/other-services`; vale `true` si es «Pagada sin N.º SIIGO», en estado Pagada y de un servicio agrupable.
+- Facturación anual (`GET reports/billing-annual` y su PDF):
+  - el renglón de un grupo mixto lleva `serviceCategory: null` («Varios») y su total completo;
+  - con `serviceCategory=X`, el grupo sale con X y el total y los cobros de X (desvío 2, por línea como D8);
+  - el estado del renglón sale de sus facturas.
+
+**C-ADF-07 (aditivo) — Bloqueo de salidas.**
+- `ClientCreditBlockRules` bloquea en dos casos:
+  - (a) el cliente tiene límite y su saldo por cobrar lo supera: la suma de `PendingAmount` de sus facturas Aprobadas, en Pago parcial o Vencidas, por `DepositCustomerId ?? CustomerId`;
+  - (b) tiene una factura vencida hace **más** de N días, contados en fechas de Colombia: 30 no bloquea, 31 sí.
+- Sin límite no aplica (a). Con los dos casos a la vez, el motivo es (a).
+- Sin bloqueo, el cliente queda en Mora si tiene alguna factura vencida; si no, Activo.
+- `POST exits/{id}/confirm` responde 400 con:
+  - «El cliente {nombre} tiene la salida bloqueada: su saldo por cobrar ($ …) supera su límite de crédito ($ …).», o
+  - «El cliente {nombre} tiene la salida bloqueada: tiene facturas vencidas hace más de {N} días (la más antigua, N.º {número}, venció el dd/mm/aaaa).»
+- `GET foreign-trade/validate-client/{stakeholderId}` se evalúa en el momento y suma estos campos:
+  - `blockCode` (`CreditLimit`, `OverdueInvoices` o `null`);
+  - `blockReason`, con el texto del 400;
+  - `receivableBalance`, `creditLimit` y `overdueBlockDays`;
+  - `oldestOverdueInvoiceNumber` y `oldestOverdueDueDate`.
+- Ningún cobro valida ya el estado financiero: `ValidateFinancialStatusAsync` salió de `IBillingService`.
+- El job y `RefreshFinancialStatusAsync` guardan `FinancialStatus` y `OverdueAmount` con la misma regla.
+- Parámetro `EXIT_BLOCK_OVERDUE_DAYS` = `30` (`number`): solo un entero de 0 en adelante; si falta o es inválido, rige 30.
+
+**Papelería (D13 a D15).**
+- `StoragePaperworkRule.ChargesLinkedServices(isMigrated, hasEarlierPeriod)`.
+- El paso 7 completo solo corre si el depósito no es migrado y no tiene otro período: al recalcular, uno fuera de los abiertos.
+- Refacturar el primer período clona la papelería, y el recálculo la conserva.
+
+**Desvíos aceptados por la orquestadora.**
+1. `groupable` en Pendientes, porque la fila no traía su estado.
+2. El anual filtrado por servicio parte el grupo mixto por servicio.
+3. Con las dos condiciones del bloqueo, el motivo es (a).
+4. «Vencida» incluye también el estado guardado `Overdue`; los días se cuentan desde `DueDate`.
+5. `ClientFinancialStatusRules` se renombró a `ClientCreditBlockRules`: compara el saldo total y no solo la deuda vencida (D17).
+6. Validación del parámetro en `UpdateSystemParameterHandler`.
+7. `EndForkliftUseCommandHandler` ya no recibe `IBillingService`.
