@@ -165,7 +165,7 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 | --- | --- | --- | --- |
 | BE-1 | D1 a D5, D14 y la parte BE de D15 | — | **Cerrada el 2026-12-10** (BE `4a1608a4`, sin migración). Pruebas acotadas en verde: `Wms.Tests` 119 + 5 (nueva `ConsolidatedTabRulesTests`); `IntegrationTests` 85 de 86 en el primer lote y 64 de 64 en el segundo, ya con la QA036 corregida. Contratos en §10 |
 | FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | **Cerrada el 2026-12-10** (FE `c71392a`; 28 archivos y 285 tests de specs acotadas en verde, lint de lo tocado limpio, `yarn typecheck` en 0). Sin revisión en el navegador; queda para la fase I. Detalle en §10 |
-| FE-2 | Pendientes y modales: D6 a D9 | FE-1 | Specs y `vue-tsc` en verde |
+| FE-2 | Pendientes y modales: D6 a D9 | FE-1 | **Cerrada el 2026-12-10** (FE `64e1e88`). Specs acotadas: 22 archivos y 178 tests en verde. `yarn typecheck` en 0 y lint de lo tocado limpio. Revisada en el navegador a 1440 y 820 px, sin emitir facturas. Detalle en §10 |
 | FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | Specs y `vue-tsc` en verde |
 | I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | Todo en PASA |
 
@@ -262,3 +262,24 @@ Respondidas por el usuario el 2026-12-10:
 4. La pestaña usa el ícono `pi pi-th-large`.
 5. Testids: sale `invoice-expansion-header` y su contenido pasa a `invoice-expansion-withholdings`. Hay testids nuevos para la pestaña, las referencias y las tarjetas.
 6. Las tarjetas plegadas usan `v-show`.
+
+### FE-2 (FE `64e1e88`, 2026-12-10)
+
+**Qué quedó.**
+- **Pendientes:** la búsqueda y «Filtros» van en una fila.
+  - El popover reúsable `app/components/app/AppFilterPopover.vue` (tipos en `app/types/app-filter-popover.ts`) lleva «Limpiar todo», «Cancelar» y «Aplicar».
+  - Los chips de «Filtrando por» van con «Limpiar filtros».
+  - «Orden: …» está en la cabecera de la lista y «Mostrando n de N» al pie.
+- **«Facturar»:** a dos columnas, con `InvoiceIssueSection` y el lateral de totales, N.º SIIGO, botón y Observaciones. El lateral baja por debajo de 64 rem de ventana.
+- **«Facturar en grupo»:** en tres partes, con el pie fijo.
+
+**Desvíos aceptados.**
+1. `AppListDetail` no cambió: «Exportar» y «Facturar en grupo» ya iban en la fila de pestañas.
+2. El encabezado de «Facturar» no lleva el `Tag` del servicio: la referencia del subtítulo ya lo nombra.
+3. «Incluir otros cobros» pasa después de «Líneas», como en el tablero.
+4. Cliente y «Facturar a» se aplican con «Aplicar», sin la espera de 300 ms.
+5. `AppCrudDialog` gana la prop `footer` (por omisión `true`) y pasa `close` al slot. `AppRecipientPicker` gana los slots opcionales `afterMode` y `beside`.
+6. Los chips de `AppFilterChip` ya no salen en Pendientes y salen `pending-result-count` y `pending-clear`; hay testids nuevos.
+7. Se registró una tasa de cambio de prueba en la base local para que el modal de tasa vencida no bloqueara `/billing`.
+
+**Defecto previo, para la fase I.** En «Facturar en grupo», la segunda apertura en la misma visita deja «0 cobros marcados». `watch(visible)` vacía `selectedIds` y la preselección no vuelve a correr porque su clave no cambia. Arreglo sugerido: al abrir, `selectedIds = preselectedGroupIds(rows, target)`.
