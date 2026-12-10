@@ -31,7 +31,7 @@ Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api
 1. Confirma con el usuario los commits a desplegar y la ventana (hay operarios probando).
 2. Haz un respaldo manual (`POST administration/backups/run`) y anota su nombre.
 3. Revisa si el cambio trae migraciones. Staging se actualiza en sitio; recrear `pgdata` exige un «sí» explícito del usuario.
-4. **Próximo despliegue (ajustes de la demo a Facturación, `v1.0.0-rc.1`):** trae la migración `FlexibleGroupsAndExitBlock` y, después de desplegar y con la aprobación del usuario, la **conversión de los «Facturar a» generales** (D23): Admin, en Tarifas › Clientes y acuerdos, «Convertir «Facturar a» generales», revisa la vista previa y aplica; o `POST billing/configurations/general-bill-to/convert` con `dryRun: true` y luego `false`. Anota en el informe los clientes convertidos y las excepciones creadas. La primera etiqueta, `v1.0.0-rc.1`, se pone en este despliegue.
+4. **Próximo despliegue (ajustes de la demo a Facturación y de su QA, `v1.0.0-rc.1`):** trae la migración `FlexibleGroupsAndExitBlock`. **Ya no hay conversión de los «Facturar a» generales:** salió con `DEC-110` (P1 = B), y los generales de staging vuelven a verse y a editarse en Clientes y acuerdos. La primera etiqueta, `v1.0.0-rc.1`, se pone en este despliegue.
 
 ## 4. Después de desplegar
 

@@ -167,7 +167,7 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 | FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | **Cerrada el 2026-12-10** (FE `c71392a`; 28 archivos y 285 tests de specs acotadas en verde, lint de lo tocado limpio, `yarn typecheck` en 0). Sin revisión en el navegador; queda para la fase I. Detalle en §10 |
 | FE-2 | Pendientes y modales: D6 a D9 | FE-1 | **Cerrada el 2026-12-10** (FE `64e1e88`). Specs acotadas: 22 archivos y 178 tests en verde. `yarn typecheck` en 0 y lint de lo tocado limpio. Revisada en el navegador a 1440 y 820 px, sin emitir facturas. Detalle en §10 |
 | FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | **Cerrada el 2026-12-10** (FE `029498a`). Specs acotadas: 10 archivos y 64 tests; barrido de Tarifas y guardias: 39 archivos y 223 tests. `yarn typecheck` en 0 y lint de lo tocado limpio. Revisada en el navegador sin guardar. Detalle en §10 |
-| I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | Todo en PASA |
+| I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | **Cerrada, salvo la fusión, el 2026-12-10** (BE `c983427f`, FE `2151570` y `7ec12a5`). Compuertas completas en verde: `Wms.Tests` 3847, `IntegrationTests` 1281, sin cambios de modelo, `yarn test` 1704, `typecheck` 0, `build` correcto, lint 44 errores (igual). QA-AQ-01 a 15 en PASA. `DEF-F11-037` y `DEF-F11-038` corregidos. Informe `planes/sprint-11/informe-qa-ajustes-qa-facturacion-2026-12-10.md`. La fusión espera la aprobación del usuario. Detalle en §10 |
 
 ## 6. QA (local, navegador)
 
@@ -313,3 +313,24 @@ Respondidas por el usuario el 2026-12-10:
 - guardar una excepción con un general puesto;
 - el alta completa con general;
 - la plantilla.
+
+### Fase I (BE `c983427f`, FE `2151570` y `7ec12a5`, 2026-12-10)
+
+**Qué quedó.**
+- **Compuertas completas en verde** sobre el código final. La cifra de lint excluye `.claude/worktrees/`. `vue-tsc --noEmit` desde la raíz no comprueba nada: la compuerta de `DEC-096` es `yarn typecheck`.
+- **QA-AQ-01 a 15 en PASA** en el navegador local, con datos preparados por la app o por la API.
+- **Dos defectos corregidos:**
+  - `DEF-F11-037`: «Facturar en grupo» vuelve a marcar los cobros del destinatario al abrirse otra vez;
+  - `DEF-F11-038`: «Consolidadas» toma el tiquete de la entrada del depósito, en las referencias y en la búsqueda.
+- **Specs del tope de 200** en «Aplicar tarifa a varios» y «Reajuste anual».
+- **Documentos:** `DEC-110`, PI-32, el estado y el runbook de despliegue, ya sin la conversión.
+
+**Desvíos aceptados.**
+1. En QA-AQ-12, el general y el cliente como destinatarios de la factura de almacenamiento no se vieron con un depósito nuevo: el destinatario se fija al crear el borrador. Los cubre `BillToInvoiceTests`; la excepción sí se vio con datos.
+2. Se corrigieron la nota a los operarios, la guía de pruebas y el runbook de despliegue, que nombraban la conversión o decían que no había general.
+
+**Fusión propuesta** (no ejecutada; en cada repo):
+
+```bash
+git checkout develop && git pull --ff-only origin develop && git merge --no-ff ac/ajustes-demo-facturacion -m "Fusiona ac/ajustes-demo-facturacion: ajustes de la demo a Facturación y de su QA (DEC-109, DEC-110)" && git push origin develop
+```

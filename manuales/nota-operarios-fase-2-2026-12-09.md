@@ -58,7 +58,7 @@ Desde la última vez que entraron (27/10/2026) el sistema cambió bastante. Esta
 
 ## Lo que cambia con el próximo despliegue (versión 1.0.0-rc.1)
 
-> Ajustes de la demo a Facturación del 10/12/2026 (`DEC-109`). Aún no están en staging: rigen desde el próximo despliegue. La versión se ve abajo a la derecha, en el pie de la página.
+> Ajustes de la demo a Facturación del 10/12/2026 (`DEC-109`, con los ajustes de su QA en `DEC-110`: las facturas de varios servicios salen en la pestaña «Consolidadas» y vuelve el «Facturar a» general). Aún no están en staging: rigen desde el próximo despliegue. La versión se ve abajo a la derecha, en el pie de la página.
 
 **Facturación**
 - **Unir cobros en una sola factura.** Al «Facturar» un cobro a crédito (período, báscula, guía o montacargas) aparece **«Incluir otros cobros del cliente»**: marque los que quiera unir. Sale **una sola factura**, con un N.º SIIGO, un vencimiento y sus retenciones, y en Facturas es **una fila**, que sale en la pestaña de cada servicio que tenga. Los pagos se registran a esa factura.
@@ -66,7 +66,7 @@ Desde la última vez que entraron (27/10/2026) el sistema cambió bastante. Esta
 - **«Facturar en grupo» de contado** acepta cobros **pagados** de servicios y días distintos; el día queda como filtro. Un cobro con pago parcial no entra.
 - **Papelería ($ 15.000) solo en el primer período** del depósito. Las renovaciones no la llevan y los depósitos migrados no la pagan.
 - **Se retira la preferencia «Consolidada».** Cada depósito tiene su factura; para juntar varios depósitos del mismo cliente, únalos al facturar.
-- **Clientes y acuerdos:** «Agregar cliente» tiene tres pasos (el tercero, importadores y retenciones, es opcional). **Ya no hay «Facturar a» general:** la factura de almacenamiento va al «Facturar a» del importador o exportador y, si no lo tiene, al cliente. Los importadores se editan en una tabla. Hay **«Reajuste anual»** para varios clientes a la vez. «Plazo de pago (días)» y «Límite de crédito» tienen su ⓘ.
+- **Clientes y acuerdos:** «Agregar cliente» tiene tres pasos (el tercero, importadores y retenciones, es opcional). El «Facturar a» general se configura en el paso 2 y en «Ciclo y pago»: la factura de almacenamiento va al «Facturar a» del importador o exportador; si no lo tiene, al general, y si no hay general, al cliente. Los importadores se editan en una tabla. Hay **«Reajuste anual»** para varios clientes a la vez. «Plazo de pago (días)» y «Límite de crédito» tienen su ⓘ.
 
 **Comercio Exterior y Bodega**
 - **El bloqueo por mora ya no frena los cobros:** solo impide **confirmar una salida**. Bloquea si el cliente supera su límite de crédito o tiene una factura vencida hace más de 30 días. El mensaje dice el motivo. Comercio Exterior lo ve en el depósito y como aviso al crear la salida.
