@@ -239,6 +239,29 @@ Entregue la tabla al responsable de las pruebas para el informe.
 
 ---
 
+## 10 bis. Ajustes de la demo a Facturación (desde la versión 1.0.0-rc.1)
+
+> Rige desde el próximo despliegue (`DEC-109`); la versión se ve en el pie de la página. Cambios explicados en la nota `manuales/nota-operarios-fase-2-2026-12-09.md`.
+
+**Facturación (`operario.facturacion`)**
+1. **Unir cobros.** En **Pendientes → Almacenamiento**, abra «Facturar» de un período de un cliente que tenga además una guía o un montacargas a crédito. En **«Incluir otros cobros del cliente»**, marque la guía y el montacargas.
+   - **Debería ver:** una sola factura con todas las líneas y sus retenciones; las unidas salen de Pendientes; en **Facturas** es una fila, en Almacenamiento, Guía y Montacargas.
+2. **Retenciones en una guía a crédito.** Facture una guía a crédito sola: las retenciones vienen cargadas; quite una.
+   - **Debería ver:** el total baja en esa retención.
+3. **Grupo de contado.** En **Pendientes**, use **«Facturar en grupo»** con una báscula y una guía de contado pagadas de días distintos; pruebe el filtro por día.
+   - **Debería ver:** una sola fila en **Archivadas** con el total del grupo.
+4. **Papelería.** Abra el período de un depósito nuevo y el de una renovación.
+   - **Debería ver:** la papelería solo en el primero.
+5. **Clientes y acuerdos.** Use **«Agregar cliente»**: tres pasos, con un importador y su «Facturar a» en el tercero. Abra el ⚙ de un cliente y cambie el «Facturar a» de un importador en la tabla.
+   - **Debería ver:** ningún «Facturar a» general ni «Preferencia de factura».
+
+**Comercio Exterior y Bodega**
+1. **Bloqueo de salidas.** Con un cliente que supere su límite de crédito, cree una salida de su depósito.
+   - **Debería ver:** el aviso en «Nueva salida»; al confirmar, el mensaje con el motivo. Los cobros de báscula de ese cliente sí pasan.
+2. **Altas rápidas.** En la recepción directa (Bodega), cree un producto y su embalaje con «+»; en las ubicaciones del producto, cree una ubicación.
+
+---
+
 ## 11. Para el administrador: volver a empezar
 
 El respaldo **«listo para operarios fase 2»** es el punto de restauración para repetir las pruebas desde cero (`DEC-106`, D16):

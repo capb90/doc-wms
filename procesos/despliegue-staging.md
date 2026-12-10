@@ -18,16 +18,20 @@
 | `frontend` | `yarn generate` contra el API de staging y `rsync` a `/opt/wms/site` |
 | `config` | Sube `compose.staging.yaml`, `Caddyfile` y `.env` |
 | `migrate` | Aplica `deploy/staging/artifacts/staging.sql`, generado con `dotnet ef migrations script --idempotent`, y verifica `__EFMigrationsHistory` |
-| `up`, `logs`, `smoke` | Levantar, ver logs, pruebas de humo |
+| `version` | Muestra la versión que se desplegaría, tomada de las etiquetas anotadas de `HEAD` de los dos repos, sin desplegar |
+| `up`, `logs`, `smoke` | Levantar, ver logs, pruebas de humo; `smoke` consulta también `GET /api/v1/version` |
 | `bootstrap`, `dbup`, `all` | Primer aprovisionamiento |
 
 Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api`, y `frontend`. Si hay migraciones nuevas, primero `migrate`.
+
+**Versión (`DEC-109`, D30 y D31):** `backend`, `frontend` y `all` solo despliegan si `HEAD` de cada repo tiene una etiqueta **anotada** `vX.Y.Z` y las dos coinciden; la versión va al publish del API y al build del FE. Antes de desplegar: fusionar en `develop`, pasar `[Unreleased]` del `CHANGELOG.md` de cada repo a la versión, etiquetar los dos repos (`git tag -a v1.0.0-rc.1 -m "v1.0.0-rc.1"`, y `git push origin v1.0.0-rc.1`) y revisar con `version`. Después, `smoke` y el pie de la aplicación deben decir la misma versión.
 
 ## 3. Antes de desplegar
 
 1. Confirma con el usuario los commits a desplegar y la ventana (hay operarios probando).
 2. Haz un respaldo manual (`POST administration/backups/run`) y anota su nombre.
 3. Revisa si el cambio trae migraciones. Staging se actualiza en sitio; recrear `pgdata` exige un «sí» explícito del usuario.
+4. **Próximo despliegue (ajustes de la demo a Facturación, `v1.0.0-rc.1`):** trae la migración `FlexibleGroupsAndExitBlock` y, después de desplegar y con la aprobación del usuario, la **conversión de los «Facturar a» generales** (D23): Admin, en Tarifas › Clientes y acuerdos, «Convertir «Facturar a» generales», revisa la vista previa y aplica; o `POST billing/configurations/general-bill-to/convert` con `dryRun: true` y luego `false`. Anota en el informe los clientes convertidos y las excepciones creadas. La primera etiqueta, `v1.0.0-rc.1`, se pone en este despliegue.
 
 ## 4. Después de desplegar
 

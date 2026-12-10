@@ -192,6 +192,14 @@ Los `[Authorize]` de ASP.NET se suman (AND): para aflojar una acción de un cont
 - **Lo que depende de EF, índices o transacciones:** se prueba en `Wms.IntegrationTests`.
 - **`yarn lint`:** tiene errores heredados. La regla es no subir la cifra de la fase anterior y no tener ninguno en archivos nuevos.
 
+### Versión y etiquetas (`DEC-109`, D30 y D31)
+
+- **SemVer, con el mismo número en BE y FE:** `1.0.0-rc.N` mientras solo haya staging; `1.0.0` al salir a producción; después, MINOR por funciones nuevas y PATCH por correcciones.
+- **Dónde vive:** BE en `<Version>` de `Backend/wms-api/Directory.Build.props`; FE en `version` de `Frontend/wms/package.json`. El build los sobrescribe: el BE con `/p:Version`, `/p:SourceRevisionId` y `/p:BuildDate`; el FE con `NUXT_PUBLIC_APP_VERSION`, `NUXT_PUBLIC_BUILD_SHA` y `NUXT_PUBLIC_BUILD_DATE`. Sin ellas, el FE muestra la de `package.json` con el commit «dev».
+- **Dónde se ve:** el pie de la aplicación («v1.0.0-rc.1», con un tooltip del commit y la fecha de la aplicación y del API) y `GET /api/v1/version`, anónimo.
+- **Etiquetas:** una anotada `vX.Y.Z` en el commit de `develop` que se despliega, en los dos repos (`git tag -a v1.0.0-rc.1 -m "v1.0.0-rc.1"`). Nunca una ligera: `deploy-staging.sh` solo acepta anotadas y exige que las dos coincidan.
+- **`CHANGELOG.md`** en la raíz de cada repo, con el formato de Keep a Changelog: lo nuevo va en `[Unreleased]`, con la DEC que lo decide, y pasa a `[X.Y.Z] — fecha` al etiquetar.
+
 ## 8. Ambientes
 
 - **Local:** API en `http://localhost:5281`; Postgres en el contenedor `wms-postgres-db` (puerto 5433). Las bases locales y sus usos están en `procesos/verificacion-local.md` §1.

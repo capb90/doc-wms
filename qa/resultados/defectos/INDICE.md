@@ -22,6 +22,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-10-25 en el plan de corrección de DEF-F11-030 y DEF-F11-034 (local): DEF-F11-030 corregido (BE `b8c600e` y `6f49710`); DEF-F11-034 corregido (BE `b3de3cc`; diálogo de Bodega en la fase 3, sin commit). Re-test QA en la fase 4 del plan.
 > Actualizado el 2026-10-25 en la fase 4 del plan de corrección (re-test local, FE `83a0af0` / BE `b3de3cc`): DEF-F11-030 y DEF-F11-034 pasan a «Verificado»; se agrega DEF-F11-035 (MINOR, aviso «Guía de salida requerida» con la guía ya emitida), corregido sin commit y verificado. Anexo: `../PRE-informe-2026-10-25.md` §11.
 > Actualizado el 2026-10-25 en el plan de corrección de DEF-F11-029, 031, 032 y 033 (re-test local sobre `wms_qa_preprod`, FE `83a0af0` / BE sobre `390eb0e`, sin commit): los cuatro pasan a «Corregido», con el re-test PASA; pasan a «Verificado» con el commit. Anexo: `../PRE-informe-2026-10-25.md` §12.
+> Actualizado el 2026-12-10 en la fase I de los ajustes de la demo a Facturación (local `wmsdb`, FE `89d011e` / BE `a58ddc14`): se agrega DEF-F11-036 (MINOR, Escape cierra todos los modales anidados), corregido y verificado. Informe: `../../../planes/sprint-11/informe-qa-ajustes-demo-facturacion-2026-12-10.md`.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -186,3 +187,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-033](DEF-F11-033.md) | MINOR | Verificado | Administración / API | Crear una ubicación sin código responde 500 en lugar de 400 |
 | [DEF-F11-034](DEF-F11-034.md) | MAJOR | Verificado | Vigilancia / Bodega | Vigilancia deja salir sin guía un camión cuya orden de importación se cargó sin báscula de salida |
 | [DEF-F11-035](DEF-F11-035.md) | MINOR | Verificado | Bodega / Comercio Exterior | Comercio Exterior recibe «Generar guía de salida» por cada cargue de importación aunque la guía ya esté emitida |
+| [DEF-F11-036](DEF-F11-036.md) | MINOR | Verificado | Transversal | Con un modal abierto sobre otro, Escape cierra los dos y se pierde lo escrito en el de abajo |
