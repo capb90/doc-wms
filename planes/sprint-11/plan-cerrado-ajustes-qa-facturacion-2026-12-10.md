@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la QA de Facturación (pestaña «Consolidadas», rediseños de Facturación y ajustes de Tarifas)
 
-> **Fecha:** 10 de diciembre de 2026. **Estado:** Borrador, pendiente de las preguntas P1 y P2 (§9) y de la aprobación del usuario.
+> **Fecha:** 10 de diciembre de 2026. **Estado:** Cerrado con las respuestas del usuario del 2026-12-10 (§9: P1 = B, «Volver al general»; P2 = A, «Solo en Consolidadas»); pendiente de la aprobación para ejecutar.
 >
 > **Origen:** los 9 ajustes que el usuario pidió el 2026-12-10, en su QA local de la rama `ac/ajustes-demo-facturacion`, antes de fusionarla en `develop`:
 >
@@ -31,7 +31,7 @@
 > **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/`, `D/` = `docs/`.
 > **Cambia respecto del plan anterior (`planes/sprint-11/plan-cerrado-ajustes-demo-facturacion-2026-12-10.md`):**
 > - D7 y D10: la factura o el grupo de varios servicios ya no sale en la pestaña de cada servicio.
-> - D23: la conversión deja de ser un botón (si P1 = A) o sale (si P1 = B).
+> - D22 y D23: vuelve el «Facturar a (general)» configurable y sale la conversión (P1 = B). Esto revierte, en ese punto, la enmienda a `DEC-084` y AF-123 que hizo `DEC-109`.
 > - D25: sale «Marcar todos».
 > - D27: el bloque «Modelo de tarifa» cambia de forma.
 > - D29 y PI-32: los pasos van debajo del título.
@@ -57,7 +57,7 @@
 | N.º | Decisión | Fuente |
 | --- | --- | --- |
 | D1 | **Consolidada** es: (a) la factura con líneas de **más de un servicio**, que puede ser la unida al facturar o la consolidada vieja con línea de guía; o (b) el grupo de contado con servicio «Varios» (`InvoiceGroup.Service` nulo). La consolidada vieja de solo almacenamiento (varios depósitos) y el grupo de un solo servicio siguen en su pestaña | Ajuste 1 («con diferentes servicios») |
-| D2 | **(P2 = A, recomendada)** La consolidada sale **solo** en «Consolidadas» y deja las pestañas de sus servicios. Cada factura se cuenta una vez. Los reportes no cambian: siguen por línea (D8 del plan anterior) | Ajuste 1; P2 |
+| D2 | La consolidada sale **solo** en «Consolidadas» y deja las pestañas de sus servicios. Cada factura se cuenta una vez. Los reportes no cambian: siguen por línea (D8 del plan anterior) | Ajuste 1; P2 |
 | D3 | «Consolidadas» es la quinta pestaña, al final, en Facturas y en Archivadas, con su contador en Facturas. **Columnas:** N.º SIIGO con el ícono «Varios servicios», «Creada» y «Vence», Servicios (una etiqueta por servicio), Referencias (una línea por operación: «Depósito …», «Guía …», «Tiquete …», «Montacargas …»), Destinatario, Valor y saldo, Estado, Acciones. **Filtros:** los comunes de las otras pestañas (búsqueda, estado, vencimiento, fecha de la factura y cliente). El grupo es una fila con el total del grupo, como hoy. La fila expandida es la de D11 | Ajuste 1 |
 | D4 | **Pagos** gana la pestaña «Consolidadas» (`serviceCategory=Consolidada`) con los pagos de las consolidadas. Las pestañas de servicio las excluyen. El esquema de la fila declara `services` | Ajuste 1 |
 | D5 | **Backend:** una regla reutilizable en `InvoiceTabs` (p. ej. `MultiService`, sin chocar con `Invoice.IsConsolidated`) traducible a SQL. La usan el endpoint nuevo, los cuatro handlers de servicio (que la excluyen), `receivable-counts` y `GetPayments`. El resumen de `InvoiceTabs.cs:12-17` se corrige. Sin migración: si la regla no se puede traducir sin una columna nueva, la fase se detiene y lo reporta | D1 a D4 |
@@ -89,20 +89,21 @@
 | --- | --- | --- |
 | D12 | Salen el botón «Vista con panel» y la ruta `/billing/invoices/panel`, con el código que solo usa ella: `F/app/pages/billing/invoices/panel.vue`, `InvoicePanel.vue`, `InvoiceListRow.vue`, `InvoiceListFilters.vue`, `useInvoiceTab` / `invoiceKeys.list` y lo exclusivo de `F/app/features/billing/utils/invoice-list.ts` (lista en §4). También salen sus specs y las menciones en `layout-fit.spec.ts` y `list-pattern-routes.ts`. Antes de borrar, se confirma con `grep`. Sin redirección: la ruta no estaba en el menú | Ajuste 5 |
 
-### Ajuste 6 — «Convertir "Facturar a" generales» (según P1)
+### Ajuste 6 — Vuelve el «Facturar a (general)» (P1 = B)
 
 | N.º | Decisión | Fuente |
 | --- | --- | --- |
-| D13 | **Opción A (recomendada): sale el botón y sigue sin general.** Salen el botón, `GeneralBillToConversionDialog` y sus partes del FE (consultas, http, contrato y spec). La conversión se hace **una vez por ambiente**, como paso del despliegue, con el endpoint de Admin que ya existe (`C-ADF-10`): primero la vista previa (`dryRun=true`), luego aplicar, con la aprobación del usuario. `D/procesos/despliegue-staging.md` suma el paso. La importación de una plantilla vieja, además de crear las excepciones, **vacía el general** guardado de ese cliente, de modo que no vuelva ninguno. El resultado: el cliente es el «Facturar a» por omisión, y la excepción va en cada importador o exportador, como decidió P6 | Ajuste 6 («si no hay otra forma»); P6 del plan anterior |
-| D13-B | **Opción B: vuelve el general configurable, como en `develop`.** Vuelven:<ul><li>«Facturar a (general)» en el alta, en «Ciclo y pago», en el drawer y en la columna, el filtro y la exportación de la lista;</li><li>`billToStakeholderId` en el `PUT` y en el alta atómica, validado. Todo `PUT` del FE reenvía el general actual, también al guardar una excepción, porque el `PUT` reemplaza la configuración;</li><li>la columna «NIT del Facturar a» de la plantilla, que fija el general.</li></ul>Salen la conversión (FE y BE) y su prueba. Las excepciones por importador siguen encima del general. Los depósitos de inspección vuelven a ir al general | Ajuste 6 |
+| D13 | **Vuelve el general configurable, como en `develop`.** El «Facturar a (general)» vuelve a:<ul><li>el paso 2 de «Agregar cliente», con su placeholder «El mismo cliente», «+» (`StakeholderQuickDialog`, rol Cliente) y el texto del paso 3: «Sin «Facturar a», la factura va al general o, si no hay, al cliente»;</li><li>«Ciclo y pago» y el drawer;</li><li>la columna, el filtro y la exportación de «Clientes y acuerdos».</li></ul>El orden de `BillToResolver` no cambia: excepción del importador, luego el general, luego el cliente. En `CustomerImportersTable`, el placeholder del «Facturar a» vacío dice «El general: {nombre}» si hay general y «El cliente» si no. Los depósitos de inspección vuelven a ir al general | P1 = B («Volver al general») |
+| D14 | **Backend.**<ul><li>El `PUT` de la configuración y el alta atómica (`C-ADF-08`) vuelven a aceptar `billToStakeholderId`, validado como en `develop` (que exista y esté activo).</li><li>La lectura de la configuración y la lista de clientes vuelven a llevar `billTo`, con el filtro `billToName`.</li><li>El `PUT` sigue sin tocar la preferencia retirada (D12 del plan anterior).</li><li>Como el `PUT` reemplaza la configuración, todo guardado del FE reenvía el general actual, también al guardar una excepción de importador (`upsertFromConfiguration`, como en `develop`).</li><li>La plantilla de acuerdos vuelve a llevar «NIT del Facturar a» en «Clientes», y la importación lo guarda como general, ya sin convertirlo en excepciones.</li><li>«Preferencia» no vuelve.</li></ul> | P1 = B |
+| D15 | **Sale la conversión.** Salen el botón, `GeneralBillToConversionDialog` y sus consultas, http, contrato y spec (FE), y el endpoint `C-ADF-10`, la carpeta `ConvertGeneralBillTo`, `ClearGeneralBillTo` (si queda sin uso) y `GeneralBillToConversionTests` (BE). En staging no hay nada que convertir: sus generales vuelven a verse y a editarse. Los dos clientes que la fase I anterior convirtió en `wmsdb` (local) quedan sin general y con sus excepciones; son datos de prueba | P1 = B |
 
 ### Ajustes 7 a 9 — Modales de Tarifas
 
 | N.º | Decisión | Fuente |
 | --- | --- | --- |
-| D14 | `AppDialogSteps` va **debajo del título** (y del subtítulo), alineado a la izquierda, dentro del encabezado. El slot `headerEnd` de `AppCrudDialog` pasa a `headerBottom`, y lo usan los tres modales. El título del encabezado propio gana un `id` para `aria-labelledby`. PI-32 cambia «a la derecha del título» por «debajo del título» | Ajuste 7 |
-| D15 | Sale «Marcar todos (N)» / «Marcar los N del filtro» de `BulkTariffCustomerPicker`, y con él la prop `markAll`. La **casilla del encabezado** marca o desmarca todos los clientes del filtro, en todas las páginas, que es lo que hacía el botón. Está marcada cuando todos lo están. Su nombre accesible lo dice, y se mantienen el tope de 200 y su mensaje. Rige en «Reajuste anual» y en «Aplicar tarifa a varios», que comparten el selector | Ajuste 8 |
-| D16 | En `TariffFormBody`, «Modelo de tarifa» deja de ser el paso 3 y queda **al final de «Cómo se cobra»**, después de Papelería e IVA, como un recuadro:<ul><li>**Apagado:** borde punteado, ícono, «Modelo de tarifa», la etiqueta «Opcional», ⓘ, «Guardar como modelo» y el interruptor a la derecha.</li><li>**Encendido:** el recuadro con borde y fondo del primario claro, y aparece «Nombre del modelo» con el nombre propuesto de hoy. Ya no queda un campo deshabilitado.</li></ul>«Partir de un modelo» sigue al inicio de «Cómo se cobra». Rige en todo modal con el formulario: «Agregar/Editar tarifa» del cliente, la tarifa base y «Aplicar tarifa a varios». En modo modelo no sale, como hoy. Validaciones y guardado sin cambio | Ajuste 9 |
+| D16 | `AppDialogSteps` va **debajo del título** (y del subtítulo), alineado a la izquierda, dentro del encabezado. El slot `headerEnd` de `AppCrudDialog` pasa a `headerBottom`, y lo usan los tres modales. El título del encabezado propio gana un `id` para `aria-labelledby`. PI-32 cambia «a la derecha del título» por «debajo del título» | Ajuste 7 |
+| D17 | Sale «Marcar todos (N)» / «Marcar los N del filtro» de `BulkTariffCustomerPicker`, y con él la prop `markAll`. La **casilla del encabezado** marca o desmarca todos los clientes del filtro, en todas las páginas, que es lo que hacía el botón. Está marcada cuando todos lo están. Su nombre accesible lo dice, y se mantienen el tope de 200 y su mensaje. Rige en «Reajuste anual» y en «Aplicar tarifa a varios», que comparten el selector | Ajuste 8 |
+| D18 | En `TariffFormBody`, «Modelo de tarifa» deja de ser el paso 3 y queda **al final de «Cómo se cobra»**, después de Papelería e IVA, como un recuadro:<ul><li>**Apagado:** borde punteado, ícono, «Modelo de tarifa», la etiqueta «Opcional», ⓘ, «Guardar como modelo» y el interruptor a la derecha.</li><li>**Encendido:** el recuadro con borde y fondo del primario claro, y aparece «Nombre del modelo» con el nombre propuesto de hoy. Ya no queda un campo deshabilitado.</li></ul>«Partir de un modelo» sigue al inicio de «Cómo se cobra». Rige en todo modal con el formulario: «Agregar/Editar tarifa» del cliente, la tarifa base y «Aplicar tarifa a varios». En modo modelo no sale, como hoy. Validaciones y guardado sin cambio | Ajuste 9 |
 
 ## 3. Contratos
 
@@ -112,21 +113,28 @@
 | C-AQ-02 | `GET /billing/invoices/receivable-counts` suma `consolidated` | Compatible | BE-1 |
 | C-AQ-03 | Las cuatro pestañas de servicio excluyen las consolidadas (D2) | Cambio de comportamiento | BE-1 |
 | C-AQ-04 | `GET /billing/payments?serviceCategory=Consolidada`: nuevo valor; las otras categorías excluyen los pagos de consolidadas | Compatible | BE-1 |
-| C-AQ-05 | Opción A: la importación de una plantilla vieja con «NIT del Facturar a» vacía el general del cliente. `C-ADF-10` sigue igual. Opción B: `PUT` de configuración, alta atómica, lecturas y plantilla vuelven a llevar el general, y sale `C-ADF-10` | Cambio de comportamiento | BE-1 |
+| C-AQ-05 | El `PUT` de la configuración (`C-ADF-09`), el alta atómica (`C-ADF-08`), la lectura de la configuración, la lista de clientes (con `billToName`) y la plantilla (`C-ADF-14`) vuelven a llevar el general, como en `develop` (D14). Sale `C-ADF-10` (D15) | Cambio de comportamiento | BE-1 |
 
 ## 4. Archivos
 
 **BE (BE-1):**
 - `B/Wms.Application/Billing/Common/Services/InvoiceTabs.cs`, más un handler nuevo `B/Wms.Application/Billing/Queries/GetConsolidatedInvoices/`. Toca los cuatro `Get*InvoicesQuery.cs`, `GetReceivableCounts/GetReceivableCountsQuery.cs`, `GetPayments/GetPaymentsHandler.cs` y `InvoiceTabDtos.cs`.
 - `B/Wms.Api/Controllers/v1/BillingController.cs`, en la ruta nueva.
-- **A:** `B/Wms.Application/Agreements/Import/AgreementImportService.cs:715-766`.
-- **B:** la lista de la §9 de BE-3 del plan anterior, al revés.
+- **General (D14 y D15):**
+  - `BillingController.cs` (`UpsertBillingConfigurationRequest` y la acción de la conversión, que sale);
+  - `B/Wms.Application/Billing/Commands/UpsertBillingConfiguration/` (comando, handler y validador);
+  - `Billing/Common/DTOs/BillingConfigurationDto.cs` y `Billing/Common/Services/BillingConfigurationReader.cs`;
+  - `B/Wms.Application/Agreements/Queries/GetRatesCustomers/` (DTO, consulta y handler);
+  - `RatesCustomersController.cs` y `Agreements/Commands/CreateRatesCustomer/`;
+  - `Agreements/Import/AgreementTemplateLayout.cs`, `AgreementTemplateWorkbook.cs`, `AgreementImportRules.cs` y `AgreementImportService.cs` (`ConvertGeneralBillToAsync` sale);
+  - `Billing/Commands/ConvertGeneralBillTo/` (sale) y `StakeholderBillingConfiguration.ClearGeneralBillTo` (sale si queda sin uso).
+- La versión de `develop` de cada archivo es la referencia (`git diff develop...HEAD`).
 - **Pruebas:**
   - `B/Wms.IntegrationTests/Billing/InvoiceMergeTests.cs:365-451` (cambia `MixedInvoice_ShowsInTheTabOfEachService…`);
   - `InvoiceGroupTests.cs` (el grupo mixto en las listas);
   - `F08/PaymentsListTests.cs`;
-  - `AgreementImportTests.cs` (A);
-  - las de la §9 de BE-3 (B).
+  - las del general: `BillingConfigurationTests.cs`, `RatesCustomersTests.cs`, `RatesCustomerCreateTests.cs`, `AgreementImportTests.cs`, `AgreementImportRulesTests.cs`, `AgreementTemplateWorkbookTests.cs` y `BillToInvoiceTests.cs` (vuelve a sembrar con el `PUT`);
+  - `GeneralBillToConversionTests.cs` sale.
 
 **FE-1:**
 - **Pestañas:** `F/app/features/billing/components/invoice-table/InvoiceTablePage.vue`, `InvoiceTableExpansion.vue`, `F/app/features/billing/utils/invoice-display.ts` (`INVOICE_TABS`), `invoice-table.ts`, `invoice-list.ts` (`RECEIVABLE_COUNT_KEYS`).
@@ -141,13 +149,13 @@
 - **Specs:** `F/test/components/billing/pending-page.spec.ts`, `invoice-issue-dialog.spec.ts`, `invoice-issue-merge.spec.ts`, `invoice-group.spec.ts`.
 
 **FE-3:**
-- **Componentes:** `F/app/pages/rates/agreements/index.vue`, `F/app/features/rates/components/GeneralBillToConversionDialog.vue` (A: sale), `customer-agreement.queries.ts`, `.http.ts`, `.source.ts` y `contracts/customer-agreement.ts`, `F/app/components/app/AppCrudDialog.vue`, `AppDialogSteps.vue`, `AddCustomerDialog.vue`, `BulkTariffDialog.vue`, `TariffBulkAdjustmentDialog.vue`, `BulkTariffCustomerPicker.vue`, `TariffFormBody.vue`.
-- **B:** además `BillingConfigurationFields.vue`, `BillingConfigurationDialog.vue`, `CustomerBillingDrawer.vue`, `utils/billing-configuration.ts`, `contracts/billing-configuration.ts` y `CustomerImportersTable.vue`.
+- **Componentes:** `F/app/pages/rates/agreements/index.vue`, `F/app/features/rates/components/GeneralBillToConversionDialog.vue` (sale), `customer-agreement.queries.ts`, `.http.ts`, `.source.ts` y `contracts/customer-agreement.ts`, `F/app/components/app/AppCrudDialog.vue`, `AppDialogSteps.vue`, `AddCustomerDialog.vue`, `BulkTariffDialog.vue`, `TariffBulkAdjustmentDialog.vue`, `BulkTariffCustomerPicker.vue`, `TariffFormBody.vue`.
+- **General:** `BillingConfigurationFields.vue`, `BillingConfigurationDialog.vue`, `CustomerBillingDrawer.vue`, `utils/billing-configuration.ts`, `contracts/billing-configuration.ts` y `CustomerImportersTable.vue`.
 - **Specs:** `GeneralBillToConversionDialog.spec.ts`, `AddCustomerDialog.spec.ts`, `BulkTariffDialog.spec.ts`, `TariffBulkAdjustmentDialog.spec.ts`, `F/test/unit/components/AppDialogSteps.spec.ts`, `AppCrudDialog-escape.spec.ts`, `TariffForm.spec.ts`, y una spec nueva de la casilla del encabezado del selector.
 
 **Docs (fase I):**
-- `D/contexto/patrones-de-interfaz.md` (PI-32), `D/contexto/decisiones.md` (`DEC-110`, y las enmiendas a `DEC-109`, D7, D10, D23, D25, D27 y D29).
-- `D/procesos/despliegue-staging.md` (A), `D/contexto/estado.md`, `D/planes/README.md` y el informe de QA.
+- `D/contexto/patrones-de-interfaz.md` (PI-32), `D/contexto/decisiones.md` (`DEC-110`, y las enmiendas a `DEC-109`, `DEC-084`, D7, D10, D22, D23, D25, D27 y D29).
+- `D/contexto/estado.md`, `D/planes/README.md` y el informe de QA.
 
 ## 5. Fases
 
@@ -155,10 +163,10 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 
 | Fase | Alcance | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D1 a D5 y la parte BE de D13 (o D13-B) | — | C-AQ-01 a 05 con pruebas de integración |
+| BE-1 | D1 a D5, D14 y la parte BE de D15 | — | C-AQ-01 a 05 con pruebas de integración |
 | FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | Specs y `vue-tsc` en verde |
 | FE-2 | Pendientes y modales: D6 a D9 | FE-1 | Specs y `vue-tsc` en verde |
-| FE-3 | Tarifas: D13 (FE), D14, D15 y D16 | FE-2 | Specs y `vue-tsc` en verde |
+| FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | Specs y `vue-tsc` en verde |
 | I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | Todo en PASA |
 
 ## 6. QA (local, navegador)
@@ -178,7 +186,7 @@ Los datos se preparan con la app o con la API, **nunca con SQL a mano** (la fase
 | QA-AQ-09 | «Facturar en grupo»: 1, 2 y 3, el pie fijo con el total y la casilla del encabezado. Facturar un grupo mixto |
 | QA-AQ-10 | Fila expandida de una consolidada (tarjetas cerradas que se abren) y de una de un servicio (abierta). «Pagos» y la franja de «Retenciones» con el «Cliente del depósito» |
 | QA-AQ-11 | Facturas ya no ofrece «Vista con panel». La ruta `/billing/invoices/panel` no existe |
-| QA-AQ-12 | **A:** «Clientes y acuerdos» no tiene el botón de conversión. La conversión por API en local, con vista previa y aplicar. Importar una plantilla vieja con «NIT del Facturar a» deja las excepciones y el general vacío. **B:** el general en el alta, en «Ciclo y pago» y en la lista, y una factura de almacenamiento que va al general |
+| QA-AQ-12 | «Clientes y acuerdos» sin el botón de conversión. El general en el alta (con «+»), en «Ciclo y pago», en el drawer y en la lista (columna, filtro y exportación). Guardar una excepción de importador no borra el general. Una factura de almacenamiento va a la excepción del importador si la hay, si no al general, si no al cliente. La plantilla generada trae «NIT del Facturar a» y la importación lo guarda |
 | QA-AQ-13 | Los pasos van debajo del título en «Agregar cliente», «Aplicar tarifa a varios» y «Reajuste anual». Escape cierra solo el modal de arriba |
 | QA-AQ-14 | En «Reajuste anual» y en «Aplicar tarifa a varios», la casilla del encabezado:<ul><li>marca todos los del filtro (más de una página) y los desmarca;</li><li>sin filtro y con más de 200, muestra el mensaje y deja «Continuar» deshabilitado.</li></ul>No queda el botón «Marcar todos» |
 | QA-AQ-15 | «Modelo de tarifa», apagado y encendido, en tres modales: «Agregar tarifa» del cliente, la tarifa base y «Aplicar tarifa a varios». Guardar como modelo crea el modelo; un nombre repetido lleva al campo |
@@ -188,17 +196,17 @@ Los datos se preparan con la app o con la API, **nunca con SQL a mano** (la fase
 - **D2 cambia una regla recién aprobada (D7).** Si P2 = B, la pestaña solo agrupa: las consolidadas siguen además en sus servicios. Las pruebas de D7 cambian en cualquier caso.
 - **La regla «más de un servicio» en SQL.** Se compone de las reglas por línea que ya existen. D5 detiene la fase si hace falta una columna.
 - **`InvoiceIssueDialog` es grande y lo cubren tres specs.** El rediseño mueve marcado, no lógica. Se conservan los `data-testid` y `invoice-issue-math.ts` no cambia.
-- **Opción A.** Hasta que se corra la conversión en staging, los generales de staging siguen rigiendo sin verse, como hoy. El paso va en el próximo despliegue, con aprobación.
-- **Opción B.** Vuelve a acoplar el `PUT` al general: cada guardado del FE tiene que reenviarlo, o se borra.
+- **El general y el `PUT`.** El `PUT` reemplaza la configuración: cada guardado del FE tiene que reenviar el general, o se borra (D14). Lo cubre una prueba de integración: guardar una excepción conserva el general.
 
 ## 8. Fuera de este plan
 
 - La barra con popover en las otras listas con panel.
 - El rediseño de la página de la factura (`/billing/invoices/[id]`).
 - El despliegue a staging y la primera etiqueta `v1.0.0-rc.1`.
-- La conversión en staging (A): va con el despliegue, con la aprobación del usuario.
 
 ## 9. Preguntas
 
-- **P1 (ajuste 6).** El botón hace una limpieza de una sola vez. Copia el «Facturar a» general de cada cliente a sus importadores o exportadores, como excepción, y deja vacío el general. Esto hace falta porque el general ya no se ve en pantalla, pero sigue rigiendo en las facturas. ¿Opción A (recomendada: sale el botón, la limpieza se corre una vez en cada despliegue y no vuelve ningún general) u opción B (vuelve el general configurable en el alta y en «Ciclo y pago», como antes)?
-- **P2 (ajuste 1).** ¿La factura de varios servicios sale solo en «Consolidadas» (A, recomendada) o también en la pestaña de cada uno de sus servicios (B)?
+Respondidas por el usuario el 2026-12-10:
+
+- **P1 (ajuste 6).** Se le explicó que el botón hace una limpieza de una sola vez: copia el general de cada cliente a sus importadores como excepción y lo vacía, porque el general ya no se veía pero seguía rigiendo. Opciones: A, quitar el botón y correr la limpieza en cada despliegue (recomendada); B, volver al general configurable. **Respuesta: B, «Volver al general»** (D13 a D15).
+- **P2 (ajuste 1).** ¿La factura de varios servicios sale solo en «Consolidadas» o también en la pestaña de cada servicio? **Respuesta: «Solo en Consolidadas»** (D2).
