@@ -222,7 +222,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 | BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | **Cerrada el 2026-12-10** (BE `d19ba3dc`, sin migración; `Wms.Tests` 1178 e `IntegrationTests` 412 en verde, acotadas). Nueve desvíos aceptados (§9) |
 | BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | **Cerrada el 2026-12-10** (BE `a58ddc14`, sin migración; `Wms.Tests` 208 e `IntegrationTests` 118 en verde, acotadas; script de despliegue revisado con `bash -n`, sin desplegar). Doce desvíos aceptados (§9) |
 | FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | **Cerrada el 2026-12-10** (FE `a57dac0`; `vue-tsc` sin errores, lint limpio y 363 specs en verde, acotadas). Diez desvíos aceptados (§9) |
-| FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | Pendiente |
+| FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | **Cerrada el 2026-12-10** (FE `ef3657c`; `vue-tsc` sin errores, lint limpio y 715 specs en verde, acotadas). Seis desvíos menores aceptados (§9) |
 | FE-3 | El resto de D28, el FE de D31 y D32 | FE-2 | Ídem | Pendiente |
 | I | Suite completa y compuertas (`procesos/flujo-de-trabajo-agentes.md` §5), QA-ADF-01 a 18 en el navegador, conversión de D23 en local, D34 en staging (solo lectura), documentos y fusión en `develop` con la aprobación del usuario | FE-3 | Todo en PASA; `DEC-109` | Pendiente |
 
@@ -514,4 +514,35 @@ Las rutas van bajo `/api/v1`.
 10. Se amplió la API de componentes que ya existían: `WithholdingsTable` expone `editing` y `useCustomerImporters` recibe `enabled`.
 
 **Pendiente para la fase I.** Limpiar `invoicingPreference` y `billTo` de los fixtures `test/fixtures/rates/data/billing-configurations.ts` y `bulk-tariff.mock.ts`.
+
+### FE-2 (FE `ef3657c`, 2026-12-10)
+
+**Componentes.**
+- **`InvoiceMergeSection`**: es el bloque «Incluir otros cobros del cliente» del diálogo `InvoiceIssueDialog`.
+  - Trae filtros por servicio, depósito y fecha; «Seleccionar todos» y «Quitar todos» actúan sobre las visibles.
+  - Muestra la marca «De este depósito» y un resumen con «n cobros incluidos» y su total.
+  - Las líneas de las incluidas entran a la tabla con «Incluida de {referencia}».
+  - Usa `utils/invoice-merge.ts` y `useInvoiceMergeCandidates`.
+- **Retenciones**: el bloque sale con `withholdingsAllowed`. La página de la factura las muestra si las trae.
+- **`InvoiceGroupIssueDialog`**:
+  - lee todas las categorías, sin filtro de día;
+  - filtra por día («Todos los días»), servicio y destinatario;
+  - muestra solo las filas `groupable`, con las columnas «Servicio» y «Fecha»;
+  - rotula «Varios» el grupo mixto.
+- **`InvoiceServicesIcon`**: el icono «Varios servicios: …».
+  - La fila expandida y la página pintan un bloque por cada elemento de `operations`.
+  - El de montacargas es nuevo: «Uso de montacargas».
+- **Facturación anual**: `annualRowKey` usa `invoiceGroupId` o `invoiceId|serviceCategory`; «Varios» sale también en el Excel.
+- **`FinancialStatusAlert`**:
+  - dice «Salidas bloqueadas: {blockReason}» y sale solo con `canProceed: false`;
+  - «Nueva salida» muestra un aviso `warn` por cliente bloqueado: «Puede crear la salida; no se podrá confirmar mientras siga bloqueado.».
+- **D33**: `recipientDocumentLabel` y `recipientDocumentText` rotulan el documento con su tipo, en todas las pantallas de Facturación.
+
+**Desvíos aceptados por la orquestadora.**
+1. Las candidatas se leen una vez y se filtran en el cliente; lo marcado se conserva al filtrar.
+2. Las líneas incluidas muestran «—» en «Método cálculo», porque la candidata no trae el método.
+3. En «Facturar en grupo», se factura solo lo marcado entre las filas visibles con los filtros puestos.
+4. Una persona no registrada sin tipo de documento conocido sale con «Doc.».
+5. La alerta del depósito sale solo con el bloqueo; la mora sin bloqueo ya no la muestra (D19).
+6. La página de la factura muestra «Retenciones» fuera de almacenamiento si las trae (D11).
 
