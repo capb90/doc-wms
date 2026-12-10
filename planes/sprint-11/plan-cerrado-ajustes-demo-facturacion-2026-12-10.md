@@ -220,7 +220,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 | --- | --- | --- | --- | --- |
 | BE-1 | D9, D13 a D19 y el BE de D10 para el anual; C-ADF-05 y C-ADF-07; migración `FlexibleGroupsAndExitBlock` | — | Pruebas de lo tocado en verde; `has-pending-model-changes` limpio; contratos en §9 | **Cerrada el 2026-12-10** (BE `4d5b152f`; migración `20261210165907_FlexibleGroupsAndExitBlock` aplicada en `wmsdb`; `Wms.Tests` 71 e `IntegrationTests` 210 en verde, acotadas). Siete desvíos aceptados (§9) |
 | BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | **Cerrada el 2026-12-10** (BE `d19ba3dc`, sin migración; `Wms.Tests` 1178 e `IntegrationTests` 412 en verde, acotadas). Nueve desvíos aceptados (§9) |
-| BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | Pendiente |
+| BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | **Cerrada el 2026-12-10** (BE `a58ddc14`, sin migración; `Wms.Tests` 208 e `IntegrationTests` 118 en verde, acotadas; script de despliegue revisado con `bash -n`, sin desplegar). Doce desvíos aceptados (§9) |
 | FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | Pendiente |
 | FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | Pendiente |
 | FE-3 | El resto de D28, el FE de D31 y D32 | FE-2 | Ídem | Pendiente |
@@ -387,4 +387,94 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 7. Pendientes conserva una sola cola por factura.
 8. En la fila de un grupo, `pendingAmount` es el de la factura representante.
 9. `GetRatesCustomersHandler` todavía muestra la preferencia guardada; queda para BE-3 y FE-1.
+
+### BE-3 (BE `a58ddc14`, 2026-12-10)
+
+Las rutas van bajo `/api/v1`.
+
+**C-ADF-08 (nuevo) — `POST rates/customers` (`BillingAccess`).**
+- Cuerpo: `customerId`, `billingCycle`, `cycleDays?`, `paymentTermDays`, `creditLimit?`, `importers?: [{ importerId, billToStakeholderId|null }]` y `withholdings?: [{ type, percent }]`.
+- Un `billToStakeholderId` nulo o igual al cliente no crea excepción.
+- **201** devuelve `{ configuration, importers }`: `configuration` con `billToExceptions` y `withholdings`, e `importers` con `source: "Manual"`.
+- Valida todo antes de escribir y guarda en una sola transacción.
+- La configuración nace `PerService` y sin general.
+- Errores:
+  - 400 de validación, con los textos del `PUT`;
+  - 404 «No existe el cliente {id}.»;
+  - 409 «El tercero {nombre} no tiene el rol Cliente.»;
+  - 409 «El cliente {nombre} ya está en «Clientes y acuerdos»: edítelo desde su fila.»;
+  - 404 «No existe el importador {id}.»;
+  - 400 «El tercero {nombre} no tiene el rol Importador ni Exportador.»;
+  - 409 «El importador ya está en la lista del cliente.»;
+  - 404 «No existe el tercero {id}.»;
+  - 400 «El tercero {nombre} está inactivo.»;
+  - los 400 de retenciones de `WithholdingRules`.
+
+**C-ADF-09 — `PUT billing/configurations/{id}`.**
+- Cuerpo: `{ billingCycle, paymentTermDays, creditLimit?, cycleDays?, billToExceptions? }`.
+- Si llegan `billToStakeholderId` o `invoicingPreference`, se ignoran y lo guardado no cambia.
+- Las lecturas pierden `billTo`, `invoicingPreference` y `effectiveBillToName`: `GET billing/configurations`, `GET billing/configurations/{id}` y `GET rates/customers`.
+- `GET rates/customers` ignora los filtros `invoicingPreference` y `billToName`.
+- `BillToResolver` no cambia.
+
+**C-ADF-10 (nuevo) — `POST billing/configurations/general-bill-to/convert?dryRun=true|false` (`AdminOnly`).**
+- `dryRun` vale `true` por omisión; la petición no lleva cuerpo.
+- **200** devuelve `{ dryRun, customersCount, exceptionsCreated, customersWithoutImporters, customers[] }`. Cada elemento de `customers` trae `customer`, `billTo`, `importersCount`, `exceptionsCreated`, `importersWithException` y `hasNoImporters`.
+- Con `dryRun=false`, en una sola transacción:
+  - crea las excepciones que falten, sobre la lista `customer_importers` del cliente;
+  - conserva las que ya existían;
+  - vacía el general.
+- Es idempotente: la segunda corrida devuelve `customersCount: 0`. Billing recibe 403.
+
+**C-ADF-14 — Plantilla.**
+- La hoja «Clientes» queda con `customerNit`, `cycleDays`, `paymentTermDays` y `creditLimit`; sale la lista «Preferencias».
+- Una plantilla vieja con «NIT del Facturar a» distinto del cliente crea la excepción en cada importador de la hoja «Importadores» de ese cliente que no la tenga. La fila de «Clientes» lo anuncia («Facturar a {NIT} en N importadores…») y pasa a «Actualiza».
+- «Preferencia» se ignora.
+
+**C-ADF-11 (nuevo) — Reajuste a varios (`BillingAccess`).**
+- `POST rates/agreements/adjustment/preview`:
+  - recibe `{ customerIds[1..200], percent, validFrom, roundingStep }`;
+  - devuelve `{ validFrom, customers: [{ customer, items }] }`, con los `items` de C-F07R-02.
+- `POST rates/agreements/adjustment`:
+  - recibe `{ validFrom, customers: [{ customerId, items: [{ tariffId, parameters|null }] }] }`;
+  - devuelve `{ created, customers: [{ customer, created }] }`;
+  - todo o nada.
+- Errores:
+  - 400 «Elija de 1 a 200 clientes.»;
+  - 400 «Un cliente está repetido en la selección.»;
+  - 400 «Marque al menos una tarifa.»;
+  - 404 «No existe el cliente {id}.»;
+  - el error de la fila de un cliente lleva el prefijo «{nombre}: …» y conserva su código.
+
+**C-ADF-13 — Productos desde Bodega.**
+- `POST weighbridge/products` usa la política nueva `ProductQuickCreateAccess` (Admin, Báscula y Bodega).
+- La acción vive en el controlador `WeighbridgeProductsController`, con la misma ruta.
+- `GET product` ya permitía a Bodega.
+
+**C-ADF-12 — Versión.**
+- `Directory.Build.props` lleva `<Version>1.0.0-rc.1</Version>`.
+- `GET version` es anónimo y devuelve `{ version, commit|null, buildDate|null }`.
+- `CHANGELOG.md` en formato Keep a Changelog, con `[Unreleased]`.
+- Cambios en `scripts/deploy-staging.sh`:
+  - exige una etiqueta **anotada** en `HEAD` de los dos repos, con la misma versión;
+  - `all` falla antes de `bootstrap`;
+  - el backend se publica con `/p:Version`, `/p:SourceRevisionId` y `/p:BuildDate`;
+  - el frontend recibe `NUXT_PUBLIC_APP_VERSION`, `NUXT_PUBLIC_BUILD_SHA` y `NUXT_PUBLIC_BUILD_DATE`;
+  - `smoke` consulta `/version`;
+  - subcomando nuevo `version`, de solo lectura.
+- `deploy/staging/README.md` gana la sección «Versión y etiqueta».
+
+**Desvíos aceptados por la orquestadora.**
+1. El alta da 409 si el cliente ya tiene configuración.
+2. El alta da 409 si un importador ya está en la lista guardada. FE-1 precarga la lista.
+3. El «Facturar a» del alta solo valida que el tercero exista y esté activo, como en el `PUT`.
+4. **La importación de una plantilla vieja crea las excepciones, pero no vacía el general.** Lo vacía la conversión de Admin (C-ADF-10), que se corre en la fase I y en cada despliegue que lo necesite.
+5. La conversión no valida si los terceros están activos y toma los importadores de `customer_importers`.
+6. La aplicación del reajuste recibe `customers[{ customerId, items }]`, porque el plan pide las filas ya corregidas.
+7. `WeighbridgeProductsController` es nuevo, porque las políticas de controlador y de acción se suman.
+8. `GET product` no cambió.
+9. Se agregaron `buildDate` y el subcomando `version`.
+10. La exportación de la lista es del FE.
+11. Los DTO pierden los campos retirados, en lugar de devolverlos nulos.
+12. Las configuraciones nuevas nacen `PerService`.
 
