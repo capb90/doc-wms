@@ -1,6 +1,6 @@
 # Plan cerrado — Ajustes de la demo a Facturación (agrupación flexible, papelería, bloqueo de salidas y «Clientes y acuerdos»)
 
-> **Fecha:** 10 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario.
+> **Fecha:** 10 de diciembre de 2026. **Estado:** Aprobado el 2026-12-10 («Trabaja como el orquestador y lanza las fases con el orden recomendado en una nueva sesión con Opus 5.5 Alto»): cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase. Notas de cierre de las fases: `code_workspace/.orquestacion/ajustes-demo-facturacion/` (fuera de git).
 > **Origen:** hallazgos 1 a 11 de la demo a Facturación (`D/planes/sprint-11/qa-manual/hallazgos-facturacion.md`; el archivo numera dos veces el 9: aquí son 9 y 9 bis), revisados contra el código de `develop`.
 >
 > **Respuestas del usuario (2026-12-10), en tres rondas:**
