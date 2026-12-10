@@ -164,7 +164,7 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 | Fase | Alcance | Depende de | Cierre |
 | --- | --- | --- | --- |
 | BE-1 | D1 a D5, D14 y la parte BE de D15 | — | **Cerrada el 2026-12-10** (BE `4a1608a4`, sin migración). Pruebas acotadas en verde: `Wms.Tests` 119 + 5 (nueva `ConsolidatedTabRulesTests`); `IntegrationTests` 85 de 86 en el primer lote y 64 de 64 en el segundo, ya con la QA036 corregida. Contratos en §10 |
-| FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | Specs y `vue-tsc` en verde |
+| FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | **Cerrada el 2026-12-10** (FE `c71392a`; 28 archivos y 285 tests de specs acotadas en verde, lint de lo tocado limpio, `yarn typecheck` en 0). Sin revisión en el navegador; queda para la fase I. Detalle en §10 |
 | FE-2 | Pendientes y modales: D6 a D9 | FE-1 | Specs y `vue-tsc` en verde |
 | FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | Specs y `vue-tsc` en verde |
 | I | Compuertas completas (`D/procesos/flujo-de-trabajo-agentes.md` §5), QA-AQ-01 a 15 en el navegador, documentos (`DEC-110`) y la fusión de toda la rama en `develop`, solo con la aprobación del usuario | FE-3 | Todo en PASA |
@@ -244,3 +244,21 @@ Respondidas por el usuario el 2026-12-10:
 3. `Consolidada` se interpreta en `InvoiceTabs` sin sumar un valor al enum `InvoiceServiceCategory`.
 4. Las pruebas de Pagos con `Consolidada` quedaron en `InvoiceGroupTests`.
 5. `AgreementImportService.CustomerContentAsync` volvió a incluir `BillToStakeholder`, como en `develop`, para exportar el general en la plantilla.
+
+### FE-1 (FE `c71392a`, 2026-12-10)
+
+**Qué quedó.**
+- **«Consolidadas»** va al final en Facturas y Archivadas, con su contador en Facturas, y lee `GET /billing/invoices/consolidated`.
+  - Columnas: N.º con «Varios servicios», creación y vencimiento, un `Tag` por servicio, una referencia por línea, destinatario, valor y saldo, estado y acciones. El Excel tiene sus propias columnas.
+  - Filtros: la búsqueda en el detalle y el cliente, sin modalidad.
+- **Pagos** tiene «Consolidadas» (`serviceCategory=Consolidada`), y la fila de pago lleva el ícono «Varios servicios».
+- **La fila expandida**, de arriba abajo: el grupo, «Servicios» (con `InvoiceServiceCard.vue` plegable), «Pagos» y la franja de retenciones con el cliente del depósito.
+- **La vista con panel** salió: `panel.vue`, `InvoicePanel.vue`, `InvoiceListRow.vue`, `InvoiceListFilters.vue`, su spec y el código que solo usaba ella.
+
+**Desvíos aceptados.**
+1. `INVOICE_PAGE_TABS` (tipo `InvoicePageTab`) en lugar de cambiar `INVOICE_TABS`, porque Pendientes usa ese y no tiene cola de consolidadas.
+2. La miga y «Volver» de la página de una consolidada llevan a «Consolidadas» (`invoicePageTabOf`).
+3. La compuerta de `DEC-096` es `yarn typecheck`: `vue-tsc --noEmit` desde la raíz no comprueba nada, porque el `tsconfig` raíz solo tiene referencias.
+4. La pestaña usa el ícono `pi pi-th-large`.
+5. Testids: sale `invoice-expansion-header` y su contenido pasa a `invoice-expansion-withholdings`. Hay testids nuevos para la pestaña, las referencias y las tarjetas.
+6. Las tarjetas plegadas usan `v-show`.
