@@ -221,7 +221,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 | BE-1 | D9, D13 a D19 y el BE de D10 para el anual; C-ADF-05 y C-ADF-07; migración `FlexibleGroupsAndExitBlock` | — | Pruebas de lo tocado en verde; `has-pending-model-changes` limpio; contratos en §9 | **Cerrada el 2026-12-10** (BE `4d5b152f`; migración `20261210165907_FlexibleGroupsAndExitBlock` aplicada en `wmsdb`; `Wms.Tests` 71 e `IntegrationTests` 210 en verde, acotadas). Siete desvíos aceptados (§9) |
 | BE-2 | D1 a D8, D10 (listas), D11 y D12; C-ADF-01 a 04 y 06 | BE-1 | Ídem; ninguna llave foránea impide eliminar el borrador vacío (D4) | **Cerrada el 2026-12-10** (BE `d19ba3dc`, sin migración; `Wms.Tests` 1178 e `IntegrationTests` 412 en verde, acotadas). Nueve desvíos aceptados (§9) |
 | BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | **Cerrada el 2026-12-10** (BE `a58ddc14`, sin migración; `Wms.Tests` 208 e `IntegrationTests` 118 en verde, acotadas; script de despliegue revisado con `bash -n`, sin desplegar). Doce desvíos aceptados (§9) |
-| FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | Pendiente |
+| FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | **Cerrada el 2026-12-10** (FE `a57dac0`; `vue-tsc` sin errores, lint limpio y 363 specs en verde, acotadas). Diez desvíos aceptados (§9) |
 | FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | Pendiente |
 | FE-3 | El resto de D28, el FE de D31 y D32 | FE-2 | Ídem | Pendiente |
 | I | Suite completa y compuertas (`procesos/flujo-de-trabajo-agentes.md` §5), QA-ADF-01 a 18 en el navegador, conversión de D23 en local, D34 en staging (solo lectura), documentos y fusión en `develop` con la aprobación del usuario | FE-3 | Todo en PASA; `DEC-109` | Pendiente |
@@ -477,4 +477,41 @@ Las rutas van bajo `/api/v1`.
 10. La exportación de la lista es del FE.
 11. Los DTO pierden los campos retirados, en lugar de devolverlos nulos.
 12. Las configuraciones nuevas nacen `PerService`.
+
+### FE-1 (FE `a57dac0`, 2026-12-10)
+
+**Componentes que reusan FE-2 y FE-3.**
+- **`AppDialogSteps`** (`app/components/app/`):
+  - props `steps: readonly string[]`, `current` (desde 1) y `ariaLabel?`;
+  - marcado `data-testid="app-dialog-step-{n}"` con `is-active` o `is-done`;
+  - por debajo de 640 px solo se lee el rótulo del paso activo;
+  - va en el slot `headerEnd` de `AppCrudDialog`, que queda a la derecha del título y baja de línea en pantallas angostas.
+- **`StakeholderQuickDialog`**:
+  - `allowedRoles?: readonly StakeholderQuickRole[]` muestra «Rol» como `SelectButton`, abre en el primero y envía `roleCode`;
+  - `roleCode` manda sobre `allowedRoles`.
+- **`CustomerImportersTable`**: tabla editable (PI-27) con dos modos:
+  - local, con `v-model` de `CustomerImporterDraft[]` y `existing` fijos;
+  - con guardado inmediato.
+
+  Un «Facturar a» igual al cliente se guarda como nulo.
+- **Nuevos:**
+  - `TariffBulkAdjustmentDialog`, con los pasos Clientes, Reajuste y Confirmar;
+  - `GeneralBillToConversionDialog`, solo para Admin.
+- **Composables y utilidades:**
+  - `useExitBlockOverdueDays()`: 30 si no se puede leer;
+  - `creditLimitHelp(n)`, `PAYMENT_TERM_HELP`, `useCreateRatesCustomerMutation` y `loadCustomerImportersOrEmpty`.
+
+**Desvíos aceptados por la orquestadora.**
+1. **La N de la ⓘ de «Límite de crédito» se lee del parámetro solo para Admin**, porque `GET administration/system-parameters` es `AdminOnly`. Facturación ve 30, la alternativa del plan. Leerla para Facturación pediría un endpoint de lectura nuevo, que queda fuera de este plan.
+2. En el paso 3 del alta, los importadores que el cliente ya tiene salen fijos. Su «Facturar a» se pone después en el drawer.
+3. El paso 1 conserva el aviso «Este cliente ya está en la tabla.» y además maneja el 409 de C-ADF-08 con un enlace.
+4. «Omitir y crear» va junto a «Atrás». El pie queda así: Atrás · Omitir y crear … Cancelar · Crear cliente.
+5. La conversión de D23 es un botón de la barra, al final y solo para Admin: «Convertir «Facturar a» generales».
+6. «Días de pago» pasa a «Plazo de pago» en la lista, el drawer y la exportación, como en D20.
+7. Un «Facturar a» igual al cliente se normaliza a «sin excepción».
+8. «Modelo de tarifa» es un paso 3 opcional del formulario. No sale en el modo modelo.
+9. En el reajuste a varios, los clientes con 0 tarifas marcadas no se envían.
+10. Se amplió la API de componentes que ya existían: `WithholdingsTable` expone `editing` y `useCustomerImporters` recibe `enabled`.
+
+**Pendiente para la fase I.** Limpiar `invoicingPreference` y `billTo` de los fixtures `test/fixtures/rates/data/billing-configurations.ts` y `bulk-tariff.mock.ts`.
 
