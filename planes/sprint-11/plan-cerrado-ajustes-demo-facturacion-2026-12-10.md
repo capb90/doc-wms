@@ -223,7 +223,7 @@ Una sesión por fase, en este orden; cada una parte del código que dejó la ant
 | BE-3 | El BE de D21 a D25, D28 y D31; C-ADF-08 a 14 | BE-2 | Ídem | **Cerrada el 2026-12-10** (BE `a58ddc14`, sin migración; `Wms.Tests` 208 e `IntegrationTests` 118 en verde, acotadas; script de despliegue revisado con `bash -n`, sin desplegar). Doce desvíos aceptados (§9) |
 | FE-1 | D20 a D27, D29 y la parte de Tarifas de D28 | BE-3 | Specs y lint de lo tocado; typecheck | **Cerrada el 2026-12-10** (FE `a57dac0`; `vue-tsc` sin errores, lint limpio y 363 specs en verde, acotadas). Diez desvíos aceptados (§9) |
 | FE-2 | El FE de D1 a D11, D16 a D19, la ⓘ de D13 y D33 | FE-1 | Ídem | **Cerrada el 2026-12-10** (FE `ef3657c`; `vue-tsc` sin errores, lint limpio y 715 specs en verde, acotadas). Seis desvíos menores aceptados (§9) |
-| FE-3 | El resto de D28, el FE de D31 y D32 | FE-2 | Ídem | Pendiente |
+| FE-3 | El resto de D28, el FE de D31 y D32 | FE-2 | Ídem | **Cerrada el 2026-12-10** (FE `d4a447d`; `vue-tsc` sin errores, lint limpio, 808 specs en verde, acotadas; `yarn generate` recibe la versión). Nueve desvíos aceptados (§9) |
 | I | Suite completa y compuertas (`procesos/flujo-de-trabajo-agentes.md` §5), QA-ADF-01 a 18 en el navegador, conversión de D23 en local, D34 en staging (solo lectura), documentos y fusión en `develop` con la aprobación del usuario | FE-3 | Todo en PASA; `DEC-109` | Pendiente |
 
 ## 6. QA (local, navegador)
@@ -545,4 +545,47 @@ Las rutas van bajo `/api/v1`.
 4. Una persona no registrada sin tipo de documento conocido sale con «Doc.».
 5. La alerta del depósito sale solo con el bloqueo; la mora sin bloqueo ya no la muestra (D19).
 6. La página de la factura muestra «Retenciones» fuera de almacenamiento si las trae (D11).
+
+### FE-3 (FE `d4a447d`, 2026-12-10)
+
+**Altas rápidas (D28).** Los permisos salen de `WmsPolicyRoles.cs` en `a58ddc14`.
+
+| Alta | Pantallas | Endpoint y política | Quién ve el «+» |
+| --- | --- | --- | --- |
+| Embalaje (`PackagingQuickDialog`, nuevo) | `RegistrationGoodsLines`, `EntryEditForm`, `DepositProductDialog`, `DirectReceptionGoodsSection`, `ProductQuickDialog`, `WeighbridgeProductDialog` y Configuración › Productos | `POST administration/packaging-types` (`PackagingCreateAccess`, los seis roles) | Todos |
+| Importador | `PackingListImportDialog` | `POST stakeholder/quick`, `roleCode: "IMPORTER"` | Quien entra a la página |
+| Emisor de la orden | `ExitCustomerOrderSection` | `POST stakeholder/quick` con `allowedRoles` `CUSTOMS_AGENCY` e `IMPORTER`; abre en Agencia | Quien entra a la página |
+| Posición | `ProductPlacementsDialog` («Ubicar» y «Mover») | `POST warehouse/locations` (`LocationCreateAccess`) | Admin, CE, Facturación y Bodega |
+| Producto | `DirectReceptionGoodsSection`, con `WeighbridgeProductDialog` | `POST weighbridge/products` (`ProductQuickCreateAccess`) | Admin, Báscula y Bodega |
+
+Cada alta deja elegido lo que crea, y la lista se refresca antes de cerrar.
+
+**Versión (D31).**
+- `package.json` va en `1.0.0-rc.1`.
+- `runtimeConfig.public` lleva `appVersion`, `buildSha` (`dev` por omisión) y `buildDate` (vacía por omisión). Las variables están documentadas en `.env.example`.
+- **Pie:**
+  - muestra «v1.0.0-rc.1»;
+  - un tooltip con la aplicación y el API: versión, commit y fecha; en local dice «compilación local»;
+  - si el API tiene otra versión, se ve en naranja;
+  - si el API no responde, no sale ningún aviso global.
+- La versión del API se lee con `fetch` en `useAppVersion`.
+- `CHANGELOG.md` nuevo.
+
+**Código borrado (D32).** Se borraron:
+- `useQuickCreateStakeholder.ts`;
+- `VehicleForm.vue`, `CreateVehicleDialog.vue`, `CreateDriverDialog.vue`, `DriverForm.vue` (con su spec) y `CorrectEntryLogDialog.vue`;
+- `CrewSelect.vue`.
+
+**Desvíos aceptados por la orquestadora.**
+1. El «+» del embalaje sale para todos los roles, porque la política admite a los seis.
+2. Configuración › Productos usa `PackagingQuickDialog` en lugar de su modal en línea.
+3. El «+» de la posición sigue `LocationCreateAccess`.
+4. El emisor abre en «Agencia de aduanas», con el título «Nuevo emisor de la orden».
+5. La recepción directa usa `WeighbridgeProductDialog` tal cual, con su ayuda y su toast.
+6. `buildDate` va vacía por omisión.
+7. La versión del API se pide con `fetch`, no con axios, para que un API caído no dispare el aviso global.
+8. Las columnas del embalaje son más anchas para dar lugar al «+».
+9. Dos specs locales (`customer-agreement-source.spec.ts` y `BulkTariffDialog.spec.ts`) todavía declaran `invoicingPreference` y `billTo`. Zod los descarta.
+
+**Para la fase I:** dos errores intermitentes y previos de `useWmsToast.ts:22` («`document is not defined`» en un `setTimeout` después del desmontaje) en las corridas en paralelo.
 
