@@ -163,7 +163,7 @@ Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), en orden, sobre 
 
 | Fase | Alcance | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D1 a D5, D14 y la parte BE de D15 | — | C-AQ-01 a 05 con pruebas de integración |
+| BE-1 | D1 a D5, D14 y la parte BE de D15 | — | **Cerrada el 2026-12-10** (BE `4a1608a4`, sin migración). Pruebas acotadas en verde: `Wms.Tests` 119 + 5 (nueva `ConsolidatedTabRulesTests`); `IntegrationTests` 85 de 86 en el primer lote y 64 de 64 en el segundo, ya con la QA036 corregida. Contratos en §10 |
 | FE-1 | Facturas, Archivadas y Pagos: D3, D4, D10, D11 y D12 | BE-1 | Specs y `vue-tsc` en verde |
 | FE-2 | Pendientes y modales: D6 a D9 | FE-1 | Specs y `vue-tsc` en verde |
 | FE-3 | Tarifas: D13, la parte FE de D15, D16, D17 y D18 | FE-2 | Specs y `vue-tsc` en verde |
@@ -210,3 +210,37 @@ Respondidas por el usuario el 2026-12-10:
 
 - **P1 (ajuste 6).** Se le explicó que el botón hace una limpieza de una sola vez: copia el general de cada cliente a sus importadores como excepción y lo vacía, porque el general ya no se veía pero seguía rigiendo. Opciones: A, quitar el botón y correr la limpieza en cada despliegue (recomendada); B, volver al general configurable. **Respuesta: B, «Volver al general»** (D13 a D15).
 - **P2 (ajuste 1).** ¿La factura de varios servicios sale solo en «Consolidadas» o también en la pestaña de cada servicio? **Respuesta: «Solo en Consolidadas»** (D2).
+
+## 10. Contratos fijados en las fases
+
+### BE-1 (BE `4a1608a4`, 2026-12-10)
+
+**C-AQ-01 — `GET /api/v1/billing/invoices/consolidated`.**
+- **Parámetros:** los mismos de las otras pestañas: `invoiceNumber`, `recipient`, `status`, `due`, `scope`, `search`, `customer`, `invoiceDateFrom`, `invoiceDateTo`, `pageIndex`, `pageSize`, `all`, `sortField` y `sortOrder`.
+- **Fila:** una por N.º SIIGO (el grupo, con su total), con la base de las pestañas más:
+  - `services[]`: `Bascula`, `Montacargas`, `GuiaSalida` o `Almacenamiento`;
+  - `references[]`: `{ service, label }`, con `label` «Tiquete n.º», «Montacargas placa» (o la fecha, si no hay placa), «Guía n.º» o «Depósito n.º».
+- **Grupo:** `services` y `references` son la unión de sus miembros no anulados.
+- **Búsqueda:** tiquete, placa, guía y depósito.
+
+**C-AQ-02.** `receivable-counts` devuelve `{ weighbridge, exitGuides, forklift, storage, consolidated }`. Las cuatro de servicio excluyen las consolidadas, igual que sus listas (C-AQ-03).
+
+**C-AQ-04.** `GET /api/v1/billing/payments?serviceCategory=Consolidada`:
+- el valor no distingue mayúsculas y se combina con otros por coma;
+- un valor desconocido da 400;
+- las demás categorías excluyen las consolidadas;
+- el `serviceCategory` de cada pago no cambia.
+
+**C-AQ-05.**
+- **Configuración:** `GET billing/configurations/{id}` trae `billTo: { id, name, idNumber }`, siempre el efectivo (el mismo cliente si no hay general).
+- **`PUT` y alta atómica:** aceptan `billToStakeholderId`, con las validaciones de `develop`: 404 si no existe; 400 si está inactivo y es distinto del cliente; si es el mismo cliente, se guarda null.
+- **Lista de clientes:** `agreements/rates/customers` trae `billTo | null` y el filtro `billToName`.
+- **Plantilla:** «Clientes» vuelve a tener «NIT del Facturar a» (5 columnas). Vacía o igual al cliente, se guarda sin general.
+- **Conversión:** salió `POST billing/configurations/general-bill-to/convert`.
+
+**Desvíos aceptados:**
+1. La unión de servicios y referencias en el grupo, y la búsqueda de «Consolidadas» (descritas arriba).
+2. Un montacargas sin placa se referencia por su fecha de inicio.
+3. `Consolidada` se interpreta en `InvoiceTabs` sin sumar un valor al enum `InvoiceServiceCategory`.
+4. Las pruebas de Pagos con `Consolidada` quedaron en `InvoiceGroupTests`.
+5. `AgreementImportService.CustomerContentAsync` volvió a incluir `BillToStakeholder`, como en `develop`, para exportar el general en la plantilla.
