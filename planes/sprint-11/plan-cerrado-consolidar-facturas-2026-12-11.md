@@ -272,7 +272,7 @@ El foco inicial va a Almacenamiento en esa pestaña y a Otros servicios en las d
 | FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | **Cerrada el 2026-12-11** (FE `6cee0a2` y `4505343`). Pasan las 121 pruebas de 16 specs acotadas; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Sin revisión en el navegador: Facturación no tiene modo simulado y BE-1 cambiaba el API; queda para la fase I. Detalle en §8 |
 | FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | **Cerrada el 2026-12-11** (FE `37c86d4`). Pasan las 233 pruebas de 27 specs acotadas (13 del modal y 17 de las reglas, nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: Otros servicios de contado y a crédito, en los dos pasos. Almacenamiento con filas no se pudo ver, porque la base local no tiene un depósito con cliente y 2 o más cobros a crédito; queda para la fase I. Detalle en §8 |
 | FE-3 | D15 | FE-2 | **Cerrada el 2026-12-11** (FE `4fec897`). Pasan las 266 pruebas de 31 specs acotadas (23 nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: el aviso a crédito de otros servicios y el de contado, desde Pendientes y desde el detalle de la factura. El aviso de un período no se pudo ver, porque faltan datos en local; queda para la fase I. Detalle en §8 |
-| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | **Cerrada el 2026-12-11** (BE `88b91787`, FE `502ce11`, docs `9c144c0`). Compuertas: `Wms.Tests` 3848/3848, `Wms.IntegrationTests` 1293/1293, `yarn test` 1787/1787, `yarn typecheck` 0, lint 44 errores y 144 avisos (sin cambio), `yarn build` correcto. QA-CF-01 a 14 en PASA; la tasa pendiente (04 y 10) y «+ Agregar observaciones» plegado (09) no se pueden verificar en local y los cubren specs. `DEF-F11-041` y `DEF-F11-042` verificados. `DEC-112`; informe `sprint-11/informe-qa-consolidar-facturas-2026-12-11.md`. Quedan corriendo el API (5281) y el frontend (3000). La fusión en `develop` espera la aprobación del usuario. Detalle en §8 |
+| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | **Cerrada el 2026-12-11** (BE `88b91787`, FE `502ce11` y `54eddbe`, docs `9c144c0` y `7f3de98`). Compuertas: `Wms.Tests` 3848/3848, `Wms.IntegrationTests` 1293/1293, `yarn test` 1788/1788 tras `54eddbe`, `yarn typecheck` 0, lint 44 errores y 144 avisos (sin cambio), `yarn build` correcto. QA-CF-01 a 14 en PASA; la tasa pendiente (04 y 10) no se puede verificar en local y la cubren specs. «Observaciones» empieza vacío por decisión del usuario (FE `54eddbe`). `DEF-F11-041` y `DEF-F11-042` verificados. `DEC-112`; informe `sprint-11/informe-qa-consolidar-facturas-2026-12-11.md`. Quedan corriendo el API (5281) y el frontend (3000). La fusión en `develop` espera la aprobación del usuario. Detalle en §8 |
 
 - **BE-1 y FE-1 corren a la vez**, en sesiones distintas: tocan repos distintos y ninguna necesita a la otra.
 - FE-2, FE-3 e I van en orden.
@@ -409,7 +409,7 @@ Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-1-cierre.md
 
      Sin faltantes, el pie dice «Listo para facturar.» con «Neto a recibir $ X», o con «Saldo $ X» en una contado pagada.
   6. **La ayuda de «Detalle»** es un tooltip escrito en la fase. Lo revisa la fase I. No lleva la ayuda de «Observaciones» del tablero, que el plan no pide.
-  7. **Las observaciones** se precargan del detalle, y el campo sale abierto si las hay. Antes se enviaba `null`.
+  7. **Las observaciones** se precargaban del detalle, y el campo salía abierto si las había. Antes se enviaba `null`. **Revertido el 2026-12-11** por decisión del usuario («Empezar vacío»; FE `54eddbe`): ver la fase I.
   8. **En el título**, la primera letra de la cabeza va en minúscula: «Facturar depósito …», «Facturar tiquete …».
   9. **La tarjeta N.º SIIGO:**
      - el placeholder es «Número SIIGO»;
@@ -588,3 +588,9 @@ Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/i-cierre.md`. 
 - **Observaciones para el usuario:** son 12, en §4 del informe. Dos piden decisión:
   - las observaciones precargadas (FE-1, desvío 7) traen texto técnico con un identificador interno, que se guardaría en la factura;
   - al refacturar una consolidada, la confirmación muestra solo el valor del período. Ese texto ya existía antes de este plan.
+- **Decisión del usuario sobre la observación 2 (2026-12-11):** «Empezar vacío» (FE `54eddbe`, docs `7f3de98`).
+  - **El cambio:** «Observaciones» de «Facturar» empieza vacío y plegado, con «+ Agregar observaciones», aunque el borrador las traiga. Sin texto se envía `null`, como antes de FE-1.
+  - **Dónde rige:** en los dos modos, el de «Facturar» y el de la consolidación.
+  - **Qué enmienda:** el punto de D10 «Si el borrador ya trae observaciones, el campo sale abierto». Queda anotado en `DEC-112`.
+  - **Pruebas:** `yarn test` 1788/1788, `yarn typecheck` 0 y lint de lo tocado sin errores.
+  - **QA-CF-09:** la parte de «+ Agregar observaciones» plegado pasó a PASA en el navegador, con sus evidencias en `evidencias-consolidar-facturas/qa-cf-09-observaciones-*`.
