@@ -272,7 +272,7 @@ El foco inicial va a Almacenamiento en esa pestaña y a Otros servicios en las d
 | FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | **Cerrada el 2026-12-11** (FE `6cee0a2` y `4505343`). Pasan las 121 pruebas de 16 specs acotadas; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Sin revisión en el navegador: Facturación no tiene modo simulado y BE-1 cambiaba el API; queda para la fase I. Detalle en §8 |
 | FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | **Cerrada el 2026-12-11** (FE `37c86d4`). Pasan las 233 pruebas de 27 specs acotadas (13 del modal y 17 de las reglas, nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: Otros servicios de contado y a crédito, en los dos pasos. Almacenamiento con filas no se pudo ver, porque la base local no tiene un depósito con cliente y 2 o más cobros a crédito; queda para la fase I. Detalle en §8 |
 | FE-3 | D15 | FE-2 | **Cerrada el 2026-12-11** (FE `4fec897`). Pasan las 266 pruebas de 31 specs acotadas (23 nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: el aviso a crédito de otros servicios y el de contado, desde Pendientes y desde el detalle de la factura. El aviso de un período no se pudo ver, porque faltan datos en local; queda para la fase I. Detalle en §8 |
-| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | En ejecución desde el 2026-12-11 |
+| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | **Cerrada el 2026-12-11** (BE `88b91787`, FE `502ce11`, docs `9c144c0`). Compuertas: `Wms.Tests` 3848/3848, `Wms.IntegrationTests` 1293/1293, `yarn test` 1787/1787, `yarn typecheck` 0, lint 44 errores y 144 avisos (sin cambio), `yarn build` correcto. QA-CF-01 a 14 en PASA; la tasa pendiente (04 y 10) y «+ Agregar observaciones» plegado (09) no se pueden verificar en local y los cubren specs. `DEF-F11-041` y `DEF-F11-042` verificados. `DEC-112`; informe `sprint-11/informe-qa-consolidar-facturas-2026-12-11.md`. Quedan corriendo el API (5281) y el frontend (3000). La fusión en `develop` espera la aprobación del usuario. Detalle en §8 |
 
 - **BE-1 y FE-1 corren a la vez**, en sesiones distintas: tocan repos distintos y ninguna necesita a la otra.
 - FE-2, FE-3 e I van en orden.
@@ -549,3 +549,42 @@ Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-3-cierre.md
     - el enlace desde el detalle de la factura;
     - la ausencia del aviso en el período 2026BA00001.
   - **No se vio:** el aviso de un período con más cobros, porque faltan datos, ni el enlace desde Facturas ni desde «Borradores de almacenamiento».
+
+### I (BE `88b91787`, FE `502ce11`, docs `9c144c0`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/i-cierre.md`. Informe: `sprint-11/informe-qa-consolidar-facturas-2026-12-11.md`, con sus evidencias en `sprint-11/evidencias-consolidar-facturas/`.
+
+- **Compuertas** (antes → después, sobre los commits finales):
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `dotnet build Wms.sln` | 0 errores | 0 errores |
+  | `Wms.Tests` | 3847 | 3848/3848 |
+  | `Wms.IntegrationTests` | 1281 | 1293/1293 |
+  | `yarn test` | 1730 en 259 archivos | 1787/1787 en 265 archivos |
+  | `yarn typecheck` | 0 | 0 |
+  | lint, sin `.claude/**` | 44 errores y 144 avisos | Igual; ninguno en archivos de este plan |
+  | `yarn build` | Exit 0 | Exit 0 |
+
+- **QA:** QA-CF-01 a 14 en PASA.
+  - **No verificables en local**, cubiertos por specs:
+    - la fila y el pie con la tasa pendiente (04 y 10), porque no hay ningún depósito en dólares sin tasa;
+    - «+ Agregar observaciones» plegado (09), porque todos los borradores traen observaciones.
+  - **Lo que facturaron los casos:**
+    - QA-CF-05: una sola factura en «Consolidadas», que después se anuló y se refacturó para QA-CF-14;
+    - QA-CF-07: un grupo de contado, que después se deshizo;
+    - QA-CF-08: una sola factura a crédito con cobros de dos depósitos.
+- **Defectos**, los dos verificados:
+  - **`DEF-F11-042` (MAJOR).** El modal se quedaba en «Cargando la factura…» después de facturar, a crédito y de contado.
+    - **Causa:** la invalidación de `['billing']` volvía a leer C-CF-01 y desmontaba el formulario antes de que emitiera `issued`.
+    - **Corrección:** el diálogo congela lo que muestra el paso 2 mientras envía (FE `502ce11`).
+  - **`DEF-F11-041` (MINOR).** La prueba de contado de BE-1 no estaba aislada y fallaba con la suite completa (BE `88b91787`). Solo tocó la prueba.
+- **Documentos:**
+  - `DEC-112`, con sus enmiendas a `DEC-109`, `DEC-110` y `DEC-111`;
+  - PI-32: los modales con pie fijo, los requisitos y el modal de consolidación;
+  - `contexto/estado.md`;
+  - las fichas `DEF-F11-041` y `DEF-F11-042`, con su fila en el índice.
+- **Servidores:** quedan corriendo el API en 5281, reiniciado en el HEAD de BE, y el frontend en 3000.
+- **Observaciones para el usuario:** son 12, en §4 del informe. Dos piden decisión:
+  - las observaciones precargadas (FE-1, desvío 7) traen texto técnico con un identificador interno, que se guardaría en la factura;
+  - al refacturar una consolidada, la confirmación muestra solo el valor del período. Ese texto ya existía antes de este plan.
