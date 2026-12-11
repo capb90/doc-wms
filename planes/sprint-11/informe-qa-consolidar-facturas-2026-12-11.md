@@ -3,7 +3,7 @@
 > **Fecha de corte:** 2026-12-11. **Plan:** `planes/sprint-11/plan-cerrado-consolidar-facturas-2026-12-11.md` (fase I). **Decisión:** `DEC-112`.
 > **Código probado:** rama `ac/ajustes-demo-facturacion`, publicada en los dos repos.
 > - **BE `88b91787`:** la fase I agrega solo una corrección de prueba (`DEF-F11-041`) sobre `9dfcd0bb` (BE-1).
-> - **FE `502ce11`:** la fase I agrega la corrección de `DEF-F11-042` sobre `4fec897` (FE-3), que va sobre `37c86d4` (FE-2) y `6cee0a2` y `4505343` (FE-1).
+> - **FE `54eddbe`:** la fase I agrega la corrección de `DEF-F11-042` (`502ce11`) y, tras la decisión del usuario sobre la observación 2, «Observaciones» vacío (`54eddbe`), sobre `4fec897` (FE-3), que va sobre `37c86d4` (FE-2) y `6cee0a2` y `4505343` (FE-1).
 >
 > Referencia «antes»: las fases I anteriores. El BE, de `informe-qa-ajustes-qa-facturacion-2026-12-10.md` (sobre `c983427f`); el FE, de `informe-qa-ajustes-segunda-qa-facturacion-2026-12-10.md` (sobre `e22168a`).
 > **Ambiente:** local, con la base `wmsdb` (Docker, puerto 5433). El API está en `http://localhost:5281` (`Wms.Api`, reiniciado en esta fase sobre el HEAD de BE); el frontend, en `http://localhost:3000` (dev server con HMR, en el HEAD de FE). Navegador a 1440 × 900 y 1280 × 720.
@@ -45,7 +45,7 @@
 | QA-CF-06 | **PASA** | Las tarjetas «De contado» y «A crédito» miden 2,25 rem (31,5 px con la raíz de 14 px), con el borde y el fondo primarios suaves en la elegida. Cambiar a «A crédito» limpia el destinatario y lo marcado | `qa-cf-06-07-contado-tabla.jpg`, `qa-cf-06-credito-limpia.jpg` |
 | QA-CF-07 | **PASA** (grupo creado y luego deshecho) | «Facturar a» trae Cliente Cobro Ejemplo (8), Cliente Ejemplo 1 (2) y un solo «Consumidor final» (8). No salen los destinatarios con un solo cobro. En el paso 2 de Cliente Ejemplo 1 (guías `2026S00002` y `2026S00008`): destinatario fijo con candado y «Cambiar en el paso 1», «La del cobro más antiguo, 27/11/2026», el aviso de contado ya pagada, las líneas de solo lectura, «Pagado · 2 cobros − $ 50.000» y «Saldo $ 0». «Facturar 2 cobros · $ 50.000» crea el grupo `QA-CF-07`, y el modal se cierra (con la corrección de `DEF-F11-042`) | `qa-cf-07-*` |
 | QA-CF-08 | **PASA** | «Cliente Cobro Ejemplo» trae 5 borradores (QAC101 × 2, ABC122 en 2026BA00002 y 2026BA00001, y la guía `2026S00014`), sin períodos. El filtro «Depósitos» con 2026BA00017 deja «2 de 2». Con QAC101 (2026BA00017) y ABC122 (2026BA00002), es decir, dos depósitos: total $ 440.300 y retenciones sobre el total. Sale **una sola factura, `QA-CF-08`**; el modal se cierra y Montacargas baja de 6 a 4 en Pendientes | `qa-cf-08-*` |
-| QA-CF-09 | **PASA**; «+ Agregar observaciones» plegado, **No verificable** | A crédito, de almacenamiento y de contado pagada: encabezado, «Datos de la factura», «Líneas», «Detalle» con su ayuda, «Observaciones», la tarjeta del N.º en ámbar con «Obligatorio para facturar», «Neto a recibir» o «Saldo», y el pie con el estado. Todos los borradores locales traen observaciones que genera el sistema, así que el campo sale abierto. Lo plegado lo cubre `invoice-issue-dialog.spec.ts` («D10 — «+ Agregar observaciones» abre el campo…») | `qa-cf-09-12-*` |
+| QA-CF-09 | **PASA** | A crédito, de almacenamiento y de contado pagada: encabezado, «Datos de la factura», «Líneas», «Detalle» con su ayuda, la tarjeta del N.º en ámbar con «Obligatorio para facturar», «Neto a recibir» o «Saldo», y el pie con el estado. **«+ Agregar observaciones»** (después de FE `54eddbe`): en «Facturar» del montacargas XAI1204, que trae la observación del sistema, sale plegado; al pulsarlo abre el campo vacío y con el foco. En el paso 2 de la consolidación (2026BA00001, período 2 + ABC122) también sale plegado. No se facturó | `qa-cf-09-12-*`, `qa-cf-09-observaciones-*` |
 | QA-CF-10 | **PASA**; la tasa, **No verificable** | Sin N.º: «Falta el N.º SIIGO para poder facturar. Ir al campo», que enfoca `#invoice-issue-number`. Con «Persona no registrada»: «Falta el destinatario para poder facturar. Ir al campo (y 1 más)». Completo: «Listo para facturar. Neto a recibir $ 169.026» y «Facturar» habilitado (no se envió) | `qa-cf-10-*` |
 | QA-CF-11 | **PASA** | «Facturar» no tiene «Agregar cobro del cliente», ni «Cobro agregado», ni ningún `data-testid` de la unión | `qa-cf-09-12-facturar-credito-aviso-otros.jpg` |
 | QA-CF-12 | **PASA** | Crédito de otro servicio (QAC101): «Cliente Cobro Ejemplo tiene 5 cobros más a crédito de otros servicios.», y el enlace abre Otros servicios a crédito con los 6 marcados. Período: «El depósito 2026BA00001 tiene 2 cobros más a crédito.», y el enlace abre Almacenamiento con el período 1 y los 2 montacargas marcados, y el período 2 en «Un período por factura». Contado (`2026T00022`): «Cliente Cobro Ejemplo tiene 8 cobros pagados sin N.º SIIGO.», y el enlace abre De contado con el destinatario y los 8 | `qa-cf-12-*`, `qa-cf-09-12-*` |
@@ -66,11 +66,7 @@
 No son defectos. Se anotan para que el usuario decida.
 
 1. **La ayuda de «Detalle»** (FE-1, desvío 6) dice «El texto que describe el cobro en la factura; se precarga con el del borrador. Hasta 1.000 caracteres.».
-2. **Las observaciones precargadas** (FE-1, desvío 7) traen el texto técnico del borrador:
-   - «Servicio de Montacargas - Placa QAC101 - Service Record: {GUID}», con un identificador interno;
-   - «Factura de almacenamiento - período …».
-
-   Antes se enviaba nulo; ahora se guardarían en la factura. Por eso, en local, «+ Agregar observaciones» nunca sale plegado.
+2. **Las observaciones precargadas** (FE-1, desvío 7) traían el texto técnico del borrador, por ejemplo «Servicio de Montacargas - Placa QAC101 - Service Record: {GUID}» o «Factura de almacenamiento - período …». **Decidida por el usuario el 2026-12-11: «Empezar vacío»** (FE `54eddbe`). «Observaciones» empieza vacío y plegado en los dos modos, y sin texto se envía `null`, como antes de FE-1.
 3. **«Depósito»** se muestra como «{N.º} · {documento}» (FE-2, desvío 1), porque C-CF-01 no trae la mercancía.
 4. **En el aviso de contado, n incluye este cobro** (FE-3, regla 1): «… tiene 8 cobros pagados sin N.º SIIGO.» cuenta el que se está facturando.
 5. **Los depósitos sin cliente no salen en Almacenamiento** (FE-2, regla 4). Por ejemplo, 2026BA00017, con montacargas QAC101.
@@ -84,7 +80,7 @@ No son defectos. Se anotan para que el usuario decida.
 
 ## 5. Desvíos
 
-1. **Dos correcciones en la fase I,** cada una con su prueba: BE `88b91787` (`DEF-F11-041`) y FE `502ce11` (`DEF-F11-042`).
+1. **Tres cambios en la fase I,** cada uno con su prueba: BE `88b91787` (`DEF-F11-041`), FE `502ce11` (`DEF-F11-042`) y FE `54eddbe` («Observaciones» vacío, por decisión del usuario sobre la observación 2).
 2. **QA-CF-05 se repitió, en la práctica, con QA-CF-08 y QA-CF-07** para ver el cierre del modal con la corrección. Los tres usan el mismo `InvoiceConsolidationDialog`, y QA-CF-08 sigue el mismo camino a crédito (`InvoiceIssueForm` en modo `consolidation`). No se facturó otra vez en Almacenamiento, para dejar el depósito al usuario.
 3. **QA-CF-07 agrupó a «Cliente Ejemplo 1» (2 cobros)** en lugar de los 8 de «Cliente Cobro Ejemplo». Luego el grupo se deshizo (QA-CF-14), así que esos cobros vuelven a estar disponibles.
 4. **Refacturar usó la factura `QA-CF-05`,** que se anuló para eso: solo se refactura una anulada con períodos de almacenamiento.
@@ -133,5 +129,17 @@ Todo se creó con la app o con el API. Las referencias sirven para encontrarlos 
   - Otros servicios: a crédito y de contado.
   - El cierre del modal al facturar.
 - **La tasa pendiente** (QA-CF-04 y QA-CF-10), si tiene un depósito en dólares sin tasa.
-- **Las observaciones de §4,** sobre todo la 2: el texto técnico precargado en «Observaciones».
+- **Las observaciones de §4.** La 2 ya la decidió el usuario («Empezar vacío», FE `54eddbe`).
 - **La fusión en `develop` y el despliegue,** con su aprobación. La rama trae `DEC-109` a `DEC-112`.
+
+## Apéndice — «Observaciones» vacío (2026-12-11)
+
+El usuario decidió la observación 2: «Empezar vacío».
+- **FE `54eddbe`:** `InvoiceIssueForm.vue` ya no precarga las observaciones del borrador, ni al abrir ni cuando llega el detalle. El campo empieza vacío y plegado en los modos `single` y `consolidation`, y sin texto se envía `null`.
+- **Specs:** en `invoice-issue-dialog.spec.ts`, la prueba de la precarga pasa a «con observaciones en el borrador, el campo sale plegado y vacío, y se envía `notes: null`». En `invoice-issue-merge.spec.ts` se agrega la misma prueba para el modo `consolidation`.
+- **Pruebas:**
+  - las specs tocadas, `invoice-consolidation`, `invoice-issue-consolidate-notice` y `test/unit/guards/`: 110 de 110 en 13 archivos;
+  - `yarn test`: **1788 de 1788** en 265 archivos, exit 0 (antes 1787);
+  - `yarn typecheck`: 0;
+  - el lint de los 3 archivos tocados, sin errores ni avisos.
+- **Navegador** (3000 contra 5281, sin facturar): QA-CF-09 pasa en «+ Agregar observaciones» (§2). Evidencias: `qa-cf-09-observaciones-plegadas-vacias.jpg`, `qa-cf-09-observaciones-abiertas-vacias.jpg` y `qa-cf-09-observaciones-plegadas-consolidacion.jpg`.
