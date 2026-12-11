@@ -2,13 +2,15 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **propuesto el 2026-12-11; espera la aprobación del usuario y sus respuestas a P1 y P2 (§9).**
+> **Estado:** **aprobado el 2026-12-11.** Con las respuestas a P1 y P2, lo último que faltaba, el usuario cerró el plan:
+> - P1: «La opción B, pero dejar el mensaje del "Cliente Cobro …" encima de la tabla de líneas como estaba y los demás mensajes ponerlos en el footer pero con el mismo icono de warning y quitar el Ir al campo, solo dejar el mensaje pequeño».
+> - P2: «queda la opción B, "Servicio" de varias opciones».
 > - El usuario ya respondió el 2026-12-11:
 >   - el punto 6 queda como está;
 >   - en el punto 10 basta con «Detalle» y salen las observaciones (P3);
 >   - el resumen sigue la propuesta de Stitch, con la «X» (P4).
 > - Para P1 y P2 pidió ver primero el diseño, antes de decidir. Está en el lienzo «Ajustes QA Consolidar facturas · avisos y filtros» (artefacto privado del usuario, `https://claude.ai/artifact/GZwLesUhiNV9Cm6koeqNCU`, slug `7e125e38-0208-4322-8bb8-b96a543f3f5d`), que tiene seis tableros:
->   - **P1 (avisos):** opción A, arriba, y opción B, en el pie;
+>   - **P1 (avisos):** opción A, arriba, y opción B, en el pie (este tablero se ajustó después a la opción elegida);
 >   - **resumen:** el de Stitch, a crédito, con la «X» y el popover junto al ✎;
 >   - **P2 (filtro «Servicio»):** opción A, de una sola opción, y opción B, de varias;
 >   - **buscador:** el del filtro «Depósito».
@@ -55,19 +57,22 @@
 
 ## 2. Decisiones
 
-Las decisiones con «(P*n*)» dependen de una respuesta de §9. Van con la opción recomendada.
+Las decisiones con «(P*n*)» salen de una respuesta de §9; las cuatro están respondidas.
 
-### Punto 1 — Los avisos en un solo lugar (P1)
+### Punto 1 — Los avisos en un solo lugar (P1: opción B ajustada)
 
-**D1 — Un solo bloque de avisos, arriba del cuerpo del modal**, debajo del encabezado y antes de «Datos de la factura», a todo el ancho. Es el mismo lugar donde `AppCrudDialog` ya pone el error del API.
-- Reúne:
+**D1 — El aviso de D15 se queda sobre «Líneas»; los demás avisos van al pie, con el ícono de advertencia.** El tablero de referencia es el de P1, opción B, del lienzo, ajustado a esta decisión.
+- **Sobre la tabla de «Líneas»** (slot `notice`) queda solo el aviso de D15, como hoy, con su enlace. Ejemplo: «Cliente Cobro Ejemplo tiene 8 cobros pagados sin N.º SIIGO. Consolidar en una factura →».
+- **Al pie, a la izquierda,** encima del estado de lo que falta, van los demás avisos. Cada uno es una línea de texto pequeño (el tamaño del estado, 0,875 rem) con el mismo ícono ámbar del estado (`pi pi-exclamation-circle`):
   - «Factura de contado ya pagada: los valores no se modifican.»;
-  - el de la factura de $ 0;
-  - el aviso de D15, con su enlace.
-- **Orden:** primero el error, si lo hay; después los avisos.
-- Vale para «Facturar», para el paso 2 a crédito y para el paso 2 de contado (`InvoiceGroupIssueForm`). En el paso 1, la nota bajo la tabla no es un aviso y se queda.
-- Sale el slot `notice` de «Líneas».
-- El pie sigue con el estado de lo que falta (D10 de `DEC-112`), que no es un aviso.
+  - el de la factura de $ 0.
+
+  Dejan de ser `Message`.
+- **El estado de lo que falta pierde «Ir al campo».** Queda solo el mensaje pequeño, con «(y n más)» cuando faltan más.
+  - «Ir a Tasas de cambio» se queda, porque la tasa no se registra en el formulario.
+  - Sin faltantes, sigue «Listo para facturar. … $ X» con el check verde, y los avisos siguen encima.
+- **Vale para** «Facturar», para el paso 2 a crédito y para el paso 2 de contado (`InvoiceGroupIssueForm`). En el paso 1, la nota bajo la tabla no es un aviso y se queda.
+- **El error del API** sigue arriba del formulario (`AppCrudDialog`).
 
 ### Punto 2 y 8 — Sin números junto a los títulos
 
@@ -93,9 +98,12 @@ Las decisiones con «(P*n*)» dependen de una respuesta de §9. Van con la opci�
 ### Punto 5 — Filtros en la columna, con el comportamiento de D4 (P2)
 
 **D7 — Los filtros del paso 1 pasan a la fila de filtros de cada columna**, con `AppDataTableFilter` en el slot `#filter` (`filter-display="row"`). Salen los chips, «Fechas» y «Depósitos» de encima de la tabla.
-- **Servicio:** un `Select` de una sola elección, como hoy. Sus opciones son «Todos · n», «Báscula · n», «Guía de salida · n», «Montacargas · n» y, solo en Almacenamiento, «Almacenamiento · n».
-  - Las cantidades se cuentan con los demás filtros puestos.
-  - Las opciones en 0 salen deshabilitadas.
+- **Servicio (P2: opción B):** un `MultiSelect` de varias opciones. Sus opciones son «Báscula», «Guía de salida», «Montacargas» y, solo en Almacenamiento, «Almacenamiento», cada una con su cantidad a la derecha.
+  - **Sin ninguna marcada** son todos, y el control dice «Todos». Con una, su nombre; con dos o más, «n seleccionados».
+  - **El encabezado** lleva la casilla de todos, la de PrimeVue.
+  - **Las cantidades** se cuentan con los demás filtros puestos.
+  - **Una opción en 0** sale deshabilitada, salvo que ya esté marcada, para poder desmarcarla.
+  - **En el estado,** `service` de `IConsolidationFilters` pasa a ser un arreglo; el arreglo vacío es «todos».
 - **Fecha:** un rango de días.
 - **Referencia:** texto, sobre la referencia y el detalle, con 300 ms de espera.
 - **Depósito**, solo en Otros servicios a crédito: varias opciones **con buscador**, por N.º y por documento.
@@ -162,8 +170,8 @@ El usuario: «No es necesario dos, dejar entonces solo el detalle, quitar las ob
 | Fase | Archivos (principales) |
 | --- | --- |
 | BE-1 | **Cambian:**<br>• `B/Wms.Application/Billing/Commands/InvoiceGroups/CreateInvoiceGroup.cs` (el comando, el validador y el manejador)<br>• lo mínimo de `B/Wms.Domain/Entities/Billing/Invoice.cs` para fijar el detalle y dejar las observaciones en nulo al entrar al grupo, con las reglas de `IssuePaidCashSale`<br>• `B/Wms.Api/Controllers/v1/BillingController.cs` (`CreateInvoiceGroupRequest`)<br>**Pruebas:** `B/Wms.IntegrationTests/Billing/InvoiceGroupTests.cs` y la de superficie del controlador |
-| FE-1 | **Cambian:**<br>• `InvoiceIssueForm.vue`, `InvoiceGroupIssueForm.vue` e `InvoiceIssueLinesTable.vue` (D1, D2 y D12; D1 según P1)<br>• `InvoiceWithholdingsEditor.vue` (D4 y D5)<br>• `F/app/components/app/AppCrudDialog.vue` (`xlarge`), `InvoiceIssueLayout.vue`, `InvoiceIssueDialog.vue` e `InvoiceConsolidationDialog.vue` (D6)<br>• `FB/contracts/invoice-group.ts` (C-ACF-06)<br>**Nuevo:** el componente de «Detalle» con su ayuda (D12 y D13); sale «+ Agregar observaciones»<br>**Specs:** las de `invoice-issue-dialog`, `invoice-issue-merge`, `invoice-withholdings-editor`, `invoice-consolidation`, `invoice-issue-consolidate-notice` y `test/unit/billing/invoice-group.spec.ts` |
-| FE-2 | **Cambian:**<br>• `ConsolidationChargesStep.vue`, `FB/utils/consolidation.ts` y `FB/composables/useConsolidationState.ts` (D3, D7 y D8; D7 según P2)<br>• `F/app/components/app/AppDataTableFilter.vue` (D8, props opcionales)<br>**Specs:** `invoice-consolidation.spec.ts`, `test/unit/billing/consolidation.spec.ts` y las de `AppDataTableFilter` |
+| FE-1 | **Cambian:**<br>• `InvoiceIssueForm.vue`, `InvoiceGroupIssueForm.vue`, `InvoiceIssueLinesTable.vue`, `InvoiceIssueStatus.vue` e `InvoiceIssueFooter.vue` (D1, D2 y D12)<br>• `InvoiceWithholdingsEditor.vue` (D4 y D5)<br>• `F/app/components/app/AppCrudDialog.vue` (`xlarge`), `InvoiceIssueLayout.vue`, `InvoiceIssueDialog.vue` e `InvoiceConsolidationDialog.vue` (D6)<br>• `FB/contracts/invoice-group.ts` (C-ACF-06)<br>**Nuevo:** el componente de «Detalle» con su ayuda (D12 y D13); sale «+ Agregar observaciones»<br>**Specs:** las de `invoice-issue-dialog`, `invoice-issue-merge`, `invoice-withholdings-editor`, `invoice-consolidation`, `invoice-issue-consolidate-notice` y `test/unit/billing/invoice-group.spec.ts` |
+| FE-2 | **Cambian:**<br>• `ConsolidationChargesStep.vue`, `FB/utils/consolidation.ts` y `FB/composables/useConsolidationState.ts` (D3, D7 y D8)<br>• `F/app/components/app/AppDataTableFilter.vue` (D8, props opcionales)<br>**Specs:** `invoice-consolidation.spec.ts`, `test/unit/billing/consolidation.spec.ts` y las de `AppDataTableFilter` |
 | FE-3 | **Cambia:** `InvoiceIssueSummaryCard.vue` y, si hace falta, `InvoiceIssueSideCard.vue` (D11).<br>**Specs:** las que toquen el resumen |
 | I | **Documentos:**<br>• `D/contexto/decisiones.md` (`DEC-113` y sus enmiendas a `DEC-112`)<br>• `D/contexto/patrones-de-interfaz.md` (PI-32)<br>• `D/contexto/estado.md`<br>• el informe `D/planes/sprint-11/informe-qa-ajustes-qa-consolidar-facturas-2026-12-11.md`, con sus evidencias en `D/planes/sprint-11/evidencias-ajustes-qa-consolidar-facturas/` |
 
@@ -187,12 +195,12 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Sirven los qu
 
 | Caso | Qué se verifica |
 | --- | --- |
-| QA-ACF-01 | **Avisos en un solo lugar (D1):** en una contado pagada, en una de $ 0, con el aviso de D15 y con un 400, todos van en el bloque de arriba, y no hay avisos sobre «Líneas» |
+| QA-ACF-01 | **Avisos (D1):** el aviso de D15 sigue sobre «Líneas» con su enlace. Los de contado pagada y de $ 0 van al pie con el ícono ámbar, encima del estado. El estado ya no tiene «Ir al campo», pero sí «Ir a Tasas de cambio» con la tasa pendiente. Vale en «Facturar» y en los dos pasos 2. El 400 sigue arriba |
 | QA-ACF-02 | **Sin números junto a los títulos (D2 y D3):** «Líneas» y la tabla del paso 1 van sin número. El pie «k de n» cuadra con la tabla |
 | QA-ACF-03 | **La «X» (D4):** quita la retención al instante, recalcula «Neto a recibir» y se puede volver a agregar |
 | QA-ACF-04 | **El popover (D5):** se abre junto al ✎ de cada fila y junto a «+ Agregar». `Enter`, `Escape` y el clic afuera siguen funcionando |
 | QA-ACF-05 | **El ancho (D6):** a 1440×900 y 1280×720, «Facturar» y «Consolidar facturas» son más anchos, con el lateral de unos 336 px. Los demás modales grandes no cambian. Por debajo de 64 rem, el lateral va debajo |
-| QA-ACF-06 | **Filtros en la columna (D7):** en las tres variantes, cada filtro marca lo visible al aplicarse, los ocultos no cuentan y las opciones de Servicio cuadran con la tabla. Funciona «Limpiar filtros» |
+| QA-ACF-06 | **Filtros en la columna (D7):** en las tres variantes, cada filtro marca lo visible al aplicarse, incluido marcar o desmarcar un servicio. Los ocultos no cuentan. Las cantidades de «Servicio» cuadran con la tabla, y varias opciones juntas muestran la unión. Funciona «Limpiar filtros» |
 | QA-ACF-07 | **Buscadores (D8):** «Depósito» de Almacenamiento y el filtro «Depósito» de Otros servicios a crédito buscan por N.º y por documento |
 | QA-ACF-08 | **Sin cambio en Almacenamiento (D9):** la fila del período sigue con el N.º de su depósito y la guía de dos depósitos sigue con «También del depósito …» |
 | QA-ACF-09 | **El resumen (D11):** en «Facturar» a crédito, en una de contado pagada y en los dos pasos 2, sigue el tablero del lienzo: valores alineados, «Total retenciones», el pie de «Neto a recibir» o «Saldo», y las cuentas no cambian |
@@ -216,8 +224,8 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Sirven los qu
 
 ## 9. Preguntas para el usuario
 
-- **P1 (punto 1), pendiente:** ¿los avisos van arriba del cuerpo del modal, junto al error del API (opción A, recomendada), o en el pie, junto a lo que falta (opción B)? Se decide con los dos tableros del lienzo.
-- **P2 (punto 5), pendiente:** ¿el filtro «Servicio» sigue de una sola opción, como hoy (opción A, recomendada), o pasa a varias opciones (opción B)? Se decide con los dos tableros del lienzo.
+- **P1 (punto 1), respondida el 2026-12-11:** la opción B, ajustada: el aviso de D15 se queda sobre «Líneas» y los demás avisos van al pie, con el ícono de advertencia y sin «Ir al campo» (D1).
+- **P2 (punto 5), respondida el 2026-12-11:** la opción B, «Servicio» de varias opciones (D7).
 - **P3 (punto 10), respondida el 2026-12-11:** solo «Detalle», sin observaciones (D12).
 - **P4 (punto 9), respondida el 2026-12-11:** el usuario pasó el diseño de Stitch como HTML; le falta la «X» (D11).
 
