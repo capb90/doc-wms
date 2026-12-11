@@ -181,7 +181,7 @@ El usuario: «No es necesario dos, dejar entonces solo el detalle, quitar las ob
 | --- | --- | --- | --- |
 | BE-1 | D12 en el backend (C-ACF-06) | — | **Cerrada** el 2026-12-11 (BE `0ca6f3a9`) |
 | FE-1 | D1, D2, D4 a D6, D12 y D13 | — (en paralelo con BE-1) | **Cerrada** el 2026-12-11 (FE `f21837e`) |
-| FE-2 | D3, D7, D8 y D9 | FE-1 | Pendiente |
+| FE-2 | D3, D7, D8 y D9 | FE-1 | **Cerrada** el 2026-12-11 (FE `793c607`) |
 | FE-3 | D11 | FE-2 | Pendiente |
 | I | • Compuertas completas del BE y del FE<br>• QA-ACF-01 a 12 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
 
@@ -297,3 +297,43 @@ Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-
 
   Coincide con el tablero «P1 · Opción B ajustada», sin errores en la consola.
 - **Para la fase I:** «Neto a recibir» se ve «$ 304.246,8», con un decimal. Es el formato de siempre de `formatCurrency`, y el plan no lo decide.
+
+### FE-2 (FE `793c607`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-2-cierre.md`.
+
+- **D3:** sale `consolidation-charges-count`. El pie «k de n» es el único contador.
+- **D7, el estado:** `IConsolidationFilters` queda como `{ service: InvoiceCategory[], dates: string[], reference: string, deposits: string[] }`. El arreglo vacío y el texto vacío son «sin filtro».
+  - **En `utils/consolidation.ts`:**
+    - `serviceFilterOptions` reemplaza a `serviceChips`. Cuenta cada opción con los demás filtros, y una opción en 0 se deshabilita si no está marcada.
+    - `depositFilterOptions` lleva el documento y la cantidad.
+    - `hasConsolidationFilters` decide si sale «Limpiar filtros».
+  - **En `useConsolidationState`:**
+    - salen `chips`;
+    - entran `serviceOptions`, `filtersActive`, `setFilter` y `clearFilters`;
+    - `setFilters` sigue marcando todo lo visible (D4 de `DEC-112`);
+    - `reset(preset)` deja los filtros vacíos, y la precarga de D15 no cambia.
+  - **El componente** guarda solo dos esperas: la de «Referencia» (300 ms) y la del primer día del rango. No usa `useColumnFilters`, porque su estado no se limpiaba con `reset`. `dtFilters` va sin valor.
+- **D8:** `AppDataTableFilter` gana props opcionales:
+  - `searchable`, porque `filter` ya era el tipo de filtro;
+  - `filterFields`, `searchPlaceholder` y `emptyFilterMessage`;
+  - el campo `AppFilterOption.disabled`;
+  - el slot `option`.
+
+  Las tablas que ya lo usaban no cambian. Buscan por N.º y por documento el «Depósito» de Almacenamiento («Buscar el depósito…») y el filtro «Depósito» de Otros servicios a crédito.
+- **D9:** sin cambio, y cubierto por una spec.
+- **`data-testid`:**
+  - **salen** `consolidation-charges-count`, `consolidation-service-chips`, `consolidation-chip-*` y los de «Fechas» y «Depósitos»;
+  - **entran** `consolidation-filter-{dates|service|reference|deposits}`, `consolidation-service-option-*`, `consolidation-deposit-option-*` y `consolidation-clear-filters`.
+- **Desvíos:**
+  1. **«Limpiar filtros»** usa el botón de las tablas de `DEC-111` (`outlined`, `secondary`, `small`, `pi-filter-slash`), por PI-32. En el lienzo era un botón de texto.
+  2. **El `MultiSelect` «Servicio»** lleva solo la casilla de todos de PrimeVue, sin el texto «Todos los servicios». Con todo marcado dice «n seleccionados».
+  3. **Un depósito en 0** no se deshabilita en el filtro «Depósito». El plan no lo decidía, y se eligió lo conservador.
+  4. **El alto de la tabla** pasa a `min(22rem, max(12rem, calc(90vh - 31rem)))`. A 1280×720, con 8 cobros de contado, el paso 1 ya desbordaba el modal por 83 px antes de este cambio. A 1440×900 sigue en 22 rem.
+  5. **«Referencia»** no distingue mayúsculas ni tildes.
+- **Pruebas:**
+  - `yarn typecheck`: 0 errores;
+  - ESLint de los 8 archivos tocados: 0 problemas;
+  - Vitest: 644 pruebas en 85 archivos, de facturación, componentes, guardias, `useColumnFilters`, layout, la lista de empaque y tasas. Una spec nueva, `AppDataTableFilter.spec.ts`.
+- **Revisión en el navegador,** a 1440×900 y 1280×720, sin facturar ni crear grupos: las tres variantes, con el pie «k de n» cuadrando con la tabla y sin errores en la consola.
+- **Para la fase I:** en local no hay un cliente con varios depósitos en Almacenamiento. Para ese caso de QA-ACF-06 hay que preparar los datos con la app.
