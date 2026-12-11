@@ -148,7 +148,7 @@ Van en orden, en la misma rama y carpeta, una sesión cada una, porque FE-1 y FE
 | --- | --- | --- | --- |
 | FE-1 | D1 | — | **Cerrada el 2026-12-10** (FE `c642831`). Pasan las 52 pruebas acotadas y las 49 de las guardias; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
 | FE-2 | D2 y D3, más el ancho del buscador (§8, FE-1, desvío 5) | FE-1 | **Cerrada el 2026-12-10** (FE `46a3f24`). Pasan las 114 pruebas acotadas (13 en la spec nueva del editor); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
-| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | En ejecución |
+| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | **En pausa desde el 2026-12-10:** el usuario pidió detenerla antes de empezar para hacer su revisión manual («Antes de hacer la fase I detente para hacer la revisión manual»). Se detuvo sin haber cambiado nada |
 
 Cada fase corre solo las specs y el lint de lo que toca, más `yarn typecheck`. La suite completa va en la fase I.
 
