@@ -271,8 +271,8 @@ El foco inicial va a Almacenamiento en esa pestaña y a Otros servicios en las d
 | BE-1 | D14 (C-CF-01) y sus pruebas | — | **Cerrada el 2026-12-11** (BE `9dfcd0bb`). Pasan 70 de 70 en `Wms.Tests` (superficie del controlador y reglas de unir y de agrupar) y 30 de 30 de integración (las 12 nuevas de `ConsolidationChargesTests`, `InvoiceMergeTests` e `InvoiceGroupTests`); `dotnet build` sin advertencias nuevas. Sin migración. Detalle en §8 |
 | FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | **Cerrada el 2026-12-11** (FE `6cee0a2` y `4505343`). Pasan las 121 pruebas de 16 specs acotadas; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Sin revisión en el navegador: Facturación no tiene modo simulado y BE-1 cambiaba el API; queda para la fase I. Detalle en §8 |
 | FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | **Cerrada el 2026-12-11** (FE `37c86d4`). Pasan las 233 pruebas de 27 specs acotadas (13 del modal y 17 de las reglas, nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: Otros servicios de contado y a crédito, en los dos pasos. Almacenamiento con filas no se pudo ver, porque la base local no tiene un depósito con cliente y 2 o más cobros a crédito; queda para la fase I. Detalle en §8 |
-| FE-3 | D15 | FE-2 | En ejecución desde el 2026-12-11 |
-| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
+| FE-3 | D15 | FE-2 | **Cerrada el 2026-12-11** (FE `4fec897`). Pasan las 266 pruebas de 31 specs acotadas (23 nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: el aviso a crédito de otros servicios y el de contado, desde Pendientes y desde el detalle de la factura. El aviso de un período no se pudo ver, porque faltan datos en local; queda para la fase I. Detalle en §8 |
+| I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | En ejecución desde el 2026-12-11 |
 
 - **BE-1 y FE-1 corren a la vez**, en sesiones distintas: tocan repos distintos y ninguna necesita a la otra.
 - FE-2, FE-3 e I van en orden.
@@ -488,3 +488,64 @@ Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-2-cierre.md
   - **La guardia `watch-sources`** marcó una fuente de `watch`. Se corrigió el código, no la guardia.
   - **En el navegador** se usaron un API (5293, en el HEAD de BE-1) y un frontend (3013) aparte, ya detenidos. El API de 5281 corre desde antes de BE-1 y no tiene C-CF-01.
   - **Dos defectos** corregidos en la revisión: «Total con IVA» vacío en el paso 2 de contado, y el pie de arriba.
+
+### FE-3 (FE `4fec897`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-3-cierre.md`. Trae los datos que necesita la fase I para QA-CF-12.
+
+- **Archivos nuevos:**
+  - `utils/consolidation-notice.ts`: el caso, las candidatas que cuentan, el texto y el preset;
+  - `composables/useConsolidationNotice.ts`: las consultas y el aviso, más `provideConsolidationOpener` e `injectConsolidationOpener`.
+- **`InvoiceIssueForm`:**
+  - lleva el aviso en el slot `notice` de «Líneas», solo en el modo `single`;
+  - emite `consolidate`, con el preset.
+- **`InvoiceIssueDialog`** desmonta el formulario (`handingOff`), cierra sin guardar y reemite `consolidate`.
+- **`open(preset)` de FE-2** no cambió: alcanzó para todo D15.
+- **Los casos y sus consultas:**
+  - **El caso** lo decide `consolidationNoticeKind(draft)`: `storage`, `otherCredit` o `cash`.
+  - **Sin aviso ni consultas:** con la tasa pendiente, en una no fiscal y en una de $ 0.
+  - **Los casos a crédito:**
+    - leen C-ADF-01;
+    - solo si hay candidatas, leen C-CF-01 de su opción, para armar el preset y comprobar que el paso 1 lo ofrece.
+  - **El caso `cash`** lee solo C-CF-01 de contado.
+  - Mientras cargan, o si fallan, no hay aviso, y el aviso nunca bloquea.
+  - C-CF-01 comparte la clave de caché con el modal.
+- **El preset** marca lo que el paso 1 marcaría a mano (D4), con este cobro siempre marcado:
+  - **`storage`:**
+    - el depósito del período que Almacenamiento ofrece;
+    - el cliente de ese depósito;
+    - los cobros del depósito sin los otros períodos.
+  - **`otherCredit`:** el cliente se elige así:
+    1. el del encabezado de «Facturar» por id, que es `depositCustomerId` o, sin depósito, el cliente de la factura;
+    2. si no coincide, por nombre;
+    3. si tampoco, el único cliente válido del cobro.
+
+    Si queda más de uno y ninguno es el de «Facturar», no hay aviso.
+  - **`cash`:** `billToKey` de la fila, con todos los cobros de esa clave.
+- **El modal de cada lugar:**
+  - **En Pendientes,** el enlace abre el modal de la pestaña, que se pasa con `provideConsolidationOpener`. En Almacenamiento, también desde el «Facturar» propio del panel.
+  - **En Facturas, en el detalle de la factura y en «Borradores de almacenamiento»,** `InvoiceActionHost` monta un modal propio la primera vez que hace falta.
+  - En cada lugar hay un solo modal de consolidación.
+- **`data-testid` nuevos:**
+  - `invoice-issue-consolidate`, con `data-kind`;
+  - `invoice-issue-consolidate-text`;
+  - `invoice-issue-consolidate-link`;
+  - `invoice-issue-handoff`.
+- **Desvíos:**
+  1. El dueño del modal se pasa con `provide` e `inject`. Así no hay que subir un evento por cada página, y `InvoiceActionHost` no cambia su API.
+  2. El «→» de D15 es el ícono `pi-arrow-right` del botón de enlace.
+- **Reglas que el plan no decidía** (se eligió lo más conservador):
+  1. **En el caso `cash`, n es el total de cobros pagados sin N.º del destinatario, con este incluido,** porque el texto de D15 no dice «más». En los casos a crédito, n son los otros, de C-ADF-01. Contar solo los otros es un cambio de una línea en `cashConsolidationNotice`.
+  2. **El aviso sale solo si el enlace dejaría 2 o más cobros marcados, con este entre ellos.** Así nunca lleva a un paso 1 donde no se puede seguir.
+  3. **El cobro tiene que estar en C-CF-01.** Así quedan fuera los que no se unen ni se agrupan.
+- **Pruebas:**
+  - las specs nuevas `invoice-issue-consolidate-notice.spec.ts` (12 pruebas) y `consolidation-notice.spec.ts` (11);
+  - una prueba nueva en `pending-page.spec.ts`;
+  - las de FE-1, FE-2 y las guardias.
+- **Revisión en el navegador:** se hizo en 5293 y 3013, que ya se detuvieron.
+  - **Se vio:**
+    - el aviso del montacargas QAC101 a crédito y su enlace;
+    - el de la báscula 2026T00022 de contado;
+    - el enlace desde el detalle de la factura;
+    - la ausencia del aviso en el período 2026BA00001.
+  - **No se vio:** el aviso de un período con más cobros, porque faltan datos, ni el enlace desde Facturas ni desde «Borradores de almacenamiento».
