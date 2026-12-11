@@ -270,8 +270,8 @@ El foco inicial va a Almacenamiento en esa pestaña y a Otros servicios en las d
 | --- | --- | --- | --- |
 | BE-1 | D14 (C-CF-01) y sus pruebas | — | **Cerrada el 2026-12-11** (BE `9dfcd0bb`). Pasan 70 de 70 en `Wms.Tests` (superficie del controlador y reglas de unir y de agrupar) y 30 de 30 de integración (las 12 nuevas de `ConsolidationChargesTests`, `InvoiceMergeTests` e `InvoiceGroupTests`); `dotnet build` sin advertencias nuevas. Sin migración. Detalle en §8 |
 | FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | **Cerrada el 2026-12-11** (FE `6cee0a2` y `4505343`). Pasan las 121 pruebas de 16 specs acotadas; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Sin revisión en el navegador: Facturación no tiene modo simulado y BE-1 cambiaba el API; queda para la fase I. Detalle en §8 |
-| FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | En ejecución desde el 2026-12-11 |
-| FE-3 | D15 | FE-2 | Pendiente |
+| FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | **Cerrada el 2026-12-11** (FE `37c86d4`). Pasan las 233 pruebas de 27 specs acotadas (13 del modal y 17 de las reglas, nuevas); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin facturar: Otros servicios de contado y a crédito, en los dos pasos. Almacenamiento con filas no se pudo ver, porque la base local no tiene un depósito con cliente y 2 o más cobros a crédito; queda para la fase I. Detalle en §8 |
+| FE-3 | D15 | FE-2 | En ejecución desde el 2026-12-11 |
 | I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
 
 - **BE-1 y FE-1 corren a la vez**, en sesiones distintas: tocan repos distintos y ninguna necesita a la otra.
@@ -424,3 +424,67 @@ Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-1-cierre.md
   - y las specs que importan lo tocado.
 
   QA-CF-09, 10, 11 y 13 se ven en la fase I.
+
+### FE-2 (FE `37c86d4`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-2-cierre.md`. Trae los `data-testid` y la API para FE-3.
+
+- **C-CF-01 en el frontend:**
+  - `contracts/consolidation.ts`;
+  - `services/consolidation.http.ts` y `.source.ts`, con la fuente real activa;
+  - `composables/consolidation.queries.ts`;
+  - la simulada, en `test/fixtures/billing/consolidation.mock.ts`.
+
+  Al facturar o agrupar se invalida `['billing']`.
+- **Las reglas del paso 1 y la base**, en `utils/consolidation.ts`. El estado del modal, que se conserva entre los pasos, está en `composables/useConsolidationState.ts`.
+- **Los componentes:**
+  - `InvoiceConsolidateEntry.vue`, nuevo y no nombrado en el plan. Junta el botón, el popover y el modal, y lo montan las cuatro pestañas en `#toolbarEnd`, con `initial="storage"` u `initial="otherServices"`;
+  - `InvoiceConsolidateMenu.vue` (D2);
+  - `InvoiceConsolidationDialog.vue` (D3);
+  - `ConsolidationChargesStep.vue` (D4, D5 y D7);
+  - `InvoiceGroupIssueForm.vue` (D8).
+- **Las piezas del marco** se extrajeron de `InvoiceIssueForm` y las usan los dos formularios (D11):
+  - `InvoiceIssueLayout`;
+  - `InvoiceIssueSideCard`;
+  - `InvoiceIssueNumberCard`;
+  - `InvoiceIssueSummaryCard`;
+  - `InvoiceIssueFooter`;
+  - `InvoiceIssueStatus`.
+
+  `InvoiceIssueForm` conserva sus ids, sus `data-testid` y su comportamiento, y sus specs de FE-1 siguen en verde sin cambios.
+- **`AppOptionCards`** tiene la prop `compact`, de 36 px. El aspecto por omisión no cambia.
+- **`open(preset)`**, en `InvoiceConsolidateEntry` o en `InvoiceConsolidationDialog`, abre el modal en el paso 1 con:
+  - la opción;
+  - la forma de pago: sin ella, «Cash»;
+  - `customerId`;
+  - `recipientKey`, que viene de `billToKey`: `customer:{id}`, `document:{documento}` o `final-consumer`;
+  - `warehouseStorageId`;
+  - `markedIds`. Se aplican cuando llegan las filas; sin ellos, se marca todo lo visible.
+
+  **No admite** abrir en el paso 2 ni precargar los filtros. El modal emite `issued` (crédito) o `grouped` (contado).
+- **Lo que salió (D13):**
+  - `InvoiceGroupIssueDialog.vue`, con `rm`, y `pending-group-issue`;
+  - de `utils/invoice-group.ts`, las reglas que solo usaba el diálogo;
+  - `useInvoiceGroupCandidates` e `invoiceGroupKeys`.
+
+  Se quedan las mutaciones de grupo y todo lo que usa «Consolidadas».
+- **Desvíos:**
+  1. **«Depósito»** se muestra como «{N.º} · {documento}», no como «{N.º} · {mercancía}», porque C-CF-01 no trae la mercancía y el contrato no se cambió.
+  2. **El plazo bajo «Cliente»** sale de la configuración de facturación del cliente (C-F07-02). Sin configuración, solo sale el NIT.
+  3. **El pie propio** lleva `bottom: -1.25rem` para quedar pegado al borde. Con el cuerpo desplazado asomaban filas debajo. Venía de FE-1 y el arreglo también corrige «Facturar».
+  4. **El paso 2 de contado** dice «Pagado · n cobros» y «Facturar n cobros · $ X», como el plan. El tablero dice otra cosa.
+  5. **Los íconos** son de PrimeIcons, con los tokens violeta y naranja.
+- **Reglas que el plan no decidía** (se eligió lo más conservador):
+  1. «Otros servicios» abre en «De contado».
+  2. Nunca se elige solo un cliente, depósito o destinatario, aunque sea la única opción.
+  3. Un cobro de contado con `billTo.kind = "Pending"` no tiene clave y no sale.
+  4. Los depósitos sin cliente no salen en Almacenamiento, porque D5 parte del cliente del depósito.
+  5. **El tipo de documento de una persona de contado** sale de `recipientIdType` del detalle (C-F08-06) del primer cobro marcado. Si no llega:
+     - el pie dice «Falta el tipo de documento del destinatario…»;
+     - no se envía.
+  6. Si un 400 de los incluidos deja menos de 2 cobros marcados, el modal vuelve al paso 1.
+- **Pruebas:**
+  - **Specs:** `invoice-consolidation.spec.ts` (13 pruebas) y `consolidation.spec.ts` (17), más las de FE-1, sus importadores y las guardias.
+  - **La guardia `watch-sources`** marcó una fuente de `watch`. Se corrigió el código, no la guardia.
+  - **En el navegador** se usaron un API (5293, en el HEAD de BE-1) y un frontend (3013) aparte, ya detenidos. El API de 5281 corre desde antes de BE-1 y no tiene C-CF-01.
+  - **Dos defectos** corregidos en la revisión: «Total con IVA» vacío en el paso 2 de contado, y el pie de arriba.
