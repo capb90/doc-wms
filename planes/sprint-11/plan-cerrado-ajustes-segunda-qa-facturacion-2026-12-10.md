@@ -193,7 +193,7 @@ Van en orden y en la misma rama y carpeta, una sesión cada una.
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| FE-1 | D1 (DEF-F11-039), D2, D3 y D4 (DEF-F11-040) | — | Specs acotadas, `yarn typecheck` y lint de lo tocado en verde |
+| FE-1 | D1 (DEF-F11-039), D2, D3 y D4 (DEF-F11-040) | — | **Cerrada el 2026-12-10** (FE `87fe1df`). Pasan las 151 pruebas acotadas; `yarn typecheck` y lint de lo tocado en verde. Revisada en el navegador sin emitir facturas. Detalle en §9 |
 | FE-2 | D5 y D6 (T1 a T5) | FE-1 | Specs acotadas, `yarn typecheck` y lint de lo tocado en verde |
 | I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-AQ2-01 a 10 en el navegador y documentos. Deja corriendo el API (5281) y el frontend (3000) | FE-2 | Cerrada, salvo la fusión, que espera al usuario |
 
@@ -232,4 +232,29 @@ Los datos se preparan solo con la app o con el API, nunca con SQL a mano.
 
 ## 9. Contratos fijados en las fases
 
-(Lo completa la sesión orquestadora al cierre de cada fase.)
+### FE-1 (FE `87fe1df`, 2026-12-10)
+
+**Qué quedó.**
+- **D1:** la fila expandida de un grupo lee el detalle de cada cobro no anulado.
+  - Muestra una tarjeta por operación y todos los pagos, con la columna «Cobro».
+  - «Pagado» y «Pendiente» suman todos, y las retenciones también.
+  - «Anular pago» actúa sobre la factura de su cobro.
+- **D2:** `AppRequirementList` es nuevo. `ExitFormSummary` lo usa sin cambio visible.
+- **D3:** «Para facturar · k de n» va debajo de «Cancelar» y salen los `Message` repartidos.
+  - «Facturar $ X» queda deshabilitado hasta cumplir todo.
+  - «— ir al campo» enfoca el campo y lo desplaza a la vista.
+- **D4:** una factura de $ 0 se envía con `withholdings: []`, y su sección lo avisa.
+
+En el navegador, QA-AQ-09 (Archivadas → «Consolidadas») muestra 2 tarjetas y 2 pagos que suman $ 50.000. No se emitió ninguna factura.
+
+**Desvíos aceptados.**
+1. `AppRecipientPicker` gana la prop opcional `errorText`, para que los errores de «Conductor» y «Persona no registrada» no se repitan bajo el campo.
+2. El requisito de la tasa muestra en gris el texto del bloqueo, que dice qué semana falta.
+3. Los bordes de inválido se encienden al pulsar «— ir al campo» o «Facturar».
+4. La factura de la fila entra siempre en la fila expandida, aunque esté anulada. Si no, la fila de una anulada en Archivadas quedaría vacía.
+
+**Para la fase I.**
+- Armar el grupo de un solo servicio de QA-AQ2-02.
+- Probar un caso a crédito incompleto (QA-AQ2-03) y el de la tasa vencida.
+- Emitir el período de $ 0 (QA-AQ2-04).
+- Documentar `AppRequirementList` y `errorText` en PI-32.
