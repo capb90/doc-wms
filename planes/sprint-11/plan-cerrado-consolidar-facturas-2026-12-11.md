@@ -268,9 +268,9 @@ El foco inicial va a Almacenamiento en esa pestaña y a Otros servicios en las d
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D14 (C-CF-01) y sus pruebas | — | Pendiente |
-| FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | Pendiente |
-| FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | Pendiente |
+| BE-1 | D14 (C-CF-01) y sus pruebas | — | **Cerrada el 2026-12-11** (BE `9dfcd0bb`). Pasan 70 de 70 en `Wms.Tests` (superficie del controlador y reglas de unir y de agrupar) y 30 de 30 de integración (las 12 nuevas de `ConsolidationChargesTests`, `InvoiceMergeTests` e `InvoiceGroupTests`); `dotnet build` sin advertencias nuevas. Sin migración. Detalle en §8 |
+| FE-1 | D10, D11 (el cuerpo `InvoiceIssueForm`) y D12 | — | **Cerrada el 2026-12-11** (FE `6cee0a2` y `4505343`). Pasan las 121 pruebas de 16 specs acotadas; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Sin revisión en el navegador: Facturación no tiene modo simulado y BE-1 cambiaba el API; queda para la fase I. Detalle en §8 |
+| FE-2 | D1 a D9, D11 (el paso 2) y D13 | BE-1 y FE-1 | En ejecución desde el 2026-12-11 |
 | FE-3 | D15 | FE-2 | Pendiente |
 | I | • Compuertas completas del BE y del FE (§5 de `procesos/flujo-de-trabajo-agentes.md`)<br>• QA-CF-01 a 14 en el navegador<br>• documentos (D16)<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
 
@@ -321,3 +321,106 @@ Los datos se preparan solo con la app o con el API, nunca con SQL a mano. Sirven
 ## 8. Contratos fijados en las fases
 
 Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
+
+### BE-1 (BE `9dfcd0bb`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/be-1-cierre.md`. Trae el contrato completo y un ejemplo en JSON.
+
+- **C-CF-01:** `GET /api/v1/billing/consolidation/charges?scope={scope}&payment={payment}`.
+  - Permiso `BillingAccess` (Admin y Billing), el de Pendientes. Sin paginar: `{ "data": [ … ] }`.
+  - `scope` (`Storage` u `OtherServices`) y `payment` (`Credit` o `Cash`) son obligatorios y no distinguen mayúsculas.
+  - **Qué trae cada combinación:**
+    - `Storage` y `Credit`: los borradores `CreditDraft` con `deposits` no vacío.
+    - `OtherServices` y `Credit`: los `CreditDraft` que no son período, con o sin depósito.
+    - `OtherServices` y `Cash`: los cobros que cumplen `InvoiceGroupRules.IsGroupable` y son de Báscula, Guía de salida o Montacargas.
+    - `Storage` y `Cash`: 400.
+  - **Orden:** `date`, luego `service` en el orden del enum (`Bascula`, `Montacargas`, `GuiaSalida`, `Almacenamiento`), luego `reference` y luego `invoiceId`.
+  - **La fila** lleva los campos de D14:
+    - las fechas como `aaaa-MM-dd` y los enums como texto;
+    - `deposits` ordenados por `number`, con el cliente del depósito, que puede ser nulo;
+    - `customers` ordenados por nombre;
+    - `paymentMethod`: de contado, el del primer pago; a crédito, nulo.
+  - **Errores 400** con la forma de `WmsErrorProblemDetails`. El texto va en `errors[].description`, con el código `Scope` o `Payment`:
+    - `scope` ausente o inválido;
+    - `payment` ausente o inválido;
+    - `Storage` con `Cash`: «Almacenamiento se consolida solo a crédito: use payment=Credit.».
+  - 401 sin sesión y 403 para un rol fuera de Admin y Billing.
+- **Archivos compartidos, sin cambio de resultado:**
+  - `InvoiceMergeCandidates.LinesAsync` se extrajo de `ListAsync`.
+  - El predicado de la tasa pendiente de `InvoiceTrmGuard` pasó a una expresión compartida, con `InvoicesWithPendingTrmAsync` por lote.
+  - `IssueInvoice` y `InvoiceMerger` siguen con `FindDepositWithPendingTrmAsync`, que genera el mismo SQL.
+- **Desvíos y reglas que el plan no decidía** (se eligió lo más conservador):
+  1. Un `scope` o un `payment` ausente o inválido da 400 con mensaje. El plan solo pedía el 400 de Almacenamiento de contado.
+  2. El cliente del depósito se lee aparte, por lote. No cambian `InvoiceMergeLinks` ni `InvoiceDepositRefDto`, que comparten otros contratos.
+  3. Para excluirlo de Otros servicios, «período» es una línea de período o un servicio de fila `Almacenamiento`.
+  4. `rateBlocked` es la verificación que bloquea «Facturar», que solo mira los períodos. Una guía o un montacargas de un depósito en dólares sin tasa salen sin bloqueo, como hoy al facturar.
+  5. El método de pago de contado es el del primer pago, como en Pendientes.
+- **Volumen:** la base local tiene 5 borradores a crédito y 20 cobros de contado. No se pagina.
+- **Pruebas:** `ConsolidationChargesTests` cubre 12 casos, todos los de la tarea, más el 403 de Comercio Exterior. Corrieron con Testcontainers; `wms-postgres-db` quedó sin cambios.
+
+### FE-1 (FE `6cee0a2` y `4505343`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/consolidar-facturas/fe-1-cierre.md`. Trae la API completa de `InvoiceIssueForm`.
+
+- **`InvoiceIssueForm.vue`** (nuevo) va en el slot por omisión de un `AppCrudDialog` `large` con `:footer="false"`.
+  - **Props:**
+    - `draft`, obligatoria: el borrador base, C-F08-07;
+    - `detail`: C-F08-06, o nulo;
+    - `included`: `IssueIncludedCharge[]`, en el orden del envío;
+    - `mode`: `single` o `consolidation`;
+    - `busy`.
+  - **Emits:**
+    - `cancel` y `back`;
+    - `change-charges`;
+    - `issued`, con un `InvoiceDetail`;
+    - `included-rejected`, ante un 400 con cobros incluidos. El error se relanza: el mensaje sale arriba del formulario y el diálogo sigue abierto.
+  - **Expone `submit()`**, que el marco llama desde el `@submit` de `AppCrudDialog`. No tiene slots.
+  - **Consultas:** hace `useIssueWithholdingTypes`, `useIssueInvoiceMutation` y la búsqueda de destinatarios. Recibe el borrador y el detalle por props, y no lee candidatas.
+  - Sus ids son fijos, así que no caben dos formularios en la misma página.
+  - El aviso «… facturada.» sale del formulario.
+- **`IssueIncludedCharge`**, en `utils/invoice-merge.ts`, es `Pick<InvoiceMergeCandidate, "invoiceId" | "service" | "reference" | "date" | "lines">`. Las filas de C-CF-01 entran sin adaptar.
+- **`InvoiceIssueDialog.vue`** queda como el marco:
+  - el diálogo y el encabezado: «Facturar {depósito o referencia}», la modalidad, el período y «Cliente: …»;
+  - el borrador y el detalle.
+- **`InvoiceIssueLinesTable.vue`** queda sin la unión (D12). Tiene dos slots nuevos: `actions` y `notice`.
+- **Lo que salió:**
+  - `InvoiceMergePicker.vue`, con `rm`;
+  - las funciones del buscador en `utils/invoice-merge.ts`;
+  - `AppRequirementList`, de «Facturar».
+- **Lo que se queda:** `mergedIssueLines`, `mergedLinesInput`, `mergeCandidateReference` y `useInvoiceMergeCandidates`, este último para FE-3.
+- **`data-testid` nuevos:**
+  - `invoice-issue-form`, con `data-mode`;
+  - `invoice-issue-back` e `invoice-issue-change-charges`;
+  - `invoice-issue-number-card` y `-number-hint`;
+  - `invoice-issue-footer`;
+  - `invoice-issue-status`, con `data-missing`, y `-status-text`, `-go` y `-more`;
+  - `invoice-issue-net` e `invoice-issue-balance`.
+- **Desvíos:**
+  1. «Datos de la factura» lleva ícono y título, como pide el plan. El tablero no los lleva.
+  2. Las secciones conservan la medida de `InvoiceIssueSection` (PI-32), no la del tablero.
+  3. «Total de las líneas» va en el pie de la tarjeta de la tabla, no en un `tfoot`.
+  4. Con la tasa pendiente, el pie muestra el mensaje del bloqueo, que nombra el depósito.
+  5. **Los textos del pie por requisito** los escribió la fase, porque el tablero solo trae el del N.º:
+     - «Falta el destinatario…»;
+     - «Falta la fecha de la factura…»;
+     - «Falta el N.º SIIGO…»;
+     - «Los valores de las líneas deben ser mayores que cero.»;
+     - «Las retenciones deben ser menores que el total.».
+
+     Sin faltantes, el pie dice «Listo para facturar.» con «Neto a recibir $ X», o con «Saldo $ X» en una contado pagada.
+  6. **La ayuda de «Detalle»** es un tooltip escrito en la fase. Lo revisa la fase I. No lleva la ayuda de «Observaciones» del tablero, que el plan no pide.
+  7. **Las observaciones** se precargan del detalle, y el campo sale abierto si las hay. Antes se enviaba `null`.
+  8. **En el título**, la primera letra de la cabeza va en minúscula: «Facturar depósito …», «Facturar tiquete …».
+  9. **La tarjeta N.º SIIGO:**
+     - el placeholder es «Número SIIGO»;
+     - en una no fiscal, va deshabilitada con «No aplica»;
+     - el ámbar usa `--p-amber-*`, y `p-invalid` manda sobre el ámbar.
+  10. **Las retenciones** llevan la línea de arriba continua y «Según el acuerdo de {cliente}». Por eso cambió una aserción de `invoice-withholdings-editor.spec.ts`.
+  11. **Los avisos de $ 0 y de contado pagada** son un `Message` informativo en el slot `notice` de «Líneas».
+- **Pruebas:**
+  - `invoice-issue-dialog.spec.ts`, reescrita: 28 pruebas;
+  - `invoice-issue-merge.spec.ts`: 7 pruebas, 5 de ellas del modo `consolidation`;
+  - `test/unit/billing/invoice-merge.spec.ts`: 4 pruebas;
+  - y las specs que importan lo tocado.
+
+  QA-CF-09, 10, 11 y 13 se ven en la fase I.
