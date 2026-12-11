@@ -179,8 +179,8 @@ El usuario: «No es necesario dos, dejar entonces solo el detalle, quitar las ob
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D12 en el backend (C-ACF-06) | — | Pendiente |
-| FE-1 | D1, D2, D4 a D6, D12 y D13 | — (en paralelo con BE-1) | Pendiente |
+| BE-1 | D12 en el backend (C-ACF-06) | — | **Cerrada** el 2026-12-11 (BE `0ca6f3a9`) |
+| FE-1 | D1, D2, D4 a D6, D12 y D13 | — (en paralelo con BE-1) | **Cerrada** el 2026-12-11 (FE `f21837e`) |
 | FE-2 | D3, D7, D8 y D9 | FE-1 | Pendiente |
 | FE-3 | D11 | FE-2 | Pendiente |
 | I | • Compuertas completas del BE y del FE<br>• QA-ACF-01 a 12 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
@@ -232,3 +232,68 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Sirven los qu
 ## 10. Cierres de las fases
 
 Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
+
+### BE-1 (BE `0ca6f3a9`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/be-1-cierre.md`.
+
+- **C-ACF-06** (`POST billing/invoice-groups`) acepta `detail`, texto o nulo, hasta 1.000 caracteres.
+  - **Con texto:** se recortan los extremos, y el mismo detalle queda en cada factura del grupo.
+  - **Sin el campo, en nulo o con solo espacios:** el detalle de cada factura no cambia.
+  - **Las observaciones** de cada factura quedan siempre en nulo. `InternalNotes` no cambia.
+  - **Más de 1.000 caracteres:** 400, con el código `Detail` y «El detalle no puede superar los 1000 caracteres.», el mismo mensaje de «Facturar» (`Invoice.DetailTooLongMessage`).
+  - **Deshacer el grupo** no revierte ni el detalle ni las observaciones.
+- **Dónde:** `Invoice.JoinGroup` recibe el detalle. También cambiaron el comando, su validador y `CreateInvoiceGroupRequest`. Sin migración.
+- **No cambiaron** `IssueInvoice`, `InvoiceGroupRules`, C-CF-01 ni el PDF.
+- **Desvíos:**
+  1. **El recorte.** El brief decía recortar el detalle «como `IssueInvoice`», pero `IssueInvoice` recorta las observaciones y guarda el detalle tal cual. La regla se aplicó solo al grupo, lo más conservador: un detalle en blanco no borra el que había. `IssueInvoice` no cambió.
+  2. **El tope se valida dos veces:** en el validador, sobre el texto tal como llega, y en la entidad, ya recortado. Es lo mismo que hace `IssueInvoice`.
+  3. **`BillingControllerSurfaceTests`** no cubre este request y no cambió. Se sumó una prueba unitaria de `JoinGroup` en `InvoiceGroupRulesTests`.
+- **Pruebas:**
+  - `dotnet build` sin advertencias nuevas en lo tocado;
+  - `Wms.Tests` filtradas: 238 de 238;
+  - integración filtrada, con Testcontainers: 41 de 41. `InvoiceGroupTests` tiene una prueba nueva con todos los casos de la tarea.
+- **El API de 5281** sigue con el binario anterior. La fase I debe reiniciarlo para que guarde `detail`.
+
+### FE-1 (FE `f21837e`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-1-cierre.md`.
+
+- **D1, los avisos:**
+  - `InvoiceIssueStatus` tiene una prop nueva, `notices` (`{ text, testId }[]`). Pinta los avisos en una lista (`{prefix}-notices`) encima del estado, con `pi-exclamation-circle` ámbar.
+  - La usan los dos formularios: «Facturar» con los avisos de contado pagada y de $ 0, y el paso 2 de contado con el de contado pagada.
+  - Sobre «Líneas» queda solo el aviso de D15.
+  - Salen `goable` y el evento `go`. `-status-go` queda solo para «Ir a Tasas de cambio».
+- **D2:** sale `invoice-issue-lines-count`.
+- **D4, la «X»:** `invoice-withholding-quick-remove`, a la derecha del ✎.
+  - Si el popover está abierto, lo cierra.
+  - El foco pasa a la «X» que queda en esa posición, o a la anterior. Si no queda ninguna, va a «+ Agregar».
+- **D5, el popover:** se alinea con el botón que lo abrió, el ✎ o «+ Agregar». Con otro ✎ se mueve sin cerrarse.
+  - El bloque de retenciones es su `eventTarget`. Por eso el ✎, la «X» y «+ Agregar» deben seguir dentro de ese bloque, también con el rediseño de FE-3.
+- **D6:** `AppCrudDialog` tiene una prop booleana nueva, `xlarge`, de `min(82rem, 95vw)` y con todo lo de `large`.
+  - La usan `InvoiceIssueDialog` e `InvoiceConsolidationDialog`.
+  - El lateral de `InvoiceIssueLayout` mide 24 rem.
+- **D12 y D13:**
+  - `InvoiceIssueDetailSection.vue`, nuevo, se usa con `v-model`, `idPrefix` y `disabled`. Está en «Facturar» y en el paso 2 de contado.
+  - Salen «+ Agregar observaciones» y su campo, y `notes` va en nulo.
+  - En `FB/contracts/invoice-group.ts`, `detail` usa el mismo mensaje del backend. El paso 2 de contado envía `detail` recortado, o nulo.
+  - La fuente simulada sigue las reglas de BE-1.
+- **Desvíos:**
+  1. **Sin «Ir al campo», los bordes rojos de los campos que faltan ya no se encienden en la práctica.**
+     - «Facturar» está deshabilitado mientras falta algo, y era el otro disparador.
+     - Lo que falta se ve en el pie y en la tarjeta ámbar del N.º SIIGO.
+     - Es consecuencia directa de D1.
+     - Las tres aserciones del borde y del foco de `invoice-issue-dialog.spec.ts` pasaron a comprobar que «Ir al campo» ya no está.
+  2. **La «X» es roja** (`severity="danger"`), como pide el plan. En el lienzo es gris.
+  3. **La columna principal** mide unos 747 px a 1.440 px, no los 753 a 812 que estimaba D6. El modal (1.148 px) y el lateral (336 px) sí miden lo previsto.
+- **Pruebas:**
+  - `yarn typecheck`: 0 errores;
+  - ESLint de los 19 archivos tocados: 0 problemas;
+  - Vitest: 428 pruebas en 48 archivos, que son las de la fase, las que importan lo tocado (incluidas las de tarifas con `large`), las guardias y `test/unit/billing/`.
+- **Revisión en el navegador,** a 1440×900 y 1280×720, sin facturar ni crear grupos:
+  - la báscula de contado pagada con el aviso de D15;
+  - el borrador a crédito de 2026BA00001 con tres retenciones: la «X» y el popover, con el neto recalculado;
+  - los dos pasos 2 de «Consolidar facturas».
+
+  Coincide con el tablero «P1 · Opción B ajustada», sin errores en la consola.
+- **Para la fase I:** «Neto a recibir» se ve «$ 304.246,8», con un decimal. Es el formato de siempre de `formatCurrency`, y el plan no lo decide.
