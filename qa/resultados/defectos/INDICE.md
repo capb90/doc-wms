@@ -24,6 +24,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-10-25 en el plan de corrección de DEF-F11-029, 031, 032 y 033 (re-test local sobre `wms_qa_preprod`, FE `83a0af0` / BE sobre `390eb0e`, sin commit): los cuatro pasan a «Corregido», con el re-test PASA; pasan a «Verificado» con el commit. Anexo: `../PRE-informe-2026-10-25.md` §12.
 > Actualizado el 2026-12-10 en la fase I de los ajustes de la demo a Facturación (local `wmsdb`, FE `89d011e` / BE `a58ddc14`): se agrega DEF-F11-036 (MINOR, Escape cierra todos los modales anidados), corregido y verificado. Informe: `../../../planes/sprint-11/informe-qa-ajustes-demo-facturacion-2026-12-10.md`.
 > Actualizado el 2026-12-10 en la fase I de los ajustes de la QA de Facturación (local `wmsdb`, BE `c983427f` / FE `7ec12a5`): se agregan DEF-F11-037 (MINOR, «Facturar en grupo» abierto por segunda vez sale sin cobros marcados) y DEF-F11-038 (MINOR, «Consolidadas» omite el tiquete del cobro de contado de báscula), corregidos y verificados. Informe: `../../../planes/sprint-11/informe-qa-ajustes-qa-facturacion-2026-12-10.md`.
+> Actualizado el 2026-12-10 en la fase I de la segunda QA de Facturación (local `wmsdb`, BE `c983427f` / FE `e22168a`): se agregan DEF-F11-039 (MINOR, la fila expandida de un grupo solo muestra la factura de la fila) y DEF-F11-040 (MAJOR, «Facturar $ 0» deshabilitado con retenciones), corregidos en FE-1 (FE `87fe1df`) y verificados en el navegador. Informe: `../../../planes/sprint-11/informe-qa-ajustes-segunda-qa-facturacion-2026-12-10.md`.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -191,3 +192,5 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-036](DEF-F11-036.md) | MINOR | Verificado | Transversal | Con un modal abierto sobre otro, Escape cierra los dos y se pierde lo escrito en el de abajo |
 | [DEF-F11-037](DEF-F11-037.md) | MINOR | Verificado | Facturación | «Facturar en grupo» abierto por segunda vez sale sin cobros marcados |
 | [DEF-F11-038](DEF-F11-038.md) | MINOR | Verificado | Facturación | «Consolidadas» omite el tiquete del cobro de contado de báscula en las referencias y en la búsqueda |
+| [DEF-F11-039](DEF-F11-039.md) | MINOR | Verificado | Facturación | La fila expandida de un grupo solo muestra los servicios y los pagos de la factura de la fila |
+| [DEF-F11-040](DEF-F11-040.md) | MAJOR | Verificado | Facturación | «Facturar $ 0» deshabilitado en el período de $ 0 de un cliente con retenciones |

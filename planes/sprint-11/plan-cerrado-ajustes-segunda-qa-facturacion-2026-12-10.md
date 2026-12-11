@@ -195,7 +195,7 @@ Van en orden y en la misma rama y carpeta, una sesión cada una.
 | --- | --- | --- | --- |
 | FE-1 | D1 (DEF-F11-039), D2, D3 y D4 (DEF-F11-040) | — | **Cerrada el 2026-12-10** (FE `87fe1df`). Pasan las 151 pruebas acotadas; `yarn typecheck` y lint de lo tocado en verde. Revisada en el navegador sin emitir facturas. Detalle en §9 |
 | FE-2 | D5 y D6 (T1 a T5) | FE-1 | **Cerrada el 2026-12-10** (FE `46bc6bc`). Pasan las 173 pruebas acotadas (22 archivos); `yarn typecheck` y lint de lo tocado en verde. En el navegador se vieron T1, T3, T4 y T5; T2 no, por falta de datos locales. Detalle en §9 |
-| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-AQ2-01 a 10 en el navegador y documentos. Deja corriendo el API (5281) y el frontend (3000) | FE-2 | Cerrada, salvo la fusión, que espera al usuario |
+| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-AQ2-01 a 10 en el navegador y documentos. Deja corriendo el API (5281) y el frontend (3000) | FE-2 | **Cerrada el 2026-12-10, salvo la fusión, que espera al usuario** (FE `861e768` y `e22168a`). `yarn test` 1730 de 1730, `typecheck` 0, `build` correcto, lint 44 errores (los mismos de antes, ninguno nuevo). QA-AQ2-01 a 10 en PASA; `DEF-F11-039` y `DEF-F11-040` verificados; `DEC-111`. Informe `informe-qa-ajustes-segunda-qa-facturacion-2026-12-10.md`. Detalle en §9 |
 
 El backend no cambia. La fase I confirma con `git diff c983427f` que sigue igual, y por eso no repite sus compuertas.
 
@@ -283,3 +283,19 @@ En el navegador, QA-AQ-09 (Archivadas → «Consolidadas») muestra 2 tarjetas y
 - «Vigencia» muestra «2 seleccionados» en lugar de los rótulos, igual que el estado de Facturas. Es un comportamiento previo de `AppDataTableFilter`.
 - En T1 y T4, PrimeVue pone la casilla del encabezado en la fila de filtros. Se ve en la QA.
 - Documentar `useColumnFilters` y `mergeVisibleSelection` en D7.
+
+### I (FE `861e768` y `e22168a`, 2026-12-10)
+
+**Qué quedó.**
+- Compuertas del FE sobre `e22168a`: `yarn test` 1730 de 1730 en 259 archivos (antes 1704), `yarn typecheck` sin errores, `yarn build` correcto y lint con 44 errores y 144 avisos, los mismos de la fase I anterior. El backend sigue en `c983427f`, sin cambios.
+- QA-AQ2-01 a 10 en PASA en local, con evidencias en `evidencias-ajustes-segunda-qa-facturacion/`. Se emitió solo la factura de $ 0 del período `2026INSP00001` (QA-AQ2-04).
+- `DEF-F11-039` y `DEF-F11-040` verificados; `DEC-111` registra D1 a D7 y enmienda `DEC-110`.
+- D7 quedó en `convenciones-tecnicas.md` §3 («Filtros»), y `AppRequirementList` y `errorText` en PI-32.
+
+**Desvíos aceptados.**
+1. `861e768`: la spec de `CustomerTariffsBlock` desmonta sus componentes antes de vaciar el `body`. El `MultiSelect` de FE-2 pintaba tarde y la suite completa terminaba con 8 errores no manejados.
+2. `e22168a`: el resumen de «Facturar» mostraba «Retenciones − $ 0» en rojo; D4 pide «$ 0», así que sin retenciones sale sin signo ni color (`DEC-002`).
+3. QA-AQ2-02 usó el grupo de un solo servicio que ya existía (QA-AQ-02, Báscula). «Anular pago» está deshabilitado en todos los grupos locales por la regla previa del único pago de una contado con N.º SIIGO, así que su diálogo no se abrió; lo cubre la spec.
+4. La tasa vencida de QA-AQ2-05 no se preparó: exige un depósito sin la TRM de su semana y habría que tocar las tasas vigentes. Lo cubre la spec de FE-1; se vio el caso de contado pagada.
+5. La QA se hizo con la sesión de administrador.
+
