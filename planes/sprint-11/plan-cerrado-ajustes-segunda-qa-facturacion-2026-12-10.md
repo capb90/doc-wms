@@ -194,7 +194,7 @@ Van en orden y en la misma rama y carpeta, una sesión cada una.
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
 | FE-1 | D1 (DEF-F11-039), D2, D3 y D4 (DEF-F11-040) | — | **Cerrada el 2026-12-10** (FE `87fe1df`). Pasan las 151 pruebas acotadas; `yarn typecheck` y lint de lo tocado en verde. Revisada en el navegador sin emitir facturas. Detalle en §9 |
-| FE-2 | D5 y D6 (T1 a T5) | FE-1 | Specs acotadas, `yarn typecheck` y lint de lo tocado en verde |
+| FE-2 | D5 y D6 (T1 a T5) | FE-1 | **Cerrada el 2026-12-10** (FE `46bc6bc`). Pasan las 173 pruebas acotadas (22 archivos); `yarn typecheck` y lint de lo tocado en verde. En el navegador se vieron T1, T3, T4 y T5; T2 no, por falta de datos locales. Detalle en §9 |
 | I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-AQ2-01 a 10 en el navegador y documentos. Deja corriendo el API (5281) y el frontend (3000) | FE-2 | Cerrada, salvo la fusión, que espera al usuario |
 
 El backend no cambia. La fase I confirma con `git diff c983427f` que sigue igual, y por eso no repite sus compuertas.
@@ -258,3 +258,28 @@ En el navegador, QA-AQ-09 (Archivadas → «Consolidadas») muestra 2 tarjetas y
 - Probar un caso a crédito incompleto (QA-AQ2-03) y el de la tasa vencida.
 - Emitir el período de $ 0 (QA-AQ2-04).
 - Documentar `AppRequirementList` y `errorText` en PI-32.
+
+### FE-2 (FE `46bc6bc`, 2026-12-10)
+
+**Qué quedó.**
+- T1 a T5 tienen los filtros en la fila de filtros de la tabla, con `AppDataTableFilter`.
+- Lo marcado se conserva aunque el filtro lo oculte, y el contador lo cuenta.
+- Hay dos piezas nuevas:
+  - el composable `useColumnFilters`, con los mismos tiempos de `AppDataTable`;
+  - `mergeVisibleSelection`, que conserva lo marcado oculto.
+- Las tablas con casillas (T1 a T4) llevan una spec de la selección con filtros.
+
+**Desvíos aceptados.**
+1. `AppDataTable` no ganó la selección. T5 está agrupada por servicio y T3 tiene su propia casilla del encabezado, así que pasarlas habría puesto en riesgo sus unos 45 usos.
+2. **T1 factura también lo marcado que el filtro oculta**, que es lo que pide D5. Antes solo contaba y enviaba lo marcado entre lo visible. La preselección marca todos los cobros del destinatario, aunque estén ocultos, y ya no se rehace al filtrar.
+3. En T5, «Limpiar filtros» vuelve a vigentes y programadas. Si «Vigencia» queda vacía, se piden los tres estados.
+4. Cambian estos `data-testid`:
+   - `customer-tariffs-include-ended` pasa a `customer-tariffs-filter-status`;
+   - salen `invoice-group-filters` e `invoice-merge-filters`.
+5. Los textos de ayuda dicen «Todos» o «Todas», como en `AppDataTable`.
+
+**Para la fase I.**
+- Armar por la app los datos de QA-AQ2-08 (T2: dos borradores a crédito del mismo cliente) y verlo.
+- «Vigencia» muestra «2 seleccionados» en lugar de los rótulos, igual que el estado de Facturas. Es un comportamiento previo de `AppDataTableFilter`.
+- En T1 y T4, PrimeVue pone la casilla del encabezado en la fila de filtros. Se ve en la QA.
+- Documentar `useColumnFilters` y `mergeVisibleSelection` en D7.
