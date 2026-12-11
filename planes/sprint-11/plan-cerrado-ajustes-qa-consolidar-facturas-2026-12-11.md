@@ -2,7 +2,9 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11.** Con las respuestas a P1 y P2, lo último que faltaba, el usuario cerró el plan:
+> **Estado:** **aprobado y ejecutado el 2026-12-11** (BE `0ca6f3a9`, FE `1de777c`, docs `1c43e72`, `DEC-113`); falta la QA del usuario y su aprobación para fusionar en `develop`.
+>
+> **Aprobación:** Con las respuestas a P1 y P2, lo último que faltaba, el usuario cerró el plan:
 > - P1: «La opción B, pero dejar el mensaje del "Cliente Cobro …" encima de la tabla de líneas como estaba y los demás mensajes ponerlos en el footer pero con el mismo icono de warning y quitar el Ir al campo, solo dejar el mensaje pequeño».
 > - P2: «queda la opción B, "Servicio" de varias opciones».
 > - El usuario ya respondió el 2026-12-11:
@@ -183,7 +185,7 @@ El usuario: «No es necesario dos, dejar entonces solo el detalle, quitar las ob
 | FE-1 | D1, D2, D4 a D6, D12 y D13 | — (en paralelo con BE-1) | **Cerrada** el 2026-12-11 (FE `f21837e`) |
 | FE-2 | D3, D7, D8 y D9 | FE-1 | **Cerrada** el 2026-12-11 (FE `793c607`) |
 | FE-3 | D11 | FE-2 | **Cerrada** el 2026-12-11 (FE `1de777c`) |
-| I | • Compuertas completas del BE y del FE<br>• QA-ACF-01 a 12 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
+| I | • Compuertas completas del BE y del FE<br>• QA-ACF-01 a 12 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | **Cerrada** el 2026-12-11 (docs `1c43e72`; sin cambios de código) |
 
 - **BE-1 y FE-1 corren a la vez**, porque tocan repos distintos. FE-1 programa contra el contrato aditivo y lo prueba con la fuente simulada.
 - **FE-2 y FE-3 van después, en orden.** Comparten el checkout del frontend con FE-1.
@@ -380,3 +382,39 @@ Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-
   - los dos pasos 2.
 
   Sin errores en la consola.
+
+### I (docs `1c43e72`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/i-cierre.md`. Informe: `planes/sprint-11/informe-qa-ajustes-qa-consolidar-facturas-2026-12-11.md`, con las evidencias en `planes/sprint-11/evidencias-ajustes-qa-consolidar-facturas/`.
+
+- **Sin cambios de código:** BE `0ca6f3a9` y FE `1de777c`. No se abrieron defectos; la última ficha sigue siendo `DEF-F11-042`.
+- **Compuertas, antes → después:**
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `dotnet build Wms.sln` | 0 errores | 0 errores |
+  | `dotnet test Wms.Tests` | 3848 | 3849 de 3849 |
+  | `dotnet test Wms.IntegrationTests` | 1293 | 1294 de 1294 |
+  | `yarn test` | 1787 | 1815 de 1815 |
+  | `yarn typecheck` | 0 | 0 |
+  | `yarn eslint` | 44 errores, 144 avisos | Igual; 0 en los archivos de este plan |
+  | `yarn build` | Exit 0 | Exit 0 |
+- **QA:** QA-ACF-01 a 12 pasan.
+  - **No verificable en local:** «Ir a Tasas de cambio» de QA-ACF-01, porque ningún depósito local tiene la tasa pendiente.
+  - **QA-ACF-10:**
+    - el grupo de contado `QA-ACF-10` (2 guías de Cliente Ejemplo 1, $ 50.000) guardó el mismo detalle recortado en las dos facturas, con las observaciones en nulo;
+    - el PDF imprime «DETALLE:» sin «OBSERVACIONES» ni «Service Record»;
+    - «Deshacer grupo» devolvió los cobros, que conservan el detalle (D12).
+  - **QA-ACF-06 y 07:** se probaron con un cliente de dos depósitos. Para eso se registró con la app un montacargas ABC122 en 2026BA00002.
+- **Documentos:**
+  - `DEC-113`, con las marcas de enmienda en `DEC-112` y `DEC-111`; «Empezar vacío» queda sin efecto;
+  - PI-32;
+  - `estado.md`, con el hito y el pendiente 16;
+  - el informe y sus evidencias.
+- **Queda corriendo:** el API en 5281 (`Wms.Api`, sobre BE `0ca6f3a9`) y el frontend en 3000 (`nuxt dev`, sobre FE `1de777c`).
+- **Observaciones para el usuario** (§4 del informe):
+  - las decisiones de las fases, ya listadas arriba;
+  - el error del API del paso 2 de contado queda arriba, fuera de la vista si se bajó hasta «Detalle»;
+  - ese error sigue a la vista al volver con «Atrás». Ya pasaba antes de este plan;
+  - `Enter` en el buscador de «Depósito» no elige la opción;
+  - con tasas de IVA mezcladas, la fila dice «IVA» sin el %.
