@@ -2,8 +2,10 @@
 
 > **Fecha:** 10 de diciembre de 2026.
 >
-> **Estado:** **propuesto el 2026-12-10**; espera la aprobación del usuario para ejecutarlo.
-> - Al aprobarse, cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
+> **Estado:** **aprobado el 2026-12-10**.
+> - La sesión orquestadora lo propuso ese mismo día (docs `7468dc8`) y preguntó si lanzaba las fases FE-1, FE-2 e I, cada una en su sesión.
+> - El usuario respondió «Sí, lánzalas».
+> - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
 > - Las notas de cierre van en `code_workspace/.orquestacion/facturar-compacto/`, fuera de git.
 >
 > **Origen:** el usuario pidió el 2026-12-10, con `/design`: «el modal de facturar queda muy extenso y con mucha información». Propuso llevar «Incluir otros cobros del cliente» a un botón en las líneas, que agregue una fila editable como en retenciones, donde el usuario busque el cobro, y preguntó qué otra opción hay para las retenciones.
