@@ -146,8 +146,8 @@ Van en orden, en la misma rama y carpeta, una sesión cada una, porque FE-1 y FE
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| FE-1 | D1 | — | — |
-| FE-2 | D2 y D3 | FE-1 | — |
+| FE-1 | D1 | — | **Cerrada el 2026-12-10** (FE `c642831`). Pasan las 52 pruebas acotadas y las 49 de las guardias; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
+| FE-2 | D2 y D3, más el ancho del buscador (§8, FE-1, desvío 5) | FE-1 | En ejecución |
 | I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | — |
 
 Cada fase corre solo las specs y el lint de lo que toca, más `yarn typecheck`. La suite completa va en la fase I.
@@ -189,3 +189,29 @@ Los datos se preparan solo con la app o con el API, nunca con SQL a mano. Sirven
 ## 8. Contratos fijados en las fases
 
 Cada fase registra aquí, al cerrar, lo que fijó y sus desviaciones.
+
+### FE-1 (FE `c642831`, 2026-12-10)
+
+Nota de cierre: `code_workspace/.orquestacion/facturar-compacto/fe-1-cierre.md`.
+
+- **`InvoiceIssueLinesTable.vue`:**
+  - Recibe `mergeable`, `candidates` y `mergeLoading`, y el modelo `v-model:included` (los `includeInvoiceIds`).
+  - Lleva el botón, la fila, el `Tag` «Cobro agregado», el botón de quitar («Quitar el cobro {referencia}», con «(sus n líneas)» si tiene varias) y el pie con «n cobros agregados».
+- **`InvoiceMergePicker.vue`** (nuevo):
+  - Es un `AutoComplete` con chips de servicio y «Fecha» (`DatePicker` de rango con `append-to="self"`) en el panel.
+  - Recibe `candidates` (solo las que faltan) y `disabled`; su `v-model` es el cobro elegido.
+  - Emite `add-all` y `cancel`, y expone `focus()`.
+  - `Escape` cierra la fila sin cerrar el modal.
+- **`utils/invoice-merge.ts`:**
+  - Nuevas: `mergeCandidateMatchesText`, `mergeServiceChips`, `availableMergeCandidates`, `addMergedCandidates`, `removeMergedCandidate`, `mergeCandidateLabel` y `normalizeText`, ahora exportada.
+  - `IMergeCandidateFilters` pasa a `{ text, service, dateFrom, dateTo }`.
+  - `IssueLineRow.origin` pasa a `{ invoiceId, reference, date, lineCount }`.
+  - Salen `toggleAllVisible`, `allVisibleSelected` y `selectedMergeTotal`.
+- **`data-testid`:** `invoice-merge-add` y `-add-meta`, `invoice-merge-picker`, `invoice-merge-confirm` e `invoice-merge-cancel`, `invoice-merge-panel`, `invoice-merge-chip-{servicio}`, `invoice-merge-date`, `invoice-merge-option-{id}`, `invoice-merge-add-all` e `invoice-issue-line-remove-{n}`. Salen los de la sección.
+- **Desvíos:**
+  1. No se dio ningún riesgo de §6: el `AutoComplete` sirvió.
+  2. Con un solo cobro, el pie del panel dice «Agregar el cobro».
+  3. Mientras cargan los cobros, el botón dice «· buscando…».
+  4. La opción no repite el depósito ni la fecha si la referencia o el detalle ya los traen.
+  5. Con «Acciones» visible, el buscador mide unos 176 px a 1440 y su texto de ayuda se corta. La sesión orquestadora se lo pasa a FE-2.
+  6. No lleva el texto «Elija un cobro de la lista» del tablero, porque no estaba en el plan.
