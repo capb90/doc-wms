@@ -147,8 +147,8 @@ Van en orden, en la misma rama y carpeta, una sesión cada una, porque FE-1 y FE
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
 | FE-1 | D1 | — | **Cerrada el 2026-12-10** (FE `c642831`). Pasan las 52 pruebas acotadas y las 49 de las guardias; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
-| FE-2 | D2 y D3, más el ancho del buscador (§8, FE-1, desvío 5) | FE-1 | En ejecución |
-| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | — |
+| FE-2 | D2 y D3, más el ancho del buscador (§8, FE-1, desvío 5) | FE-1 | **Cerrada el 2026-12-10** (FE `46a3f24`). Pasan las 114 pruebas acotadas (13 en la spec nueva del editor); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
+| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | En ejecución |
 
 Cada fase corre solo las specs y el lint de lo que toca, más `yarn typecheck`. La suite completa va en la fase I.
 
@@ -215,3 +215,35 @@ Nota de cierre: `code_workspace/.orquestacion/facturar-compacto/fe-1-cierre.md`.
   4. La opción no repite el depósito ni la fecha si la referencia o el detalle ya los traen.
   5. Con «Acciones» visible, el buscador mide unos 176 px a 1440 y su texto de ayuda se corta. La sesión orquestadora se lo pasa a FE-2.
   6. No lleva el texto «Elija un cobro de la lista» del tablero, porque no estaba en el plan.
+
+### FE-2 (FE `46a3f24`, 2026-12-10)
+
+Nota de cierre: `code_workspace/.orquestacion/facturar-compacto/fe-2-cierre.md`.
+
+- **`InvoiceWithholdingsEditor.vue`** es ahora el bloque del resumen del lateral, con los mismos props y el mismo `v-model`.
+  - La raíz es `invoice-issue-withholdings`, con `data-count`.
+  - Cada línea lleva el rótulo de C-F07-54, el %, «del IVA», el valor en rojo y ✎ (`invoice-withholding-edit`).
+  - Arriba lleva «+ Agregar» (`invoice-withholding-add`) y «de {cliente}».
+  - Muestra «Sin retenciones» o «No aplican a una factura de $ 0.» cuando corresponde.
+  - Con R3 en falta, lleva el borde de inválido.
+- **El popover** (`invoice-withholding-popover`) tiene:
+  - «Tipo», solo al agregar;
+  - «Porcentaje», con la validación de hoy;
+  - «Sobre» y «Valor», que se recalcula al escribir;
+  - «Quitar», «Cancelar» y «Guardar».
+  - `Enter` guarda y `Escape` cancela. El foco vuelve al botón que lo abrió.
+- **`InvoiceIssueDialog.vue`:**
+  - El resumen es una `section` con dos `dl` y el bloque entre ellos, solo a crédito.
+  - Sale la fila «Retenciones» (`invoice-issue-summary-retenciones`).
+  - `goTo("withholdings")` enfoca el primer ✎, o «+ Agregar».
+- **`InvoiceIssueLinesTable.vue`** (desvío 5 de FE-1):
+  - Sin cobro elegido, la celda del buscador ocupa de «Descripción» a «Valor IVA» y mide 436 px a 1280 y a 1440.
+  - Con un cobro elegido, ocupa de «Descripción» a «IVA».
+  - Se hace con el `pt.bodyCell` de cada `Column`.
+- **Desvíos:**
+  1. El popover se ancla al bloque y no a la línea. Anclado a la línea, tapaba las de abajo. El `Popover` funcionó dentro del modal, así que no hizo falta editar en el sitio.
+  2. «Porcentaje» va sin `max`. Con `max` 100, un 150 se recortaba y se guardaba; ahora lo rechaza la validación.
+  3. `Escape` dentro del popover cerraba también el modal. Se corrigió: solo cierra el popover.
+  4. «— ir al campo» de R3 enfoca primero un ✎. Con R3 en falta siempre hay retenciones, y lo que lo arregla es editarlas.
+  5. Con un cobro elegido, el buscador ocupa de «Descripción» a «IVA».
+  6. Salen `invoice-issue-withholdings-count` e `invoice-issue-summary-retenciones`. `data-count` reemplaza al contador.
