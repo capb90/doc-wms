@@ -2,7 +2,13 @@
 
 > **Fecha:** 10 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-10**.
+> **Estado:** **reemplazado el 2026-12-11** por `sprint-11/plan-cerrado-consolidar-facturas-2026-12-11.md`, antes de ejecutar la fase I.
+> - El usuario rediseñó la consolidación y el modal: «Apruebo el plan, el otro plan que se estaba ejecutando, ciérralo para implementar este nuevo».
+> - **FE-1** (FE `c642831`) queda superada: «Agregar cobro del cliente» sale de «Facturar», porque los cobros se juntan en «Consolidar facturas». El plan nuevo la retira.
+> - **FE-2** (FE `46a3f24`) se conserva: el plan nuevo parte de las retenciones en el lateral.
+> - **La fase I no se ejecuta.** `DEC-112`, QA-FC-01 a 10 y el informe no se hacen; las compuertas completas y los documentos van en la fase I del plan nuevo.
+>
+> **Estado anterior:** aprobado el 2026-12-10.
 > - La sesión orquestadora lo propuso ese mismo día (docs `7468dc8`) y preguntó si lanzaba las fases FE-1, FE-2 e I, cada una en su sesión.
 > - El usuario respondió «Sí, lánzalas».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -148,7 +154,7 @@ Van en orden, en la misma rama y carpeta, una sesión cada una, porque FE-1 y FE
 | --- | --- | --- | --- |
 | FE-1 | D1 | — | **Cerrada el 2026-12-10** (FE `c642831`). Pasan las 52 pruebas acotadas y las 49 de las guardias; `yarn typecheck` 0 y lint de lo tocado sin errores ni avisos. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
 | FE-2 | D2 y D3, más el ancho del buscador (§8, FE-1, desvío 5) | FE-1 | **Cerrada el 2026-12-10** (FE `46a3f24`). Pasan las 114 pruebas acotadas (13 en la spec nueva del editor); `yarn typecheck` 0 y lint de lo tocado sin errores. Revisada en el navegador a 1440×900 y 1280×720 sin emitir. Detalle en §8 |
-| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | **En pausa desde el 2026-12-10:** el usuario pidió detenerla antes de empezar para hacer su revisión manual («Antes de hacer la fase I detente para hacer la revisión manual»). Se detuvo sin haber cambiado nada |
+| I | Compuertas del FE (`yarn test`, `yarn typecheck`, `yarn lint`, `yarn build`), QA-FC-01 a 10 en el navegador y documentos (D5). Deja corriendo el API (5281) y el frontend (3000) | FE-2 | **No se ejecuta: plan reemplazado el 2026-12-11** por el de «Consolidar facturas». Antes estuvo en pausa desde el 2026-12-10: el usuario pidió detenerla antes de empezar para hacer su revisión manual («Antes de hacer la fase I detente para hacer la revisión manual»). Se detuvo sin haber cambiado nada |
 
 Cada fase corre solo las specs y el lint de lo que toca, más `yarn typecheck`. La suite completa va en la fase I.
 
