@@ -182,7 +182,7 @@ El usuario: «No es necesario dos, dejar entonces solo el detalle, quitar las ob
 | BE-1 | D12 en el backend (C-ACF-06) | — | **Cerrada** el 2026-12-11 (BE `0ca6f3a9`) |
 | FE-1 | D1, D2, D4 a D6, D12 y D13 | — (en paralelo con BE-1) | **Cerrada** el 2026-12-11 (FE `f21837e`) |
 | FE-2 | D3, D7, D8 y D9 | FE-1 | **Cerrada** el 2026-12-11 (FE `793c607`) |
-| FE-3 | D11 | FE-2 | Pendiente |
+| FE-3 | D11 | FE-2 | **Cerrada** el 2026-12-11 (FE `1de777c`) |
 | I | • Compuertas completas del BE y del FE<br>• QA-ACF-01 a 12 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | FE-3 | Pendiente |
 
 - **BE-1 y FE-1 corren a la vez**, porque tocan repos distintos. FE-1 programa contra el contrato aditivo y lo prueba con la fuente simulada.
@@ -337,3 +337,46 @@ Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-
   - Vitest: 644 pruebas en 85 archivos, de facturación, componentes, guardias, `useColumnFilters`, layout, la lista de empaque y tasas. Una spec nueva, `AppDataTableFilter.spec.ts`.
 - **Revisión en el navegador,** a 1440×900 y 1280×720, sin facturar ni crear grupos: las tres variantes, con el pie «k de n» cuadrando con la tabla y sin errores en la consola.
 - **Para la fase I:** en local no hay un cliente con varios depósitos en Almacenamiento. Para ese caso de QA-ACF-06 hay que preparar los datos con la app.
+
+### FE-3 (FE `1de777c`, 2026-12-11)
+
+Nota de cierre: `code_workspace/.orquestacion/ajustes-qa-consolidar-facturas/fe-3-cierre.md`.
+
+- **Archivos:** `InvoiceIssueSummaryCard.vue` e `InvoiceWithholdingsEditor.vue`. `InvoiceIssueSideCard.vue` no cambia.
+- **Los tres bloques:**
+  1. «Resumen», sobre el fondo de la tarjeta.
+  2. «Retenciones» o «Pagos», sobre el fondo del contenido con una línea arriba.
+  3. «Neto a recibir» o «Saldo», con su ayuda, sobre el primario al 6 %. El valor va en 1,5 rem, en el primario.
+- **La grilla:** cada fila usa `--invoice-summary-columns`, que es `minmax(0, 1fr) auto var(--invoice-summary-actions)`.
+  - La columna de acciones mide 3,75 rem con retenciones y 2 rem sin ellas, de contado.
+  - Medido en el navegador, los valores caen en el mismo borde derecho a 1440×900, a 1280×720 y con el lateral debajo.
+- **De contado:**
+  - «Facturar» lleva «Pagos − $ X» sin encabezado.
+  - El paso 2 lleva el encabezado «Pagos», con «De contado, sin retenciones», y «Pagado · n cobros − $ X».
+  - Una de contado sin pagar sigue sin bloque intermedio.
+- **Retenciones:**
+  - **La etiqueta «Acuerdo del cliente»** (`Tag` primario) sale cuando hay `customerName`, el mismo caso del texto de antes, que pasa a su tooltip.
+  - **Cada fila** lleva el nombre cortado con «…» y su tooltip, el % en un `Tag` gris (`secondary`, `wms-tag-sm`), el valor en rojo con «−», y el ✎ y la «X» de solo icono.
+  - **«Total retenciones»** va con una línea punteada arriba.
+  - **El popover de FE-1 no cambia:** los botones siguen dentro del bloque raíz.
+- **`data-testid`:**
+  - **nuevos:** `invoice-issue-withholdings-total` y `-total-amount`;
+  - **en otro elemento:** `invoice-issue-withholdings-customer` (ahora la etiqueta) e `invoice-withholding-percent-text` (ahora un `Tag`);
+  - **no sale ninguno.**
+- **Desvíos:**
+  1. **«Total retenciones» sale solo con retenciones,** para no mostrar «− $ 0». El plan no lo decidía, y se eligió lo conservador.
+  2. **El borde de inválido de R3** pasa a una sombra interior: el borde de 1 px corría los valores.
+  3. **Los tamaños y colores** siguen los rem y los tokens de la app, no los px ni los hex de Stitch. Se revisó también en tema oscuro.
+  4. **La «X»** es roja (`danger`) y **el % usa** `Tag secondary`.
+  5. **El valor sigue con `formatCurrency`** («$ 304.246,8»).
+  6. **La etiqueta «Acuerdo del cliente» no recibe el foco con el teclado.** El cliente sigue en el `aria-label` del bloque.
+- **Pruebas:**
+  - `yarn typecheck`: 0 errores;
+  - ESLint de los 7 archivos tocados: 0 problemas;
+  - Vitest: 437 pruebas en 50 archivos (`test/components/billing`, `test/unit/billing` y las guardias). Las 3 specs que leían «Según el acuerdo de …» pasaron a leer la etiqueta y su tooltip. Hay pruebas nuevas de los bloques a crédito y de contado, en «Facturar» y en los dos pasos 2.
+- **Revisión en el navegador,** a 1440×900 y 1280×720, sin facturar ni crear grupos:
+  - el borrador de 2026BA00001, con el popover, la «X» y el neto recalculado, y nombres largos sin desborde;
+  - la báscula de contado pagada 2026T00003;
+  - los dos pasos 2.
+
+  Sin errores en la consola.
