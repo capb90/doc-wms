@@ -2,7 +2,7 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanudó. **Ejecutado completo el 2026-12-12** (BE `ee4dcf42`, FE `17bf848`, docs `d0b91ed`, `DEC-115`): las cuatro fases están cerradas (§5 y §10). Falta la QA del usuario en local y su aprobación para fusionar la rama `ac/ajustes-demo-facturacion` en `develop`.
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanudó. **Ejecutado completo el 2026-12-12** (BE `ee4dcf42`, FE `17bf848`, docs `d0b91ed`, `DEC-115`): las cuatro fases están cerradas (§5 y §10). **QA del usuario aprobada y rama fusionada en `develop` el 2026-12-12** (BE `76e8b9fd`, FE `693e82b`; §12). Sin desplegar.
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
@@ -417,3 +417,20 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas comp
     - con días distintos: «Es la del cobro más antiguo. Los cobros van del 10/12/2026 al 12/12/2026.».
 - **La regla no cambia:** el grupo sigue tomando la fecha del cobro más antiguo (`DEC-109` D10) y no se edita.
 - **Pruebas:** specs de facturación y guardias, 502 de 502; `yarn typecheck` sin errores; lint de los 4 archivos tocados sin problemas. Visto en la app local con los dos casos, sin facturar.
+
+## 12. Fusión en `develop`
+
+- **Aprobación:** el usuario, el 2026-12-12, al terminar su QA en local: «Listo apaga los servidores y fusiona a develop, apruebo».
+- **Lo que se fusionó:** la rama `ac/ajustes-demo-facturacion` en `develop` de los dos repos, con `--no-ff` y push. Trae `DEC-109` a `DEC-115`.
+
+  | Repo | Rama | `develop` |
+  | --- | --- | --- |
+  | `Backend/wms-api` | `ee4dcf42` | `76e8b9fd` |
+  | `Frontend/wms` | `b5473c0` | `693e82b` |
+
+- **Sin conflictos:** `develop` no tenía commits propios desde que salió la rama. El resultado es idéntico a la rama probada.
+- **Compuertas:**
+  - **Frontend, sobre `b5473c0`:** `yarn test` 1880 de 1880, `yarn typecheck` sin errores, `yarn build` correcto y lint en 44 errores y 144 avisos, sin cambio.
+  - **Backend:** las de la fase I sobre `ee4dcf42` (§10). Ya en `develop`, `dotnet build` sin errores y `Wms.Tests` 3878 de 3878. La suite de integración no se repitió: el código es el mismo.
+- **Los servidores locales** (5281 y 3000) quedaron apagados. Los dos repos quedan en `develop`.
+- **Lo que falta:** el despliegue a staging, con la aprobación del usuario. Lleva la migración `FlexibleGroupsAndExitBlock` y la etiqueta `v1.0.0-rc.1` (`contexto/estado.md`, pendiente 16).
