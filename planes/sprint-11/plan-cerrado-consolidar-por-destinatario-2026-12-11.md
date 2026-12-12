@@ -77,6 +77,7 @@ Un cobro sin destinatario (`Pending`) no tiene clave y no sale (D9).
   - al facturar con cobros incluidos (C-ADF-02, `IssueInvoice` con `includeInvoiceIds`);
   - en las candidatas (C-ADF-01).
 - **Vale para Almacenamiento y para Otros servicios.**
+- **El destinatario de la base** es aquel a cuyo nombre sale la factura: en C-ADF-02, el `recipient` del request si viene (hoy `IssueInvoice` valida la unión antes de asignarlo); si no, el del borrador. En C-ADF-01, el del borrador.
 - **El mensaje del 400:** «El cobro {referencia} es de otro destinatario.».
 - **Las demás reglas no cambian:**
   - solo borradores a crédito sin N.º, sin pagos, sin grupo y que no sean refacturación;
