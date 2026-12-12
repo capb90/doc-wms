@@ -1,0 +1,20 @@
+QA-CD-09 — billToIsDriver en C-CF-01 (GET billing/consolidation/charges?scope=OtherServices&payment=Credit), 2026-12-11, antes de facturar QA-CD-08, QA-CD-04 y QA-CD-01.
+Columnas: id · referencia · servicio · fecha · depósitos · customers[] · billTo (kind, nombre, documento) · drv = billToIsDriver true · total
+Conductor de los camiones QAC101 (2026BA00017) y XAI1204 (2026BA00013): «Conductor Prueba QA», Cc 4040401 (dato de prueba).
+
+== OtherServices Credit
+  0d7d9a6b None Bascula 2026-12-08 [] [] ('FinalConsumer', 'Consumidor Final', '222222222222')  45000.0  
+  28f17063 QRI223 Montacargas 2026-12-08 ['2026BA00018'] [] ('FinalConsumer', 'Consumidor Final', '222222222222')  45000.0  
+  eac515a3 QAC101 Montacargas 2026-12-10 ['2026BA00017'] ['Cliente Cobro Ejemplo'] ('Registered', 'Cliente Cobro Ejemplo', '830000002')  95200.0  
+  0296cc06 ABC122 Montacargas 2026-12-11 ['2026BA00002'] ['Cliente Cobro Ejemplo'] ('Unregistered', 'Persona QA No Conductor', '7070701')  59500.0  
+  2a34d13a ABC122 Montacargas 2026-12-11 ['2026BA00001'] ['Cliente Cobro Ejemplo'] ('Registered', 'Importadora Ejemplo 1', '810000001')  59500.0  
+  629e3d17 ABC122 Montacargas 2026-12-11 ['2026BA00002'] ['Cliente Cobro Ejemplo'] ('Registered', 'Cliente Cobro Ejemplo', '830000002')  59500.0  
+  c98a7a24 ABC122 Montacargas 2026-12-11 ['2026BA00001'] ['Cliente Cobro Ejemplo'] ('Registered', 'Cliente Cobro Ejemplo', '830000002')  59500.0  
+  5d075a16 QAC101 Montacargas 2026-12-11 ['2026BA00017'] [] ('Unregistered', 'Conductor Prueba QA', '4040401') drv 59500.0  
+  7423afba QAC101 Montacargas 2026-12-11 ['2026BA00017'] [] ('Unregistered', 'Conductor Prueba QA', '4040401') drv 59500.0  
+  053bcda2 XAI1204 Montacargas 2026-12-11 ['2026BA00013'] ['Cliente Ejemplo 1'] ('Unregistered', 'Persona QA No Conductor', '7070701')  59500.0  
+  16ec16c0 XAI1204 Montacargas 2026-12-11 ['2026BA00013'] ['Cliente Ejemplo 1'] ('Registered', 'Cliente Ejemplo 1', '820000001')  261800.0  
+  4dc43aef XAI1204 Montacargas 2026-12-11 ['2026BA00013'] ['Cliente Ejemplo 1'] ('Registered', 'Cliente Cobro Ejemplo', '830000002')  59500.0  
+  a7fc00a0 XAI1204 Montacargas 2026-12-11 ['2026BA00013'] ['Cliente Ejemplo 1'] ('Registered', 'Cliente Ejemplo 1', '820000001')  59500.0  
+
+billToIsDriver es true solo en las dos filas de QAC101 a nombre de Conductor Prueba QA (el conductor del camión). Es false en 053bcda2… (XAI1204 a nombre de Persona QA No Conductor, cuyo camión maneja Conductor Prueba QA), en «Consumidor Final» y en los terceros registrados. La fila viene siempre con el campo.

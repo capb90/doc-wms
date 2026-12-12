@@ -1,0 +1,17 @@
+QA-CD-08 — C-ADF-01 y C-ADF-02 contra el API local (http://localhost:5281/api/v1), sesión admin, 2026-12-11.
+Base: el montacargas ABC122 de 2026BA00002 a nombre de Cliente Cobro Ejemplo (629e3d17…).
+
+GET billing/invoices/629e3d17…/merge-candidates (C-ADF-01): solo los del mismo destinatario (Cliente Cobro Ejemplo), aunque XAI1204 es del depósito 2026BA00013 de Cliente Ejemplo 1; no sale el de «Persona QA No Conductor» (0296cc06…).
+C-ADF-01 200 [('QAC101', 'Montacargas', 95200.0, 'eac515a3'), ('ABC122', 'Montacargas', 59500.0, 'c98a7a24'), ('XAI1204', 'Montacargas', 59500.0, '4dc43aef')]
+
+PATCH billing/invoices/629e3d17…/issue con includeInvoiceIds = [0296cc06…] (otro destinatario, mismo depósito):
+C-ADF-02 otro destinatario 400 {"type": "https://tools.ietf.org/html/rfc9110#section-15.5.1", "title": "Error de validación de negocio.", "status": 400, "errors": [], "description": "El cobro Montacargas ABC122 es de otro destinatario.", "traceId": "…"}
+
+PATCH …/issue con recipient = Persona QA No Conductor e includeInvoiceIds = [4dc43aef…] (mismo destinatario que la base, distinto del recipient del request):
+C-ADF-02 recipient del request distinto 400 {"type": "https://tools.ietf.org/html/rfc9110#section-15.5.1", "title": "Error de validación de negocio.", "status": 400, "errors": [], "description": "El cobro Montacargas XAI1204 es de otro destinatario.", "traceId": "…"}
+
+Los dos 400 no cambiaron datos (C-CF-01 igual antes y después).
+
+PATCH …/issue con N.º QA-CD-08 e includeInvoiceIds = [4dc43aef…] (mismo destinatario, Cliente Cobro Ejemplo, de otro cliente: el depósito 2026BA00013 es de Cliente Ejemplo 1):
+C-ADF-02 mismo destinatario otro cliente 200 ('QA-CD-08', 'Approved', 119000.0, [])
+→ una sola factura QA-CD-08, Aprobada, $ 119.000; el borrador 4dc43aef… ya no está en C-CF-01.
