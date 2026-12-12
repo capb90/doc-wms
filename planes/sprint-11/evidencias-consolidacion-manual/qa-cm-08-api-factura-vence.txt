@@ -1,0 +1,23 @@
+QA-CM-08 — factura emitida desde el navegador (M4 base + M3 unido, plazo 17 días)
+{
+  "invoiceNumber": "QA-CM-08",
+  "status": "Approved",
+  "customerName": "Persona QA CM08",
+  "recipientIdType": "Cc",
+  "customerIdNumber": "8080801",
+  "isUnregisteredRecipient": true,
+  "total": 119000.00,
+  "invoiceDate": "2026-12-12",
+  "dueDate": "2026-12-30T04:59:59.999999+00:00",
+  "items": [
+    {
+      "description": "Servicio de montacargas — Tractomula",
+      "total": 59500.00
+    },
+    {
+      "description": "Servicio de montacargas — Sencillo",
+      "total": 59500.00
+    }
+  ]
+}
+Cobro unido (M3, 866154f7…): GET → 404 «Factura … no encontrada» (el borrador unido se elimina al unirse)

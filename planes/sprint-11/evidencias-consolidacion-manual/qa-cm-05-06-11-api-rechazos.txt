@@ -1,0 +1,33 @@
+### QA-CM-05 (API): un período con un cobro de otro cliente (base 2026BA00015, incluido el montacargas M1 de Cliente Cobro Ejemplo)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"customerId":"187090be-e8b7-4bb8-86d5-8b6edbe63088"},"lines":[{"id":"e65514ef-89f5-4b2b-ad68-ebf0604d786a","total":72000.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["528dbd8c-f119-48ec-8c12-150208f95bd1"]}
+{"status":400,"description":"Los cobros no son de un mismo cliente: una factura con un período de almacenamiento es de un solo cliente.","errors":[]}
+### QA-CM-06 (API): dos períodos del mismo depósito entre los incluidos (base 2026BA00003; incluidos los dos de 2026BA00001)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":null,"lines":[{"id":"81a332b2-e2d8-4cbd-8036-dfbfb75baa22","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["0e1a0817-9890-4f7d-a0bf-ddb34255322b","e861b709-19a4-4ef0-86e3-9c9a5bf3116a"]}
+{"status":400,"description":"El período Almacenamiento 2026BA00001 es del mismo depósito: factúrelo por separado.","errors":[]}
+### QA-CM-11 a: sin recipient con destinatarios distintos (base M4 Persona QA CM Contado; incluido M3 Consumidor Final)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":null,"lines":[{"id":"c06a7f1d-97ee-456d-883d-29ee4d63ca2e","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["866154f7-0aa9-47d8-98e4-dbfe424aca6d"],"paymentTermDays":10}
+{"status":400,"description":"Los cobros tienen destinatarios distintos: indique a nombre de quién sale la factura.","errors":[]}
+### QA-CM-11 b: sin paymentTermDays, a crédito sin período, destinatarios distintos
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"unregisteredRecipient":{"name":"Persona QA CM Contado","idType":"Cc","idNumber":"9090901"}},"lines":[{"id":"c06a7f1d-97ee-456d-883d-29ee4d63ca2e","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["866154f7-0aa9-47d8-98e4-dbfe424aca6d"]}
+{"status":400,"description":"Los cobros tienen destinatarios distintos: indique el plazo de pago.","errors":[]}
+### QA-CM-11 c: un período incluido con una base que no es período (base M1; incluido el período del 07/02/2027)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"customerId":"187090be-e8b7-4bb8-86d5-8b6edbe63088"},"lines":[{"id":"23592654-c02f-4101-8cce-3ec7f3e266b5","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["0e1a0817-9890-4f7d-a0bf-ddb34255322b"]}
+{"status":400,"description":"La factura base debe ser el período de almacenamiento.","errors":[]}
+### QA-CM-11 d: un período a una persona no registrada (sin unir)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"unregisteredRecipient":{"name":"Persona QA CM","idType":"Cc","idNumber":"8080801"}},"lines":[{"id":"7166f1c8-db14-429f-9ab4-13453c5bba7b","total":59500.00}],"withholdings":[],"notes":null,"detail":null}
+{"status":400,"description":"Una factura con un período de almacenamiento sale a nombre de un tercero registrado.","errors":[]}
+### QA-CM-11 d2: un período a una persona no registrada (al unir, base período + M1)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"unregisteredRecipient":{"name":"Persona QA CM","idType":"Cc","idNumber":"8080801"}},"lines":[{"id":"7166f1c8-db14-429f-9ab4-13453c5bba7b","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["528dbd8c-f119-48ec-8c12-150208f95bd1"]}
+{"status":400,"description":"Una factura con un período de almacenamiento sale a nombre de un tercero registrado.","errors":[]}
+### QA-CM-11 e: paymentTermDays sin includeInvoiceIds
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":null,"lines":[{"id":"b3166467-545b-49fc-a7d1-b05cb1676035","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"paymentTermDays":10}
+{"status":400,"description":"El plazo de pago solo se indica al consolidar.","errors":[]}
+### QA-CM-11 f: paymentTermDays fuera del rango (366 y -1)
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":{"customerId":null,"unregisteredRecipient":{"name":"Persona QA CM Contado","idType":"Cc","idNumber":"9090901"}},"lines":[{"id":"c06a7f1d-97ee-456d-883d-29ee4d63ca2e","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["866154f7-0aa9-47d8-98e4-dbfe424aca6d"],"paymentTermDays":366}
+{"status":400,"description":"Error de validación de datos","errors":[{"code":"PaymentTermDays","description":"El plazo de pago debe ser un número de días entre 0 y 365."}]}
+>> {"invoiceNumber":"QA-CM-API-X","invoiceDate":"2026-12-12","recipient":null,"lines":[{"id":"c06a7f1d-97ee-456d-883d-29ee4d63ca2e","total":59500.00}],"withholdings":[],"notes":null,"detail":null,"includeInvoiceIds":["866154f7-0aa9-47d8-98e4-dbfe424aca6d"],"paymentTermDays":-1}
+{"status":400,"description":"Error de validación de datos","errors":[{"code":"PaymentTermDays","description":"El plazo de pago debe ser un número de días entre 0 y 365."}]}
+
+### QA-CM-14: contado y crédito no se mezclan (base M5 49ae9d18 a crédito; incluido 361e91a9 de contado, 2026T00038)
+{"status":400,"description":"Contado y crédito no se mezclan: el cobro Báscula 2026T00038 es de contado.","errors":[]}
+### QA-CM-14: tasa pendiente — C-CF-01 no devuelve ningún cobro con rateBlocked=true en local (Storage/Credit, OtherServices/Credit, OtherServices/Cash): no verificable en local
