@@ -1,6 +1,6 @@
 # Análisis — «Consolidar facturas» con unión manual y destinatario al final
 
-> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. **El usuario respondió P6 y precisó la precarga del paso 2 el 2026-12-12 (§13).** El plan cerrado está propuesto en `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md` y espera su aprobación.
+> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. **El usuario respondió P6 y precisó la precarga del paso 2 el 2026-12-12 (§13).** El plan cerrado `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md` quedó aprobado el 2026-12-12, con P10 = A.
 >
 > **Origen:** el usuario, 2026-12-11. Agrupar por destinatario (`DEC-114`) impide uniones que la operaria de Facturación hace a diario, por ejemplo el período y el montacargas de un mismo depósito. El usuario propone que la unión sea manual y que el destinatario se elija al final, en «Facturar».
 >
@@ -424,5 +424,5 @@ El usuario respondió P6 y precisó qué se precarga en el paso 2. Las demás pr
   - El paso 2 solo lo muestra (`FB/components/InvoiceIssueForm.vue:246-254`, `:452`).
   - Ponerlo a mano pide un campo nuevo en el paso 2 y un campo nuevo en C-ADF-02. Sigue sin migración: la factura ya guarda su vencimiento.
 - **Las retenciones ya se editan en el paso 2** y van en el request (`InvoiceIssueForm.vue:411`, `:573-580`). Basta con no precargarlas.
-- **Queda una pregunta nueva, la mora.** La deuda de una factura cuenta para el cliente del depósito de la base (`BA/Billing/Common/Services/ClientCreditBlockEvaluator.cs:78`). En una factura de depósitos de clientes distintos, contaría solo para uno. Va como P10 en el plan cerrado.
+- **Queda una pregunta nueva, la mora.** La deuda de una factura cuenta para el cliente del depósito de la base (`BA/Billing/Common/Services/ClientCreditBlockEvaluator.cs:78`). En una factura de depósitos de clientes distintos, contaría solo para uno. Fue P10 en el plan cerrado, y el usuario eligió A el 2026-12-12: cuenta para el cliente del período más antiguo, como hoy.
 - **P9 se ajusta:** sin desplazamiento virtual. Las filas de la tabla tienen alto variable y el de PrimeVue pide un alto fijo.

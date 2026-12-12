@@ -2,13 +2,13 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **propuesto.** Espera la aprobación del usuario y su respuesta a P10 (§9). No se toca código antes.
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»). En ejecución por fases (§5).
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
 > - «Para servicios: Si todas las selecciones el destinatario es el mismo, se precarga en el paso 2 toda la información que corresponda, sino en el paso 2 se muestra la advertencia y el operario debe llenar los campos que faltan».
 > - «Para almacenamiento: Si las selecciones coinciden el cliente y/o destinatario, en el paso 2 de facturar se precargar la información correspondiente, sino coincide no se precarga lo que corresponda, se muestra la advertencia y el operario arma la factura (agrega retenciones y la información que falte).»
-> - P1, P3, P4, P5, P7 y P9 no tuvieron objeción: van con la recomendación del análisis (D3 a D8). Si alguna no es así, se corrige al aprobar.
+> - P1, P3, P4, P5, P7 y P9 no tuvieron objeción: van con la recomendación del análisis (D3 a D8). El usuario aprobó el plan con ellas.
 >
 > **Base:** BE `ac/ajustes-demo-facturacion` `86df79ec`; FE `ac/ajustes-demo-facturacion` `201e14b`; docs `main` `e4bc02c`.
 >
@@ -104,7 +104,7 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 - **Si viene,** el vencimiento es la fecha de la factura más esos días. Si no viene, se calcula como hoy.
 - **Es obligatorio cuando el plazo no tiene un solo dueño,** con la regla de D1 en una clase pura: con un período, más de un cliente entre la base y los incluidos; sin período, destinatarios distintos. 400: «Los cobros son de varios clientes o destinatarios: indique el plazo de pago.».
 - **Las retenciones no cambian:** ya van en el request.
-- **La mora no cambia** (P10).
+- **La mora no cambia** (P10 = A): la deuda de la factura unida sigue contando para el cliente del depósito de la base o, sin él, para el destinatario.
 
 ### El paso 1
 
@@ -195,7 +195,7 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 | Con algún período y más de un cliente | «Los cobros son de n clientes: el plazo de pago y las retenciones se ponen a mano. La deuda cuenta para {cliente del depósito de la base}.» |
 | A crédito, sin período y con destinatarios distintos | «El plazo de pago y las retenciones se ponen a mano.» |
 
-La segunda frase del tercer aviso depende de P10.
+La segunda frase del tercer aviso sale de P10 = A: la deuda cuenta para el cliente del período más antiguo.
 
 ### El aviso de «Facturar» y «Deshacer grupo»
 
@@ -281,13 +281,15 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Hoy la base l
 
 ## 9. Preguntas para el usuario
 
+Todas respondidas el 2026-12-12: el usuario aprobó el plan con «Sí, con P10 = A».
+
 - **P10 — ¿A qué cliente se le cuenta la deuda de una factura que une depósitos de clientes distintos?** Hoy la deuda de una factura con período cuenta para el cliente del depósito de la base, y de ella depende el bloqueo de salidas por mora.
-  - **A (recomendada): al cliente del período más antiguo, como hoy.** Sin cambio de código. El aviso del paso 2 lo dice (D16).
-  - **B: al destinatario de la factura.** Pide que la factura de varios clientes quede sin cliente del depósito. Toca las listas de Facturas, la búsqueda por cliente y la refacturación: necesita su propio análisis.
-  - **C: a todos los clientes de sus depósitos.** Es lo más justo y lo más caro: cambia cómo se calcula la mora en cuatro lugares.
-- **Para confirmar al aprobar:**
-  - la lectura de D1, sobre todo el caso de Almacenamiento sin período;
-  - D3 a D8, que van con la recomendación del análisis porque no tuvieron objeción;
+  - **A (elegida): al cliente del período más antiguo, como hoy.** Sin cambio de código. El aviso del paso 2 lo dice (D16).
+  - B: al destinatario de la factura. Pide que la factura de varios clientes quede sin cliente del depósito. Toca las listas de Facturas, la búsqueda por cliente y la refacturación: necesita su propio análisis.
+  - C: a todos los clientes de sus depósitos. Es lo más justo y lo más caro: cambia cómo se calcula la mora en cuatro lugares.
+- **Aprobado con el plan, sin objeción:**
+  - la lectura de D1, incluido el caso de Almacenamiento sin período;
+  - D3 a D8, con la recomendación del análisis;
   - D14: el plazo precargado es de solo lectura, y en el paso 2 de la consolidación no sale «Conductor del vehículo».
 
 ## 10. Cierres de las fases
