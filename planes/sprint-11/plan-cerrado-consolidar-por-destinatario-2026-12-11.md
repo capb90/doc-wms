@@ -2,7 +2,7 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9):
+> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); BE-1 (BE `64079335`) y FE-1 (FE `0f13b50`) cerradas; falta la fase I:
 > - P1: «Tanto en "Servicios" o "Almacenamiento" debe ser al destinatario siempre, es a nombre de quien sale la factura y realiza el pago y no siempre es igual que el cliente. Adicional que aparezca en el label del select si es un "Tercero registrado", "Conductor del vehiculo", "Persona no registrada" o "Consumidor final"».
 > - P2: «Fijo, como de contado».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -128,8 +128,8 @@ Un cobro sin destinatario (`Pending`) no tiene clave y no sale (D9).
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D5 y D6 (C-CF-01) | — | Pendiente |
-| FE-1 | D1 a D4 y D6 a D9 | — (en paralelo con BE-1) | Pendiente |
+| BE-1 | D5 y D6 (C-CF-01) | — | **Cerrada el 2026-12-11** (BE `64079335`) |
+| FE-1 | D1 a D4 y D6 a D9 | — (en paralelo con BE-1) | **Cerrada el 2026-12-11** (FE `0f13b50`) |
 | I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CD-01 a 10 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1 y FE-1 | Pendiente |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos. FE-1 programa contra el contrato de este plan y lo prueba con la fuente simulada.
@@ -172,3 +172,59 @@ Los datos se preparan solo con la app o con el API, nunca con SQL.
 ## 10. Cierres de las fases
 
 Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
+
+### BE-1 — cerrada el 2026-12-11 (BE `64079335`)
+
+- **La clave del destinatario** (`InvoiceRecipientKey`, en `InvoiceMerge.cs`):
+  - `customer:{id}` para el tercero registrado;
+  - `document:{DOCUMENTO}` para el no registrado, sin espacios y en mayúsculas; «Consumidor Final» queda en una sola clave;
+  - `null` sin destinatario.
+  - Se lee en `InvoiceMergeLinks.LoadAsync`, sin consultas por factura. No se expone en el API.
+- **La regla de unir** pasa a «mismo destinatario» en C-ADF-01 y en C-ADF-02.
+  - En C-ADF-02, la base es el `recipient` del request si viene (`InvoiceRecipientKey.ForRequest`; `LoadValidatedAsync` recibe `issuedRecipientKey`); si no, el borrador.
+  - El 400: «El cobro {referencia} es de otro destinatario.» (`InvoiceMergeRules.OtherRecipient`).
+  - `customers[]` no cambia.
+- **`billToIsDriver` en C-CF-01,** al nivel de la fila, siempre presente. Es verdadero solo para un no registrado, que no es «Consumidor Final», fuera de un período, con el documento del conductor de la operación. El conductor se carga por lote con `InvoiceOperationDriver.ForInvoicesAsync`.
+- **Desvíos:**
+  - `ForInvoiceAsync`, la versión de una factura de «Facturar», llama a la versión por lote, para que la regla quede en un solo lugar;
+  - `ForRequest` en lugar de una sobrecarga de `Of`, que era ambigua con `null`.
+- **Lo que eligió, por conservador:**
+  - una base sin destinatario no tiene candidatas y rechaza todo incluido;
+  - `billToIsDriver` mira un solo conductor por factura, el que precarga «Facturar»;
+  - solo cuenta el número del documento, no su tipo.
+- **Pruebas:**
+  - `Wms.Tests`: 3859 de 3859;
+  - `InvoiceMergeTests` y `ConsolidationChargesTests`: 29 de 29;
+  - las de `IssueInvoice` y del conductor: 32 de 32;
+  - `dotnet build` sin advertencias nuevas;
+  - sin migración.
+
+### FE-1 — cerrada el 2026-12-11 (FE `0f13b50`)
+
+- **«Destinatario» en las tres variantes,** agrupado con `billToKey`:
+  - `consolidationRecipientOptions` y `consolidationRecipientRows` reemplazan a las funciones de contado y de crédito por cliente;
+  - en Almacenamiento, `storageRecipientOptions`, `storageDepositOptions(rows, recipientKey)` y `storageDepositRows(rows, depósito, recipientKey)`;
+  - el estado y la precarga usan `recipientKey`; salen `customerId` y `useConsolidationCustomerTerm`.
+- **El tipo:** `RECIPIENT_MODE_LABELS` pasó a `app/types/app-recipient-picker.ts` y lo comparten el picker y la consolidación.
+  - Cada opción y el valor dicen «{nombre} · {tipo}», con el tipo en texto pequeño atenuado.
+  - El documento va debajo, y la cantidad, en el `Tag`.
+- **El paso 2 a crédito:** el destinatario va fijo, con `InvoiceIssueFixedRecipient.vue`, que comparte con el de contado (sin cambios a la vista).
+  - Al facturar envía `recipient: null`.
+  - «Facturar» de una sola factura no cambia.
+- **El aviso:** cuenta con C-CF-01 por la clave del borrador y precarga `recipientKey`.
+- **`data-testid`:** `consolidation-customer*` pasa a `consolidation-recipient*`. Hay nuevos: `consolidation-recipient-type`, `consolidation-recipient-option-type` y `invoice-issue-fixed-*`.
+- **Desvíos:**
+  1. El nombre del consumidor final es «Consumidor Final», también de contado, como lo trae el API.
+  2. La ayuda de contado: «Los destinatarios con 2 o más cobros pagados sin N.º SIIGO. Los de pago parcial no salen hasta que se paguen completos.».
+  3. La ayuda de Almacenamiento: «Los destinatarios con un depósito de 2 o más borradores a crédito.». Sale la ayuda dinámica «NIT · Plazo de pago».
+  4. El paso 2 a crédito muestra también el plazo: «{documento} · {tipo} · Paga a d días · Cambiar en el paso 1».
+  5. El nombre del paso 2 es el de la base, porque la factura sale a su nombre.
+  6. El aviso de Almacenamiento cuenta con C-CF-01 (el depósito y el mismo destinatario) y no con C-ADF-01, para que cuadre con lo que abre el enlace.
+  7. En el simulado, el período del 2026BA00012 va a otro tercero: las specs de Almacenamiento lo pasan a Cliente A, y una spec nueva comprueba que sin eso no se juntan.
+- **Lo que eligió:** un depósito con cobros de dos destinatarios sale una vez por cada uno con 2 o más.
+- **Pruebas:**
+  - `yarn typecheck`: 0;
+  - ESLint de los 22 archivos tocados: 0;
+  - `test/components/billing`, `test/unit/billing` y `test/unit/guards`: 452 de 452;
+  - `AppRecipientPicker.spec.ts`: 8 de 8.
+- **Mientras el API (5281) no corra con BE-1,** la consolidación local no carga, porque el esquema exige `billToIsDriver`.
