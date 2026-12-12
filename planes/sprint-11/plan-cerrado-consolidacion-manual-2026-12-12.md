@@ -247,8 +247,8 @@ Sin migración.
 | --- | --- | --- | --- |
 | BE-1 | D5, D6, D9 a D11 y D19 | — | **Cerrada el 2026-12-12** (BE `ee4dcf42`) |
 | FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11, la regla pura de D19 y la línea de contexto del paso 2 (D13) | — (en paralelo con BE-1) | **Cerrada el 2026-12-12** (FE `0ca773c`) |
-| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | En curso desde el 2026-12-12 |
-| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | Pendiente |
+| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | **Cerrada el 2026-12-12** (FE `fbc54bc`) |
+| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | En curso desde el 2026-12-12 |
 
 - **Por qué el paso 2 va primero.** Con el paso 1 de hoy, todo llega al paso 2 con el mismo destinatario, así que FE-1 deja la pantalla funcionando igual, con el destinatario precargado y editable. FE-2 abre la tabla y con ella aparecen los casos mezclados. Ninguna fase deja la pantalla a medias.
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos. FE-1 programa contra el contrato de §3 y lo prueba con la fuente simulada.
@@ -353,3 +353,23 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas comp
   - la simulación de C-ADF-02 de las pruebas ahora sigue D6, D9 a D11 y D19. La de C-ADF-01 sigue filtrando por destinatario: le toca a FE-2;
   - `invoice-issue-dialog.spec.ts` (26 de 29) e `invoice-issue-merge.spec.ts` (2 de 12) ya fallaban en `201e14b`, porque llamaban a la fuente real de consolidación. Quedaron arregladas con la fuente simulada, sin tocar código de la app.
 - **Pruebas:** specs de facturación 567/567; `yarn typecheck` sin errores; lint de los archivos tocados sin problemas.
+
+### FE-2 — cerrada el 2026-12-12 (FE `fbc54bc`)
+
+- **Lo que hizo:** D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19. No tocó el paso 2.
+- **El marcado:**
+  - nada marcado al abrir, salvo lo que trae la precarga del aviso de «Facturar»;
+  - los filtros, «Limpiar filtros» y «Solo marcados» no marcan ni desmarcan;
+  - la casilla del encabezado marca lo visible y deja lo oculto como estaba. De cada depósito conserva un solo período: el ya marcado o, si no hay, el más antiguo;
+  - todo lo marcado entra en la factura, visible u oculto.
+- **El bloqueo de D19:** `canAdvanceConsolidation`, sobre `consolidationPreload` de todo lo marcado. Lo usan el pie del paso 1 y el modal.
+- **C-ADF-01 salió del frontend:** la consulta, el contrato, el servicio y la simulación. El aviso de «Facturar» lee solo C-CF-01.
+- **Precisiones:**
+  - «Solo marcados» muestra todo lo marcado e ignora los filtros, como en `BulkTariffCustomerPicker`. No cuenta como filtro para «Limpiar filtros»;
+  - el filtro «Destinatario» tiene la opción «Sin destinatario»;
+  - el aviso de «Facturar» de un período usa el primer depósito de la fila;
+  - `ReasonDialog.vue`, que es compartido, ganó un `slot` bajo el mensaje para la línea de D18. Sus demás usos no cambian.
+- **Pendiente para la fase I:**
+  - comprobar en el navegador que las ocho columnas caben a 1440 px sin desplazamiento horizontal. La fase lo calculó (unos 990 px de mínimos en un modal de 1312 px) pero no lo vio;
+  - el mensaje de «Deshacer grupo» conserva «con su destinatario», que choca con la línea nueva de D18. La fase I lo quita.
+- **Pruebas:** specs de facturación 452/452; `yarn typecheck` sin errores; lint de los 22 archivos tocados sin problemas.
