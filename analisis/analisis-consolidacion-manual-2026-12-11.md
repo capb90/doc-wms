@@ -1,6 +1,6 @@
 # Análisis — «Consolidar facturas» con unión manual y destinatario al final
 
-> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. Espera las respuestas del usuario a P1 a P9 (§9). No hay plan cerrado todavía.
+> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. **El usuario respondió P6 y precisó la precarga del paso 2 el 2026-12-12 (§13).** El plan cerrado está propuesto en `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md` y espera su aprobación.
 >
 > **Origen:** el usuario, 2026-12-11. Agrupar por destinatario (`DEC-114`) impide uniones que la operaria de Facturación hace a diario, por ejemplo el período y el montacargas de un mismo depósito. El usuario propone que la unión sea manual y que el destinatario se elija al final, en «Facturar».
 >
@@ -261,7 +261,7 @@ Es la opción U con lo que le falta. «Atajos» son los filtros en la columna m�
 | 2 o más cobros | Pantalla; de contado, también el backend | Igual |
 | El tercero registrado debe estar relacionado con la factura o tener el rol Cliente | Backend (`InvoiceRecipientAssigner.cs:46-65`), antes de unir | Igual, pero evaluada sobre la base y los incluidos |
 | Un solo destinatario por factura | Por diseño | Igual: se elige una vez, en el paso 2 |
-| El plazo y las retenciones son los del cliente del depósito de la base | Backend (§3.4) | Igual (P6) |
+| El plazo y las retenciones son los del cliente del depósito de la base | Backend (§3.4) | **Cambia con la respuesta a P6 (§13):** se precargan solo si no hay duda de quién son; si no, la operaria los pone a mano |
 
 ### 7.6 Impacto de la opción B
 
@@ -321,6 +321,7 @@ Cada una lleva la recomendación.
   **Recomendación: no, se mantiene la regla de hoy,** y el backend la valida entre todos los cobros marcados. Si la operaria necesita facturar juntos dos períodos seguidos de un depósito, es un cambio aparte.
 - **P6 — En una factura que une depósitos de clientes distintos, ¿de quién son el plazo de pago y las retenciones?**
   **Recomendación: los del cliente del depósito de la base, como hoy.** La base es el período más antiguo. El paso 2 ya dice de quién son las retenciones y deja editarlas. El saldo de esa factura cuenta para la mora de ese cliente.
+  **Respondida el 2026-12-12, distinto de la recomendación (§13):** la factura carga solo las líneas, y la operaria pone a mano el plazo y las retenciones.
 - **P7 — De contado, ¿está bien que cada cobro del grupo quede a nombre del destinatario del grupo, y que deshacer el grupo no devuelva el anterior?**
   **Recomendación: sí.** Es lo que pide el caso 3, y el destinatario se vuelve a elegir al agrupar de nuevo. «Deshacer grupo» lo diría en su diálogo. Guardar el destinatario anterior para devolverlo pide una migración.
 - **P8 — Sin período y con cobros de varios destinatarios, ¿qué destinatario sale en el paso 2?**
@@ -377,7 +378,7 @@ Siguen PI-32 («Modal de consolidación» y «Modales con lateral y pie propio»
 
 ## 11. Fases de un plan cerrado futuro
 
-Es un esbozo. El plan cerrado se escribe cuando el usuario responda §9.
+Es un esbozo. El plan cerrado ya está escrito, con las respuestas de §13 y otro reparto de las fases del frontend: `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md`.
 
 | Fase | Qué | Archivos principales |
 | --- | --- | --- |
@@ -395,3 +396,33 @@ Es un esbozo. El plan cerrado se escribe cuando el usuario responda §9.
 - **Alinear el destinatario por defecto al crear el cobro,** por ejemplo que el montacargas de un depósito nazca a nombre del «Facturar a». Reduciría los casos 1 y 4, pero no resuelve el 3 ni el 5, y cambia una regla de otras áreas.
 - **Unir contado con crédito** y **dos períodos de un mismo depósito.**
 - **El volumen real de cobros pendientes** en staging (P9).
+
+## 13. Respuestas del usuario (2026-12-12)
+
+El usuario respondió P6 y precisó qué se precarga en el paso 2. Las demás preguntas no tuvieron objeción: el plan cerrado las toma con la recomendación de §9 y las deja a la vista para su aprobación.
+
+**Lo que dijo:**
+
+- **P6:** «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
+- **Servicios:** «Si todas las selecciones el destinatario es el mismo, se precarga en el paso 2 toda la información que corresponda, sino en el paso 2 se muestra la advertencia y el operario debe llenar los campos que faltan».
+- **Almacenamiento:** «Si las selecciones coinciden el cliente y/o destinatario, en el paso 2 de facturar se precargar la información correspondiente, sino coincide no se precarga lo que corresponda, se muestra la advertencia y el operario arma la factura (agrega retenciones y la información que falte).»
+
+**Lo que cambia frente a §7 a §11:**
+
+- **P6 ya no es «los del cliente de la base».** Cada dato del paso 2 se precarga solo si no hay duda de quién es:
+
+  | Lo marcado | Destinatario | Plazo de pago y retenciones |
+  | --- | --- | --- |
+  | Con algún período | Si todos los cobros tienen el mismo | Si todos los cobros son de un solo cliente: los de ese cliente |
+  | A crédito, sin período | Si todos tienen el mismo | Si todos tienen el mismo destinatario: los de ese destinatario, como hoy |
+  | De contado | Si todos tienen el mismo | No aplica |
+
+- **P2 y P8 quedan respondidas** como se recomendó: avisa y no bloquea, y lo que no coincide sale vacío.
+- **P4 cambia en un punto.** Una factura con período sigue saliendo solo a un tercero registrado, pero el destinatario ya no se precarga con el del período: se precarga solo si todos los cobros marcados tienen el mismo.
+- **El plazo hoy no se puede digitar.**
+  - El backend calcula el vencimiento con los días del cliente del depósito de la base o, sin él, del destinatario (`BA/Billing/Commands/IssueInvoice/IssueInvoiceHandler.cs:128-131`).
+  - El paso 2 solo lo muestra (`FB/components/InvoiceIssueForm.vue:246-254`, `:452`).
+  - Ponerlo a mano pide un campo nuevo en el paso 2 y un campo nuevo en C-ADF-02. Sigue sin migración: la factura ya guarda su vencimiento.
+- **Las retenciones ya se editan en el paso 2** y van en el request (`InvoiceIssueForm.vue:411`, `:573-580`). Basta con no precargarlas.
+- **Queda una pregunta nueva, la mora.** La deuda de una factura cuenta para el cliente del depósito de la base (`BA/Billing/Common/Services/ClientCreditBlockEvaluator.cs:78`). En una factura de depósitos de clientes distintos, contaría solo para uno. Va como P10 en el plan cerrado.
+- **P9 se ajusta:** sin desplazamiento virtual. Las filas de la tabla tienen alto variable y el de PrimeVue pide un alto fijo.
