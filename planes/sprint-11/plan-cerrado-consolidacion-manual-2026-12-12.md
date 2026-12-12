@@ -245,9 +245,9 @@ Sin migración.
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D5, D6, D9 a D11 y D19 | — | Pendiente |
-| FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11, la regla pura de D19 y la línea de contexto del paso 2 (D13) | — (en paralelo con BE-1) | Pendiente |
-| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | Pendiente |
+| BE-1 | D5, D6, D9 a D11 y D19 | — | **Cerrada el 2026-12-12** (BE `ee4dcf42`) |
+| FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11, la regla pura de D19 y la línea de contexto del paso 2 (D13) | — (en paralelo con BE-1) | **Cerrada el 2026-12-12** (FE `0ca773c`) |
+| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | En curso desde el 2026-12-12 |
 | I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | Pendiente |
 
 - **Por qué el paso 2 va primero.** Con el paso 1 de hoy, todo llega al paso 2 con el mismo destinatario, así que FE-1 deja la pantalla funcionando igual, con el destinatario precargado y editable. FE-2 abre la tabla y con ella aparecen los casos mezclados. Ninguna fase deja la pantalla a medias.
@@ -313,4 +313,43 @@ Todas respondidas el 2026-12-12: el usuario aprobó el plan con «Sí, con P10 =
 
 ## 10. Cierres de las fases
 
-Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
+Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas completas están en `code_workspace/.orquestacion/consolidacion-manual/`.
+
+### BE-1 — cerrada el 2026-12-12 (BE `ee4dcf42`)
+
+- **Lo que hizo:** D5, D6, D9 a D11 y D19, sin migración. El API de 5281 no se reinició: lo hace la fase I.
+- **La regla pura:** `InvoiceConsolidationRule.Evaluate`, en `BA/Billing/Common/Services/InvoiceConsolidationRule.cs`. Dice si hay un cliente en común y si `recipient` y `paymentTermDays` son obligatorios.
+- **Los 400 nuevos de C-ADF-02:**
+
+  | Texto | Cuándo |
+  | --- | --- |
+  | «El plazo de pago debe ser un número de días entre 0 y 365.» | Fuera del rango. Sale en `errors[]`, porque lo da el validador |
+  | «El plazo de pago solo se indica al consolidar.» | Viene `paymentTermDays` sin `includeInvoiceIds` |
+  | «La factura base debe ser el período de almacenamiento.» | Un incluido es un período y la base no |
+  | «Los cobros no son de un mismo cliente: una factura con un período de almacenamiento es de un solo cliente.» | Con un período, los cobros con cliente no tienen uno en común |
+  | «Los cobros tienen destinatarios distintos: indique a nombre de quién sale la factura.» | Destinatarios distintos y sin `recipient` |
+  | «Los cobros tienen destinatarios distintos: indique el plazo de pago.» | Sin período, destinatarios distintos y sin `paymentTermDays` |
+  | «Una factura con un período de almacenamiento sale a nombre de un tercero registrado.» | Con un período, el destinatario final no es un tercero registrado. Vale también sin unir |
+
+- **Desvíos:**
+  - el texto del 400 del rango no estaba en el plan;
+  - `LoadValidatedAsync` devuelve las facturas con el resultado de la regla, y `RejectReason` ya no recibe el destinatario;
+  - el período repetido se mira por los depósitos de las líneas con período: una base que ya trae la guía de otro depósito no bloquea el período de ese depósito;
+  - C-ADF-01, con una base que es un período, lista también los cobros sin cliente, porque C-ADF-02 los acepta.
+- **Queda igual, fuera del plan:** «Cambiar destinatario» (C-F07-06) no exige un tercero registrado en un período. Ninguna pantalla lo usa.
+- **Pruebas:** `Wms.Tests` 3878/3878; `InvoiceMergeTests`, `ConsolidationChargesTests` e `InvoiceGroupTests` 42/42; regresión de `Billing.*` y de las demás clases que facturan, 428/428. Ninguna prueba existente facturaba un período a una persona no registrada.
+
+### FE-1 — cerrada el 2026-12-12 (FE `0ca773c`)
+
+- **Lo que hizo:** D1, D11, D14 a D16, la regla pura de D19 y la línea de contexto del paso 2 (D13). `InvoiceIssueFixedRecipient.vue` salió.
+- **La regla pura:** `consolidationPreload(charges, payment)` y `consolidationPreloadNotices`, en `FB/utils/consolidation-preload.ts`. Da los mismos resultados que la del backend con `billToKey`, `customers[].id` e `isStoragePeriod`.
+- **El paso 2 recibe los cobros marcados,** no el destinatario del paso 1. El modal ya no lee `state.recipient` ni `state.deposit`.
+- **Precisiones:**
+  - un tercero registrado precargado y sin tocar se envía como `{ customerId }`; solo la persona no registrada sin tocar va como `recipient: null`;
+  - el consumidor final común abre en su tarjeta;
+  - «(de {cliente})» sale también con un período y sin destinatario elegido, porque el plazo es del cliente del período;
+  - la línea de contexto cuenta los depósitos distintos de todas las filas marcadas.
+- **Desvíos:**
+  - la simulación de C-ADF-02 de las pruebas ahora sigue D6, D9 a D11 y D19. La de C-ADF-01 sigue filtrando por destinatario: le toca a FE-2;
+  - `invoice-issue-dialog.spec.ts` (26 de 29) e `invoice-issue-merge.spec.ts` (2 de 12) ya fallaban en `201e14b`, porque llamaban a la fuente real de consolidación. Quedaron arregladas con la fuente simulada, sin tocar código de la app.
+- **Pruebas:** specs de facturación 567/567; `yarn typecheck` sin errores; lint de los archivos tocados sin problemas.
