@@ -2,7 +2,7 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`:
+> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`. **§11, ajustes de la QA del usuario, aprobado el 2026-12-11** («Solucionalo»); en ejecución:
 > - P1: «Tanto en "Servicios" o "Almacenamiento" debe ser al destinatario siempre, es a nombre de quien sale la factura y realiza el pago y no siempre es igual que el cliente. Adicional que aparezca en el label del select si es un "Tercero registrado", "Conductor del vehiculo", "Persona no registrada" o "Consumidor final"».
 > - P2: «Fijo, como de contado».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -255,3 +255,51 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
   - La báscula sin tiquete (QRI120) sale con «—» en «Referencia». Ya pasaba antes.
   - Con un solo depósito, «Depósito» no se elige solo.
 - **Servidores:** el API en 5281 (PID 41096, BE `64079335`) y el frontend en 3000 (PID 6407, FE `0f13b50`).
+
+## 11. Ajustes de la QA del usuario (2026-12-11)
+
+> **Aprobación:** el usuario pidió los dos ajustes con «Solucionalo», sobre dos observaciones del informe de la fase I.
+>
+> **Base:** BE `64079335`, FE `0f13b50` y docs `6d17fae`, en la misma rama, `ac/ajustes-demo-facturacion`.
+>
+> **Migración:** ninguna.
+
+### Lo que se ajusta
+
+**D10 — El documento del destinatario se escribe igual en todas partes.**
+- **Hoy:**
+  - en el paso 1, «Conductor Prueba QA» sale con «Doc. 4040401», y en el paso 2, con «CC 4040401»;
+  - un tercero registrado sale siempre con «NIT», aunque su documento sea otro.
+- **La causa:** `InvoiceRecipientRefDto` (`billTo` de C-CF-01 y el destinatario de las listas de Pendientes, de los grupos, de C-F08-xx y de los cobros por pagar) trae el número pero no el tipo. El frontend (`recipientDocumentLabel`) cae en «Doc.» para una persona y en «NIT» para un tercero.
+- **El ajuste:** `InvoiceRecipientRefDto` suma `idType`, nulo si no se conoce (cambio aditivo):
+  - el `IdType` del tercero, si es registrado;
+  - el de `UnregisteredRecipient`, si no lo es;
+  - `Nit` para «Consumidor Final»;
+  - nulo sin destinatario.
+- **En el frontend:** todo lugar que muestra el documento de un `InvoiceRecipientRefDto` pasa su `idType` a `recipientDocumentLabel` y `recipientDocumentText`. Quedan, por ejemplo, «CC 4040401» y «NIT 900000001», con la abreviatura de `IDENTIFICATION_TYPE_SHORT`.
+- **El rótulo de respaldo** («NIT» o «Doc.») queda solo para cuando el tipo no se conoce.
+- **El nombre del valor** sigue el del API para los otros DTO con tipo de documento: el nombre del enum `IdentificationType`, como `InvoiceIssueDriverDto.IdType`.
+
+**D11 — La báscula sin tiquete muestra su placa en «Referencia».**
+- **Hoy:** QRI120 sale con «—» en «Referencia» del paso 1 de «Consolidar facturas». La báscula sin tiquete no tiene `reference`, y su placa viene en `referenceDetail`. A crédito no hay columna «Detalle» que la muestre.
+- **El ajuste**, en el frontend:
+  - si una fila de Báscula o de Guía no trae `reference` y sí trae placa en `referenceDetail`, la celda «Referencia» muestra la placa con `VehiclePlateTag`, como el montacargas;
+  - en las variantes con «Detalle» (Almacenamiento y contado), la placa no se repite en «Detalle», que queda en «—»;
+  - la etiqueta accesible de la casilla de la fila (`rowLabel`) usa también la placa;
+  - el filtro «Referencia» ya busca en `referenceDetail`: no cambia.
+- **Revisa también** si otro lugar de «Consolidar facturas» o de «Facturar» muestra «—» por la misma causa: el aviso, el encabezado o las líneas del paso 2.
+
+### Fases
+
+| Fase | Qué | Depende de | Cierre |
+| --- | --- | --- | --- |
+| BE-2 | D10 en el backend: `idType` en `InvoiceRecipientRefDto`, en todos los lugares que lo arman (`InvoiceTabs`, `InvoiceGroupReader`, `GetInvoiceByIdHandler`, `GetPayableInvoicesQuery` y los que haya) | — | Pendiente |
+| FE-2 | • D10 en el frontend: el esquema `invoiceRecipientRefSchema` con `idType` opcional y nulo, y su uso donde se muestra el documento<br>• D11 | — (en paralelo con BE-2) | Pendiente |
+| I-2 | • Compuertas completas<br>• reiniciar el API (5281)<br>• QA-CD-11 y 12 y la regresión de QA-CD-01 a 07 en el navegador<br>• la enmienda de `DEC-114`<br>• el informe | BE-2 y FE-2 | Pendiente |
+
+### QA
+
+| Caso | Qué se verifica |
+| --- | --- |
+| QA-CD-11 | **El documento (D10):** «Conductor Prueba QA» sale «CC 4040401» en el paso 1 y en el paso 2. Un tercero registrado sale con su tipo real. «Consumidor Final» sigue sin documento en la opción. Lo mismo en la fila expandida de Pendientes y en un grupo |
+| QA-CD-12 | **La placa (D11):** QRI120 muestra su placa en «Referencia» del paso 1, a crédito. En Almacenamiento y en contado, la placa de una báscula sin tiquete no se repite en «Detalle» |
