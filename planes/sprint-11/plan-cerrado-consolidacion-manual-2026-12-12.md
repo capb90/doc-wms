@@ -2,20 +2,21 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»). **En pausa desde el mismo día, antes de lanzar ninguna fase:** el usuario está revisando Almacenamiento a fondo y avisará sus conclusiones, que pueden cambiar este plan. No se ha tocado código.
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanuda. En ejecución por fases (§5).
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
 > - «Para servicios: Si todas las selecciones el destinatario es el mismo, se precarga en el paso 2 toda la información que corresponda, sino en el paso 2 se muestra la advertencia y el operario debe llenar los campos que faltan».
 > - «Para almacenamiento: Si las selecciones coinciden el cliente y/o destinatario, en el paso 2 de facturar se precargar la información correspondiente, sino coincide no se precarga lo que corresponda, se muestra la advertencia y el operario arma la factura (agrega retenciones y la información que falte).»
 > - P1, P3, P4, P5, P7 y P9 no tuvieron objeción: van con la recomendación del análisis (D3 a D8). El usuario aprobó el plan con ellas.
+> - Después de aprobar, sobre Almacenamiento: «Que solo se pueda unir facturas del mismo cliente y destinatario; asi si el destinatario pide unir facturas solo se puede del mismo cliente, creo que es lo mejor para el flujo, asi el bloqueo no se toca». Quedó en «un solo cliente», con el destinatario elegido en el paso 2 y la guía compartida con cualquiera de sus clientes (D19).
 >
 > **Base:** BE `ac/ajustes-demo-facturacion` `86df79ec`; FE `ac/ajustes-demo-facturacion` `201e14b`; docs `main` `e4bc02c`.
 >
 > **Rama:** la misma, `ac/ajustes-demo-facturacion`. La fusión de toda la rama en `develop` sigue esperando la aprobación del usuario.
 >
 > **Backend:**
-> - cambia la regla de qué se une (D9 y D10);
+> - cambia la regla de qué se une (D9, D10 y D19);
 > - C-ADF-02 suma `paymentTermDays` (D11).
 >
 > **Migración:** ninguna.
@@ -48,11 +49,11 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 
 | Lo marcado | Destinatario | Plazo de pago y retenciones |
 | --- | --- | --- |
-| Con algún período (solo pasa en Almacenamiento) | Si todos los cobros tienen el mismo | Si todos los cobros son de **un solo cliente:** los de ese cliente, como hoy |
+| Con algún período (solo pasa en Almacenamiento) | Si todos los cobros tienen el mismo | **Siempre:** los del cliente del período, como hoy. Con D19 es un solo cliente |
 | A crédito, sin período | Si todos tienen el mismo | Si todos tienen el **mismo destinatario:** los de ese destinatario, como hoy |
 | De contado | Si todos tienen el mismo | No aplica: de contado no lleva plazo ni retenciones |
 
-- **«Cliente» de un cobro** son sus `customers[]` de C-CF-01. Se cuentan los clientes distintos entre todos los cobros marcados. Un cobro sin cliente no cuenta, y una guía de depósitos de dos clientes cuenta dos.
+- **«Cliente» de un cobro** son sus `customers[]` de C-CF-01. Una guía de depósitos de dos clientes tiene dos. La regla de un solo cliente está en D19.
 - **«Mismo destinatario»** es la misma clave `billToKey` (D1 de `DEC-114`). Un cobro sin destinatario nunca coincide.
 - **Lo que no se precarga sale vacío:**
   - el destinatario, obligatorio;
@@ -62,14 +63,25 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 - **Lo precargado se comporta como hoy:** el destinatario y las retenciones se pueden cambiar, y el plazo es de solo lectura.
 - **Lectura de un caso que el usuario no nombró:** en Almacenamiento, si se marcan solo servicios de depósitos, sin ningún período, rige la fila «A crédito, sin período». Hoy el plazo y las retenciones de un servicio son los de su destinatario, no los del cliente del depósito (§1).
 
-**D2 — Avisa y no bloquea (P2, confirmada por las precisiones).** Mezclar clientes o destinatarios no impide seguir. El aviso sale en el paso 1 (D12) y en el paso 2 (D16).
+**D2 — Avisa y no bloquea (P2, confirmada por las precisiones).** Mezclar destinatarios no impide seguir. Mezclar clientes tampoco, salvo en Almacenamiento (D19). El aviso sale en el paso 1 (D12) y en el paso 2 (D16).
+
+**D19 — En Almacenamiento, una factura es de un solo cliente.** La decidió el usuario el 2026-12-12, después de aprobar el plan, para que el bloqueo por mora no se toque.
+- **La regla:** todos los cobros marcados tienen un cliente en común. Un cobro sin cliente no cuenta.
+- **La guía compartida** entra en la factura de cualquiera de sus clientes. Es la guía de una salida con depósitos de clientes distintos: un solo cobro, que no se puede partir.
+- **Dos períodos de clientes distintos no se unen.** Si un importador pide una factura para depósitos de clientes distintos, sale una factura por cliente.
+- **El destinatario no se restringe:** se elige en el paso 2 (D1). El usuario propuso «mismo cliente y destinatario». Quedó solo el cliente, porque el período y los servicios de un depósito con «Facturar a» nacen con destinatarios distintos (casos 1 y 4 del análisis).
+- **Dónde se exige:**
+  - la pantalla, en toda la entrada Almacenamiento, con período o sin él (D12);
+  - el backend, cuando la unión lleva un período (D9).
+- **Lo que trae:** con un período, el plazo, las retenciones y la deuda son siempre de ese cliente. El caso de P10 deja de presentarse.
+- **Otros servicios no cambia:** sigue libre, con avisos. Ahí la deuda cuenta para el destinatario, no para el cliente.
 
 ### Sin objeción: van con la recomendación del análisis
 
 **D3 — El filtro solo filtra (P1).** Nada sale marcado al abrir. La casilla del encabezado marca o desmarca lo visible. Lo marcado se conserva aunque un filtro lo oculte, y entra en la factura. Vuelve a regir la regla general de `DEC-111` (D5 a D7).
 
 **D4 — Se quedan las dos entradas (P3),** con otro alcance:
-- **Almacenamiento:** a crédito; los períodos y los servicios de uno o varios depósitos.
+- **Almacenamiento:** a crédito; los períodos y los servicios de uno o varios depósitos de un mismo cliente (D19).
 - **Otros servicios:** báscula, guía y montacargas, de contado o a crédito, sin períodos.
 
 **D5 — Una factura con un período sale solo a un tercero registrado (P4),** y el backend lo exige (D10). Sin período, puede salir a un tercero, a una persona no registrada o al consumidor final.
@@ -87,6 +99,9 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 **D9 — La regla de unir (C-ADF-02 y C-ADF-01).**
 - **Sale «mismo destinatario»** de `InvoiceMergeRules.RejectReason` y de las candidatas. Sale el 400 «El cobro {referencia} es de otro destinatario.».
 - **Un período por depósito, entre todos** los cobros: la base y los incluidos (D6). El 400 es el de hoy: «El período {referencia} es del mismo depósito: factúrelo por separado.».
+- **Con un período, un solo cliente (D19).** Si la base o un incluido es un período, todos los cobros que tienen cliente deben tener uno en común. 400: «Los cobros no son de un mismo cliente: una factura con un período de almacenamiento es de un solo cliente.».
+- **Con un período, la base es un período.** Así la factura unida conserva el cliente del depósito, del que salen el plazo, las retenciones y la mora. La pantalla ya lo hace (`consolidationBase`). 400: «La factura base debe ser el período de almacenamiento.».
+- **Las candidatas de C-ADF-01** siguen estas mismas reglas.
 - **Lo demás no cambia:**
   - solo borradores a crédito sin N.º, sin pagos, sin grupo, que no son de $ 0, «No aplica» ni refacturación;
   - contado y crédito no se mezclan;
@@ -102,9 +117,9 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 - Opcional; entero de 0 a 365. El tope es técnico: el acuerdo del cliente solo pide que no sea negativo.
 - **Solo al unir.** Sin `includeInvoiceIds`, 400: «El plazo de pago solo se indica al consolidar.».
 - **Si viene,** el vencimiento es la fecha de la factura más esos días. Si no viene, se calcula como hoy.
-- **Es obligatorio cuando el plazo no tiene un solo dueño,** con la regla de D1 en una clase pura: con un período, más de un cliente entre la base y los incluidos; sin período, destinatarios distintos. 400: «Los cobros son de varios clientes o destinatarios: indique el plazo de pago.».
+- **Es obligatorio cuando el plazo no tiene un solo dueño** (D1): la unión no lleva período y sus cobros tienen destinatarios distintos. La regla va en una clase pura. 400: «Los cobros tienen destinatarios distintos: indique el plazo de pago.».
 - **Las retenciones no cambian:** ya van en el request.
-- **La mora no cambia** (P10 = A): la deuda de la factura unida sigue contando para el cliente del depósito de la base o, sin él, para el destinatario.
+- **La mora no cambia:** la deuda de la factura unida sigue contando para el cliente del depósito de la base o, sin él, para el destinatario. Con D19, una factura con período es de un solo cliente.
 
 ### El paso 1
 
@@ -139,21 +154,21 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
   | --- | --- |
   | Destinatarios distintos, de contado o con algún período | «Los cobros marcados tienen n destinatarios: en el paso 2 se elige a nombre de quién sale la factura.» |
   | Destinatarios distintos, a crédito y sin período | «Los cobros marcados tienen n destinatarios: en el paso 2 se eligen el destinatario, el plazo de pago y las retenciones.» |
-  | Con algún período y más de un cliente | «Los cobros marcados son de n clientes: en el paso 2 se ponen el plazo de pago y las retenciones.» |
 
   Un cobro sin destinatario cuenta como un destinatario más.
+- **El bloqueo de Almacenamiento (D19):** si los cobros marcados no tienen un cliente en común, sale una línea igual a los avisos, antes de ellos: «Los cobros marcados no son de un mismo cliente: en Almacenamiento la factura es de un solo cliente.». «Siguiente: facturar» queda deshabilitado hasta que la operaria desmarque los que sobran. Marcar sigue libre: la casilla del encabezado no cambia.
 - **Los textos:**
   - el título de Almacenamiento: «Borradores a crédito de depósitos»; los otros dos no cambian;
   - sin filas: «No hay cobros para consolidar.»; con filtros: «Ningún cobro con estos filtros.»; con «Solo marcados»: «Ningún cobro marcado.»;
-  - la nota bajo la tabla: «El filtro no marca: la casilla del encabezado marca lo que se ve. Lo marcado se conserva aunque el filtro lo oculte.». En Almacenamiento sigue: «Para juntar servicios sin depósito, use «Otros servicios».». En Otros servicios a crédito sigue: «Sin períodos de almacenamiento: esos van en «Almacenamiento».».
-- **«Siguiente: facturar»** sigue pidiendo 2 o más cobros.
+  - la nota bajo la tabla: «El filtro no marca: la casilla del encabezado marca lo que se ve. Lo marcado se conserva aunque el filtro lo oculte.». En Almacenamiento sigue: «Una factura de Almacenamiento es de un solo cliente. Para juntar servicios de clientes distintos o sin depósito, use «Otros servicios».». En Otros servicios a crédito sigue: «Sin períodos de almacenamiento: esos van en «Almacenamiento».».
+- **«Siguiente: facturar»** sigue pidiendo 2 o más cobros y, en Almacenamiento, un cliente en común (D19).
 
 **D13 — El menú y el encabezado.**
 - **El menú «Consolidar facturas»:** las mismas dos opciones y los mismos atajos. Las descripciones:
-  - Almacenamiento: «Períodos y servicios de depósitos, a crédito»;
+  - Almacenamiento: «Períodos y servicios de los depósitos de un cliente, a crédito»;
   - Otros servicios: «Báscula, guía y montacargas, de contado o a crédito».
 - **La línea de contexto del paso 1:**
-  - Almacenamiento: «A crédito | Períodos y servicios de uno o varios depósitos»;
+  - Almacenamiento: «A crédito | Períodos y servicios de los depósitos de un cliente»;
   - Otros servicios: «Una factura para varios cobros | De contado o a crédito, sin mezclar».
 - **La del paso 2:** «A crédito · n cobros» (en Almacenamiento suma «· Depósito {N.º}» o «· n depósitos») o «De contado · n cobros pagados». Ya no dice «Destinatario: …»: ahora es un campo del formulario.
 
@@ -192,10 +207,9 @@ El detalle está en §3 del análisis. Aquí va lo que este plan cambia.
 | --- | --- |
 | Destinatarios distintos, a crédito | «Los cobros tienen n destinatarios: la factura sale a nombre del que se elija aquí.» |
 | Destinatarios distintos, de contado | «Los cobros tienen n destinatarios: cada cobro queda a nombre del que se elija aquí.» |
-| Con algún período y más de un cliente | «Los cobros son de n clientes: el plazo de pago y las retenciones se ponen a mano. La deuda cuenta para {cliente del depósito de la base}.» |
 | A crédito, sin período y con destinatarios distintos | «El plazo de pago y las retenciones se ponen a mano.» |
 
-La segunda frase del tercer aviso sale de P10 = A: la deuda cuenta para el cliente del período más antiguo.
+Con D19 no hay aviso de varios clientes: con un período, la factura es de un solo cliente.
 
 ### El aviso de «Facturar» y «Deshacer grupo»
 
@@ -212,8 +226,8 @@ La segunda frase del tercer aviso sale de P10 = A: la deuda cuenta para el clien
 
 | Contrato | Cambio |
 | --- | --- |
-| C-ADF-02 (`PATCH billing/invoices/{id}/issue`) | **Aditivo:** `paymentTermDays` (entero de 0 a 365, opcional). Cambia la regla de unir (D9). Sale un 400 y entran cuatro (D10 y D11) |
-| C-ADF-01 (`GET billing/invoices/{id}/merge-candidates`) | Sin cambio de forma. Las candidatas ya no se filtran por destinatario. Queda sin uso en la pantalla |
+| C-ADF-02 (`PATCH billing/invoices/{id}/issue`) | **Aditivo:** `paymentTermDays` (entero de 0 a 365, opcional). Cambia la regla de unir (D9 y D19). Sale un 400 y entran seis (D9, D10 y D11) |
+| C-ADF-01 (`GET billing/invoices/{id}/merge-candidates`) | Sin cambio de forma. Las candidatas ya no se filtran por destinatario y siguen las reglas de D9. Queda sin uso en la pantalla |
 | C-CF-01, C-ACF-06 y C-F08-07 | Sin cambio |
 
 Sin migración.
@@ -222,18 +236,18 @@ Sin migración.
 
 | Fase | Archivos (principales) |
 | --- | --- |
-| BE-1 | **Cambian:**<br>• `BA/Billing/Common/Services/InvoiceMerge.cs`: `RejectReason`, las candidatas y `LoadValidatedAsync` (D9)<br>• `BA/Billing/Commands/IssueInvoice/IssueInvoiceCommand.cs`, `IssueInvoiceValidator.cs` e `IssueInvoiceHandler.cs` (D10 y D11)<br>• `BA/Billing/Common/Services/InvoiceRecipientAssigner.cs` (D10)<br>• `B/Wms.Api/Controllers/v1/BillingController.cs`: el request de «Facturar» (`:341`, `:1022`)<br>**Nuevo:** la regla pura de D1 y D11, en `BA/Billing/Common/Services/`<br>**Pruebas:** `B/Wms.Tests/Billing/InvoiceMergeRulesTests.cs` y las de la regla nueva; `B/Wms.IntegrationTests/Billing/InvoiceMergeTests.cs`; regresión de `ConsolidationChargesTests.cs` e `InvoiceGroupTests.cs` |
-| FE-1 | **Cambian:**<br>• `FB/contracts/invoice-issue.ts` (D11)<br>• `FB/components/InvoiceIssueForm.vue` (D14 y D16)<br>• `FB/components/InvoiceGroupIssueForm.vue` (D15 y D16)<br>• `FB/components/InvoiceConsolidationDialog.vue` y `FB/composables/useConsolidationState.ts`: pasan la precarga al paso 2<br>**Nuevo:** `FB/utils/consolidation-preload.ts`, la regla pura de D1, con su spec<br>**Sale:** `FB/components/InvoiceIssueFixedRecipient.vue`<br>**Specs:** `test/components/billing/invoice-consolidation.spec.ts`, `invoice-issue-merge.spec.ts`, `invoice-issue-dialog.spec.ts` e `invoice-group.spec.ts`; la fuente simulada `test/fixtures/billing/consolidation.mock.ts` |
-| FE-2 | **Cambian:**<br>• `FB/utils/consolidation.ts` y `FB/composables/useConsolidationState.ts` (D3, D6 y D12)<br>• `FB/components/ConsolidationChargesStep.vue` (D12)<br>• `FB/components/InvoiceConsolidateMenu.vue` (`:30-31`) e `InvoiceConsolidationDialog.vue` (`:133-149`) (D13)<br>• `FB/utils/consolidation-notice.ts` y `FB/composables/useConsolidationNotice.ts` (D17)<br>• `FB/components/InvoiceGroupBlock.vue` (`:164-172`) (D18)<br>**Specs:** `test/unit/billing/consolidation.spec.ts` y `consolidation-notice.spec.ts`; `test/components/billing/invoice-consolidation.spec.ts` e `invoice-issue-consolidate-notice.spec.ts` |
+| BE-1 | **Cambian:**<br>• `BA/Billing/Common/Services/InvoiceMerge.cs`: `RejectReason`, las candidatas y `LoadValidatedAsync` (D9)<br>• `BA/Billing/Commands/IssueInvoice/IssueInvoiceCommand.cs`, `IssueInvoiceValidator.cs` e `IssueInvoiceHandler.cs` (D10 y D11)<br>• `BA/Billing/Common/Services/InvoiceRecipientAssigner.cs` (D10)<br>• `B/Wms.Api/Controllers/v1/BillingController.cs`: el request de «Facturar» (`:341`, `:1022`)<br>**Nuevo:** la regla pura de D1, D11 y D19, en `BA/Billing/Common/Services/`<br>**Pruebas:** `B/Wms.Tests/Billing/InvoiceMergeRulesTests.cs` y las de la regla nueva; `B/Wms.IntegrationTests/Billing/InvoiceMergeTests.cs`; regresión de `ConsolidationChargesTests.cs` e `InvoiceGroupTests.cs` |
+| FE-1 | **Cambian:**<br>• `FB/contracts/invoice-issue.ts` (D11)<br>• `FB/components/InvoiceIssueForm.vue` (D14 y D16)<br>• `FB/components/InvoiceGroupIssueForm.vue` (D15 y D16)<br>• `FB/components/InvoiceConsolidationDialog.vue` y `FB/composables/useConsolidationState.ts`: pasan la precarga al paso 2<br>**Nuevo:** `FB/utils/consolidation-preload.ts`, la regla pura de D1 y D19, con su spec<br>**Sale:** `FB/components/InvoiceIssueFixedRecipient.vue`<br>**Specs:** `test/components/billing/invoice-consolidation.spec.ts`, `invoice-issue-merge.spec.ts`, `invoice-issue-dialog.spec.ts` e `invoice-group.spec.ts`; la fuente simulada `test/fixtures/billing/consolidation.mock.ts` |
+| FE-2 | **Cambian:**<br>• `FB/utils/consolidation.ts` y `FB/composables/useConsolidationState.ts` (D3, D6, D12 y D19)<br>• `FB/components/ConsolidationChargesStep.vue` (D12)<br>• `FB/components/InvoiceConsolidateMenu.vue` (`:30-31`) e `InvoiceConsolidationDialog.vue` (`:133-149`) (D13)<br>• `FB/utils/consolidation-notice.ts` y `FB/composables/useConsolidationNotice.ts` (D17)<br>• `FB/components/InvoiceGroupBlock.vue` (`:164-172`) (D18)<br>**Specs:** `test/unit/billing/consolidation.spec.ts` y `consolidation-notice.spec.ts`; `test/components/billing/invoice-consolidation.spec.ts` e `invoice-issue-consolidate-notice.spec.ts` |
 | I | **Documentos:**<br>• `D/contexto/decisiones.md`: `DEC-115`, con sus marcas en `DEC-109`, `DEC-111`, `DEC-112`, `DEC-113` y `DEC-114` (§7.6 del análisis)<br>• `D/contexto/patrones-de-interfaz.md` (PI-32, «Modal de consolidación»)<br>• `D/contexto/estado.md` y `D/planes/README.md`<br>• el informe `D/planes/sprint-11/informe-qa-consolidacion-manual-2026-12-12.md`, con sus evidencias en `D/planes/sprint-11/evidencias-consolidacion-manual/` |
 
 ## 5. Fases
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D5, D6 y D9 a D11 | — | Pendiente |
-| FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11 | — (en paralelo con BE-1) | Pendiente |
-| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17 y D18 | FE-1 | Pendiente |
+| BE-1 | D5, D6, D9 a D11 y D19 | — | Pendiente |
+| FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11, la regla pura de D19 y la línea de contexto del paso 2 (D13) | — (en paralelo con BE-1) | Pendiente |
+| FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | Pendiente |
 | I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | Pendiente |
 
 - **Por qué el paso 2 va primero.** Con el paso 1 de hoy, todo llega al paso 2 con el mismo destinatario, así que FE-1 deja la pantalla funcionando igual, con el destinatario precargado y editable. FE-2 abre la tabla y con ella aparecen los casos mezclados. Ninguna fase deja la pantalla a medias.
@@ -250,13 +264,13 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Hoy la base l
 | QA-CM-02 | **Las columnas (D12):** «Depósito», «Cliente» y «Destinatario» salen con su filtro en las tres variantes; un cobro cuyo destinatario no tiene otro cobro sale en la tabla |
 | QA-CM-03 | **Casos 1 y 4:** el período y el montacargas de un depósito cuyo cliente tiene «Facturar a». En el paso 2 el destinatario sale vacío, con su aviso; el plazo y las retenciones, precargados con los del cliente. Se elige el «Facturar a» y sale una sola factura |
 | QA-CM-04 | **Caso 5, un cliente:** períodos de dos depósitos del mismo cliente y del mismo destinatario. Todo sale precargado y sale una sola factura |
-| QA-CM-05 | **P6:** períodos de depósitos de dos clientes. Salen los dos avisos; «Plazo de pago (días)» vacío y obligatorio; «Sin retenciones». Con el plazo digitado, el vencimiento de la factura es la fecha más esos días |
+| QA-CM-05 | **Un solo cliente (D19):** al marcar períodos de depósitos de dos clientes sale el bloqueo y «Siguiente: facturar» queda deshabilitado; al desmarcar uno, se habilita. Una guía compartida entra con el período de cualquiera de sus clientes. Por el API, un período con un cobro de otro cliente da 400 |
 | QA-CM-06 | **Un período por depósito (D6):** al marcar un segundo período del mismo depósito se desmarca el primero, con «Un período por depósito». Por el API, dos períodos del mismo depósito entre los incluidos dan 400 |
 | QA-CM-07 | **Otros servicios a crédito, mismo destinatario:** el destinatario, el plazo y las retenciones salen precargados |
-| QA-CM-08 | **Otros servicios a crédito, destinatarios distintos:** el aviso; el destinatario vacío; el plazo y las retenciones a mano. Se factura a una persona no registrada |
+| QA-CM-08 | **Otros servicios a crédito, destinatarios distintos:** el aviso; el destinatario vacío; «Plazo de pago (días)» vacío y obligatorio; «Sin retenciones». Se factura a una persona no registrada. Con el plazo digitado, el vencimiento de la factura es la fecha más esos días |
 | QA-CM-09 | **Caso 3:** de contado, las básculas de un día con destinatarios distintos, a «Consumidor final». Sale un grupo, y cada cobro queda a nombre de «Consumidor Final» |
 | QA-CM-10 | **De contado, mismo destinatario:** sale precargado y se puede cambiar |
-| QA-CM-11 | **El backend (D9 a D11),** por el API: sin `recipient` con destinatarios distintos, 400; sin `paymentTermDays` con clientes distintos, 400; un período a una persona no registrada, 400; `paymentTermDays` sin `includeInvoiceIds`, 400; un cobro de otro destinatario ya se une |
+| QA-CM-11 | **El backend (D9 a D11),** por el API: sin `recipient` con destinatarios distintos, 400; sin `paymentTermDays` a crédito sin período con destinatarios distintos, 400; un período incluido con una base que no es un período, 400; un período a una persona no registrada, 400; `paymentTermDays` sin `includeInvoiceIds`, 400; un cobro de otro destinatario ya se une |
 | QA-CM-12 | **El aviso de «Facturar» (D17):** un período con cobros del depósito a nombre de otro destinatario los cuenta, y su enlace abre Almacenamiento con el filtro «Depósito» y los cobros marcados |
 | QA-CM-13 | **«Deshacer grupo» (D18):** el diálogo dice a nombre de quién vuelven los cobros, y vuelven así a Pendientes |
 | QA-CM-14 | **Regresión:** «Facturar» de una sola factura no cambia (destinatario, plazo y retenciones); la tasa pendiente bloquea la fila; contado y crédito no se mezclan; lo de `DEC-113` sigue igual (los avisos al pie, la «X», el popover y el resumen) |
@@ -265,7 +279,8 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Hoy la base l
 
 - **Una unión a crédito equivocada no se separa.** Anular y refacturar devuelve un solo borrador con todas las líneas (§3.4 del análisis). Lo bajan: nada marcado al abrir, las columnas de cliente y destinatario, los avisos y el paso 2 como revisión.
 - **El plazo a mano puede quedar mal digitado.** Queda en el vencimiento de la factura, y de él dependen el estado «Vencida» y la mora. El campo muestra «Vence el …» antes de facturar.
-- **La mora de una factura de varios clientes cuenta solo para uno** (P10).
+- **Un importador con depósitos de clientes distintos recibe una factura por cliente** (D19). Es el costo de no tocar el bloqueo.
+- **La guía compartida va en la factura de uno de sus clientes,** y su deuda cuenta para ese cliente.
 - **Se pierde «mismo destinatario» como red de seguridad del backend.** La reemplazan las reglas de D9 a D11.
 - **Muchos cobros en la tabla.** C-CF-01 no pagina y la tabla no tiene desplazamiento virtual (D8). El volumen real de staging no se conoce.
 - **El destinatario original de cada cobro se reemplaza** al unir o agrupar. De contado, deshacer no lo devuelve (D7).
@@ -274,19 +289,23 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Hoy la base l
 
 - Separar una unión a crédito ya facturada.
 - Filtros de C-CF-01 en el servidor, y el conteo de cobros pendientes en staging.
-- Que la deuda de una factura de varios clientes cuente para todos ellos (P10, opción C).
+- Unir en una factura con período depósitos de clientes distintos (D19), y que una deuda cuente para varios clientes (P10, opciones B y C).
 - Editar el plazo cuando sale precargado, y digitarlo en «Facturar» de una sola factura.
 - Unir contado con crédito, y dos períodos de un mismo depósito.
 - Devolver a cada cobro su destinatario anterior al deshacer un grupo: pide una migración.
 
 ## 9. Preguntas para el usuario
 
-Todas respondidas el 2026-12-12: el usuario aprobó el plan con «Sí, con P10 = A».
+Todas respondidas el 2026-12-12: el usuario aprobó el plan con «Sí, con P10 = A» y después decidió D19 con «Sí, déjala así».
 
 - **P10 — ¿A qué cliente se le cuenta la deuda de una factura que une depósitos de clientes distintos?** Hoy la deuda de una factura con período cuenta para el cliente del depósito de la base, y de ella depende el bloqueo de salidas por mora.
-  - **A (elegida): al cliente del período más antiguo, como hoy.** Sin cambio de código. El aviso del paso 2 lo dice (D16).
+  - **A (elegida): al cliente del período más antiguo, como hoy.** Sin cambio de código. **Con D19 el caso ya no se presenta:** una factura con período es de un solo cliente.
   - B: al destinatario de la factura. Pide que la factura de varios clientes quede sin cliente del depósito. Toca las listas de Facturas, la búsqueda por cliente y la refacturación: necesita su propio análisis.
   - C: a todos los clientes de sus depósitos. Es lo más justo y lo más caro: cambia cómo se calcula la mora en cuatro lugares.
+- **P11 — ¿Se restringe Almacenamiento a un solo cliente?** Sí (D19). La pidió el usuario después de aprobar. Se revisaron tres variantes:
+  - «mismo cliente y destinatario», la que propuso: descartada, porque vuelve a impedir los casos 1 y 4;
+  - **«un solo cliente», con el destinatario en el paso 2: la elegida;**
+  - la guía compartida: entra con cualquiera de sus clientes («Sí, déjala así»).
 - **Aprobado con el plan, sin objeción:**
   - la lectura de D1, incluido el caso de Almacenamiento sin período;
   - D3 a D8, con la recomendación del análisis;

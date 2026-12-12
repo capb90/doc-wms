@@ -1,6 +1,6 @@
 # Análisis — «Consolidar facturas» con unión manual y destinatario al final
 
-> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. **El usuario respondió P6 y precisó la precarga del paso 2 el 2026-12-12 (§13).** El plan cerrado `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md` quedó aprobado el 2026-12-12, con P10 = A.
+> **Fecha:** 11 de diciembre de 2026. **Estado:** análisis terminado. **El usuario respondió P6 y precisó la precarga del paso 2 el 2026-12-12 (§13).** El plan cerrado `planes/sprint-11/plan-cerrado-consolidacion-manual-2026-12-12.md` quedó aprobado el 2026-12-12, con P10 = A, y ajustado el mismo día: en Almacenamiento, una factura es de un solo cliente (§13).
 >
 > **Origen:** el usuario, 2026-12-11. Agrupar por destinatario (`DEC-114`) impide uniones que la operaria de Facturación hace a diario, por ejemplo el período y el montacargas de un mismo depósito. El usuario propone que la unión sea manual y que el destinatario se elija al final, en «Facturar».
 >
@@ -426,3 +426,15 @@ El usuario respondió P6 y precisó qué se precarga en el paso 2. Las demás pr
 - **Las retenciones ya se editan en el paso 2** y van en el request (`InvoiceIssueForm.vue:411`, `:573-580`). Basta con no precargarlas.
 - **Queda una pregunta nueva, la mora.** La deuda de una factura cuenta para el cliente del depósito de la base (`BA/Billing/Common/Services/ClientCreditBlockEvaluator.cs:78`). En una factura de depósitos de clientes distintos, contaría solo para uno. Fue P10 en el plan cerrado, y el usuario eligió A el 2026-12-12: cuenta para el cliente del período más antiguo, como hoy.
 - **P9 se ajusta:** sin desplazamiento virtual. Las filas de la tabla tienen alto variable y el de PrimeVue pide un alto fijo.
+
+**Después de aprobar el plan (2026-12-12): un solo cliente en Almacenamiento.**
+
+- **El usuario confirmó el caso 6c:** un importador que es el destinatario puede pedir una sola factura para depósitos de clientes distintos. También, dos depósitos de un mismo cliente pueden tener un «Facturar a» distinto.
+- **Propuso:** «Que solo se pueda unir facturas del mismo cliente y destinatario; asi si el destinatario pide unir facturas solo se puede del mismo cliente, creo que es lo mejor para el flujo, asi el bloqueo no se toca».
+- **Quedó en «un solo cliente»** (D19 del plan cerrado):
+  - «mismo destinatario» se descartó como bloqueo, porque vuelve a impedir los casos 1 y 4: el período nace a nombre del «Facturar a» y el montacargas a nombre del cliente;
+  - el destinatario se sigue eligiendo en el paso 2;
+  - la guía de una salida con depósitos de clientes distintos entra en la factura de cualquiera de sus clientes («Sí, déjala así»);
+  - al importador con depósitos de clientes distintos le sale una factura por cliente.
+- **Lo que cambia frente a lo de arriba:** con un período, el plazo, las retenciones y la deuda son siempre de un solo cliente. El plazo a mano queda solo para una factura a crédito sin período con destinatarios distintos, y el caso de P10 deja de presentarse.
+- **Quién elige el destinatario de esa guía:** el operario de Comercio Exterior, al confirmar la salida. Con depósitos de varios clientes, la pantalla no preselecciona a nadie (`BA/Exits/Common/ExitGuideChargeRules.cs:18-29`; `F/app/features/exits/components/ExitConfirmDialog.vue:273`).
