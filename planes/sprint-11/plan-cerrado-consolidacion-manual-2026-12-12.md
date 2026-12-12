@@ -2,7 +2,7 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanuda. En ejecución por fases (§5).
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanudó. **Ejecutado completo el 2026-12-12** (BE `ee4dcf42`, FE `17bf848`, docs `d0b91ed`, `DEC-115`): las cuatro fases están cerradas (§5 y §10). Falta la QA del usuario en local y su aprobación para fusionar la rama `ac/ajustes-demo-facturacion` en `develop`.
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
@@ -248,7 +248,7 @@ Sin migración.
 | BE-1 | D5, D6, D9 a D11 y D19 | — | **Cerrada el 2026-12-12** (BE `ee4dcf42`) |
 | FE-1 | El paso 2: D1 y D14 a D16, con el campo nuevo de D11, la regla pura de D19 y la línea de contexto del paso 2 (D13) | — (en paralelo con BE-1) | **Cerrada el 2026-12-12** (FE `0ca773c`) |
 | FE-2 | El paso 1 y lo demás: D3, D4, D8, D12, D13, D17, D18 y el bloqueo de D19 | FE-1 | **Cerrada el 2026-12-12** (FE `fbc54bc`) |
-| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | En curso desde el 2026-12-12 |
+| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CM-01 a 14 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1, FE-1 y FE-2 | **Cerrada el 2026-12-12** (FE `17bf848`, docs `d0b91ed`) |
 
 - **Por qué el paso 2 va primero.** Con el paso 1 de hoy, todo llega al paso 2 con el mismo destinatario, así que FE-1 deja la pantalla funcionando igual, con el destinatario precargado y editable. FE-2 abre la tabla y con ella aparecen los casos mezclados. Ninguna fase deja la pantalla a medias.
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos. FE-1 programa contra el contrato de §3 y lo prueba con la fuente simulada.
@@ -373,3 +373,34 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas comp
   - comprobar en el navegador que las ocho columnas caben a 1440 px sin desplazamiento horizontal. La fase lo calculó (unos 990 px de mínimos en un modal de 1312 px) pero no lo vio;
   - el mensaje de «Deshacer grupo» conserva «con su destinatario», que choca con la línea nueva de D18. La fase I lo quita.
 - **Pruebas:** specs de facturación 452/452; `yarn typecheck` sin errores; lint de los 22 archivos tocados sin problemas.
+
+### I — cerrada el 2026-12-12 (FE `17bf848`, docs `d0b91ed`)
+
+- **El ajuste previo:** el mensaje de «Deshacer grupo» ya no dice «con su destinatario» (FE `17bf848`). El backend no cambió: sigue en `ee4dcf42`.
+- **Compuertas:**
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `dotnet build Wms.sln` | 0 errores | 0 errores |
+  | `Wms.Tests` | 3868 | 3878 de 3878 |
+  | `Wms.IntegrationTests` | 1299 | 1303 de 1305 |
+  | `yarn test` | 1848 en 268 archivos | 1879 de 1879, en 269 |
+  | `yarn typecheck` | 0 errores | 0 errores |
+  | `yarn eslint` | 44 errores, 144 avisos | Sin cambio |
+  | `yarn build` | Exit 0 | Exit 0 |
+
+  - Las 2 pruebas de integración que fallaron no son de este plan: `VehicleLabelTests` y `NationalizedInventoryReportTests` siembran la misma placa y chocan a veces en `idx_vehicle_plate`. Repetidas sus dos clases, pasan 14 de 14. No se abrió ficha.
+- **QA:** QA-CM-01 a QA-CM-14 pasan, a 1440×900. Sin defectos: la última ficha sigue siendo `DEF-F11-042`.
+  - Las ocho columnas caben a 1440 px sin desplazamiento horizontal, en Almacenamiento, de contado y a crédito.
+  - Se facturaron `QA-CM-03`, `QA-CM-04` y `QA-CM-08`. `QA-CM-08` vence el 29/12/2026, con el plazo digitado de 17 días.
+  - El grupo de QA-CM-09 se armó y se deshizo en QA-CM-13.
+  - **No verificable en local:** la guía compartida de dos clientes (QA-CM-05) y la tasa pendiente (QA-CM-14), porque `wmsdb` no tiene ninguna. Las cubren las pruebas automáticas.
+- **Documentos (docs `d0b91ed`):** `DEC-115`, con sus marcas de enmienda en `DEC-109`, `DEC-111`, `DEC-112`, `DEC-113` y `DEC-114`; PI-32; `estado.md`; el informe `informe-qa-consolidacion-manual-2026-12-12.md` y 27 evidencias.
+- **Revisión de la sesión orquestadora, en la app local:** el paso 1 de Otros servicios abre sin nada marcado y sin los `Select`, con las ocho columnas sin desplazamiento horizontal a 1440 px, de contado y a crédito. QRI120 y QRI223 siguen sin facturar.
+- **Observaciones para el usuario** (informe §4). No son defectos:
+  - el «Tipo» del documento de una persona precargada sale vacío en el paso 2. «Facturar» de una sola factura hace lo mismo;
+  - el período de $ 0 de 2026BA00013 se puede marcar en Almacenamiento. Así era antes de este plan;
+  - mientras se factura, la línea de contexto del paso 2 parpadea «A crédito · 0 cobros». Ya pasaba antes de este plan;
+  - las decisiones de BE-1, FE-1 y FE-2 de este apartado, sin cambio.
+- **Lo que quedó corriendo:** el API en 5281 (BE `ee4dcf42`) y el frontend en 3000 (FE `17bf848`).
+- **Lo que falta:** la QA del usuario y su aprobación para fusionar `ac/ajustes-demo-facturacion` en `develop`.
