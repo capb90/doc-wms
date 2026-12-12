@@ -367,3 +367,12 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
   - «Tiquete» sigue en «—»;
   - se revisan los demás lugares de Pendientes y de Facturas con el mismo «—» por la misma causa.
 - **La fase:** FE-3, con QA en el navegador en la misma sesión (QA-CD-13) y pruebas acotadas. La suite completa va en la fase I del plan siguiente.
+- **FE-3 — cerrada el 2026-12-11 (FE `201e14b`).**
+  - `pendingPlateReference` (`pending-queues.ts`) da la placa de una báscula o guía sin tiquete. La usan el título de la tarjeta de Pendientes (`OtherServicesPendingTab.vue`) y el del panel (`OtherServicePanel.vue`), con `VehiclePlateTag`. «Tiquete» sigue en «—».
+  - **Desvío:** la línea de debajo del panel ya no repite la placa, por la regla de D11.
+  - **Revisados sin cambio:**
+    - Facturas ya mostraba la placa en su columna;
+    - Consolidadas no muestra ni la placa ni «—», y mostrarla exigiría tocar el backend;
+    - el bloque del grupo lleva la placa en «Detalle».
+  - **Pruebas:** specs 22 de 22, con un caso de QRI120; `typecheck` 0; lint de los 5 archivos, limpio. La suite completa va en la fase I del plan siguiente.
+  - **QA-CD-13 pasa,** a 1440×900. Las capturas están en `evidencias-consolidar-por-destinatario/qa-cd-13-*.png`. QRI120 y QRI223 siguen sin facturar.
