@@ -2,7 +2,7 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); BE-1 (BE `64079335`) y FE-1 (FE `0f13b50`) cerradas; falta la fase I:
+> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`:
 > - P1: «Tanto en "Servicios" o "Almacenamiento" debe ser al destinatario siempre, es a nombre de quien sale la factura y realiza el pago y no siempre es igual que el cliente. Adicional que aparezca en el label del select si es un "Tercero registrado", "Conductor del vehiculo", "Persona no registrada" o "Consumidor final"».
 > - P2: «Fijo, como de contado».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -130,7 +130,7 @@ Un cobro sin destinatario (`Pending`) no tiene clave y no sale (D9).
 | --- | --- | --- | --- |
 | BE-1 | D5 y D6 (C-CF-01) | — | **Cerrada el 2026-12-11** (BE `64079335`) |
 | FE-1 | D1 a D4 y D6 a D9 | — (en paralelo con BE-1) | **Cerrada el 2026-12-11** (FE `0f13b50`) |
-| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CD-01 a 10 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1 y FE-1 | Pendiente |
+| I | • Compuertas completas del BE y del FE<br>• reiniciar el API (5281) con BE-1<br>• QA-CD-01 a 10 en el navegador<br>• documentos<br>• deja corriendo el API (5281) y el frontend (3000) | BE-1 y FE-1 | **Cerrada el 2026-12-11, salvo la fusión** (docs `55fc8cf`, `DEC-114`; sin cambios de código) |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos. FE-1 programa contra el contrato de este plan y lo prueba con la fuente simulada.
 - **Las pruebas:** cada fase corre solo las de lo que toca, el lint, `yarn typecheck` y `dotnet build`. La suite completa va en la fase I.
@@ -228,3 +228,30 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
   - `test/components/billing`, `test/unit/billing` y `test/unit/guards`: 452 de 452;
   - `AppRecipientPicker.spec.ts`: 8 de 8.
 - **Mientras el API (5281) no corra con BE-1,** la consolidación local no carga, porque el esquema exige `billToIsDriver`.
+
+### I — cerrada el 2026-12-11, salvo la fusión (docs `55fc8cf`)
+
+- **Sin cambios de código.** El backend sigue en `64079335` y el frontend en `0f13b50`.
+- **Compuertas, antes y después:**
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `dotnet build` | 0 errores | 0 errores (70 avisos, ninguno de BE-1) |
+  | `Wms.Tests` | 3849 | 3859 de 3859 |
+  | `Wms.IntegrationTests` | 1294 | 1299 de 1299 |
+  | `yarn test` | 1815 | 1830 de 1830 |
+  | `yarn typecheck` | 0 | 0 |
+  | lint | 44 errores, 144 avisos | sin cambio; los 22 archivos de FE-1 dan 0 |
+  | `yarn build` | exit 0 | exit 0 |
+
+- **QA-CD-01 a 10 pasan,** a 1440×900; 08 y 09 se probaron por el API. **Sin defectos:** la última ficha sigue siendo `DEF-F11-042`.
+- **QRI120 y QRI223 quedan sin facturar** para la QA del usuario.
+  - Se facturaron, con datos creados por el API, `QA-CD-01` (dos borradores nuevos de «Consumidor Final»), `QA-CD-04` (2026BA00001 con su período) y `QA-CD-08`.
+  - Quedan además dos terceros registrados con 2 borradores a crédito, un «Conductor del vehículo» (Conductor Prueba QA) y una «Persona no registrada».
+- **Documentos:** `DEC-114`, con sus marcas en `DEC-109`, `DEC-112` y `DEC-113`; PI-32; `estado.md`; y el informe `informe-qa-consolidar-por-destinatario-2026-12-11.md`, con 29 evidencias.
+- **Observaciones para el usuario** (informe, §4):
+  - **El riesgo de §7:** 2026BA00001, 0002, 0003 y 0015 facturan el período a un tercero distinto de su cliente. Su próximo período no se juntará con los cobros a nombre del cliente.
+  - El documento se escribe «Doc. 4040401» en el paso 1 y «CC 4040401» en el paso 2.
+  - La báscula sin tiquete (QRI120) sale con «—» en «Referencia». Ya pasaba antes.
+  - Con un solo depósito, «Depósito» no se elige solo.
+- **Servidores:** el API en 5281 (PID 41096, BE `64079335`) y el frontend en 3000 (PID 6407, FE `0f13b50`).
