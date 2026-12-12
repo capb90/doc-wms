@@ -71,8 +71,8 @@ No son defectos. Se anotan para que el usuario decida.
 
 **Lo que se vio en esta fase:**
 
-11. **El documento se escribe distinto en los dos pasos:** en la opción del paso 1, «Doc. 4040401»; en el paso 2, «CC 4040401». Los registrados dicen «NIT …» en los dos.
-12. **La báscula sin tiquete sale con «—» en «Referencia»** de la tabla del paso 1 (QRI120): la placa viene en `referenceDetail` y no se muestra. Así era desde `DEC-113`; en la tarjeta de Pendientes pasa lo mismo.
+11. ~~**El documento se escribe distinto en los dos pasos:**~~ **Resuelta en §11 del plan (D10), ver §8:** en la opción del paso 1, «Doc. 4040401»; en el paso 2, «CC 4040401». Los registrados dicen «NIT …» en los dos.
+12. ~~**La báscula sin tiquete sale con «—» en «Referencia»**~~ **Resuelta en §11 del plan (D11), ver §8; la tarjeta de Pendientes no cambia:** de la tabla del paso 1 (QRI120): la placa viene en `referenceDetail` y no se muestra. Así era desde `DEC-113`; en la tarjeta de Pendientes pasa lo mismo.
 13. **El aviso dice «1 cobro más»** («Consumidor Final tiene 1 cobro más a crédito de otros servicios.»); el plan escribía «1 más». Es el texto de D15 de `DEC-112`.
 14. **En Almacenamiento, con un solo depósito para el destinatario, hay que elegirlo:** el `Select` «Depósito» no se llena solo.
 
@@ -113,3 +113,71 @@ Todo se creó con la app o con el API: usos de montacargas con «Requiere factur
   - El aviso de «Facturar» de QRI120.
 - **Las observaciones de §4,** sobre todo el riesgo de §7 en los depósitos con «Facturar a».
 - **La fusión en `develop` y el despliegue,** con su aprobación. La rama trae `DEC-109` a `DEC-114`.
+
+## 8. Ajustes de la QA del usuario (§11 del plan, D10 y D11): fase I-2
+
+> **Fecha:** 2026-12-11. **Código probado:** BE `86df79ec` (BE-2, sobre `64079335`) y FE `7b6d432` (FE-2, sobre `0f13b50`), en la misma rama. La fase I-2 no cambió código.
+> **El API (5281)** corría con un binario anterior a BE-2 (sin `idType`): se detuvo y se arrancó de nuevo sobre el HEAD de BE con `preview_start` `wms-api`. Swagger muestra `idType` en `InvoiceRecipientRefDto`. **El frontend (3000)** es el dev server con HMR, en el HEAD de FE.
+> Mismo ambiente, usuario y reglas de datos que en §1 a §5. Navegador a 1440 × 900. Sin SQL y sin migración. QRI120 y QRI223 siguen sin facturar.
+
+### 8.1 Compuertas (suite completa)
+
+| Compuerta | Antes (fase I: BE `64079335`, FE `0f13b50`) | Después (BE `86df79ec`, FE `7b6d432`) | Resultado |
+| --- | --- | --- | --- |
+| `dotnet build Wms.sln` | 0 errores (70 avisos) | **0 errores**, 70 avisos (56 NU1902, 72 NU1903 de paquetes; 10 CS8631 y 2 CS8602 de pruebas ajenas). Ninguno en los archivos de BE-2 | Verde |
+| `dotnet test Wms.Tests` | 3859 | **3868 de 3868** (+9: `InvoiceRecipientKindsTests`) | Verde |
+| `dotnet test Wms.IntegrationTests` | 1299 | **1299 de 1299** (8 min 38 s). BE-2 sumó aserciones a pruebas que ya existían, no pruebas nuevas | Verde |
+| `yarn test` | 1830 en 266 archivos | **1848 de 1848** en 268 archivos (+18, dos specs nuevas de FE-2) | Verde |
+| `yarn typecheck` | 0 | **0**, exit 0 | Verde |
+| `yarn eslint . --ignore-pattern '.claude/**'` | 44 errores, 144 avisos | **44 errores, 144 avisos** (exit 1 por los previos). Los 22 archivos de FE-2 dan 0 | Sin cambio |
+| `yarn build` | Exit 0 | **Exit 0** («Build complete!»), con el dev server de 3000 en marcha; el árbol quedó limpio y 3000 sigue en 200 | Verde |
+
+- **La prueba intermitente de BE-2** (63 de 64 una vez, sin identificar): en la suite completa no falló ninguna. Además se corrieron dos veces más las 8 clases que usan `InvoiceRecipientRefDto`, con registro TRX: **64 de 64 en las dos** (33 s cada una). No se pudo identificar porque no volvió a fallar en ninguna de las tres corridas; queda anotada como intermitente sin evidencia nueva.
+- **`wms-postgres-db`** quedó como estaba. Testcontainers usó sus propios contenedores, que se retiran solos.
+
+### 8.2 QA en el navegador (QA-CD-11 y 12)
+
+| Caso | Resultado | Qué se vio | Evidencia |
+| --- | --- | --- | --- |
+| QA-CD-11 | **PASA** | **El documento con su tipo (D10).** **Paso 1, Otros servicios a crédito:** «Conductor Prueba QA · Conductor del vehículo» con «CC 4040401», «Persona QA No Conductor · Persona no registrada» con «CC 7070701» (antes «Doc.»), los terceros con «NIT 830000002» y «NIT 820000001», y «Consumidor Final · Consumidor final» sin documento. El buscador encuentra por «4040401». **Paso 2 a crédito:** «CC 4040401 · Conductor del vehículo · Paga a 30 días · Cambiar en el paso 1»: ahora coinciden los dos pasos. **Almacenamiento:** «Conductor Prueba QA», «CC 4040401», y el mismo pie en el paso 2 de 2026BA00017. **De contado:** las mismas opciones de QA-CD-05 con «NIT …», y en el paso 2, «NIT 820000001 · 2 cobros pagados de este destinatario». **Pendientes:** la tarjeta dice «Facturar a Conductor Prueba QA CC 4040401» y el detalle, «Destinatario Conductor Prueba QA CC 4040401»; QRI120, «NIT 222222222222». **Facturas (Archivadas, Báscula):** «Comprador Prueba QA · CC 900000777» y «Consumidor Final · NIT 222222222222». **Página de la factura** QA-MPFC-0001: el encabezado «Báscula · Comprador Prueba QA · CC 900000777» y «Facturar a … CC 900000777». **Grupo** (QA-AQ-02): «Facturado a Consumidor Final · NIT 222222222222». **Por el API:** todos los `billTo` de C-CF-01 y todos los `recipient` de las cinco pestañas de Facturas traen `idType` («Nit» para los registrados y «Consumidor Final», «Cc» para las personas); ninguno nulo | `qa-cd-11-paso-1-credito-opciones-con-tipo.jpg`, `qa-cd-11-paso-1-conductor-elegido.jpg`, `qa-cd-11-paso-2-credito-cc-4040401.jpg`, `qa-cd-11-almacenamiento-opciones-con-tipo.jpg`, `qa-cd-11-almacenamiento-paso-2-cc-4040401.jpg`, `qa-cd-11-contado-opciones-con-tipo.jpg`, `qa-cd-11-paso-2-contado-nit.jpg`, `qa-cd-11-pendientes-facturar-a-cc-4040401.jpg`, `qa-cd-11-tabla-facturas-cc-y-nit.jpg`, `qa-cd-11-pagina-factura-cc.jpg`, `qa-cd-11-grupo-nit.jpg`, `qa-cd-11-regresion-02-buscador-por-documento-cc.jpg` |
+| QA-CD-12 | **PASA** | **La placa en «Referencia» (D11).** En Otros servicios a crédito, con «Consumidor Final», la báscula del 08/12/2026 muestra **QRI120** en «Referencia» con la etiqueta de placa, como el montacargas QRI223; antes decía «—». La casilla dice «Marcar Báscula QRI120 del 08/12/2026». El enlace del aviso de «Facturar» de QRI120 abre la misma tabla con la placa. **El paso 2:** QRI120 es la base (su referencia es nula y el orden la pone primero), así que sus líneas van sin origen, como toda base; la línea incluida dice «QRI223 · 08/12/2026». **«Detalle» en «—»** (Almacenamiento y contado) y **la placa en el origen de una línea incluida**: en `wmsdb` no hay otra báscula ni guía sin tiquete, así que solo lo cubren las specs de FE-2 (`invoice-consolidation.spec.ts`, `invoice-merge.spec.ts`). Con referencia, la placa sigue en «Detalle» de contado (2026S00002 · PUB010) | `qa-cd-12-paso-1-credito-qri120-en-referencia.jpg`, `qa-cd-12-paso-2-credito-qri120-base-qri223-incluido.jpg`, `qa-cd-12-regresion-07-precarga-qri120-en-referencia.jpg` |
+
+### 8.3 Regresión de QA-CD-01 a 07
+
+| Caso | Resultado | Qué se vio |
+| --- | --- | --- |
+| QA-CD-01 | **PASA** | «Consumidor Final · Consumidor final», «2 cobros»: QRI120 y QRI223, «2 de 2», $ 90.000. El paso 2 abre con el destinatario fijo y «Facturar $ 90.000»; se volvió atrás y se cerró **sin facturar** |
+| QA-CD-02 | **PASA** | Los terceros registrados con su tipo y «NIT …»; el buscador encuentra por documento |
+| QA-CD-03 | **PASA** | «Conductor del vehículo» y «Persona no registrada», ahora con «CC» |
+| QA-CD-04 | **PASA** | Almacenamiento: «Destinatario» (Cliente Ejemplo 1 y Conductor Prueba QA, «1 depósito») y después «Depósito» (2026BA00017 · CP-F0402, «2 cobros»); la tabla trae solo los dos montacargas del conductor. Importadora Ejemplo 1 ya no sale, porque su depósito se facturó en `QA-CD-04` |
+| QA-CD-05 | **PASA** | De contado, las mismas opciones (8 y 2 cobros) con su tipo; con Cliente Ejemplo 1, dos guías con su placa en «Detalle» |
+| QA-CD-06 | **PASA** | El destinatario fijo con candado y «Cambiar en el paso 1» en los dos pasos 2 a crédito |
+| QA-CD-07 | **PASA** | «Facturar» de QRI120: «Consumidor Final tiene 1 cobro más a crédito de otros servicios.»; el enlace abre la consolidación con «Consumidor Final» y los dos cobros marcados. Se cerró sin facturar |
+
+Evidencia de la regresión, además de las de QA-CD-11 y 12: `qa-cd-11-12-regresion-07-aviso-qri120.jpg`.
+
+### 8.4 Defectos
+
+Ninguno. La fase I-2 no abrió fichas ni cambió código. La última ficha sigue siendo `DEF-F11-042`.
+
+### 8.5 Observaciones
+
+1. **No hay en `wmsdb` un tercero registrado con un tipo distinto de NIT** que tenga cobros o facturas: el «tipo real» de un registrado se vio solo como «NIT». Los otros tipos los cubren las pruebas de integración de BE-2 (un tercero cambiado a «Rut» en C-CF-01 y a «Pasaporte» en Pendientes) y las specs de FE-2.
+2. **QRI120 siempre es la base** de su consolidación: con la misma fecha, la referencia nula va primero. Por eso, con los datos del usuario, la placa no se ve en el origen de las líneas del paso 2 (la base no lleva origen); sí en «Referencia» del paso 1.
+3. **La tarjeta de QRI120 en Pendientes sigue con «—» como título** (y «Tiquete —» en el detalle): queda fuera de D11, que se limitó a «Consolidar facturas» y «Facturar». Si el usuario la quiere con la placa, es un ajuste aparte. Evidencia: `qa-cd-12-pendientes-tarjeta-qri120-sin-cambio.jpg`.
+4. **El valor elegido de «Destinatario» del paso 1** no muestra el documento, solo el nombre y el tipo (diseño de D6, FE-2 lo dejó así). El documento va en cada opción y en el paso 2.
+5. **«Consumidor Final» sale con «Nit»** aunque el dato guardado diga otra cosa (D10, BE-2).
+
+### 8.6 Documentos
+
+- **`contexto/decisiones.md`:** `DEC-114` suma D10 (`idType` en `InvoiceRecipientRefDto`, cambio aditivo de los contratos que lo usan) y D11 (la placa en «Referencia»), y su «Fuente» suma la aprobación de §11 y los commits BE `86df79ec` y FE `7b6d432`.
+- **`contexto/estado.md`:** el hito del 2026-12-11 suma §11.
+- La sesión orquestadora registra §11 del plan y `planes/README.md`.
+
+### 8.7 Lo que le queda por probar al usuario
+
+- **El documento con su tipo:** en «Consolidar facturas» › Otros servicios › A crédito, «Conductor Prueba QA» con «CC 4040401» en la opción y en el paso 2; lo mismo en Almacenamiento (2026BA00017).
+- **La placa:** QRI120 en «Referencia», al elegir «Consumidor Final» o al seguir el aviso de «Facturar» de QRI120.
+- **Su caso:** facturar QRI120 y QRI223 en una sola factura, que sigue pendiente.
+- **Las observaciones de §8.5,** sobre todo la tarjeta de Pendientes (3).
+- **Después:** con su aprobación, la fusión de la rama en `develop`, que trae `DEC-109` a `DEC-114`.
