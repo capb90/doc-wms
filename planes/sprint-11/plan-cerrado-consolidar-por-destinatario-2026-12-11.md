@@ -2,7 +2,7 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`. **§11, ajustes de la QA del usuario, aprobado el 2026-12-11** («Solucionalo»); en ejecución:
+> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`. **§11, ajustes de la QA del usuario, aprobado el 2026-12-11** («Solucionalo»); BE-2 (BE `86df79ec`) y FE-2 (FE `7b6d432`) cerradas; falta I-2:
 > - P1: «Tanto en "Servicios" o "Almacenamiento" debe ser al destinatario siempre, es a nombre de quien sale la factura y realiza el pago y no siempre es igual que el cliente. Adicional que aparezca en el label del select si es un "Tercero registrado", "Conductor del vehiculo", "Persona no registrada" o "Consumidor final"».
 > - P2: «Fijo, como de contado».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -270,7 +270,7 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
 - **Hoy:**
   - en el paso 1, «Conductor Prueba QA» sale con «Doc. 4040401», y en el paso 2, con «CC 4040401»;
   - un tercero registrado sale siempre con «NIT», aunque su documento sea otro.
-- **La causa:** `InvoiceRecipientRefDto` (`billTo` de C-CF-01 y el destinatario de las listas de Pendientes, de los grupos, de C-F08-xx y de los cobros por pagar) trae el número pero no el tipo. El frontend (`recipientDocumentLabel`) cae en «Doc.» para una persona y en «NIT» para un tercero.
+- **La causa:** `InvoiceRecipientRefDto` (`billTo` de C-CF-01 y el destinatario de las listas de Pendientes, de los grupos, del detalle de la factura y de los cobros por pagar) trae el número pero no el tipo. El frontend (`recipientDocumentLabel`) cae en «Doc.» para una persona y en «NIT» para un tercero.
 - **El ajuste:** `InvoiceRecipientRefDto` suma `idType`, nulo si no se conoce (cambio aditivo):
   - el `IdType` del tercero, si es registrado;
   - el de `UnregisteredRecipient`, si no lo es;
@@ -293,8 +293,8 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-2 | D10 en el backend: `idType` en `InvoiceRecipientRefDto`, en todos los lugares que lo arman (`InvoiceTabs`, `InvoiceGroupReader`, `GetInvoiceByIdHandler`, `GetPayableInvoicesQuery` y los que haya) | — | Pendiente |
-| FE-2 | • D10 en el frontend: el esquema `invoiceRecipientRefSchema` con `idType` opcional y nulo, y su uso donde se muestra el documento<br>• D11 | — (en paralelo con BE-2) | Pendiente |
+| BE-2 | D10 en el backend: `idType` en `InvoiceRecipientRefDto`, en todos los lugares que lo arman (`InvoiceTabs`, `InvoiceGroupReader`, `GetInvoiceByIdHandler`, `GetPayableInvoicesQuery` y los que haya) | — | **Cerrada el 2026-12-11** (BE `86df79ec`) |
+| FE-2 | • D10 en el frontend: el esquema `invoiceRecipientRefSchema` con `idType` opcional y nulo, y su uso donde se muestra el documento<br>• D11 | — (en paralelo con BE-2) | **Cerrada el 2026-12-11** (FE `7b6d432`) |
 | I-2 | • Compuertas completas<br>• reiniciar el API (5281)<br>• QA-CD-11 y 12 y la regresión de QA-CD-01 a 07 en el navegador<br>• la enmienda de `DEC-114`<br>• el informe | BE-2 y FE-2 | Pendiente |
 
 ### QA
@@ -303,3 +303,35 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
 | --- | --- |
 | QA-CD-11 | **El documento (D10):** «Conductor Prueba QA» sale «CC 4040401» en el paso 1 y en el paso 2. Un tercero registrado sale con su tipo real. «Consumidor Final» sigue sin documento en la opción. Lo mismo en la fila expandida de Pendientes y en un grupo |
 | QA-CD-12 | **La placa (D11):** QRI120 muestra su placa en «Referencia» del paso 1, a crédito. En Almacenamiento y en contado, la placa de una báscula sin tiquete no se repite en «Detalle» |
+
+### Cierres de §11
+
+**BE-2 — cerrada el 2026-12-11 (BE `86df79ec`)**
+- `InvoiceRecipientRefDto(…, string? IdType = null)`. La regla está en `InvoiceRecipientKinds.IdTypeOf`:
+  - el tipo del tercero o de la persona;
+  - `Nit` para «Consumidor Final»;
+  - nulo sin destinatario.
+- **Se llena en:** `InvoiceTabs`, `InvoiceGroupReader`, `GetInvoiceByIdHandler` y `GetPayableInvoicesQuery`, sin consultas nuevas por fila.
+- **Llega a:** C-CF-01, Pendientes, `merge-candidates`, las pestañas de Facturas, el detalle de la factura, los grupos y los cobros por pagar. Ningún lugar queda nulo, salvo sin destinatario.
+- **Pruebas:**
+  - unitarias, 68 de 68;
+  - integración de las 8 clases que usan el DTO, 64 de 64 en tres corridas;
+  - una primera corrida dio 63 de 64, con una falla que no se repitió ni se identificó. I-2 la vigila en la suite completa.
+
+**FE-2 — cerrada el 2026-12-11 (FE `7b6d432`)**
+- **D10:** el esquema acepta `idType`, que puede faltar o venir nulo. Lo usan:
+  - las opciones de «Destinatario»;
+  - los dos pasos 2;
+  - «Facturar a» de Pendientes y el panel de otros servicios;
+  - los borradores de almacenamiento, antes con «NIT» fijo;
+  - el grupo y «Agregar pago»;
+  - la tabla y la página de la factura.
+
+  Donde ya se leía el tipo del detalle, ese va primero.
+- **D11:** la placa de una báscula o guía sin tiquete va en «Referencia» y en la etiqueta de la casilla. «Detalle» queda en «—».
+- **Desvío:** el origen de las líneas incluidas del paso 2 (`mergeCandidateReference`) decía «Báscula · fecha». Ahora dice «QRI120 · fecha». `IssueIncludedCharge` suma `referenceDetail`, opcional.
+- **Observación:** el valor elegido de «Destinatario» sigue sin el documento, por el diseño de FE-1. El documento va en cada opción.
+- **Pruebas:**
+  - `yarn typecheck`: 0;
+  - ESLint de los 22 archivos: limpio;
+  - specs de facturación: 478 de 478.
