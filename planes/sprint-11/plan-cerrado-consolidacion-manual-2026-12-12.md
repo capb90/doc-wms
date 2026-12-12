@@ -2,7 +2,7 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»). En ejecución por fases (§5).
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»). **En pausa desde el mismo día, antes de lanzar ninguna fase:** el usuario está revisando Almacenamiento a fondo y avisará sus conclusiones, que pueden cambiar este plan. No se ha tocado código.
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
