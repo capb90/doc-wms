@@ -358,3 +358,12 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
   - en `wmsdb` ningún tercero registrado tiene otro tipo que NIT;
   - QRI120 siempre es la base, así que su placa en el origen de las líneas solo la cubren las specs;
   - la tarjeta de QRI120 en Pendientes sigue con «—» como título, fuera de D11.
+
+### D12 — La placa en el título de la tarjeta de Pendientes (2026-12-11)
+
+- **El pedido:** el usuario respondió «Si, ponla» a la observación 3 de I-2: la tarjeta de QRI120, una báscula sin tiquete, sale en Pendientes con «—» como título.
+- **El ajuste**, solo en el frontend:
+  - en Pendientes, la tarjeta y el detalle de un cobro de Báscula o de Guía sin tiquete usan la placa (`referenceDetail` o su equivalente) como título, con `VehiclePlateTag` donde ya se usa para las placas;
+  - «Tiquete» sigue en «—»;
+  - se revisan los demás lugares de Pendientes y de Facturas con el mismo «—» por la misma causa.
+- **La fase:** FE-3, con QA en el navegador en la misma sesión (QA-CD-13) y pruebas acotadas. La suite completa va en la fase I del plan siguiente.
