@@ -404,3 +404,16 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas comp
   - las decisiones de BE-1, FE-1 y FE-2 de este apartado, sin cambio.
 - **Lo que quedó corriendo:** el API en 5281 (BE `ee4dcf42`) y el frontend en 3000 (FE `17bf848`).
 - **Lo que falta:** la QA del usuario y su aprobación para fusionar `ac/ajustes-demo-facturacion` en `develop`.
+
+## 11. Ajustes de la QA del usuario
+
+### 2026-12-12 — «Fecha de la factura» en el paso 2 de contado (FE `b5473c0`)
+
+- **Lo que dijo el usuario,** sobre «Fecha · La del cobro más antiguo, 12/12/2026»: «Esa fecha que sale ahi no se sabe cual es, ser mas especifico».
+- **Lo que cambió:**
+  - el rótulo pasa de «Fecha» a «Fecha de la factura», como en el paso 2 a crédito;
+  - la fecha va sola, y debajo una ayuda dice de dónde sale:
+    - con todos los cobros del mismo día: «Los 2 cobros son de ese día.»;
+    - con días distintos: «Es la del cobro más antiguo. Los cobros van del 10/12/2026 al 12/12/2026.».
+- **La regla no cambia:** el grupo sigue tomando la fecha del cobro más antiguo (`DEC-109` D10) y no se edita.
+- **Pruebas:** specs de facturación y guardias, 502 de 502; `yarn typecheck` sin errores; lint de los 4 archivos tocados sin problemas. Visto en la app local con los dos casos, sin facturar.
