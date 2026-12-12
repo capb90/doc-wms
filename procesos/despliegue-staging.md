@@ -31,7 +31,7 @@ Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api
 1. Confirma con el usuario los commits a desplegar y la ventana (hay operarios probando).
 2. Haz un respaldo manual (`POST administration/backups/run`) y anota su nombre.
 3. Revisa si el cambio trae migraciones. Staging se actualiza en sitio; recrear `pgdata` exige un «sí» explícito del usuario.
-4. **Próximo despliegue (ajustes de la demo a Facturación y de su QA, `v1.0.0-rc.1`):** trae la migración `FlexibleGroupsAndExitBlock`. **Ya no hay conversión de los «Facturar a» generales:** salió con `DEC-110` (P1 = B), y los generales de staging vuelven a verse y a editarse en Clientes y acuerdos. La primera etiqueta, `v1.0.0-rc.1`, se pone en este despliegue.
+4. **Versión en staging:** `v1.0.0-rc.1`, desplegada el 2026-12-12 (`contexto/estado.md` §3). El próximo despliegue lleva la etiqueta siguiente, `v1.0.0-rc.2`: antes de etiquetar, pasa `[Unreleased]` del `CHANGELOG.md` de cada repo a esa versión y revísalo contra lo que de verdad llega, no solo contra el primer plan de la rama.
 
 ## 4. Después de desplegar
 

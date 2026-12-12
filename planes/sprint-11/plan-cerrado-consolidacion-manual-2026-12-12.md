@@ -2,7 +2,7 @@
 
 > **Fecha:** 12 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanudó. **Ejecutado completo el 2026-12-12** (BE `ee4dcf42`, FE `17bf848`, docs `d0b91ed`, `DEC-115`): las cuatro fases están cerradas (§5 y §10). **QA del usuario aprobada y rama fusionada en `develop` el 2026-12-12** (BE `76e8b9fd`, FE `693e82b`; §12). Sin desplegar.
+> **Estado:** **aprobado por el usuario el 2026-12-12, con P10 = A** («Sí, con P10 = A»), **y ajustado el mismo día con D19:** en Almacenamiento, una factura es de un solo cliente. El usuario pausó la ejecución para revisar Almacenamiento, decidió D19 («Sí, déjala así») y con eso se reanudó. **Ejecutado completo el 2026-12-12** (BE `ee4dcf42`, FE `17bf848`, docs `d0b91ed`, `DEC-115`): las cuatro fases están cerradas (§5 y §10). **QA del usuario aprobada y rama fusionada en `develop` el 2026-12-12** (BE `76e8b9fd`, FE `693e82b`; §12). **Desplegado en staging el 2026-12-12 como `v1.0.0-rc.1`** (§13).
 >
 > **Origen:** el análisis `analisis/analisis-consolidacion-manual-2026-12-11.md` (opción B: la propuesta del usuario, con guardas) y las respuestas del usuario del 2026-12-12:
 > - P6: «Si se unen depositos de clientes distintos, la factura solo carga la linea, retenciones y plazos el operario las pone manualmente.»
@@ -434,3 +434,21 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos. Las notas comp
   - **Backend:** las de la fase I sobre `ee4dcf42` (§10). Ya en `develop`, `dotnet build` sin errores y `Wms.Tests` 3878 de 3878. La suite de integración no se repitió: el código es el mismo.
 - **Los servidores locales** (5281 y 3000) quedaron apagados. Los dos repos quedan en `develop`.
 - **Lo que falta:** el despliegue a staging, con la aprobación del usuario. Lleva la migración `FlexibleGroupsAndExitBlock` y la etiqueta `v1.0.0-rc.1` (`contexto/estado.md`, pendiente 16).
+
+## 13. Despliegue a staging
+
+- **Aprobación:** el usuario, el 2026-12-12: «Sí, despliega».
+- **Versión:** `v1.0.0-rc.1`, la primera con etiqueta. Trae toda la rama: `DEC-109` a `DEC-115`.
+- **Preparación, sin tocar el servidor:**
+  - el `CHANGELOG.md` de cada repo pasó `[Unreleased]` a `1.0.0-rc.1`. Solo describía el primer plan de la rama y se puso al día con el resultado de las siete decisiones (BE `4ada5d52`, FE `4ff5fcc`);
+  - etiqueta anotada `v1.0.0-rc.1` en esos dos commits de `develop`, con push;
+  - `staging.sql` regenerado, con 48 migraciones.
+- **Despliegue, de 14:01 a 14:04 (hora de Colombia):**
+  1. respaldo manual: corrida `61a9e0ee`, `Succeeded`, `wms_20261212_140102_61a9e0ee.dump` en `local-staging`. Lo lanzó la sesión del Admin, que abrió el usuario;
+  2. `backend`: imagen cargada en el servidor;
+  3. `migrate`: 48 de 48 y 6 roles;
+  4. `up`: solo se recreó `wms-api`;
+  5. `frontend`.
+- **Verificación:** `smoke` OK; `GET /api/v1/version` responde `1.0.0-rc.1`; el pie dice «v1.0.0-rc.1»; los conteos de Pendientes, Facturas y depósitos no cambiaron; «Consolidar facturas» › Almacenamiento abre con 129 borradores y nada marcado. No se guardó nada.
+- **Lo que no se probó en staging:** unir y facturar. Staging no tiene borradores de otros servicios a crédito y tiene un solo cobro de contado pagado sin N.º. Queda para la prueba de Facturación.
+- **Registro completo:** `contexto/estado.md` §3.
