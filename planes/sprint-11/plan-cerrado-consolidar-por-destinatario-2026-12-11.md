@@ -2,7 +2,7 @@
 
 > **Fecha:** 11 de diciembre de 2026.
 >
-> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`. **§11, ajustes de la QA del usuario, aprobado el 2026-12-11** («Solucionalo»); BE-2 (BE `86df79ec`) y FE-2 (FE `7b6d432`) cerradas; falta I-2:
+> **Estado:** **aprobado el 2026-12-11** con las respuestas del usuario a P1 y P2 (§9); ejecutado completo el 2026-12-11: BE-1 (BE `64079335`), FE-1 (FE `0f13b50`) e I (docs `55fc8cf`, `DEC-114`). Falta la QA del usuario y su aprobación para fusionar en `develop`. **§11, ajustes de la QA del usuario, aprobado el 2026-12-11** («Solucionalo»); ejecutado completo: BE-2 (BE `86df79ec`), FE-2 (FE `7b6d432`) e I-2 (docs `03ce64e`). Falta la QA del usuario y su aprobación para fusionar en `develop`:
 > - P1: «Tanto en "Servicios" o "Almacenamiento" debe ser al destinatario siempre, es a nombre de quien sale la factura y realiza el pago y no siempre es igual que el cliente. Adicional que aparezca en el label del select si es un "Tercero registrado", "Conductor del vehiculo", "Persona no registrada" o "Consumidor final"».
 > - P2: «Fijo, como de contado».
 > - Cada fase corre en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase.
@@ -295,7 +295,7 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
 | --- | --- | --- | --- |
 | BE-2 | D10 en el backend: `idType` en `InvoiceRecipientRefDto`, en todos los lugares que lo arman (`InvoiceTabs`, `InvoiceGroupReader`, `GetInvoiceByIdHandler`, `GetPayableInvoicesQuery` y los que haya) | — | **Cerrada el 2026-12-11** (BE `86df79ec`) |
 | FE-2 | • D10 en el frontend: el esquema `invoiceRecipientRefSchema` con `idType` opcional y nulo, y su uso donde se muestra el documento<br>• D11 | — (en paralelo con BE-2) | **Cerrada el 2026-12-11** (FE `7b6d432`) |
-| I-2 | • Compuertas completas<br>• reiniciar el API (5281)<br>• QA-CD-11 y 12 y la regresión de QA-CD-01 a 07 en el navegador<br>• la enmienda de `DEC-114`<br>• el informe | BE-2 y FE-2 | Pendiente |
+| I-2 | • Compuertas completas<br>• reiniciar el API (5281)<br>• QA-CD-11 y 12 y la regresión de QA-CD-01 a 07 en el navegador<br>• la enmienda de `DEC-114`<br>• el informe | BE-2 y FE-2 | **Cerrada el 2026-12-11, salvo la fusión** (docs `03ce64e`; sin cambios de código) |
 
 ### QA
 
@@ -335,3 +335,26 @@ Cada fase registra aquí, al cerrar, lo que fijó y sus desvíos.
   - `yarn typecheck`: 0;
   - ESLint de los 22 archivos: limpio;
   - specs de facturación: 478 de 478.
+
+**I-2 — cerrada el 2026-12-11, salvo la fusión (docs `03ce64e`)**
+- **Sin cambios de código.**
+- **El API de 5281:** reiniciado en BE `86df79ec` (PID 46221). El frontend de 3000 sigue en FE `7b6d432` (PID 6407).
+- **Compuertas, antes y después:**
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `dotnet build` | 0 errores (70 avisos) | sin cambio |
+  | `Wms.Tests` | 3859 | 3868 de 3868 |
+  | `Wms.IntegrationTests` | 1299 | 1299 de 1299 |
+  | `yarn test` | 1830 en 266 | 1848 de 1848 en 268 |
+  | `yarn typecheck` | 0 | 0 |
+  | lint | 44 errores, 144 avisos | sin cambio; los archivos de FE-2 dan 0 |
+  | `yarn build` | exit 0 | exit 0 |
+
+  La prueba intermitente de BE-2 no volvió a fallar, en la suite completa ni en dos corridas más.
+- **QA:** QA-CD-11, QA-CD-12 y la regresión de QA-CD-01 a 07 pasan. **Sin defectos.** QRI120 y QRI223 siguen sin facturar.
+- **Documentos:** D10 y D11 en `DEC-114`; §8 del informe; `estado.md`.
+- **Observaciones:**
+  - en `wmsdb` ningún tercero registrado tiene otro tipo que NIT;
+  - QRI120 siempre es la base, así que su placa en el origen de las líneas solo la cubren las specs;
+  - la tarjeta de QRI120 en Pendientes sigue con «—» como título, fuera de D11.
