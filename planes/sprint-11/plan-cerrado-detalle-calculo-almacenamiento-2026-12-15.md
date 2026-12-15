@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). BE-1 y FE-1 cerradas; la fase I, en ejecución.
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). **Ejecutado completo el 2026-12-15** (BE `cdd8a948`, FE `c8746a6`, docs `c1effe1`, `DEC-117`): las tres fases están cerradas (§5 y §10). La migración está aplicada solo en la base local. Falta la QA del usuario; la fusión en `develop` y el despliegue a staging, que lleva `migrate`, esperan su aprobación.
 >
 > **Origen:** el pedido del usuario del 2026-12-15: «en el modal de facturar en `/billing?tab=storage` para almacenamiento, en las líneas aparece una columna de "Método de cálculo", necesito que se agregue un botón con el icono de ayuda y abra un modal o drawer con la información de la fórmula que se utilizó y si es posible el cálculo que se aplicó». Ante las dos opciones (A: guardar el detalle al calcular, con migración; B: armarlo con lo que el período ya guarda), respondió «Opción A».
 >
@@ -104,7 +104,7 @@
 | --- | --- | --- | --- |
 | BE-1 | D2 a D7 y la migración | — | **Cerrada el 2026-12-15** (BE `cdd8a948`) |
 | FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | **Cerrada el 2026-12-15** (FE `6a45045`) |
-| I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | En ejecución |
+| I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | **Cerrada el 2026-12-15** (FE `c8746a6`, docs `c1effe1`) |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos.
 - **Las pruebas:** cada fase corre solo las de lo que toca, el lint, `yarn typecheck` y `dotnet build`, y BE-1 además `dotnet ef migrations has-pending-model-changes`. La suite completa va en la fase I.
@@ -188,3 +188,29 @@ Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
   - comparar el esquema con el DTO de BE-1: nulabilidad de `tariffDate`, del período y de `explanation`, y `tariffDate` en `aaaa-mm-dd`;
   - comprobar en el navegador las capas y `Esc`;
   - comprobar que el drawer y la línea coincidan.
+
+### I — cerrada el 2026-12-15 (FE `c8746a6`, docs `c1effe1`)
+
+- **Migración:** `AddInvoiceItemCalculationDetail` aplicada solo en la base local `wmsdb`. El despliegue a staging la lleva.
+- **Compuertas, antes → después:**
+
+  | Compuerta | Antes | Después |
+  | --- | --- | --- |
+  | `Wms.Tests` | 3878 | 3914 de 3914 |
+  | `Wms.IntegrationTests` | 1303 de 1305 | 1309 de 1309 |
+  | `yarn test` | 1881 en `develop` | 1907 en 271 archivos |
+  | `yarn typecheck` | 0 | 0 |
+  | `yarn build` | exit 0 | exit 0 |
+  | lint | 44 errores, 144 avisos | sin cambio |
+
+- **QA-DC-01 a 08:** pasan en el navegador a 1440×900. La fórmula por unidad de carga queda «No verificable en local»: ningún depósito local tiene unidades de carga. Lo demás que se comprobó:
+  - el drawer coincide con la línea en todas las fórmulas probadas;
+  - queda encima de «Facturar», y `Esc` lo cierra solo a él, también en «Consolidar facturas»;
+  - el simulador da las mismas frases;
+  - consolidar y refacturar conservan el detalle.
+- **DEF-F11-043 (MINOR, corregido y verificado, FE `c8746a6`):** al refacturar una anulada de un período cerrado, la línea conserva el total ajustado pero no la marca, y el drawer no mostraba «Valor ajustado». Ahora también cuenta como ajustada la línea cuyo total difiere del calculado en un peso o más. Quedó anotado en `DEC-117`.
+- **Textos por decidir del usuario** (informe §4):
+  - el parámetro del precio base sale «basePrice»;
+  - la frase del valor mínimo se lee forzada y lleva `$0,00`.
+- **Informe:** `sprint-11/informe-qa-detalle-calculo-almacenamiento-2026-12-15.md`, con sus evidencias y los datos para la QA del usuario (2026BA00006, 2026BA00013, 2026BA00001 y 2026BA00015).
+- **Quedan corriendo:** el API en 5281 y el frontend en 3000.
