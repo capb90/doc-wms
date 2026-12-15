@@ -199,3 +199,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-041](DEF-F11-041.md) | MINOR | Verificado | Facturación | La prueba de contado de C-CF-01 falla en la suite completa de integración |
 | [DEF-F11-042](DEF-F11-042.md) | MAJOR | Verificado | Facturación | «Consolidar facturas» se queda en «Cargando la factura…» después de facturar |
 | [DEF-F11-043](DEF-F11-043.md) | MINOR | Verificado | Facturación | «¿Cómo se calculó?» no muestra el ajuste de una línea refacturada de un período cerrado |
+| [DEF-F11-044](DEF-F11-044.md) | MAJOR | Verificado | Administración / Notificaciones | El frontend rechaza el tipo de notificación «Repesaje sin cambio de peso» |
