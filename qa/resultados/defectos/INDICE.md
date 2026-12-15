@@ -26,6 +26,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-10 en la fase I de los ajustes de la QA de Facturación (local `wmsdb`, BE `c983427f` / FE `7ec12a5`): se agregan DEF-F11-037 (MINOR, «Facturar en grupo» abierto por segunda vez sale sin cobros marcados) y DEF-F11-038 (MINOR, «Consolidadas» omite el tiquete del cobro de contado de báscula), corregidos y verificados. Informe: `../../../planes/sprint-11/informe-qa-ajustes-qa-facturacion-2026-12-10.md`.
 > Actualizado el 2026-12-10 en la fase I de la segunda QA de Facturación (local `wmsdb`, BE `c983427f` / FE `e22168a`): se agregan DEF-F11-039 (MINOR, la fila expandida de un grupo solo muestra la factura de la fila) y DEF-F11-040 (MAJOR, «Facturar $ 0» deshabilitado con retenciones), corregidos en FE-1 (FE `87fe1df`) y verificados en el navegador. Informe: `../../../planes/sprint-11/informe-qa-ajustes-segunda-qa-facturacion-2026-12-10.md`.
 > Actualizado el 2026-12-11 en la fase I de «Consolidar facturas» (local `wmsdb`, BE `88b91787` / FE `502ce11`): se agregan DEF-F11-041 (MINOR, la prueba de contado de C-CF-01 falla en la suite completa de integración) y DEF-F11-042 (MAJOR, «Consolidar facturas» se queda en «Cargando la factura…» después de facturar), corregidos y verificados. Informe: `../../../planes/sprint-11/informe-qa-consolidar-facturas-2026-12-11.md`.
+> Actualizado el 2026-12-15 en la fase I de «¿Cómo se calculó?» (local `wmsdb`, BE `cdd8a948` / FE `c8746a6`): se agrega DEF-F11-043 (MINOR, el drawer no muestra el ajuste de una línea refacturada de un período cerrado), corregido y verificado. Informe: `../../../planes/sprint-11/informe-qa-detalle-calculo-almacenamiento-2026-12-15.md`.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -197,3 +198,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-040](DEF-F11-040.md) | MAJOR | Verificado | Facturación | «Facturar $ 0» deshabilitado en el período de $ 0 de un cliente con retenciones |
 | [DEF-F11-041](DEF-F11-041.md) | MINOR | Verificado | Facturación | La prueba de contado de C-CF-01 falla en la suite completa de integración |
 | [DEF-F11-042](DEF-F11-042.md) | MAJOR | Verificado | Facturación | «Consolidar facturas» se queda en «Cargando la factura…» después de facturar |
+| [DEF-F11-043](DEF-F11-043.md) | MINOR | Verificado | Facturación | «¿Cómo se calculó?» no muestra el ajuste de una línea refacturada de un período cerrado |
