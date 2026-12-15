@@ -63,8 +63,8 @@
 
 No son defectos. Se anotan para que el usuario decida.
 
-1. **«basePrice»:** el parámetro del precio base sale con la clave en inglés, porque `BASE_PRICE` no tiene `ParameterSchema` y D7 usa la clave si no hay etiqueta. Se recomienda «Precio base», pero es una regla de texto que no está decidida.
-2. **La frase del valor mínimo** («Se cobró el valor mínimo de … ($0,00 más IVA) porque sin convenio, tarifa base ni precio base.») se lee forzada en español, y `$0,00` no tiene el formato de la app (`$ 0`). Sale de la plantilla de D4, con el motivo de D5 y el texto de `StorageMinimumCharge.AmountText`. Cambiarla es una decisión de texto.
+1. ~~**«basePrice»:**~~ **Resuelta en BE `08acf326`** (§8): ahora sale «Precio base». Antes: el parámetro del precio base sale con la clave en inglés, porque `BASE_PRICE` no tiene `ParameterSchema` y D7 usa la clave si no hay etiqueta. Se recomienda «Precio base», pero es una regla de texto que no está decidida.
+2. ~~**La frase del valor mínimo**~~ **Resuelta en BE `08acf326`** (§8): «Se cobró el valor mínimo de {modalidad}: $ X IVA incluido|más IVA. Motivo: …». Antes: («Se cobró el valor mínimo de … ($0,00 más IVA) porque sin convenio, tarifa base ni precio base.») se lee forzada en español, y `$0,00` no tiene el formato de la app (`$ 0`). Sale de la plantilla de D4, con el motivo de D5 y el texto de `StorageMinimumCharge.AmountText`. Cambiarla es una decisión de texto.
 3. **Importes con un solo decimal** («$ 124.804,8») en la tabla de «Facturar» y en el drawer: es el formato previo de esos montos.
 4. **El drawer trae el botón «Ver el detalle en pantalla completa»** de `AppDetailDrawer`. No estaba en el plan; lo da el componente.
 5. **Refacturar un período abierto recalcula la línea** después del commit (`ReissueInvoiceCommandHandler`), así que el ajuste de la anulada no pasa al borrador nuevo; en un período cerrado sí pasa, sin la marca. Así era antes de este plan; el detalle sigue a cada caso.
@@ -86,7 +86,12 @@ Todo se creó con la app o con el API:
 
 - **Completo con «Mínimo aplicado»:** 2026BA00006, período del 10/12/2026 al 25/12/2026, una sola línea de almacenamiento de $ 184.000 con el detalle completo (la papelería va solo en el primer período).
 - **Ya ajustada:** 2026BA00006, el borrador refacturado de `QA-DC-08B` (período del 24/11/2026 al 09/12/2026, cerrado): la línea de almacenamiento en $ 190.000 con «La línea ya venía ajustada.», la papelería con su detalle y el montacargas UGV869 unido. Es el que abre «Facturar» del depósito (el más antiguo).
-- **Valor mínimo completo:** 2026BA00013 (Cliente Ejemplo 1), período del 12/01/2027 al 27/01/2027, $ 0.
+- **Valor mínimo completo:** 2026BA00013 (Cliente Ejemplo 1). Tiene tres borradores de valor mínimo de $ 0 (§8):
+  - el del período del 28/01/2027 al 12/02/2027, con la frase nueva;
+  - el del 12/01/2027 al 27/01/2027, con la frase anterior;
+  - el del 27/12/2026, reducido.
+
+  «Facturar» del depósito abre primero el más antiguo, el del 27/12/2026 («1 de 3»).
 - **Reducidos:** 2026BA00001 (período del 09/03/2027, `FIXED`) y 2026BA00015 (período del 29/12/2026); también el borrador del 27/12/2026 de 2026BA00013.
 - **QRI120 y QRI223,** sin facturar.
 
@@ -105,5 +110,29 @@ Todo se creó con la app o con el API:
   - El valor mínimo de 2026BA00013 y los reducidos de 2026BA00001 y 2026BA00015.
   - `Esc` con el drawer abierto sobre «Facturar» y sobre el paso 2 de «Consolidar facturas».
   - Su caso con QRI120 y QRI223, que no llevan botón.
-- **Las observaciones de §4,** sobre todo la 1 («basePrice») y la 2 (la frase del valor mínimo), que piden decidir un texto.
+- **Las observaciones de §4.** La 1 y la 2 quedaron resueltas con el ajuste de textos (§8).
 - **La fusión en `develop` y el despliegue,** con su aprobación. **El despliegue a staging lleva la migración `AddInvoiceItemCalculationDetail`** (una columna `jsonb` nula en `invoice_items`): hay que correr `migrate` y tomar el respaldo previo. En staging, las líneas que ya existen mostrarán el detalle reducido, y las nuevas, el completo.
+
+## 8. Ajuste de textos (BE `08acf326`)
+
+**El cambio.** El usuario aprobó los dos textos de las observaciones 1 y 2 de §4. Los aplicó la sesión orquestadora en BE `08acf326`, sobre `cdd8a948`, en la misma rama:
+- el parámetro `basePrice` se lee «Precio base»;
+- la frase del valor mínimo pasa a ser «Se cobró el valor mínimo de {modalidad}: $ X IVA incluido|más IVA. Motivo: …» («Motivos: a; b» si hay varios);
+- sin mínimo activo: «Se cobró en $ 0. Motivo: …»;
+- el servicio complementario de respaldo sin mínimo: «Se cobró en $ 0: {servicio} no tiene valor mínimo activo para {modalidad}. Motivo: …».
+
+**El ambiente.** El API de 5281 se reinició en `08acf326` (PID 30068). El frontend de 3000 sigue en FE `c8746a6` (PID 30052): la app lo había detenido junto con el API al terminar la fase I, y se volvió a arrancar sin cambios de código.
+
+**Lo verificado en local**, con el navegador a 1440 × 900 y sin facturar nada:
+- **«Precio base».** La papelería de 2026BA00006, en el borrador refacturado del 24/11/2026, muestra el parámetro «Precio base · $ 12.000» en el drawer y en el API. La etiqueta se arma al leer el detalle (D7), así que no hizo falta recalcular. Evidencia: `ajuste-textos-precio-base.jpg`.
+- **La frase del valor mínimo.**
+  - El borrador del 12/01/2027 de 2026BA00013 guardaba la frase anterior, y no había un recálculo limpio de ese período abierto: corregir los datos principales dejaría manual su valor CPI calculado, y reclasificarlo solo recalcula si cambian el cliente o el tipo de mercancía. Por eso se cerró el período, como en la fase I (`POST billing/storage-periods/close`, solo en `wmsdb`).
+  - El cierre abrió el período del 28/01/2027 al 12/02/2027 (borrador `e05e0d7b`). Su drawer, visto en el paso 2 de «Consolidar facturas» junto con un montacargas XAI1204 y cerrado sin facturar, dice «Se cobró el valor mínimo de Importación: $ 0 más IVA. Motivo: sin convenio, tarifa base ni precio base.», con «$ 0» en el formato de la app, y lleva «Por qué el valor mínimo». Evidencia: `ajuste-textos-valor-minimo-frase-nueva.jpg`.
+  - El mínimo de Importación está configurado en $ 0, así que sale la frase del mínimo («$ 0 más IVA») y no la de «sin mínimo activo». Las otras dos frases nuevas no se pudieron preparar en local: no hay un depósito sin mínimo activo para su modalidad ni un servicio complementario de respaldo sin mínimo. Las cubren las pruebas de BE.
+
+**El borrador del 12/01/2027 conserva la frase anterior a propósito.** El detalle es una foto del cálculo (D1) y no se recalcula para cambiarle un texto (P1). Ahora está cerrado, con «…($0,00 más IVA) porque sin convenio, tarifa base ni precio base.». En staging pasará lo mismo: las líneas calculadas antes del despliegue de `08acf326` conservan su frase.
+
+**Qué abre primero «Facturar».** «Facturar» de 2026BA00013 abre el borrador más antiguo, el del 27/12/2026 al 11/01/2027 («1 de 3»), que es reducido. Le siguen el del 12/01/2027, con la frase anterior, y el del 28/01/2027, con la nueva. Para ver la frase nueva sin facturar los anteriores, se puede usar el paso 2 de «Consolidar facturas».
+
+**Una observación nueva, que no es de este ajuste.** El «Detalle» de la factura (la advertencia del valor mínimo del borrador) sigue diciendo «… no existe un precio configurado ni acuerdo vigente para … mínimo de Importación ($0,00 más IVA) …». Sale de `StorageMinimumCharge.AmountText` (`StorageBillingService.cs:299` y `:440`), que el ajuste no tocó. Si el usuario quiere el mismo formato «$ 0», es otro cambio de texto.
+
