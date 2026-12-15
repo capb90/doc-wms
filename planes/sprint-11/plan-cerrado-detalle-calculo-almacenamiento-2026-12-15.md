@@ -103,7 +103,7 @@
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
 | BE-1 | D2 a D7 y la migración | — | En ejecución |
-| FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | En ejecución |
+| FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | **Cerrada el 2026-12-15** (FE `6a45045`) |
 | I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | Pendiente |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos.
@@ -145,4 +145,23 @@ Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
 
 ## 10. Cierres de las fases
 
-Se registran aquí al cerrar cada fase.
+### FE-1 — cerrada el 2026-12-15 (FE `6a45045`)
+
+- **Esquema y regla:**
+  - `invoiceIssueLineSchema.calculation` (`lineCalculationSchema`, nulo u opcional), con la forma de §3;
+  - la regla pura `FB/utils/line-calculation.ts`.
+- **Componentes:**
+  - el botón `InvoiceLineCalculationButton` (`pi pi-question-circle`, «¿Cómo se calculó?»), a la derecha del `Tag`, solo con `calculation` y no en un cobro unido;
+  - el drawer `InvoiceLineCalculationDrawer` (`AppDetailDrawer`, `width="lg"`), con una sola instancia por tabla. `Esc` cierra solo el drawer, con `pushEscapeDialog`.
+- **Pruebas:** 17 unitarias y 8 de componente nuevas. Con la regresión de «Facturar», la unión, `mocks.spec.ts` y las guardias, 170 de 170. `yarn typecheck` sin errores; lint sin problemas en los 9 archivos tocados.
+- **Desvíos aceptados:**
+  - la app ya no tiene modo simulado de Facturación (desde I-08): los casos simulados los usan solo los specs;
+  - «Datos del depósito» suma «Cantidad facturable» y «Cantidad recibida»;
+  - `true`/`false` salen «Sí»/«No»;
+  - el valor CPI va en tres filas;
+  - `tariffDate`, `basis` y `taxIncluded` no se muestran;
+  - el valor calculado sale de `amount` del detalle.
+- **Para la fase I:**
+  - comparar el esquema con el DTO de BE-1: nulabilidad de `tariffDate`, del período y de `explanation`, y `tariffDate` en `aaaa-mm-dd`;
+  - comprobar en el navegador las capas y `Esc`;
+  - comprobar que el drawer y la línea coincidan.
