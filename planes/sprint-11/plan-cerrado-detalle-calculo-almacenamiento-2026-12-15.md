@@ -214,3 +214,19 @@ Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
   - la frase del valor mínimo se lee forzada y lleva `$0,00`.
 - **Informe:** `sprint-11/informe-qa-detalle-calculo-almacenamiento-2026-12-15.md`, con sus evidencias y los datos para la QA del usuario (2026BA00006, 2026BA00013, 2026BA00001 y 2026BA00015).
 - **Quedan corriendo:** el API en 5281 y el frontend en 3000.
+
+## 11. Ajustes de la QA del usuario
+
+### 2026-12-15 — los dos textos de la observación del informe (BE `08acf326`, docs `6c5a048`)
+
+- **Lo que pidió el usuario:** «Sí, aplícalos».
+- **Los textos nuevos:**
+  - el parámetro `basePrice` se lee «Precio base»;
+  - la frase del valor mínimo pasa a «Se cobró el valor mínimo de {modalidad}: $ X IVA incluido|más IVA. Motivo: …» («Motivos: …» si hay varios), con el formato de pesos de la app;
+  - sin mínimo activo: «Se cobró en $ 0. Motivo: …».
+- **Pruebas:** 42 de 42 unitarias y 4 de 4 de integración de las clases tocadas.
+- **Verificado en local:**
+  - «Precio base», en el drawer de la papelería de 2026BA00006;
+  - la frase nueva, en el borrador del período del 28/01/2027 de 2026BA00013, abierto al cerrar el del 12/01/2027. Ese borrador conserva la frase anterior: el detalle es una foto del cálculo (D1).
+- **Sin verificar en local:** las frases sin mínimo activo, porque no hay ningún caso local. Quedan cubiertas por las pruebas.
+- **Fuera de este ajuste:** el «Detalle» de la factura sigue mostrando «($0,00 más IVA)» en la advertencia del valor mínimo (`StorageMinimumCharge.AmountText`). Es otro texto; queda a decisión del usuario.
