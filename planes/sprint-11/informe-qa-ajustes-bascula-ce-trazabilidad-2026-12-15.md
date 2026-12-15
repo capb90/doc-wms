@@ -58,6 +58,7 @@
 ## 3. Defectos
 
 - **[DEF-F11-044](../../qa/resultados/defectos/DEF-F11-044.md)** (MAJOR, Verificado): el enum del FE no tenía el código `ReweighWithoutWeightChange` que agregó BE-2. Administración › Notificaciones no cargaba («[contrato] La respuesta de GET /administration/notification-types no cumple su esquema»), y la bandeja no habría aceptado el aviso de D10. Corregido en FE `b6fd118` (el enum, los fixtures y los conteos de dos specs), sin cambio de contrato ni de backend. Verificado en Administración y en la bandeja (QA-AB-06).
+- **[DEF-F11-045](../../qa/resultados/defectos/DEF-F11-045.md)** (MAJOR, Verificado; visto en la QA del usuario): «Editar ingreso» de CE mostraba y enviaba indicador − tara del repesaje (34.250 kg en ZAA2340) en lugar del peso conservado (33.870 kg). Guardar cualquier otro dato cambiaba el peso en silencio. Corregido en FE `e6b1629`: muestra y envía el peso guardado («Se conserva») y sugiere el neto del repesaje con «Usar» (PI-34). Verificado en local sin guardar (`def-f11-045-editar-ingreso-peso-conservado.jpg`).
 
 ## 4. Observaciones para el usuario
 
