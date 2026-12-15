@@ -18,7 +18,7 @@
 >
 > **Rama:** `ac/ajustes-bascula-ce-trazabilidad`, en el BE y en el FE, desde `develop`. Pasa a `develop` solo con la QA del usuario.
 >
-> **Backend:** sí (contratos aditivos, salvo el valor nuevo de `kind` en Trazabilidad). **Migración:** ninguna.
+> **Backend:** sí (contratos aditivos, salvo el valor nuevo de `kind` en Trazabilidad). **Migración:** una, solo de datos, por la decisión del usuario sobre D10 (§11): el tipo de aviso nuevo «Repesaje sin cambio de peso». El despliegue a staging lleva `migrate`.
 >
 > **Ejecución:** cada fase en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase. Notas de cierre en `code_workspace/.orquestacion/ajustes-bascula-ce-trazabilidad/`, fuera de git.
 >
@@ -231,4 +231,22 @@ BE-1 y FE-1 corren a la vez: FE-1 programa contra el contrato de §3 y la fase I
 | --- | --- | --- |
 | BE-1 | **Cerrada el 2026-12-15**, sin migración. D1, D2, D5 (T7 a T9), D6 (guardia en `Wms.Tests`, sin falsos positivos), D7 a D10 y D11 a D13; contrato de §3 sin cambios de nombres (coincide con FE-1). `Wms.Tests` 3964/3964; integración nueva del repesaje 5/5 y de Trazabilidad 12/12; regresión de lo tocado 534/535 (un choque de placa aleatoria en `GoodsExitFlowTests`, ajeno, pasa al repetir). Desvíos aceptados: el recálculo (D8) solo con el depósito Confirmado y, con el aviso, después del commit, sin revertir el repesaje si fallan; «Modificar pesaje» tampoco cambia el peso de una entrada con motivo de D7 (gana D7); el expediente mixto muestra todas las recepciones y solo el paso Bodega excluye las entradas con tiquete en una salida. **Abierto:** el aviso de D10 usa el tipo existente `WeightModified`, que en la semilla llega solo a Administración (§11) | BE `f2c02265` |
 | FE-1 | **Cerrada el 2026-12-15.** D1 a D6, D9, D11 y D14 del frontend; componente `AppSuggestionHint`; la guardia de D6 encontró exactamente T1 a T6 y queda en cero. Specs tocados y guardias: 403 en 70 archivos; vecinos de Facturación, CE y Bodega: 793 en 90; `typecheck` 0; ESLint de los 39 archivos tocados: 0 errores. Desvíos aceptados: T3 lleva solo la segunda parte del texto de D5 (el título ya dice «Entrada duplicada guardada.»); la sugerencia de CE sale al elegir o cambiar el tercero, no al abrir (D4); Trazabilidad no colorea los tipos; la diferencia con el manifiesto del repesaje usa el neto del repesaje también cuando el peso se conserva. Suite completa, `build` y QA, en la fase I | FE `2a36cf8` |
-| I | Pendiente de BE-1 y FE-1 | — |
+| BE-2 | En ejecución (D15, §11) | — |
+| I | Pendiente de BE-2 | — |
+
+---
+
+## 11. Decisión del usuario sobre el aviso de D10 (2026-12-15)
+
+BE-1 implementó el aviso de D10 con el tipo existente `WeightModified` («Modificación de peso o repesaje»). En la semilla (`B/Wms.Domain/Notifications/NotificationTypeCatalog.cs`, sembrada con `HasData`), ese tipo llega solo a Administración, así que Comercio Exterior no recibía el aviso. El paso «Repesaje» de FE-1 dice «Comercio Exterior recibió el aviso». Ante las tres opciones (A: un tipo nuevo; B: sumar CE al tipo existente; C: configurarlo a mano en cada ambiente), el usuario respondió **«A, tipo nuevo»**.
+
+- **D15.** Enmienda D10 y la línea «Migración: ninguna» del encabezado. El aviso usa un tipo nuevo:
+  - código `ReweighWithoutWeightChange`, al final del catálogo (el 32);
+  - nombre «Repesaje sin cambio de peso»;
+  - evento «Báscula registra un repesaje que no cambia el peso de la mercancía: el depósito está cerrado, el tiquete está en una salida o hay levantes»;
+  - módulo Báscula, roles Comercio Exterior y Administración, sin correo (editable desde la pantalla de notificaciones, como los demás).
+
+  `WeightModified` no cambia.
+- **Migración:** una, solo de datos (`AddReweighWithoutWeightChangeNotificationType`), generada con `dotnet ef` desde el catálogo. La aplica la fase I en la base local; el despliegue a staging lleva `migrate`.
+- **Fase BE-2** (en la sesión de BE-1, sobre la misma rama): el tipo, la semilla, la migración, el aviso de D10 con el tipo nuevo y sus pruebas.
+
