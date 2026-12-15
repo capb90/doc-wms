@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = B** («Apruebo con B»). En ejecución: BE-1 y FE-1 corren a la vez, cada una en su sesión, contra el contrato de §3; después, la fase I (§10).
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = B** («Apruebo con B»). **Ejecutado completo; QA del usuario aprobada el 2026-12-15; fusionado en `develop` y desplegado en staging como `v1.0.0-rc.4`, con `migrate`** (§10).
 >
 > **Origen:** el pedido del usuario del 2026-12-15, con seis puntos y una captura del paso «Repesaje» de Báscula (tiquete `2026T00001`, placa de prueba, «Diferencia con el manifiesto: +580 kg (la ve Comercio Exterior, AF-41)»):
 > 1. Historial › Entradas de Báscula: columna con el N.º de manifiesto («-» sin él); hoy no se ve ni en el detalle. En el detalle, «Datos del vehículo y entrada» debe mostrar el país.
@@ -238,6 +238,7 @@ BE-1 y FE-1 corren a la vez: FE-1 programa contra el contrato de §3 y la fase I
 | QA del usuario | **Decisión del usuario del 2026-12-15 (D9):** con el peso conservado, «Diferencia con el manifiesto» se mide con ese peso y no con el neto del repesaje (en su ejemplo, +200 kg y no +580 kg); sale desde que abre el paso y no cambia al digitar la tara. Reemplaza el desvío de FE-1 anotado en §10. Specs del paso, `reweigh` y guardias 62/62; `typecheck` 0; ESLint de lo tocado 0; verificado en QAB505 sin registrar (0 kg con cualquier tara) | FE `9f397fd` |
 | QA del usuario | **DEF-F11-045 (MAJOR), aprobado por el usuario el 2026-12-15:** «Editar ingreso» de CE mostraba y enviaba indicador − tara del repesaje en lugar del peso conservado por D7, y guardar otro dato lo cambiaba en silencio. Ahora muestra y envía el peso guardado («Se conserva»), mide la diferencia con él y sugiere el neto del repesaje con «Usar» (PI-34; `AppSuggestionHint` suma `reason`); solo recalcula con «Usar» o al cambiar a mano el indicador o la tara. La corrección de Báscula no tenía el hueco. CE, componentes, Facturación y guardias 237/237; `typecheck` 0; ESLint de lo tocado 0; verificado en ZAA2340 sin guardar | FE `e6b1629` |
 | QA del usuario | **Nota de la tara (DEF-F11-045), pedida por el usuario el 2026-12-15:** con el peso conservado, la nota bajo «P. vehículo / tara» dice «Tara real del repesaje; la mercancía conserva el peso del primer pesaje.»; la casilla sigue con la tara del repesaje (guardarla con otro valor corregiría el pesaje). `EntryEditForm` y guardias 61/61; `typecheck` 0; ESLint de lo tocado 0; verificado en ZAA2340 | FE `e50e8c0` |
+| Despliegue | **QA del usuario aprobada y despliegue, 2026-12-15** («QA aprobada, fusiona en develop y despliega»): fusión `--no-ff` en `develop` (BE `6829c282`, FE `f0cb6a1`; `yarn test` 1933/1933), CHANGELOG y etiqueta anotada `v1.0.0-rc.4` en los dos repos. Staging: respaldo `4767285e` (`Succeeded`), imagen del backend, `migrate` (50 de 50, 6 roles), `up` y frontend; `smoke` OK con `GET version` en `1.0.0-rc.4`. Verificado con el Admin, sin guardar nada: pie «v1.0.0-rc.4», Pendientes 131 antes y después, 32 tipos de notificación con «Repesaje sin cambio de peso» (CE y Admin, sin correo), columna «Manifiesto» en Historial › Entradas | BE `74fb1323`, FE `2f913d3` |
 
 ---
 
