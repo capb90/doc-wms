@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **propuesto, espera la aprobación del usuario.** El usuario eligió la opción A (detalle completo, con migración) el 2026-12-15.
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). BE-1 y FE-1 en ejecución.
 >
 > **Origen:** el pedido del usuario del 2026-12-15: «en el modal de facturar en `/billing?tab=storage` para almacenamiento, en las líneas aparece una columna de "Método de cálculo", necesito que se agregue un botón con el icono de ayuda y abra un modal o drawer con la información de la fórmula que se utilizó y si es posible el cálculo que se aplicó». Ante las dos opciones (A: guardar el detalle al calcular, con migración; B: armarlo con lo que el período ya guarda), respondió «Opción A».
 >
@@ -13,6 +13,8 @@
 > **Backend:** sí. Una columna nueva en `invoice_items` y un bloque nuevo en C-F08-07.
 >
 > **Migración:** una, aditiva (`AddInvoiceItemCalculationDetail`), con `dotnet ef` y solo en local.
+>
+> **Ejecución:** cada fase en su propia sesión (Opus 5.5, esfuerzo alto), lanzada por la sesión orquestadora, que registra aquí el cierre de cada fase. Las notas de cierre van en `code_workspace/.orquestacion/detalle-calculo-almacenamiento/`, fuera de git.
 >
 > **Rutas:** `B/` = `Backend/wms-api/`, `BA/` = `B/Wms.Application/`, `F/` = `Frontend/wms/`, `FB/` = `F/app/features/billing/`, `D/` = `docs/`.
 
@@ -100,8 +102,8 @@
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D2 a D7 y la migración | — | Pendiente |
-| FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | Pendiente |
+| BE-1 | D2 a D7 y la migración | — | En ejecución |
+| FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | En ejecución |
 | I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | Pendiente |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos.
@@ -137,4 +139,10 @@ Los datos se preparan solo con la app o con el API, nunca con SQL. Los períodos
 
 ## 9. Preguntas para el usuario
 
+Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
+
 - **P1 — ¿Se recalculan los borradores de almacenamiento que ya existen para que tengan el detalle completo?** Recomendación: **no.** Recalcular puede cambiar importes y descarta los ajustes de las líneas (`DiscardedOverrides`). Esas líneas muestran el detalle reducido (D6), y las nuevas, las renovaciones y los recálculos normales ya salen con el detalle completo.
+
+## 10. Cierres de las fases
+
+Se registran aquí al cerrar cada fase.
