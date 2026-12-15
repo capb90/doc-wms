@@ -230,5 +230,5 @@ BE-1 y FE-1 corren a la vez: FE-1 programa contra el contrato de §3 y la fase I
 | Fase | Estado | Commit |
 | --- | --- | --- |
 | BE-1 | En ejecución (lanzada el 2026-12-15) | — |
-| FE-1 | En ejecución (lanzada el 2026-12-15) | — |
+| FE-1 | **Cerrada el 2026-12-15.** D1 a D6, D9, D11 y D14 del frontend; componente `AppSuggestionHint`; la guardia de D6 encontró exactamente T1 a T6 y queda en cero. Specs tocados y guardias: 403 en 70 archivos; vecinos de Facturación, CE y Bodega: 793 en 90; `typecheck` 0; ESLint de los 39 archivos tocados: 0 errores. Desvíos aceptados: T3 lleva solo la segunda parte del texto de D5 (el título ya dice «Entrada duplicada guardada.»); la sugerencia de CE sale al elegir o cambiar el tercero, no al abrir (D4); Trazabilidad no colorea los tipos; la diferencia con el manifiesto del repesaje usa el neto del repesaje también cuando el peso se conserva. Suite completa, `build` y QA, en la fase I | FE `2a36cf8` |
 | I | Pendiente de BE-1 y FE-1 | — |
