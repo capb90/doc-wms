@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). BE-1 y FE-1 en ejecución.
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). BE-1 y FE-1 cerradas; la fase I, en ejecución.
 >
 > **Origen:** el pedido del usuario del 2026-12-15: «en el modal de facturar en `/billing?tab=storage` para almacenamiento, en las líneas aparece una columna de "Método de cálculo", necesito que se agregue un botón con el icono de ayuda y abra un modal o drawer con la información de la fórmula que se utilizó y si es posible el cálculo que se aplicó». Ante las dos opciones (A: guardar el detalle al calcular, con migración; B: armarlo con lo que el período ya guarda), respondió «Opción A».
 >
@@ -102,9 +102,9 @@
 
 | Fase | Qué | Depende de | Cierre |
 | --- | --- | --- | --- |
-| BE-1 | D2 a D7 y la migración | — | En ejecución |
+| BE-1 | D2 a D7 y la migración | — | **Cerrada el 2026-12-15** (BE `cdd8a948`) |
 | FE-1 | D8 a D10, contra el contrato de §3 y la fuente simulada | — (en paralelo con BE-1) | **Cerrada el 2026-12-15** (FE `6a45045`) |
-| I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | Pendiente |
+| I | • Compuertas completas del BE y del FE<br>• aplicar la migración en local y reiniciar el API (5281)<br>• QA-DC-01 a 08 en el navegador<br>• documentos | BE-1 y FE-1 | En ejecución |
 
 - **BE-1 y FE-1 corren a la vez,** porque tocan repos distintos.
 - **Las pruebas:** cada fase corre solo las de lo que toca, el lint, `yarn typecheck` y `dotnet build`, y BE-1 además `dotnet ef migrations has-pending-model-changes`. La suite completa va en la fase I.
@@ -144,6 +144,29 @@ Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
 - **P1 — ¿Se recalculan los borradores de almacenamiento que ya existen para que tengan el detalle completo?** Recomendación: **no.** Recalcular puede cambiar importes y descarta los ajustes de las líneas (`DiscardedOverrides`). Esas líneas muestran el detalle reducido (D6), y las nuevas, las renovaciones y los recálculos normales ya salen con el detalle completo.
 
 ## 10. Cierres de las fases
+
+### BE-1 — cerrada el 2026-12-15 (BE `cdd8a948`)
+
+- **Migración:** `20261215164417_AddInvoiceItemCalculationDetail` (`invoice_items.calculation_detail jsonb NULL`), en el mismo commit. No se aplicó a la base local. `has-pending-model-changes` sale limpio.
+- **La entidad y la frase:**
+  - `InvoiceItem.CalculationDetail` (`LineCalculationDetail`, `Version = 1`): `CloneFor` lo copia, `Override` lo conserva y `Update` lo borra;
+  - `FormulaExplanation`, sacada de `PreviewFormulaHandler` sin cambiar ninguna frase del simulador.
+- **El armado y el contrato:**
+  - `StorageCalculationDetails` arma el detalle del cargo, del valor mínimo, del complementario (resuelto o de respaldo) y el reducido;
+  - `InvoiceLineCalculationProjection` arma `formulaName` y las etiquetas de los parámetros, con una sola consulta a `FormulaTypes`;
+  - ningún importe ni ninguna descripción de línea cambió.
+- **El contrato coincide con FE-1:** las fechas, en `aaaa-mm-dd` o nulas; `explanation`, nula en el reducido; `parameters`, `products` y `fallbackReasons`, siempre listas; `cargoUnitsByType`, lista o nulo.
+- **Desvíos aceptados:**
+  - `BillingResolution` suma `GrossTotal`, para la frase del piso por unidad de carga;
+  - una frase para `BASE_PRICE`;
+  - la proyección del contrato, en una clase pura aparte;
+  - en el reducido, `explanation` y `tariffDate` van nulos;
+  - cada fórmula guarda solo las entradas que usa su calculador.
+- **Pruebas:**
+  - `dotnet build`, sin errores ni avisos nuevos;
+  - `Wms.Tests`: 3914 de 3914, con 36 nuevas;
+  - `LineCalculationDetailTests`: 4 de 4;
+  - regresión de integración (`Billing.*`, recálculo, refacturación y forma de pago): 408 de 408.
 
 ### FE-1 — cerrada el 2026-12-15 (FE `6a45045`)
 
