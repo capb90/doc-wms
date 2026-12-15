@@ -31,7 +31,7 @@ Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api
 1. Confirma con el usuario los commits a desplegar y la ventana (hay operarios probando).
 2. Haz un respaldo manual (`POST administration/backups/run`) y anota su nombre.
 3. Revisa si el cambio trae migraciones. Staging se actualiza en sitio; recrear `pgdata` exige un «sí» explícito del usuario.
-4. **Versión en staging:** `v1.0.0-rc.2`, desplegada el 2026-12-14 (`contexto/estado.md` §3). El próximo despliegue lleva la etiqueta siguiente, `v1.0.0-rc.3`: antes de etiquetar, pasa `[Unreleased]` del `CHANGELOG.md` de cada repo a esa versión y revísalo contra lo que de verdad llega, no solo contra el primer plan de la rama. Si solo cambia el frontend, el backend se publica igual con un CHANGELOG «sin cambios» y la misma etiqueta: `smoke` compara `GET /version` con la etiqueta del backend.
+4. **Versión en staging:** `v1.0.0-rc.3`, desplegada el 2026-12-15 (`contexto/estado.md` §3). El próximo despliegue lleva la etiqueta siguiente, `v1.0.0-rc.4`: antes de etiquetar, pasa `[Unreleased]` del `CHANGELOG.md` de cada repo a esa versión y revísalo contra lo que de verdad llega, no solo contra el primer plan de la rama. Si solo cambia el frontend, el backend se publica igual con un CHANGELOG «sin cambios» y la misma etiqueta: `smoke` compara `GET /version` con la etiqueta del backend.
 
 ## 4. Después de desplegar
 

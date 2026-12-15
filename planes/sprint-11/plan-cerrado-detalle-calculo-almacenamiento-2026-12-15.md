@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). **Ejecutado completo el 2026-12-15** (BE `cdd8a948`, FE `c8746a6`, docs `c1effe1`, `DEC-117`): las tres fases están cerradas (§5 y §10). La migración está aplicada solo en la base local. Falta la QA del usuario; la fusión en `develop` y el despliegue a staging, que lleva `migrate`, esperan su aprobación.
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = no recalcular** («Sí, apruebo»). El usuario eligió antes la opción A (detalle completo, con migración). **Ejecutado completo el 2026-12-15** (BE `cdd8a948`, FE `c8746a6`, docs `c1effe1`, `DEC-117`): las tres fases están cerradas (§5 y §10). La migración está aplicada solo en la base local. **Fusionado en `develop` y desplegado en staging el 2026-12-15 como `v1.0.0-rc.3`**, con la aprobación del usuario y la migración (§12 y §13).
 >
 > **Origen:** el pedido del usuario del 2026-12-15: «en el modal de facturar en `/billing?tab=storage` para almacenamiento, en las líneas aparece una columna de "Método de cálculo", necesito que se agregue un botón con el icono de ayuda y abra un modal o drawer con la información de la fórmula que se utilizó y si es posible el cálculo que se aplicó». Ante las dos opciones (A: guardar el detalle al calcular, con migración; B: armarlo con lo que el período ya guarda), respondió «Opción A».
 >
@@ -230,3 +230,20 @@ Respondida el 2026-12-15: el usuario aprobó el plan con P1 = no recalcular.
   - la frase nueva, en el borrador del período del 28/01/2027 de 2026BA00013, abierto al cerrar el del 12/01/2027. Ese borrador conserva la frase anterior: el detalle es una foto del cálculo (D1).
 - **Sin verificar en local:** las frases sin mínimo activo, porque no hay ningún caso local. Quedan cubiertas por las pruebas.
 - **Fuera de este ajuste:** el «Detalle» de la factura sigue mostrando «($0,00 más IVA)» en la advertencia del valor mínimo (`StorageMinimumCharge.AmountText`). Es otro texto; queda a decisión del usuario.
+
+## 12. Fusión en `develop`
+
+- **Qué la autorizó:** la aprobación del usuario del 2026-12-15, «Fusiona el develop y despliega en staging».
+- **Las fusiones:** BE `70d7825b` y FE `9c7c653` (`--no-ff` de `ac/detalle-calculo-almacenamiento`). `develop` no había avanzado desde la base, así que el árbol fusionado es el mismo que se verificó en la fase I y en el ajuste de textos.
+- **El CHANGELOG `1.0.0-rc.3`:** BE `7bba7222` y FE `11a41bf`, con la etiqueta anotada `v1.0.0-rc.3` en los dos repos.
+
+## 13. Despliegue a staging
+
+- **Cuándo:** el 2026-12-15, de 13:21 a 13:30 (hora de Colombia), como **`v1.0.0-rc.3`**.
+- **Respaldo previo:** corrida `a006f068`, `Succeeded`.
+- **El orden:** imagen del backend, `migrate` (`AddInvoiceItemCalculationDetail`; 49 migraciones aplicadas), `up` y frontend.
+- **Verificación:**
+  - `smoke` OK, y `GET /version` responde `1.0.0-rc.3`, igual que el pie;
+  - los conteos de Pendientes (131) y de Facturas (131) no cambiaron;
+  - los borradores de almacenamiento traen el detalle reducido en la línea del cargo y `null` en la papelería (D6).
+- **Detalle:** `contexto/estado.md` §3.
