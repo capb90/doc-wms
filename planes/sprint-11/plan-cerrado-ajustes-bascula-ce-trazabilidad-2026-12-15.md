@@ -2,7 +2,7 @@
 
 > **Fecha:** 15 de diciembre de 2026.
 >
-> **Estado:** **propuesto, pendiente de la aprobación del usuario y de P1 (§9).** No se ha tocado código.
+> **Estado:** **aprobado por el usuario el 2026-12-15, con P1 = B** («Apruebo con B»). En ejecución: BE-1 y FE-1 corren a la vez, cada una en su sesión, contra el contrato de §3; después, la fase I (§10).
 >
 > **Origen:** el pedido del usuario del 2026-12-15, con seis puntos y una captura del paso «Repesaje» de Báscula (tiquete `2026T00001`, placa de prueba, «Diferencia con el manifiesto: +580 kg (la ve Comercio Exterior, AF-41)»):
 > 1. Historial › Entradas de Báscula: columna con el N.º de manifiesto («-» sin él); hoy no se ve ni en el detalle. En el detalle, «Datos del vehículo y entrada» debe mostrar el país.
@@ -176,7 +176,7 @@ Todos aditivos salvo C-APQ, que suma un valor al enum (FE y BE salen juntos):
 | **FE-1** | D1 a D6 (FE), D9, D14 | `yarn test`, `yarn typecheck` en cero, `yarn lint` sin subir errores, `yarn build`; la guardia de D6 en verde sobre el código final |
 | **I** | QA en navegador (§6), docs y `DEC-118` | QA-AB-01 a 10 pasan; docs con commit y push en `main` |
 
-BE-1 va primero porque FE-1 consume los contratos de §3.
+BE-1 y FE-1 corren a la vez: FE-1 programa contra el contrato de §3 y la fase I los compara. La fase I va al final.
 
 ---
 
@@ -220,3 +220,15 @@ BE-1 va primero porque FE-1 consume los contratos de §3.
   - **A.** Como hoy (el repesaje siempre cambia el peso de mercancía), más el recálculo del almacenamiento (D8) y un aviso a CE cuando el depósito tenga levantes o esté cerrado. Las cifras del levante se siguen moviendo.
   - **B (recomendada).** D7 a D10: el repesaje cambia el peso solo mientras la mercancía no tenga levantes, no haya salido y el depósito no esté cerrado. Después, se registra pero no cambia el peso, y CE decide.
   - **C.** El repesaje nunca cambia el peso de mercancía: siempre es un dato de báscula, y CE lo adopta a mano si quiere. Cambia D21 de F01 para todos los depósitos, también para el cobro por peso.
+
+  **Respuesta del usuario (2026-12-15): B** («Apruebo con B»). Rigen D7 a D10 tal como están.
+
+---
+
+## 10. Cierres de las fases
+
+| Fase | Estado | Commit |
+| --- | --- | --- |
+| BE-1 | En ejecución (lanzada el 2026-12-15) | — |
+| FE-1 | En ejecución (lanzada el 2026-12-15) | — |
+| I | Pendiente de BE-1 y FE-1 | — |
