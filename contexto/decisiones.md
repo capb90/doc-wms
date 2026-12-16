@@ -803,4 +803,4 @@ Fuente: el usuario, 2026-12-16: la aprobación del plan con P1 a P6 = A. Plan `p
 - **Con repesaje (D5):** la tara real y la mercancía que guarda la entrada.
 - **Sin cambios:** los tiquetes de salida y de solo báscula, el recibo y el resto del diseño.
 
-Fuente: el usuario, 2026-12-16: los formatos aprobados en el lienzo «Báscula · Pesos del tiquete según las secciones» («Apruebo los formatos en la fila 2 la alternativa p1=B. Adicional, los valores que se muestran deben ser los mismos que muestra el legacy») y «Apruebo las A». Plan `planes/sprint-11/plan-cerrado-pesos-tiquete-bascula-2026-12-16.md`. Rama `ac/pesos-tiquete-bascula` (BE `703a58c4`).
+Fuente: el usuario, 2026-12-16: los formatos aprobados en el lienzo «Báscula · Pesos del tiquete según las secciones» («Apruebo los formatos en la fila 2 la alternativa p1=B. Adicional, los valores que se muestran deben ser los mismos que muestra el legacy») y «Apruebo las A». Plan `planes/sprint-11/plan-cerrado-pesos-tiquete-bascula-2026-12-16.md`. Rama `ac/pesos-tiquete-bascula` (BE `703a58c4`). QA del usuario aprobada («QA aprobada, despliega»); en `develop` y en staging como `v1.0.0-rc.6` el 2026-12-16.
