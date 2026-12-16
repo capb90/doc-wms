@@ -243,10 +243,10 @@ Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `y
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | En ejecución desde el 2026-12-16 | — | Rama `ac/ajustes-operario-bascula` creada desde `develop` (`74fb1323`) |
+| BE-1 | **Cerrada el 2026-12-16** | BE `bfc37798` | `vehicleCountry` en la cola (también «Sin iniciar» y la duplicada pendiente) y en los tres historiales; `merchandise.quantity` de la primera línea. Sin migración. 207 pruebas de `Wms.IntegrationTests.Weighbridge.*` en verde. Desvío menor: el país de Entradas sale de `entry.Truck.VehicleCountry` (la misma columna) |
 | FE-1 | En ejecución desde el 2026-12-16, a la vez que BE-1 | — | Rama `ac/ajustes-operario-bascula` creada desde `develop` (`2f913d3`) |
 | FE-2 | Pendiente (después de FE-1) | — | |
-| BE-2 | Pendiente (después de BE-1) | — | |
+| BE-2 | En ejecución desde el 2026-12-16 | — | |
 | FE-3 | Pendiente (después de BE-2 y FE-2) | — | |
 | FE-4 | Pendiente (después de FE-3) | — | |
 | I | Pendiente | — | |
