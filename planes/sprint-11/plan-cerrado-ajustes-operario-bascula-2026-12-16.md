@@ -2,7 +2,7 @@
 
 > **Fecha:** 16 de diciembre de 2026.
 >
-> **Estado:** **propuesto**, a la espera de la aprobación del usuario y de sus respuestas a P1 a P6 (§7).
+> **Estado:** **aprobado por el usuario el 2026-12-16**, con las opciones recomendadas en P1 a P5 (todas A) y **P6 = A**, así que entra la fase FE-4 (§7). En ejecución (§9).
 >
 > **Origen:** el pedido del usuario del 2026-12-16, con seis ajustes que pidió el operario de báscula:
 > 1. Que las tablas abran ordenadas del registro más nuevo al más antiguo, como ejemplo la de `/operations/weighbridge`, y que se aplique a todas las tablas de la aplicación.
@@ -12,7 +12,7 @@
 > 5. Conservar la numeración de los productos del legacy para buscarlos en los selectores y filtros: los operarios los conocen por ese número.
 > 6. Un diseño de cómo quedaría el detalle de una entrada en `/operations/weighbridge/history` con fila expandible en lugar del drawer.
 >
-> El diseño del punto 6 está en el lienzo «Báscula · Entradas con detalle en la fila» (https://claude.ai/artifact/SgS4pdBJ1zNBuVQtuWsFQ7). Su implementación (fase FE-4) depende de P6.
+> El diseño del punto 6 está en el lienzo «Báscula · Entradas con detalle en la fila» (https://claude.ai/artifact/SgS4pdBJ1zNBuVQtuWsFQ7). Tres comentarios del usuario del 2026-12-16 lo ajustaron: el pesaje como en el drawer, los bloques sin huecos y sin «Registró». D19 describe la versión aprobada (versión del lienzo `1797449184-a961`).
 >
 > **Base:** BE `develop` `74fb1323`; FE `develop` `2f913d3`; docs `main` `1999faf`.
 >
@@ -80,7 +80,7 @@ Hoy es una línea, «{tipo} · {número}» (`FW/utils/queue-display.ts:74-80`, D
   - los catálogos (orden alfabético o por código);
   - las tablas de detalle, formulario o cálculo de un documento;
   - las que llevan saldo corrido (kárdex) o filas agrupadas (`rowGroupMode`), que dependen del orden cronológico;
-  - los grupos que dependan de P1 (colas de otros roles) y P2 (reportes).
+  - las colas de trabajo de otros roles (D6) y los reportes (D5).
 
   Se escribe como **PI-35** en `D/contexto/patrones-de-interfaz.md` y en `DEC-119`.
 - **D2. Cola de Báscula.** Abre con el más reciente primero, con el orden por defecto en la columna «Espera» ascendente (`createTableState({ pageSize: 25, sortField: "waitingMinutes", sortOrder: "asc" })`, `F/app/pages/operations/weighbridge/index.vue:67`). El orden del API no cambia: así el tope de 100 sigue dejando fuera los más nuevos de un dato sucio, y el panel de la cola del registro queda igual. Las entradas de un mismo camión y sus duplicadas pendientes tienen la misma espera; el orden estable las deja juntas y en el orden de hoy.
@@ -89,18 +89,18 @@ Hoy es una línea, «{tipo} · {número}» (`FW/utils/queue-display.ts:74-80`, D
   - «Asignar cliente y tipo»: `entryDate desc` en su estado.
   - Las demás, en el FE, con una utilidad común `newestFirst(rows, key)` en `F/app/shared/utils/table.ts`, sin tocar el orden del API, que usan también PDF, Excel y otras pantallas.
   - Si la fase encuentra en una de ellas un saldo corrido o una numeración por orden («Camión 1, 2…»), la deja como está y lo informa.
-- **D5. Reportes (P2, recomendada A):** no cambian. Son documentos que se compararon con los del legacy (`DEC-104`) y salen igual en pantalla, Excel y PDF. Con P2 = B, cambian los 14 de B1 en pantalla y en Excel, salvo los agrupados por mes.
-- **D6. Colas de otros roles (P1, recomendada A):** las 6 de B2 no cambian. Con P1 = B, pasan a más reciente primero y se enmiendan `DEC-115` (paso 1 de «Consolidar facturas») y los órdenes de Bodega.
+- **D5. Reportes (P2 = A):** no cambian. Son documentos que se compararon con los del legacy (`DEC-104`) y salen igual en pantalla, Excel y PDF.
+- **D6. Colas de otros roles (P1 = A):** las 6 de B2 no cambian.
 - **D7. Excel.** En modo `server`, el Excel sigue el orden de la tabla (reutiliza la consulta). Las tablas que cambian en modo `client` no exportan. La fase lo comprueba en cada tabla que toca.
 
 ### Punto 2 — País bajo la placa
 
-- **D8.** `VehiclePlateTag` recibe `country?: string | null`. Con país, debajo de la etiqueta va una línea en texto pequeño atenuado (`text-xs text-muted-color`) con el país tal como está registrado («Ecuador»). Sin país no se pinta nada (ni «—»). Lo usan la cola y Historial › Entradas; con P4 = A, también Salidas y Solo báscula.
+- **D8.** `VehiclePlateTag` recibe `country?: string | null`. Con país, debajo de la etiqueta va una línea en texto pequeño atenuado (`text-xs text-muted-color`) con el país tal como está registrado («Ecuador»). Sin país no se pinta nada (ni «—»). Lo usan la cola y los tres historiales: Entradas, Salidas y Solo báscula (P4 = A).
 - **D9.** Contratos aditivos:
   - `WeighbridgeQueueItemDto.VehicleCountry`: el del lector; en «Sin iniciar» y en la duplicada pendiente, `BareTruck` suma `e.Vehicle.Country`.
-  - `HistoryEntryRowDto.VehicleCountry`: `e.EntryLog.Vehicle.Country`. Con P4 = A, también `HistoryExitRowDto` y `HistoryWeighingOnlyRowDto`.
+  - `HistoryEntryRowDto.VehicleCountry`: `e.EntryLog.Vehicle.Country`. Por P4 = A, también `HistoryExitRowDto` y `HistoryWeighingOnlyRowDto` (el lector ya trae el país: `entry.Truck.VehicleCountry`).
   - El filtro de la columna sigue siendo solo por placa.
-  - El Excel de Entradas suma «País» después de «Vehículo»; con P4 = A, también el de los otros dos.
+  - El Excel de los tres historiales suma «País» después de «Vehículo» (P4 = A).
 
 ### Punto 3 — Cantidad en «Mercancía»
 
@@ -109,7 +109,7 @@ Hoy es una línea, «{tipo} · {número}» (`FW/utils/queue-display.ts:74-80`, D
 ### Punto 4 — «Documento» en dos líneas
 
 - **D11.** En la cola, «Documento» va en dos líneas: arriba el número (`font-mono`), abajo el tipo en texto pequeño atenuado. Sin tipo (salidas), solo el número; sin número, «—». El filtro sigue buscando en el tipo y en el número.
-- **D12.** Con P3 = A, el historial adopta el mismo orden (número arriba, tipo abajo) en «Doc. entrada» de Entradas y en la columna equivalente de Salidas y Solo báscula, si la tienen. PI-05 se precisa: «el número arriba y el tipo abajo, en texto pequeño».
+- **D12 (P3 = A).** El historial adopta el mismo orden (número arriba, tipo abajo) en «Doc. entrada» de Entradas y en la columna equivalente de Salidas y Solo báscula, si la tienen. PI-05 se precisa: «el número arriba y el tipo abajo, en texto pequeño».
 
 ### Punto 5 — N.º de producto del legacy
 
@@ -125,21 +125,22 @@ Hoy es una línea, «{tipo} · {número}» (`FW/utils/queue-display.ts:74-80`, D
   - Configuración › Productos suma el filtro `number` (igual exacto) y el orden `number` en la lista blanca.
   - La regla va en una clase pura (`ProductNumberSearch`, en `BA/Products/Common/`), con sus pruebas en `Wms.Tests`.
 - **D17. Filtros de las tablas.** En los filtros «Producto/Mercancía» de §1.5, un término de solo dígitos también coincide por N.º exacto, con la misma expresión de D16. En la cola de Báscula (filtro en el cliente), el DTO de mercancía suma `ProductNumber` y el texto filtrable lo incluye.
-- **D18. Dónde se ve (P5, recomendada A).**
+- **D18. Dónde se ve (P5 = A).**
   - En los selectores de producto, la opción dice «345 · Arroz», con su segunda línea de hoy (embalaje o SKU). Son los tres ayudantes de `AppSearchSelect` y los `Select` de los dos reportes y de Novedades, con `filter-fields` que incluye el número.
   - Configuración › Productos suma la columna «N.º», primera, ordenable y con filtro.
   - `ProductDto` suma `number`.
-  - Con P5 = B, además, «345 · Arroz» en las celdas de producto de las tablas.
 
-### Punto 6 — Detalle en la fila (solo con P6 = A)
+### Punto 6 — Detalle en la fila (P6 = A)
 
-- **D19.** En Historial › Entradas (y con P4 = A, en Salidas y Solo báscula) sale el drawer. La primera columna expande la fila, como en Levantes, y se pueden abrir varias. La fila abierta muestra cuatro bloques `DepositTableBlock`, como en el lienzo:
-  - «Entrada»: motivo, modalidad, empresa y tipo, depósito con su estado, cliente.
-  - «Tiquete y factura»: tiquete, valor, peso declarado, factura, a quién y su estado.
-  - «Mercancía»: tabla de líneas con su fila de total.
-  - «Pesajes del ciclo»: tabla con hora y correcciones, y al pie el peso de mercancía con su origen y la diferencia con el manifiesto.
+- **D19.** En los tres historiales de Báscula (Entradas y, por P4 = A, Salidas y Solo báscula) sale el drawer. La primera columna expande la fila, como en Levantes, y se pueden abrir varias. La fila abierta sigue el lienzo aprobado: bloques `DepositTableBlock` **sin huecos**, en este orden:
+  - **Primera línea:** «Entrada» y «Tiquete y factura», lado a lado (1,2 : 1) y de la misma altura.
+    - «Entrada» lleva en la franja «Ingresó el {fecha} a las {hora}». En el cuerpo: motivo, modalidad, empresa y tipo, depósito con su estado y cliente; «Cliente» ocupa las dos columnas que quedan. **Sin «Registró»**, por comentario del usuario.
+    - «Tiquete y factura» lleva en la franja el estado del cobro. En el cuerpo: tiquete, valor cobrado, peso declarado, factura y a quién se facturó, con la nota del cobro si la hay.
+  - **«Mercancía»**, a todo el ancho: tabla de líneas (producto, embalaje, cantidad, peso) con su fila de total.
+  - **«Pesaje en báscula (kg)»**, a todo el ancho, **igual que en el drawer**: las tarjetas de `detailWeightCards` en una sola fila (cuatro en entradas, tres en salida y solo báscula), con el rótulo y la leyenda arriba, y el valor y la fecha al pie. Debajo, «Pesajes del ciclo» con `detailWeighingRows`: Pesaje · Tipo · Peso (kg) · Fecha y hora, con el peso corregido tachado a la derecha y el motivo en el tooltip. Sale el pie «P. Mercancía» del primer lienzo. El aviso del manifiesto (`manifestExceedsText`) va como en el drawer.
   - Una entrada anulada abre con su motivo arriba, en rojo.
-  - El detalle se carga al expandir, con las consultas de hoy (C-F03-25/26). Lo que el lienzo muestra y el detalle no trae («Registró», «Pago») sale, salvo que el usuario lo pida en P6.
+  - El detalle se carga al expandir, con las consultas de hoy (C-F03-25/26). En salida y solo báscula, los bloques se adaptan a sus datos (salida o tercero en lugar de depósito y cliente).
+  - Lo que el lienzo muestra y el detalle no trae, sale. Hoy es solo «Pago»: no se agrega al detalle.
 - **D20.** Las acciones quedan solo en el menú ⋮ de la fila (PI-13). Sale «Ver detalle» y entra «Ver en pantalla completa» (`cycles/[id]`). Sale el `?id=` del historial (nadie enlaza a él). Los historiales de Báscula quedan como excepción documentada de PI-12.
 
 ---
@@ -150,7 +151,7 @@ Hoy es una línea, «{tipo} · {número}» (`FW/utils/queue-display.ts:74-80`, D
 | --- | --- |
 | C-F03-21 cola (`WeighbridgeQueueItemDto`) | `vehicleCountry: string \| null`; `merchandise.quantity: number \| null`; `merchandise.productNumber: number \| null` (BE-2) |
 | C-F03-22 historial de entradas (`HistoryEntryRowDto`) | `vehicleCountry: string \| null` |
-| C-F03-23 y C-F03-24 (salidas y solo báscula) | `vehicleCountry: string \| null`, solo con P4 = A |
+| C-F03-23 y C-F03-24 (salidas y solo báscula) | `vehicleCountry: string \| null` (P4 = A) |
 | `ProductDto` (`GET /product`, `GET /product/{id}`) | `number: number \| null`; `GET /product` acepta `number` (filtro exacto) y `sortField=number` |
 | Nuevo: `POST administration/legacy-import/product-numbers` | Solo Admin. Respuesta: `{ fromLegacy, fromNextNumber, alreadySet, skipped }` |
 
@@ -167,7 +168,7 @@ Los esquemas Zod del FE suman los campos con `.nullable()`.
 | FE-2 | FE | D1, D3 (Vigilancia y Tasas de cambio), D4 a D7: el orden en el resto de la app; `newestFirst` con su spec; ajustar los specs que fijan órdenes | FE-1 cerrada (misma rama) | BE-2 |
 | BE-2 | BE | D13 a D17: migración `AddProductNumber`, comando de relleno, importador, altas, búsqueda y filtros; pruebas en `Wms.Tests` (`ProductNumberSearch`, regla del relleno) e integración (relleno idempotente con unidos, alta con número, búsqueda numérica, un filtro de tabla) | BE-1 cerrada (misma rama) | FE-2 |
 | FE-3 | FE | D17 (cola) y D18: selectores, Configuración › Productos, reportes y Novedades | BE-2 y FE-2 cerradas | — |
-| FE-4 | FE | D19 y D20, **solo con P6 = A** | FE-3 cerrada | — |
+| FE-4 | FE | D19 y D20 (P6 = A), en los tres historiales | FE-3 cerrada | — |
 | I | BE, FE, docs | Suite completa y compuertas; relleno en la base local; QA-OB-01 a 10 en el navegador; `DEC-119`, PI-35 y la precisión de PI-05 y PI-12; estado y planes | Todas | — |
 
 Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `yarn typecheck` sin errores si cambian tipos compartidos; en BE-2, `dotnet ef migrations has-pending-model-changes` limpio y la migración en el mismo commit; commit y push de la rama.
@@ -180,14 +181,14 @@ Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `y
 | --- | --- |
 | QA-OB-01 | La cola abre con el camión más reciente arriba y la flecha en «Espera»; las duplicadas pendientes siguen junto a su camión; las pestañas de estado conservan el orden |
 | QA-OB-02 | Historiales de Báscula y de Vigilancia con la flecha en «Fecha y hora» descendente; el Excel sigue el orden |
-| QA-OB-03 | Las tablas de D4 (camiones y recepciones del depósito, ficha, pagos y cobros de una factura, «Asignar cliente y tipo») van del más reciente al más antiguo; los catálogos, el kárdex y lo que dependa de P1 y P2 quedan como estaban |
+| QA-OB-03 | Las tablas de D4 (camiones y recepciones del depósito, ficha, pagos y cobros de una factura, «Asignar cliente y tipo») van del más reciente al más antiguo; los catálogos, el kárdex y las colas de otros roles y los reportes quedan como estaban |
 | QA-OB-04 | País bajo la placa en la cola y en el historial; nada debajo si el vehículo no tiene país; «País» en el Excel de Entradas |
 | QA-OB-05 | «Mercancía» de la cola con «Cantidad: n» en la segunda línea; con varias líneas, la de la primera |
-| QA-OB-06 | «Documento» de la cola con el número arriba y el tipo abajo; una salida, solo el número; el filtro busca por tipo y por número (y el historial, según P3) |
+| QA-OB-06 | «Documento» de la cola con el número arriba y el tipo abajo; una salida, solo el número; el filtro busca por tipo y por número (y en los historiales) |
 | QA-OB-07 | El relleno en la base local: los productos del legacy quedan con su número (los unidos, con el menor); los `PRD-` y la semilla, con máximo + 1; repetirlo no cambia nada |
 | QA-OB-08 | Un producto nuevo desde Báscula y desde Configuración toma el siguiente número |
 | QA-OB-09 | En el selector de mercancía de Báscula, «345» trae primero el N.º 345 (y el producto que absorbió ese número); la opción muestra «345 · {nombre}»; los filtros «Mercancía» de la cola, Depósitos e Historial › Salidas encuentran por número |
-| QA-OB-10 | Solo con P6 = A: la fila expandida muestra los cuatro bloques; una anulada, su motivo; las acciones del menú siguen funcionando y «Ver en pantalla completa» abre el ciclo |
+| QA-OB-10 | En los tres historiales, la fila expandida muestra los bloques de D19 sin huecos y el pesaje como en el drawer; una anulada, su motivo; las acciones del menú siguen funcionando y «Ver en pantalla completa» abre el ciclo |
 
 ---
 
@@ -201,6 +202,8 @@ Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `y
 ---
 
 ## 7. Preguntas para el usuario
+
+**Respuesta del usuario (2026-12-16):** «Apruebo el plan con las recomendadas y P6 = A»: P1 = A, P2 = A, P3 = A, P4 = A, P5 = A y P6 = A. Antes, tres comentarios suyos en el lienzo ajustaron el detalle (D19).
 
 - **P1 — Colas de otros roles** (Bodega «Por recibir» y «Por cargar», Abandono, el aviso de Almacenamiento y el paso 1 de «Consolidar facturas»): hoy ponen arriba lo más atrasado o lo más urgente, a propósito.
   - **A (recomendada):** quedan como están.
@@ -238,4 +241,12 @@ Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `y
 
 ## 9. Registro de ejecución
 
-Vacío hasta la aprobación.
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| BE-1 | En ejecución desde el 2026-12-16 | — | Rama `ac/ajustes-operario-bascula` creada desde `develop` (`74fb1323`) |
+| FE-1 | En ejecución desde el 2026-12-16, a la vez que BE-1 | — | Rama `ac/ajustes-operario-bascula` creada desde `develop` (`2f913d3`) |
+| FE-2 | Pendiente (después de FE-1) | — | |
+| BE-2 | Pendiente (después de BE-1) | — | |
+| FE-3 | Pendiente (después de BE-2 y FE-2) | — | |
+| FE-4 | Pendiente (después de FE-3) | — | |
+| I | Pendiente | — | |
