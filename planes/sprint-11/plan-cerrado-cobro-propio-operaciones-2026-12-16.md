@@ -2,7 +2,7 @@
 
 > **Fecha:** 16 de diciembre de 2026.
 >
-> **Estado:** **propuesto**; sin código. Falta la aprobación del usuario y P1 (§6).
+> **Estado:** **aprobado por el usuario el 2026-12-16, con P1 = A** («Apruebo con P1 = A»). Fases orquestadas en sesiones; notas en `code_workspace/.orquestacion/cobro-propio-operaciones/` (fuera de git).
 >
 > **Origen:** hallazgo del usuario en su revisión local del 2026-12-16. En `/operations/weighbridge/history/weighing-only`, el ciclo `6bcc23b7-6aae-4fb1-983e-b5af2876db50` (tiquete `2026T00035`, solo báscula) muestra un cobro de **$ 54.750**, y su tiquete con recibo imprime en el detalle «Servicio de Báscula · $ 29.750» **y** «Guía de Salida 2026S00013 - Salida 2026SM00020 · $ 25.000».
 >
@@ -11,7 +11,7 @@
 > 2. «No debe haber retroceso en la consolidación de facturas en facturación»: se mantiene como está implementada (`DEC-109`, `DEC-112` a `DEC-115`), también en Almacenamiento y en los grupos de contado.
 > 3. Los datos de prueba de local se dejan como están; la QA se hace con ingresos nuevos.
 >
-> **Base:** BE `develop` `43cd4b2a`; FE `develop` `b73f3a7`; docs `main` `4e5b7d3`.
+> **Base:** BE `develop` `fc4e2525` (ya con los pesos del tiquete, `v1.0.0-rc.6`); FE `develop` `2f79f11`; docs `main` `02e909e`. Las referencias `archivo:línea` de §1 se tomaron sobre `43cd4b2a`; las de `WeighbridgeTicketPdfService.cs` se movieron con los pesos del tiquete.
 >
 > **Rama:** `ac/cobro-propio-operaciones`, solo en el BE, desde `develop`. Pasa a `develop` solo con la QA del usuario.
 >
@@ -89,12 +89,15 @@ Una fase por sesión, encadenadas (`DEC-081`). Criterio de salida de cada fase: 
 
 ## 5. Riesgos
 
-- **Choque con `ac/pesos-tiquete-bascula`** (pesos del tiquete, `DEC-120`, ejecutada en BE `703a58c4`, a la espera de la QA del usuario y sin fusionar): las dos ramas tocan `BuildTicketDocument` en `WeighbridgeTicketPdfService.cs`. Si los pesos entran antes a `develop`, esta rama sale de ese `develop`; si no, el conflicto es de pocas líneas (el bloque del recibo).
+- ~~**Choque con `ac/pesos-tiquete-bascula`**~~ Resuelto: los pesos del tiquete (`DEC-120`) ya están en `develop` (`55659ca5`, `v1.0.0-rc.6`) y esta rama sale de ahí.
+- **Llave `Restrict` a la línea:** un borrado de líneas o de facturas que no repunte antes el ciclo o la entrada falla. La unión ya repunta antes de eliminar los borradores (`CloneAndRelinkAsync` y luego `RemoveEmptied`); el recálculo del almacenamiento solo borra líneas con período (`StorageBillingService.cs:695-715`).
 - **Staging:** `migrate` y el relleno van con el despliegue y piden la aprobación del usuario. No se revisó si staging ya tiene facturas consolidadas con báscula; el relleno lo reporta.
 - **Totales distintos entre módulos:** en una factura consolidada, Báscula y Montacargas muestran menos que Facturación. Es lo pedido; el N.º de la factura permite buscarla completa en Facturación.
 - **«Pagado» en una factura consolidada con pago parcial** (P1 = A): el montacargas muestra $ 0 aunque la factura tenga abonos, porque un abono no se asigna a una línea.
 
 ## 6. Preguntas para el usuario
+
+**Respuesta del usuario (2026-12-16):** «Apruebo con P1 = A».
 
 - **P1 — «Pagado» del montacargas (y lo pagado en los endpoints de báscula) cuando la factura está consolidada:**
   - **A (recomendada):** el total de su línea si la factura está Pagada; $ 0 si no, con el estado de la factura («Pendiente», «Pago parcial») al lado.
