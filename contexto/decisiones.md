@@ -743,3 +743,50 @@ Fuente: el usuario, 2026-12-15: el pedido («… necesito que se agregue un bot�
 - **Fase I (`DEF-F11-044`):** el contrato del FE no tenía el código del tipo nuevo y Administración › Notificaciones no cargaba; la bandeja tampoco habría aceptado el aviso. El enum suma `ReweighWithoutWeightChange` (FE `b6fd118`).
 
 Fuente: el usuario, 2026-12-15: la aprobación del plan con P1 = B y, sobre el aviso de D10, «A, tipo nuevo». Plan `planes/sprint-11/plan-cerrado-ajustes-bascula-ce-trazabilidad-2026-12-15.md`; informe de QA `planes/sprint-11/informe-qa-ajustes-bascula-ce-trazabilidad-2026-12-15.md`. Rama `ac/ajustes-bascula-ce-trazabilidad`: BE `f2c02265` y `75aae034`; FE `2a36cf8` y `b6fd118`. Migración aplicada solo en la base local `wmsdb`. QA del usuario aprobada el 2026-12-15 («QA aprobada, fusiona en develop y despliega»): fusionado en `develop` (BE `6829c282`, FE `f0cb6a1`) y desplegado en staging como `v1.0.0-rc.4` (BE `74fb1323`, FE `2f913d3`), con la migración aplicada (50).
+
+**DEC-119 — Lo más reciente arriba, país bajo la placa, cantidad y documento en la cola, N.º de producto del legacy y detalle en la fila de los historiales de Báscula** (2026-12-16). Decide D1 a D20 del plan con P1 a P6 = A. Enmienda D17 del plan del tipo de operación de F03 (`DEC-083`: «Documento» de la cola pasa de una línea, «{tipo} · {número}», a dos) y PI-12 de `patrones-de-interfaz.md` (los historiales de Báscula muestran el detalle en la fila expandible, no en un drawer). Precisa PI-05 y PI-06 y crea PI-35.
+
+- **Lo más reciente arriba (D1 a D7, P1 = A y P2 = A):** toda tabla con fecha o consecutivo abre con el más reciente primero, con la flecha visible en la columna (PI-35). Quedan fuera los catálogos, las tablas de detalle, formulario o cálculo, el kárdex y las filas agrupadas, las seis colas de otros roles que van por urgencia y los reportes (`DEC-104`).
+  - La cola de Báscula abre por «Espera» ascendente, sin cambiar el orden del API; las duplicadas pendientes siguen junto a su camión.
+  - Vigilancia › Historial, los tres historiales de Báscula y Tasas de cambio muestran la flecha del orden del API.
+  - Las 10 tablas de D4 (camiones y recepciones del depósito, entradas y levantes de la ficha, pagos y cobros de una factura, «Asignar cliente y tipo») van del más reciente al más antiguo: «Asignar cliente y tipo» con `entryDate desc` en su estado y las demás con `newestFirst` en el FE. Ninguna tenía saldo corrido ni numeración.
+  - En modo `server`, el Excel sigue el orden de la tabla.
+- **País bajo la placa (D8 y D9, P4 = A):** `VehiclePlateTag` muestra el país del vehículo debajo, en texto pequeño atenuado; sin país no pinta nada. Lo usan la cola y los tres historiales. Contratos aditivos: `vehicleCountry` en la cola (también «Sin iniciar» y la duplicada pendiente) y en las filas de Entradas, Salidas y Solo báscula. El Excel de los tres historiales suma «País» después de «Vehículo».
+- **Cantidad en «Mercancía» (D10):** la cola suma `merchandise.quantity`, la de la primera línea, y la celda muestra «Cantidad: n» en una segunda línea pequeña.
+- **«Documento» en dos líneas (D11 y D12, P3 = A):** en la cola y en «Doc. entrada» del historial, el número arriba y el tipo abajo en texto pequeño; una salida, solo el número. El filtro sigue buscando por tipo y por número.
+- **N.º de producto del legacy (D13 a D18, P5 = A):** el producto gana «N.º» (`Product.Number`, entero, único si no es nulo), el «#» del Diccionario de Productos del legacy. El SKU no cambia (`DEC-103`). Migración `AddProductNumber`.
+  - El relleno `POST administration/legacy-import/product-numbers` (Administrador, idempotente) pone a cada producto del legacy su menor número unido y a los demás, en orden de creación, máximo + 1. Solo llena vacíos.
+  - Los productos nuevos (Configuración, alta rápida de CE, Báscula, lista de empaque) toman máximo + 1, y el aviso del alta dice el número. No se edita a mano.
+  - **Orden de despliegue:** `migrate`, después el relleno y después el uso; cada paso, con la aprobación del usuario. Un alta antes del relleno tomaría el 1.
+  - Búsqueda: un término de solo dígitos trae primero el producto con ese N.º y los que lo tienen como número unido. «0345» es 345. Con un término numérico no se busca en el SKU. Los nueve filtros «Producto/Mercancía» y el de la cola de Báscula también encuentran por N.º exacto.
+  - Los selectores muestran «345 · Nombre», y Configuración › Productos suma la columna «N.º» (primera, ordenable, con filtro exacto y en el Excel).
+- **Detalle en la fila de los historiales de Báscula (D19 y D20, P6 = A):** sale el drawer. La primera columna expande la fila y se pueden abrir varias.
+  - Bloques sin huecos: «Entrada» y «Tiquete y factura» lado a lado; «Mercancía» con su total; «Pesaje en báscula (kg)» igual que en el drawer, con «Pesajes del ciclo» y el peso corregido tachado con su motivo.
+  - Una anulada abre con su motivo arriba, en rojo.
+  - Las acciones van solo en el menú ⋮ de la fila. «Ver detalle» pasa a «Ver en pantalla completa», hacia el ciclo, y sale `?id=`.
+- **Desvíos aceptados (§9 del plan):**
+  - BE-1: el país de Entradas sale de `entry.Truck.VehicleCountry` (la misma columna).
+  - FE-1:
+    - los campos nuevos con `.nullable().default(null)`;
+    - «Espera» ordena por los minutos, no por el texto;
+    - en «Doc. entrada» sin número y con tipo, el tipo queda bajo «—»;
+    - el Excel de Salidas y Solo báscula pasó a `history-display.ts`.
+  - FE-2: las tarjetas «Servicios» de una factura en grupo también van del cobro más reciente.
+  - BE-2: un número que no cabe en un entero solo busca por texto.
+  - FE-3:
+    - «Ajustar cantidad» del depósito y «Nueva novedad» no muestran el N.º, porque sus opciones salen del depósito y ese API no lo trae;
+    - un texto en el filtro «N.º» manda `number=0` (lista vacía).
+  - FE-4 decidió donde el plan callaba:
+    - el primer bloque se llama «Entrada» también en Salidas y Solo báscula;
+    - «Entrada» no repite conductor, país, documento ni manifiesto;
+    - «Valor cobrado» toma el del tiquete o, sin tiquete, el total del cobro;
+    - «Ver en pantalla completa» solo sale con ciclo.
+
+    No se muestra lo que el detalle no trae: «Pago», el peso por línea, el color del estado del cobro y las notas del cobro.
+- **Fase I (`DEF-F11-046` a `DEF-F11-049`):**
+  - los mocks del FE no traían el N.º del producto (FE `6853876`);
+  - la fila expandida se cortaba a 1440 px, y ahora toma el ancho visible y queda fija al desplazar la tabla, como PI-32 (FE `915d555`);
+  - «Cantidad» quedaba a la izquierda (FE `915d555`);
+  - BE-2 había quitado el filtro «Mercancía» de Báscula › Salidas, que vuelve por nombre y por N.º (BE `c139446a`).
+
+Fuente: el usuario, 2026-12-16: la aprobación del plan con P1 a P6 = A. Plan `planes/sprint-11/plan-cerrado-ajustes-operario-bascula-2026-12-16.md`; informe de QA `planes/sprint-11/informe-qa-ajustes-operario-bascula-2026-12-16.md`. Rama `ac/ajustes-operario-bascula`: BE `bfc37798`, `67fb1965` y `c139446a`; FE `5b5b5e5`, `66183ce`, `bec395c`, `94f5169`, `6853876` y `915d555`. Migración aplicada solo en la base local `wmsdb`, con el relleno corrido dos veces (la segunda no cambió nada). **Sin fusionar en `develop` ni desplegar**: falta la QA del usuario.
