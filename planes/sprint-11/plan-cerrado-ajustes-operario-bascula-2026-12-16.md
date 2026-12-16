@@ -244,9 +244,9 @@ Criterio de salida de cada fase: sus pruebas y el lint de lo tocado en verde; `y
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
 | BE-1 | **Cerrada el 2026-12-16** | BE `bfc37798` | `vehicleCountry` en la cola (también «Sin iniciar» y la duplicada pendiente) y en los tres historiales; `merchandise.quantity` de la primera línea. Sin migración. 207 pruebas de `Wms.IntegrationTests.Weighbridge.*` en verde. Desvío menor: el país de Entradas sale de `entry.Truck.VehicleCountry` (la misma columna) |
-| FE-1 | En ejecución desde el 2026-12-16, a la vez que BE-1 | — | Rama `ac/ajustes-operario-bascula` creada desde `develop` (`2f913d3`) |
-| FE-2 | Pendiente (después de FE-1) | — | |
-| BE-2 | En ejecución desde el 2026-12-16 | — | |
+| FE-1 | **Cerrada el 2026-12-16** | FE `5b5b5e5` | La cola abre por «Espera» y los tres historiales con la flecha en «Fecha y hora»; país bajo la placa y «País» en el Excel; «Cantidad: n»; documento con el número arriba. Desvíos: los campos nuevos con `.nullable().default(null)`; «Espera» ordenaba por el texto y ahora por los minutos; en «Doc. entrada», sin número y con tipo, el tipo queda bajo «—»; el Excel de Salidas y Solo báscula pasó a `history-display.ts`. 241 pruebas de Báscula y guardias, lint y `typecheck` en verde |
+| FE-2 | En ejecución desde el 2026-12-16 | — | |
+| BE-2 | **Cerrada el 2026-12-16** | BE `67fb1965` | Migración `AddProductNumber` (aplicada en local). `Product.Number` con `idx_product_number`; relleno `POST administration/legacy-import/product-numbers` (Admin, sin cuerpo, idempotente; no se corrió); altas con máximo + 1; importador por número primero; búsqueda numérica exacta primero y sin SKU; los nueve filtros «Producto/Mercancía» por número; `merchandise.productNumber` y `ProductDto.number`. Reglas fijadas: «0345» busca el 345, un número que no cabe en un entero solo busca por texto. **Despliegue:** `migrate`, luego el relleno, luego el uso (un alta previa tomaría el 1). 2.332 unitarias y 552 de integración de lo tocado en verde |
 | FE-3 | Pendiente (después de BE-2 y FE-2) | — | |
 | FE-4 | Pendiente (después de FE-3) | — | |
 | I | Pendiente | — | |
