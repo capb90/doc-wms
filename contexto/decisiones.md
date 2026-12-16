@@ -793,3 +793,14 @@ Fuente: el usuario, 2026-12-15: la aprobación del plan con P1 = B y, sobre el a
   - la columna «Repesa» sale de Historial › Entradas y Salidas, con su filtro. El dato va en el bloque «Entrada» del detalle en la fila: «Sí» con dos pesajes o más en el ciclo, como la columna. El Excel la conserva.
 
 Fuente: el usuario, 2026-12-16: la aprobación del plan con P1 a P6 = A. Plan `planes/sprint-11/plan-cerrado-ajustes-operario-bascula-2026-12-16.md`; informe de QA `planes/sprint-11/informe-qa-ajustes-operario-bascula-2026-12-16.md`. Rama `ac/ajustes-operario-bascula`: BE `bfc37798`, `67fb1965` y `c139446a`; FE `5b5b5e5`, `66183ce`, `bec395c`, `94f5169`, `6853876` y `915d555`. Migración aplicada solo en la base local `wmsdb`, con el relleno corrido dos veces (la segunda no cambió nada). **Sin fusionar en `develop` ni desplegar**: falta la QA del usuario.
+
+**DEC-120 — Pesos del tiquete de báscula de entrada según las secciones elegidas, con los rótulos y los valores del legacy** (2026-12-16). Decide D1 a D8 del plan con P1 = B y P2 a P4 = A, a pedido del operario de báscula. Enmienda, solo en el tiquete de entrada, `DEC-057` D12 (el tiquete ya no imprime «Peso manifiesto», «Según manifiesto» ni el neto compartido) y F01 D21 (la tara y la mercancía del tiquete salen del manifiesto, no del peso declarado). Las pantallas, Comercio Exterior, el levante y la facturación siguen con el peso declarado.
+
+- **Qué sale según las secciones (D1, D2, D8):** solo «Entrada», el peso bruto; con «Tara», además «Tara del vehículo» y el recuadro «PESO DE LA MERCANCÍA»; «Entrada + Repesaje» sin «Tara», el bruto y el pesaje del repesaje, sin recuadro.
+- **Rótulos (D3, P1 = B):** los del legacy, «Tara del vehículo» y «PESO DE LA MERCANCÍA», sin distinguir tara real o calculada.
+- **Valores sin repesaje (D4; P2 a P4 = A), como el destare del legacy:** mercancía = el manifiesto del documento, aunque el operario haya cambiado el peso declarado; sin manifiesto, el declarado; sin ninguno, «Sin dato». Tara del vehículo = bruto − la mercancía de todos los documentos del camión (las entradas no anuladas de la misma llegada); si a uno le falta o la suma supera el bruto, «Sin dato».
+- **Varios documentos (P4 = A):** el tiquete solo de entrada de cada documento imprime «Peso de la mercancía» con su manifiesto en lugar del bruto.
+- **Con repesaje (D5):** la tara real y la mercancía que guarda la entrada.
+- **Sin cambios:** los tiquetes de salida y de solo báscula, el recibo y el resto del diseño.
+
+Fuente: el usuario, 2026-12-16: los formatos aprobados en el lienzo «Báscula · Pesos del tiquete según las secciones» («Apruebo los formatos en la fila 2 la alternativa p1=B. Adicional, los valores que se muestran deben ser los mismos que muestra el legacy») y «Apruebo las A». Plan `planes/sprint-11/plan-cerrado-pesos-tiquete-bascula-2026-12-16.md`. Rama `ac/pesos-tiquete-bascula` (BE `703a58c4`).

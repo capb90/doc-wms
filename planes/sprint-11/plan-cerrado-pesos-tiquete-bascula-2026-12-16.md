@@ -2,7 +2,7 @@
 
 > **Fecha:** 16 de diciembre de 2026.
 >
-> **Estado:** **formatos aprobados por el usuario el 2026-12-16** sobre el lienzo «Báscula · Pesos del tiquete según las secciones» (https://claude.ai/artifact/8X4NZPcM9TMqNnCp1Yb7e1): fila 1, la propuesta; fila 2, la alternativa con los rótulos del legacy (**P1 = B**). Pidió además que **los valores sean los mismos que muestra el legacy** (§1.2, D4 a D6). Faltan P2 a P4 (§6).
+> **Estado:** **formatos aprobados por el usuario el 2026-12-16** sobre el lienzo «Báscula · Pesos del tiquete según las secciones» (https://claude.ai/artifact/8X4NZPcM9TMqNnCp1Yb7e1): fila 1, la propuesta; fila 2, la alternativa con los rótulos del legacy (**P1 = B**). Pidió además que **los valores sean los mismos que muestra el legacy** (§1.2, D4 a D6). **P2 a P4 = A** («Apruebo las A», 2026-12-16). **Ejecutado completo el 2026-12-16** (§8); falta la QA del usuario.
 >
 > **Origen:** pedido del usuario del 2026-12-16, a solicitud del operario de báscula, con dos tiquetes del legacy de ejemplo. No cambia el diseño del tiquete ni el recibo: cambia qué pesos se imprimen y cómo se calculan.
 > 1. Tiquete solo de entrada: de los pesos, solo el **peso bruto**.
@@ -80,7 +80,9 @@ Por el tamaño, las dos fases corren en esta sesión. Criterio de salida: prueba
 
 ## 6. Preguntas para el usuario
 
-**Respuesta del usuario (2026-12-16):** «Apruebo los formatos en la fila 2 la alternativa p1=B. Adicional, los valores que se muestran deben ser los mismos que muestra el legacy.» P1 = B; la fila 1 con la propuesta.
+**Respuesta del usuario (2026-12-16):** «Apruebo los formatos en la fila 2 la alternativa p1=B. Adicional, los valores que se muestran deben ser los mismos que muestra el legacy.» P1 = B; la fila 1 con la propuesta. Después: «Apruebo las A»: P2 = A, P3 = A y P4 = A.
+
+**Precisión de la ejecución (P4).** En la v2 cada documento del camión es una entrada con su propio ciclo, todos de la misma llegada (`EntryLog`; F01 D5, D20). Los «documentos del camión» de D4 son las entradas no anuladas de esa llegada; la del tiquete cuenta aunque esté anulada.
 
 - **P2 — El operario cambió el peso de mercancía precargado** (la v2 lo permite; el legacy no):
   - **A (recomendada):** el tiquete usa el manifiesto, como el legacy (tara = bruto − manifiesto, mercancía = manifiesto).
@@ -100,5 +102,5 @@ Por el tamaño, las dos fases corren en esta sesión. Criterio de salida: prueba
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
-| I | Pendiente | — | — |
+| BE-1 | **Cerrada el 2026-12-16** | BE `703a58c4` | Regla pura `TicketEntryWeights` (D4, D5; P2 a P4) y estilo `TicketWeightStyle.Entry` del dibujo (D1 a D3, D8): `WeighingBlocks` y `WeightBox` deciden filas y recuadro por las secciones. El servicio toma los documentos de la llegada (`TruckDocumentsOfAsync`) y deja de usar el manifiesto deducido y el neto compartido; salen `SharedNetSplit.TicketLine` y `CycleNetWeights.SharedOf`, que solo servían a esa línea. Pruebas: 496 unitarias de Báscula (10 nuevas de la regla, 3 nuevas del dibujo; QA-TB-001, 003, 006 y 008 ajustadas a D3) y 22 de integración de los tiquetes (una nueva: solo «Entrada» sale más corto que con «Tara») en verde |
+| I | **Cerrada el 2026-12-16** | BE `703a58c4`; docs (este commit) | Compuertas: `Wms.Tests` 4011 → 4024 en verde; `Wms.IntegrationTests` 1333 → 1334, con un fallo en la corrida completa, `WeighbridgeHistoryTests.Exits_HaveTheLegacyColumns` (historial de salidas, ajeno al tiquete), que pasa sola y con su clase (22 de 22): intermitente por la base compartida. `dotnet build` sin advertencias nuevas en lo tocado. **PDF reales** del API de la rama (puerto 5299) sobre `wmsdb`, leídos con `pdftotext`: QA-PT-01 (solo «Entrada»: «Peso bruto 50.200 kg» y nada más) y QA-PT-02 (50.200 / 18.190 / 32.010) PASA, imágenes en `evidencias-pesos-tiquete/`; con manifiesto y sin peso declarado, tara 8.000 y mercancía 12.000 (antes, tara sin dato); QA-PT-05 con un camión de cuatro documentos (manifiestos 5.000, 6.000, 8.000 y 1.000; bruto 32.000): solo «Entrada» imprime «Peso de la mercancía 5.000 kg» y con «Tara», 32.000 / 12.000 / 5.000, PASA; QA-PT-06 con repesaje (30.000 / 12.300 / 17.700) y una salida sin cambios («Tara (real)», «PESO MERCANCÍA 500 kg»), PASA. QA-PT-03 (declarado ≠ manifiesto sin repesaje) y QA-PT-04 (sin manifiesto) no tienen datos en `wmsdb`: quedan cubiertos por `TicketEntryWeightsTests`. `DEC-120`. **Falta la QA del usuario;** luego la fusión en `develop` y el despliegue con su aprobación |
