@@ -22,7 +22,7 @@
 | `up`, `logs`, `smoke` | Levantar, ver logs, pruebas de humo; `smoke` consulta también `GET /api/v1/version` |
 | `bootstrap`, `dbup`, `all` | Primer aprovisionamiento |
 
-Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api`, y `frontend`. Si hay migraciones nuevas, primero `migrate`.
+Redespliegue típico tras un cambio de código: `backend` y reinicio de `wms-api`, y `frontend`. Si hay migraciones nuevas, primero `migrate`. Si cambia el `Caddyfile`: `config` y después `caddy`, que reinicia Caddy (es un archivo montado; `up` no lo recarga) y corta unos segundos el frontend y el API. El sitio del frontend manda `Cache-Control: no-cache` en el HTML para que el navegador tome el `index.html` del último despliegue (2026-12-16).
 
 **Versión (`DEC-109`, D30 y D31):** `backend`, `frontend` y `all` solo despliegan si `HEAD` de cada repo tiene una etiqueta **anotada** `vX.Y.Z` y las dos coinciden; la versión va al publish del API y al build del FE. Antes de desplegar: fusionar en `develop`, pasar `[Unreleased]` del `CHANGELOG.md` de cada repo a la versión, etiquetar los dos repos (`git tag -a v1.0.0-rc.1 -m "v1.0.0-rc.1"`, y `git push origin v1.0.0-rc.1`) y revisar con `version`. Después, `smoke` y el pie de la aplicación deben decir la misma versión.
 
