@@ -788,5 +788,8 @@ Fuente: el usuario, 2026-12-15: la aprobación del plan con P1 = B y, sobre el a
   - la fila expandida se cortaba a 1440 px, y ahora toma el ancho visible y queda fija al desplazar la tabla, como PI-32 (FE `915d555`);
   - «Cantidad» quedaba a la izquierda (FE `915d555`);
   - BE-2 había quitado el filtro «Mercancía» de Báscula › Salidas, que vuelve por nombre y por N.º (BE `c139446a`).
+- **QA del usuario (2026-12-16, FE `bd2fdd7`):**
+  - la pantalla completa del ciclo (`cycles/[id]`) ocupa el ancho del encabezado, sin el tope de 64rem, con las tarjetas del pesaje en una fila;
+  - la columna «Repesa» sale de Historial › Entradas y Salidas, con su filtro. El dato va en el bloque «Entrada» del detalle en la fila: «Sí» con dos pesajes o más en el ciclo, como la columna. El Excel la conserva.
 
 Fuente: el usuario, 2026-12-16: la aprobación del plan con P1 a P6 = A. Plan `planes/sprint-11/plan-cerrado-ajustes-operario-bascula-2026-12-16.md`; informe de QA `planes/sprint-11/informe-qa-ajustes-operario-bascula-2026-12-16.md`. Rama `ac/ajustes-operario-bascula`: BE `bfc37798`, `67fb1965` y `c139446a`; FE `5b5b5e5`, `66183ce`, `bec395c`, `94f5169`, `6853876` y `915d555`. Migración aplicada solo en la base local `wmsdb`, con el relleno corrido dos veces (la segunda no cambió nada). **Sin fusionar en `develop` ni desplegar**: falta la QA del usuario.
