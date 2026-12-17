@@ -2,7 +2,7 @@
 
 > **Fecha:** 17 de diciembre de 2026.
 >
-> **Estado:** **propuesto**; espera la aprobación del usuario y su respuesta a P1 (§6).
+> **Estado:** **aprobado por el usuario el 2026-12-17, con P1 = A** («Apruebo con P1 = A»). En ejecución (§8).
 >
 > **Origen:** pregunta del usuario del 2026-12-17 sobre `/operations/entries/history`: registró una salida y el ingreso siguió «Registrado». Diagnóstico en §1. El usuario pidió:
 > 1. que el estado diga si el camión **está en patio**, si **Báscula o Bodega ya lo ingresaron** y si **ya salió**: aceptó los cuatro estados «En patio», «En báscula», «En bodega» y «Salió»;
@@ -12,7 +12,7 @@
 >
 > **Rama:** `ac/estados-historial-vigilancia`, en BE y FE, desde `develop`. Pasa a `develop` solo con la QA del usuario.
 >
-> **Backend:** sí. Con P1 = A, sin migración: el DTO del ingreso gana `stage` y la lista, el filtro `stage`. **Frontend:** sí.
+> **Backend:** sí, sin migración (P1 = A): el DTO del ingreso gana `stage` y la lista, el filtro `stage`. **Frontend:** sí.
 >
 > **Rutas:** `B/` = `Backend/wms-api/`, `BL/` = `B/Wms.Application/Logistics/EntryLogs/`, `F/` = `Frontend/wms/`, `FH/` = `F/app/pages/operations/entries/history.vue`.
 
@@ -52,7 +52,7 @@
 - **D3 — Bodega lo atendió:** cualquiera de los tres registros de §1.4: recepción recibida, cargue o salida de patio de una salida no cancelada, o uso de montacargas. La salida se ata al camión con el mismo predicado de Trazabilidad (`GetTraceabilityTrucks.cs:148-155`), con `LoadedAt ?? YardExitAt` dentro de la estancia.
 - **D4 — En el servidor, sin evaluar en memoria.** Los dos predicados (D2 y D3) viven en un solo lugar, `EntryLogStageQuery` en `BL/Common/`. Los usan la proyección de la lista, el filtro y el detalle, así que el filtro y la paginación salen de SQL.
 - **D5 — Contrato.** `EntryLogDto` gana `Stage`, que llenan la lista y el detalle (`GetEntryLogHandler`). Los comandos que devuelven el DTO la fijan sin consultar: `CreateEntryLogHandler` `Yard` y `RegisterDepartureHandler` `Departed`. `GetAllEntryLogsQuery` gana `Stage`, uno o varios separados por coma, con `ListFilters.ParseEnumList<EntryLogStage>`; un valor desconocido da el 400 de siempre. La etapa no se ordena: el orden sigue por placa, ingreso y salida.
-- **D6 — `status` se queda sin uso en Vigilancia (si P1 = A).** La columna, el enum `EntryLogStatus`, `EvaluateCompletionStatus`, el filtro `status` y el campo `status` del DTO quedan como están, porque Báscula los sigue leyendo (§1.1). Vigilancia deja de mostrarlos.
+- **D6 — `status` se queda sin uso en Vigilancia (P1 = A).** La columna, el enum `EntryLogStatus`, `EvaluateCompletionStatus`, el filtro `status` y el campo `status` del DTO quedan como están, porque Báscula los sigue leyendo (§1.1). Vigilancia deja de mostrarlos.
 - **D7 — Historial (`FH`).**
   - La columna «Estado» muestra la etapa: `Tag` «En patio» (warn), «En báscula» (info), «En bodega» (info) y «Salió» (success). Filtro de selección con las cuatro, sin orden.
   - La misma etapa va en la tarjeta del celular (badge), en el estado del drawer y en la columna «Estado» del Excel.
@@ -92,6 +92,8 @@ BE-1 y FE-1 pueden correr en paralelo: FE-1 arma el contrato desde D5. I va al f
 - **Autorizaciones pendientes en los datos.** Las que se crearon con «Autorizar salida» siguen en la base sin mostrarse. No cambian nada: nunca registraron una salida.
 
 ## 6. Preguntas para el usuario
+
+**Respuesta del usuario (2026-12-17):** «Apruebo con P1 = A».
 
 - **P1 — Qué pasa con el estado viejo («Registrado» y «Completado»):**
   - **A (recomendada):** se queda en la base y en el API y Vigilancia deja de mostrarlo (D6). Sin migración, y Báscula no cambia.
