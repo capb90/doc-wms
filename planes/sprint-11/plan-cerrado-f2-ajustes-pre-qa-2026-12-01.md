@@ -177,7 +177,7 @@
      - Tablas «Amparados y saldos» (producto, amparado, ingresado, saldo y reservado), «Levantes» (número, fecha, cantidad y valor en aduana) y «Salidas» (guía, fecha, tipo, cantidad y estado). Cada tabla va solo si tiene filas.
      - El enlace «Ver depósito» lleva a su detalle.
   7. **Salida del camión** (si salió). Datos: hora de salida y tiempo total en planta.
-  8. **Facturas** (solo Administración, D16). Línea: «Cobros de este camión y de su depósito»; estado: un resumen, por ejemplo «2 · 1 en borrador». Tabla: número, concepto, fecha, valor y estado, con los rótulos de F08. Entran los cobros de báscula, montacargas, guía de salida y almacenamiento de sus depósitos. Sin filas: «Sin facturas».
+  8. **Facturas** (solo Administración, D16). Línea: «Cobros de este camión y de su depósito»; estado: un resumen, por ejemplo «2 · 1 en borrador». Tabla: número, concepto, fecha, valor y estado, con los rótulos de F08. Entran los cobros de báscula, montacargas, guía de salida y almacenamiento de sus depósitos *(enmendado por `DEC-121`, 2026-12-16: en una factura consolidada, el valor es la suma de las líneas de las operaciones del camión y el concepto nombra sus servicios en esa factura, separados por coma)*. Sin filas: «Sin facturas».
 - **D14 — En vivo.** La lista y el expediente abierto se refrescan cada 30 segundos. En la barra de la lista se muestra «Actualizado hace …», con el spinner mientras consulta, como hoy (`F/pages/index.vue:17-62`).
 - **D15 — URL.** `/` lee y escribe:
   - `?range=`: `today`, `last30` o `all`;

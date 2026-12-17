@@ -97,3 +97,58 @@ Todos con la transportadora «Transportes Ejemplo 1», Colombia, Tractomula, obs
 - El tiquete con recibo impreso en la impresora térmica real.
 - Decidir la trazabilidad del camión (§4).
 - **Despliegue** (cada paso con su aprobación): fusionar `ac/cobro-propio-operaciones` en `develop`; en staging, `migrate` (`AddWeighbridgeInvoiceItemLinks`) → el relleno `POST administration/legacy-import/weighbridge-invoice-lines` con una sesión de Admin, anotando `linked` y `unmatched` (staging puede tener consolidadas viejas con báscula) → uso. Solo backend; el frontend no cambia.
+
+## 8. Ampliación (§9): toda la app menos Facturación (fase BE-3 + I-2)
+
+> **Fecha:** 2026-12-16. **Pedido del usuario:** «Sí, en trazabilidad y en general en toda la app menos en facturación siguen esa regla». **Decisiones:** D10 a D12 del plan (§9.2), en `DEC-121` (ampliada).
+> **Código probado:** BE `6750617e` (BE-3, sobre `73a8a467`), en la rama `ac/cobro-propio-operaciones`, publicada. Sin migración ni cambio de forma del contrato. FE sin cambios (`develop` `2f79f11`).
+> **Ambiente:** el mismo de §0: `wmsdb`, API de la rama en `5298` (copia de su salida en el scratchpad, para no tocar el `bin` del API del usuario) y frontend en `3019` (copia de `develop` con `git archive`), detenidos al terminar. El API del usuario en `5281` (`develop`) y su frontend en `3000` no se detuvieron ni se reiniciaron; `5281` sirvió de referencia «antes», solo con lecturas. Navegador a 1440 × 900. Usuarios `admin`, `bascula` y `facturacion`, sin contraseñas aquí.
+
+### 8.1 Qué cambió (BE-3)
+
+- **D10 — Trazabilidad › expediente del camión › «Facturas»** (`GetTraceabilityTruck.InvoicesAsync`): una fila por factura, como antes. «Valor» = las líneas de las operaciones del camión en esa factura (la báscula de sus ciclos y entradas o, sin vínculo, las `BASCULA` de D5; su montacargas; sus guías, por `DispatchGuide.InvoiceItemId` e `InvoiceItem.DispatchGuideId`; los períodos de sus depósitos, por `InvoiceItem.StorageBillingPeriodId`). «Concepto» = sus servicios en esa factura, separados por coma. Una factura con solo líneas del camión conserva el total de la factura.
+- **D11 — Báscula › anular un pesaje** (`VoidWeighingCommandHandler`): en la respuesta, `invoicesToReview[].total` y `cancelledInvoices[].total` son el total de las líneas de lo anulado en cada factura (báscula del ciclo y de sus entradas, o D5, y los períodos de los depósitos que se anulan con el pesaje). El aviso a Facturación se arma antes con el total de la factura y no cambia. `InvoiceCancellationPolicy` no cambia.
+- **La regla pura:** `OperationInvoiceShare` (en `Billing/Common/Services`, junto a `OperationCharge`) y `TruckInvoiceRules.Concept`.
+
+### 8.2 Compuertas (suite completa, sobre `6750617e`)
+
+| Compuerta | Antes (`73a8a467`, fase I) | Después (`6750617e`) |
+| --- | --- | --- |
+| `dotnet build Wms.sln --no-incremental` | 0 errores, 244 advertencias | 0 errores, 244 advertencias (ninguna en los archivos tocados o nuevos), 15 s |
+| `dotnet ef migrations has-pending-model-changes` | limpio | limpio |
+| `dotnet test Wms.Tests` | 4061 | **4072/4072** (+11: `OperationInvoiceShareTests` 8 y `TruckInvoiceRulesTests` 3) |
+| `dotnet test Wms.IntegrationTests` | 1349/1350 (un intermitente ajeno) | **1352/1352** (+2: `OperationOwnChargeAppWideTests`), 8 min 45 s |
+
+- Las pruebas de integración nuevas arman la factura consolidada con el flujo real (`PATCH …/issue` con `includeInvoiceIds`): el expediente de un camión con su báscula, su montacargas y la guía de otro camión en una factura trae «Báscula, Montacargas» y la suma de esas dos líneas; anular el pesaje devuelve el total de su línea en `invoicesToReview` y el aviso conserva el de la factura; las facturas propias salen como antes.
+- Regresión de `Traceability` y `Weighbridge` antes del commit: 236/236.
+- Esta vez no salió el intermitente de la placa repetida de §1.
+
+### 8.3 QA-CP-08 y QA-CP-09
+
+| Caso | Resultado | Evidencia |
+| --- | --- | --- |
+| **QA-CP-08** — expediente del camión como Admin | **PASA.** Rama frente a `develop`, por el API y en pantalla: `QCP101` `QA-CP-01` (Anulada) $ 56.000 → **$ 26.250**; `QCP201` `QA-CP-02` $ 57.750 → **$ 26.250**; `QCP202` `QA-CP-02` $ 57.750 → **$ 31.500**, «Báscula». `QCP301` `QA-CP-03` (período + báscula + montacargas, todas del camión): **$ 264.250 en los dos** y el concepto pasa de «Báscula» a **«Báscula, Montacargas, Almacenamiento»**; su montacargas de contado sigue en $ 50.000. `QCP501` `QA-CP-05R`: $ 204.750 en los dos, concepto «Báscula, Almacenamiento». Facturas propias (`QCP601`, contado $ 26.250): iguales | `qa-cp-08-01-expediente-qcp202-total-propio.jpg`, `qa-cp-08-02-expediente-qcp301-servicios-del-camion.jpg` |
+| **QA-CP-09** — anular un pesaje de una factura consolidada y facturada | **PASA**, con datos nuevos: `QCP901` (`2026T00061`) y `QCP902` (`2026T00062`), solo báscula a crédito de «Cliente Ejemplo 1» ($ 23.000 cada uno), unidos al facturar como **`QA-CP-09`** (Aprobada, $ 46.000). Anulado el pesaje de `QCP901` en Báscula › Solo báscula: «Para revisión de Facturación · QA-CP-09 · Aprobada · **$ 23.000**». El aviso a Facturación dice «Revise la factura QA-CP-09 (Aprobada, **46.000**): el WMS no la modificó.» La factura no cambió. Después, el expediente de los dos camiones muestra `QA-CP-09` en $ 23.000 (en `develop`, $ 46.000) | `qa-cp-09-01-anular-pesaje-qcp901-total-propio.jpg`, `qa-cp-09-02-aviso-facturacion-total-factura.jpg` |
+
+- La comparación «antes» de QA-CP-09 no se pudo ver en pantalla (un pesaje se anula una sola vez): la fija la prueba de integración, que con el código anterior devolvería el total de la factura.
+
+### 8.4 Datos nuevos que quedan en `wmsdb`
+
+| Placa | Operación | Tiquete | Factura |
+| --- | --- | --- | --- |
+| `QCP901` | Solo báscula a crédito, «Cliente Ejemplo 1», 31.250 kg; **pesaje anulado** (motivo «QA-CP-09: …») | `2026T00061` | `QA-CP-09`, aprobada, $ 46.000 (con `QCP902`) |
+| `QCP902` | Solo báscula a crédito, «Cliente Ejemplo 1», 31.250 kg | `2026T00062` | `QA-CP-09` |
+
+Los dos camiones siguen en planta (sin salida registrada), como los `QCP*` de §5. La notificación del aviso a Facturación se dejó como no leída. Datos creados por el API (vehículos, ingresos, báscula y «Facturar» con `includeInvoiceIds`) y en el navegador (la anulación); ningún SQL que escriba.
+
+### 8.5 Observaciones
+
+- **El concepto cambia también en facturas no consolidadas por otros:** si una factura tiene solo líneas del camión pero de varios servicios (como `QA-CP-03` o `QA-CP-05R`, unidas en Almacenamiento), el total es el mismo de antes y el concepto ahora los nombra todos (D10). Con un solo servicio, igual que antes.
+- **D11 en un depósito que se anula con el pesaje:** sus facturas (las de `WarehouseStorageCancellationService`) también salen en la respuesta de Báscula con el total de lo anulado (sus períodos y la báscula del ciclo); el aviso de Comercio Exterior y su pantalla no cambian (D12). No hubo un caso así en la QA de pantalla.
+- **Las facturas anuladas** siguen en el expediente con el total propio (`QA-CP-01`).
+- Sin defectos ni reglas de negocio nuevas.
+
+### 8.6 Lo que le queda al usuario
+
+- En local, con la rama: el expediente de `QCP202`, `QCP301` y `QCP901`/`QCP902` en Trazabilidad (como Admin), y anular otro pesaje de una consolidada si quiere verlo en vivo (por ejemplo `QCP902`).
+- Después, cada paso con su aprobación: fusionar `ac/cobro-propio-operaciones` en `develop` y desplegar en staging `migrate` → relleno con Admin → uso (§7). Solo backend.
