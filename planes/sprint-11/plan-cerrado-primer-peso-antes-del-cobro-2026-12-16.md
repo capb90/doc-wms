@@ -104,7 +104,7 @@ BE-1 va primero porque destraba los camiones que ya existen. FE-1 no depende de 
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | **Cerrada el 2026-12-17** | BE `62e4f044` | D5 a D8. `UpdateServiceRecordCommandHandler` y `EntryCorrectionService` registran el primer pesaje del ciclo vacío con `RegisteredFirstWeighing` (tara en salida, bruto en solo báscula e ingreso); sale `NoFirstWeighingMessage`. Regla pura `CycleFirstWeightRules` (corregir, registrar el primero o nada). Ayudante `PaidWithoutWeighingScenario` (su `CreateEmptyCycleAsync` lo cambia BE-2). Decisiones conservadoras: la corrección de Comercio Exterior de una entrada con ciclo vacío sigue sin efecto en el indicador; un ciclo vacío compartido por varias entradas responde 409; ciclo sin vínculo, 400. Pruebas: `Wms.Tests` 4080 en verde; 7 de integración nuevas y 73 de las clases de corrección, cola, registro y salida en verde |
 | BE-2 | Pendiente (según P1) | — | — |
-| FE-1 | Pendiente | — | — |
+| FE-1 | **Cerrada el 2026-12-17** | FE `94ded13` | D3 (texto nuevo; sin primer peso vuelve a la cola), D4 (`charge-needs-first-weight`) y D9 (pasa al Tiquete con «Primer peso registrado.»; en el ingreso el estado sale de la consulta refrescada). Reglas puras `chargeGate` y `afterSave` en `process-flow.ts`, 9 specs. Compuertas: specs de báscula 110 → 119; `typecheck` 0; `lint` 395 → 395 (ninguno en lo tocado); `build` 0. Sin prueba en el navegador: va en la fase I |
 | I | Pendiente | — | — |
