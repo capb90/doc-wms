@@ -113,6 +113,6 @@ Una fase por sesión, encadenadas (`DEC-081`). Criterio de salida de cada fase: 
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | Cerrada el 2026-12-16 | BE `d9ce8add` | Migración `20261216235956_AddWeighbridgeInvoiceItemLinks` sin aplicar (la aplica I). Firmas de dominio con la línea (`AssignCycleInvoice`, `RegisterPaidInvoice`, `ReassignInvoice`, `AssignWeighbridgeInvoice`); `OperationCharge.Resolve`/`ResolveForLine`; relleno con `WeighbridgeInvoiceLineMatcher` (`linked`, `cyclesLinked`, `entriesLinked`, `alreadySet`, `unmatched`). Seis desvíos conservadores: en el relleno solo se ofrecen las líneas libres; la entrada se ordena por la fecha de su ciclo; no se filtran anuladas; si la línea vieja no está en el mapa, el vínculo queda nulo. `Wms.Tests` 4047/4047; integración de Weighbridge, Billing, ForeignTrade, Exits, Warehouse y Administration 927/927; `has-pending-model-changes` limpio |
 | BE-2 | Pendiente | — | — |
 | I | Pendiente | — | — |
