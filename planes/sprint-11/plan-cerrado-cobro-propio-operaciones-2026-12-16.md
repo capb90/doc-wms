@@ -2,7 +2,7 @@
 
 > **Fecha:** 16 de diciembre de 2026.
 >
-> **Estado:** **aprobado por el usuario el 2026-12-16, con P1 = A** («Apruebo con P1 = A»). Fases orquestadas en sesiones; notas en `code_workspace/.orquestacion/cobro-propio-operaciones/` (fuera de git).
+> **Estado:** **aprobado por el usuario el 2026-12-16, con P1 = A** («Apruebo con P1 = A»). BE-1, BE-2 e I cerradas. **Ampliado el mismo día a toda la app menos Facturación** (§9), con la fase BE-3 + I-2. Fases orquestadas en sesiones; notas en `code_workspace/.orquestacion/cobro-propio-operaciones/` (fuera de git).
 >
 > **Origen:** hallazgo del usuario en su revisión local del 2026-12-16. En `/operations/weighbridge/history/weighing-only`, el ciclo `6bcc23b7-6aae-4fb1-983e-b5af2876db50` (tiquete `2026T00035`, solo báscula) muestra un cobro de **$ 54.750**, y su tiquete con recibo imprime en el detalle «Servicio de Báscula · $ 29.750» **y** «Guía de Salida 2026S00013 - Salida 2026SM00020 · $ 25.000».
 >
@@ -116,3 +116,46 @@ Una fase por sesión, encadenadas (`DEC-081`). Criterio de salida de cada fase: 
 | BE-1 | Cerrada el 2026-12-16 | BE `d9ce8add` | Migración `20261216235956_AddWeighbridgeInvoiceItemLinks` sin aplicar (la aplica I). Firmas de dominio con la línea (`AssignCycleInvoice`, `RegisterPaidInvoice`, `ReassignInvoice`, `AssignWeighbridgeInvoice`); `OperationCharge.Resolve`/`ResolveForLine`; relleno con `WeighbridgeInvoiceLineMatcher` (`linked`, `cyclesLinked`, `entriesLinked`, `alreadySet`, `unmatched`). Seis desvíos conservadores: en el relleno solo se ofrecen las líneas libres; la entrada se ordena por la fecha de su ciclo; no se filtran anuladas; si la línea vieja no está en el mapa, el vínculo queda nulo. `Wms.Tests` 4047/4047; integración de Weighbridge, Billing, ForeignTrade, Exits, Warehouse y Administration 927/927; `has-pending-model-changes` limpio |
 | BE-2 | Cerrada el 2026-12-16 | BE `73a8a467` | `WeighbridgeOperationCharge` sobre `OperationCharge` en el tiquete, `WeighbridgeEntryReader` (líneas en una segunda consulta), los tres endpoints del ciclo (consolidada: `Payments` vacío y `AmountPaid` según D6), el reporte diario (cada línea una vez) y `ForkliftUseReader`; guías con su prueba (D9). Sin migración ni cambio de forma del contrato. Desvíos: el PDF se verifica en unitarias y, en integración, por la altura de la página (el repo no lee texto de PDF); `GetTraceabilityTruck` sigue con el total de cada factura (fuera de Báscula y Montacargas: para el usuario); una factura de báscula vieja sin línea `BASCULA` daría $ 0 (I la cuenta); la refacturación, solo en la QA. El helper de `DailyBillingReportTests` pasa a sumar las líneas propias (D8), con las mismas aserciones. `Wms.Tests` 4061/4061; integración de 7 namespaces 958/958 |
 | I | Cerrada el 2026-12-16 | docs `f0e44b5`; BE sin cambios (`73a8a467`) | `DEC-121`; informe `informe-qa-cobro-propio-operaciones-2026-12-16.md` con 10 evidencias. Migración aplicada y relleno corrido **solo en `wmsdb`** (56 ligadas: 22 ciclos y 34 entradas; 0 sin emparejar; la 2.ª corrida, 56 ya ligadas; 403 para Facturación). El ciclo del hallazgo pasa de $ 54.750 a $ 29.750. Compuertas: `Wms.Tests` 4024 → 4061; `Wms.IntegrationTests` 1334 → 1349/1350, con un intermitente ajeno (placa aleatoria repetida en la semilla de montacargas; 5/5 al repetir). QA-CP-01 a 07 en PASA, sin defectos; QA-CP-05 sobre `QA-CP-05` → `QA-CP-05R` (una consolidada de Otros servicios no se refactura, regla anterior); el $ 0 por acuerdo de QA-CP-06, No verificable en local. Para el usuario: su QA con las placas `QCP*` y decidir si la trazabilidad del camión (`GetTraceabilityTruck`) sigue la misma regla. Sin fusionar en `develop` ni desplegar |
+| BE-3 + I-2 | Pendiente | — | — |
+
+## 9. Ampliación del 2026-12-16: toda la app menos Facturación
+
+**Pedido del usuario (2026-12-16), al responder sobre la trazabilidad:** «Sí, en trazabilidad y en general en toda la app menos en facturación siguen esa regla». No hay decisión nueva de negocio: es la misma regla de D2, extendida a los módulos que no son Facturación.
+
+### 9.1 Barrido (backend en `73a8a467`, frontend en `develop` `2f79f11`)
+
+| Lugar | Hoy | ¿Se ve en la app? | Qué se hace |
+| --- | --- | --- | --- |
+| Trazabilidad › expediente del camión › «Facturas» (solo Admin, D16 de su plan): `Wms.Application/Traceability/GetTraceabilityTruck.cs:636-695` (`InvoicesAsync`), `F/app/features/traceability/utils/truck-file.ts:470-500` | una fila por factura con `Total` de la factura completa y un solo concepto | Sí | D10 |
+| Báscula › anular un pesaje › «Para revisión de Facturación» y «Facturas anuladas»: `VoidWeighingCommandHandler.cs:105-160` → `InvoiceCancellationPolicy.Apply`; `F/app/components/app/CorrectionResultDialog.vue:81-90` | el total de la factura completa | Sí | D11 |
+| Comercio Exterior › anular un depósito (`WarehouseStorageCancellationService`) | devuelve los totales de las facturas, pero la pantalla solo muestra cuántas (`DepositStageDetail.vue:204-205`) | No | Sin cambio (D12) |
+| Guías › cambiar la forma de pago (`ChangeDispatchGuidePaymentModeCommandHandler.cs:136-141`) | devuelve los totales de las facturas; ninguna pantalla los muestra, y una factura ya facturada (toda consolidada lo está) no deja cambiar la forma de pago | No | Sin cambio (D12) |
+| Salidas › reabrir (`ReopenExitCommand.cs:47-77`) | solo avisa a Facturación | No | Sin cambio (D12) |
+| Avisos «Revise la factura…» (`InvoiceCancellationPolicy.NotifyToReviewAsync`, `DepositCancellationNotices`) | el total de la factura | Sí, a Facturación | Sin cambio: son de Facturación |
+| Reportes de facturación (cobros por servicio, por depósito, anual) | ya suman por línea (`DEC-109`) | — | Sin cambio |
+| Reportes › estadísticas (`GetOperationalStatisticsHandler.cs:143-178`) | total facturado del período, sin repartir por servicio | — | Sin cambio: no atribuye a ninguna operación |
+
+### 9.2 Decisiones
+
+- **D10 — Trazabilidad del camión.** «Facturas» sigue con una fila por factura (el conteo y el estado de la sección no cambian), pero:
+  - el «Total» es la suma de las líneas de **las operaciones de ese camión** en la factura: la báscula de sus ciclos y entradas (su línea, o D5), su montacargas, sus guías y los períodos de sus depósitos;
+  - el «Concepto» nombra los servicios del camión en esa factura, separados por coma si son varios.
+
+  Una factura sin consolidar sale igual que hoy.
+- **D11 — Anular un pesaje.** En la respuesta de Báscula (`invoicesToReview[].total`, `cancelledInvoices[].total`), el total es el de las líneas de las operaciones anuladas en esa factura. El aviso a Facturación conserva el total de la factura.
+- **D12 — Sin cambio** en lo que no se ve en la app y en lo que es de Facturación (§9.1). Si una pantalla llega a mostrar esos totales, sigue D2.
+
+### 9.3 Fase
+
+| Fase | Repo | Qué |
+| --- | --- | --- |
+| BE-3 + I-2 | BE, docs | D10 y D11 con sus pruebas (unitarias e integración con una factura consolidada armada por el flujo real); compuertas del backend; QA-CP-08 y 09 en local; `DEC-121` ampliada; informe y estado |
+
+Por el tamaño, las dos partes corren en una sesión. Sin migración ni cambio de forma del contrato; el frontend no cambia.
+
+| Caso | Qué se verifica |
+| --- | --- |
+| QA-CP-08 | Expediente del camión de una placa con factura consolidada (`QCP101`, `QCP202` o `QCP301`), como Admin: el total de cada factura es el de sus operaciones y el concepto nombra sus servicios. Un camión con facturas propias, igual que hoy |
+| QA-CP-09 | Anular un pesaje cuya factura está consolidada y facturada: «Para revisión de Facturación» muestra el total de su línea; el aviso a Facturación, el de la factura |
+
+- BE-3: `fix(trazabilidad): el expediente del camión y la anulación de un pesaje muestran solo el cobro propio (BE-3, cobro propio de las operaciones)`
