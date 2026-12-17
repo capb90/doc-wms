@@ -2,7 +2,7 @@
 
 > **Fecha:** 16 de diciembre de 2026.
 >
-> **Estado:** **propuesto**; falta la aprobación del usuario y las respuestas a P1 y P2 (§6).
+> **Estado:** **aprobado por el usuario el 2026-12-17, con P1 = A y P2 = A** («Apruebo las A»). En ejecución, orquestado por fases en sesiones (§8).
 >
 > **Origen:** hallazgo del usuario del 2026-12-16 en local. Al tomar desde la cola de pesaje una salida «Por pesar» y guardar el primer peso (32.000), `PUT weighbridge/service-records/029a282a-…` respondió 400 «El pesaje aún no tiene el primer peso: regístrelo en la báscula.» Diagnóstico en §1. El usuario pidió, juntas:
 > 1. la **restricción**: solo un registro con primer peso pasa al Cobro;
@@ -80,6 +80,12 @@ BE-1 va primero porque destraba los camiones que ya existen. FE-1 no depende de 
 - **Cierre de la salida.** Con un solo pesaje, el primer peso cierra el ciclo y sincroniza la salida por `CompleteCycleCommand`, igual que en el cobro. QA-PP-01 y 02 lo cubren.
 
 ## 6. Preguntas para el usuario
+
+**Respuesta del usuario (2026-12-17):** «Apruebo las A»: **P1 = A** (la restricción en el backend y en el frontend, con BE-2) y **P2 = A** (después de «Guardar sin pesaje», vuelve a la cola).
+
+**Precisión de la ejecución.** Con BE-2, el API ya no deja crear un ciclo cobrado sin pesajes. Las pruebas de BE-1 arman ese estado en **un solo ayudante compartido**; BE-2 lo cambia para sembrar el ciclo vacío por el `DbContext`, como un dato anterior a la restricción.
+
+**Orden de ejecución.** BE-1 y FE-1 corren en paralelo (repos distintos); BE-2 sigue a BE-1 en la misma rama del backend; I va al final.
 
 - **P1 — Dónde vive la restricción:**
   - **A (recomendada):** en el backend y en el frontend. El API rechaza el cobro sin primer peso, así que no depende de la pantalla. Costo: la fase BE-2, que adapta las pruebas de integración que hoy cobran antes de pesar.
