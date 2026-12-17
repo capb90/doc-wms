@@ -82,6 +82,8 @@ Ninguno. No se abrió ficha ni se tocó código en esta fase.
 
 No son defectos: son decisiones que tomaron las fases donde el plan callaba. El usuario debe confirmarlas o pedir el cambio.
 
+**Decisión del usuario (2026-12-17), sobre las observaciones 1 y 3: «Déjalos así».** Con la restricción del cobro, ningún ciclo nuevo nace vacío y ningún código borra pesajes; los dos casos solo afectan a los camiones cobrados sin pesaje antes del despliegue, que Báscula pesa desde la cola.
+
 1. **Comercio Exterior no pesa (BE-1):** si Comercio Exterior corrige un ingreso cuyo ciclo está vacío, su indicador sigue sin efecto, como antes. D6 rige solo para Báscula, porque registrar un pesaje y un tiquete es un acto de la báscula. Si el usuario quiere que también pese, es un cambio de una condición.
 2. **Ciclo vacío compartido (BE-1):** si el ciclo vacío tiene otras entradas (anuladas incluidas), la corrección responde 409 «El ciclo del camión es compartido con otras entradas: el primer peso no se toma desde la corrección de una de ellas.». Con F01 D5 (un ciclo por entrada) no debería pasar en datos nuevos.
 3. **La advertencia en un camión ya cobrado (FE-1):** «Guardar sin pesaje» sale también en un camión cobrado sin pesajes si se guarda sin peso, y dice «no se podrá cobrar hasta pesarla», que ahí no aplica (ya está cobrado). El guardado se queda en la página con «Registro corregido.».
