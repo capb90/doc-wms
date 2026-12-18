@@ -2,7 +2,7 @@
 
 > **Fecha:** 17 de diciembre de 2026.
 >
-> **Estado:** **Propuesto.** Falta la aprobación del usuario y sus respuestas a P1 y P2 (§7).
+> **Estado:** **Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = A** («Apruebo, arranca BE-1»). Una sesión por fase, orquestada (notas en `.orquestacion/ajustes-comentarios-cliente/`).
 >
 > **Origen:** comentarios del cliente del 2026-12-17, aclarados con el usuario en la misma fecha. De los nueve puntos, seis eran de capacitación (tasa automática, lo más reciente arriba, país de la placa, N.º de producto, etiqueta general o por vehículo, cantidades en Báscula) y quedan fuera. Este plan cubre los otros tres:
 > 1. **Tipo de mercancía.** CE lo confundía con el producto y con la «naturaleza» del legacy. Decisión del usuario: «Dejarlo solo opcional, la etiqueta conservar la misma "Tipo de Mercancía"».
@@ -93,10 +93,10 @@ Este plan no toca las dos primeras (§6).
 - **D4 — «Editar» de una entrada de depósito sin motivo.** `EntryCorrectionRules.EnsureReason` deja de exigirlo a Báscula con el ciclo completo: el motivo pasa a ser opcional para todos, y si llega, sigue entre 10 y 500 caracteres. El proceso de Báscula pierde la sección «Motivo de la corrección» y su chequeo (`[entryLogId].vue:508-511, 866-872`).
 - **D5 — «Corregir» de salida y solo báscula sin motivo.** `UpdateServiceRecordCommandHandler` deja de exigirlo con el ciclo completo (`:66-70`); el diálogo pierde el campo «Motivo de la corrección» y `correctionNeedsReason` sale si queda sin uso.
 - **D6 — «Modificar pesaje» sin «Razón de la modificación».** Los validadores de primer y segundo pesaje aceptan la razón vacía (si llega, máximo 500); los handlers guardan `ScaleRegistrationReason` cuando no llega. El diálogo pierde el campo.
-- **D7 — El motivo sigue al anular,** como pidió el cliente: entrada, salida, solo báscula, cobro y pesaje, sin cambios. La corrección de los datos de Vigilancia y de la fecha del pesaje, según **P1**.
+- **D7 — El motivo sigue al anular,** como pidió el cliente: entrada, salida, solo báscula, cobro y pesaje, sin cambios. La corrección de los datos de Vigilancia (motivo de ingreso, fecha y placa) y de la fecha del pesaje **sigue pidiendo motivo** (P1 = A): no cambian `CorrectEntryLog`, `correction-reason.ts`, `RegistrationVigilanceSection.vue` ni `ModifyWeighingDateValidator.cs`.
 - **D8 — Sin el peso tachado en pantalla.** «Pesajes del ciclo» muestra solo el peso vigente: sale el peso anterior tachado con «Corregido: …» de `WeighbridgeWeighingSummary.vue` y los campos que lo alimentan en `entry-detail.ts` y en `cycles/[id].vue`. Aplica al detalle en la fila de los tres historiales, a la pantalla completa del ciclo y al detalle de la entrada. El API sigue devolviendo `originalWeight` y `modificationReason` (sin cambio de contrato).
 - **D9 — La auditoría interna se conserva** (propuesta aceptada por el usuario el 2026-12-17): `audit_logs` y los campos de corrección del pesaje siguen guardando quién, cuándo, el peso anterior y el motivo fijo. Solo Admin la ve, en Administración › Auditoría. El tiquete, los reportes y los Excel ya no muestran correcciones: no cambian.
-- **D10 — El aviso «Peso modificado», según P2.**
+- **D10 — El aviso «Peso modificado» se mantiene, sin «Razón»** (P2 = A). Los cuatro emisores (`EntryCorrectionService.cs:1060-1076`, `UpdateServiceRecordCommandHandler.cs:326-330`, `ModifyFirstWeightHandler.cs:89-94`, `ModifySecondWeightHandler.cs:113-118`) siguen avisando a CE y Admin en los mismos casos de hoy, y el texto deja de llevar «Razón: …» (ni el motivo fijo). Si una llamada al API trae un motivo, tampoco se agrega: el aviso no muestra motivos.
 
 ### Cambio 3 — Pesos de «Editar ingreso» de CE como el legacy
 
@@ -160,6 +160,8 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 - Los seis comentarios de capacitación.
 
 ## 7. Preguntas para el usuario
+
+**Respuesta del usuario (2026-12-17):** «Apruebo, arranca BE-1», sobre la propuesta con P1 = A y P2 = A. Resueltas en D7 y D10.
 
 - **P1 — Corrección de los datos de Vigilancia** (motivo de ingreso, fecha y placa, con el ciclo completo) **y de la fecha del pesaje:**
   - **A (recomendada):** siguen pidiendo motivo. No son pesos, y el cliente pidió quitarlo de las correcciones de peso.
