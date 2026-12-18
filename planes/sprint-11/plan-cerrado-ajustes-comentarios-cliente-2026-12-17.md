@@ -187,7 +187,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 ## 10. Adenda del 2026-12-17 — Imprimir desde la tabla de depósitos
 
-> **Estado:** **Aprobada por el usuario el 2026-12-17, con P3 = A** («Apruebo con P3 = A»). Una sesión por fase, orquestada.
+> **Estado:** **Ejecutada el 2026-12-17** (FE `f8a520f`, docs `e489338`); falta la QA del usuario. Aprobada por el usuario el 2026-12-17, con P3 = A («Apruebo con P3 = A»). Una sesión por fase, orquestada.
 >
 > **Pedido del usuario (2026-12-17):** «en `foreign-trade/imports` en la tabla en acciones está la opción de Imprimir la etiqueta, pero solo imprime la etiqueta general; agregar la opción de imprimir la etiqueta por vehículo y descargar el PDF del depósito; para no agregar otro botón de la etiqueta, dejar el que está y abra un modal con las dos opciones». Va con el comentario 6 del cliente (etiquetas «general o por carro», como el legacy), que se había dado por capacitación.
 >
@@ -251,4 +251,4 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
 | FE-3 | **Cerrada el 2026-12-17** | FE `f8a520f` | D16 a D21: «Imprimir etiqueta o PDF» en la fila abre `DepositPrintDialog.vue` (etiqueta, tarjeta por vehículo y PDF; anulado, solo el PDF; no se cierra al imprimir); la lista de camiones pasó a `DepositVehicleCardList.vue`, compartida con el detalle, que no la consulta con su diálogo cerrado. Desvíos aceptados: mientras se genera la etiqueta, el PDF queda deshabilitado y al revés; los «Imprimir» de las tarjetas tienen un nombre accesible más descriptivo («Imprimir tarjeta: {placa}»), también en el detalle, sin cambiar el texto visible. `test/components/foreign-trade`, `test/unit/foreign-trade` y guardias 238/238 (spec nuevo del diálogo con 9 casos); `yarn typecheck` sin errores; lint 394 errores y 559 avisos, sin cambio. Nota: `.orquestacion/ajustes-comentarios-cliente/fe-3-cierre.md` |
-| I-2 | Pendiente | | |
+| I-2 | **Cerrada el 2026-12-17** | docs `e489338` | `yarn test` 2047 → 2056, `typecheck` 0, lint sin cambio (394 errores, 559 avisos), `build` correcto; el backend no cambió desde I. QA-CC-11 a 13 en PASA a 1440×900 y a 375 px, sin defectos ni commits de código. El texto sin camiones se vio con una respuesta simulada: en `wmsdb` no hay depósitos vivos sin camiones (lo cubre `DepositPrintDialog.spec.ts`). `DEC-124` ampliada con la adenda; informe, §9. Observaciones anteriores a la adenda: «Etiqueta impresa N veces» suma también las tarjetas; la cabecera del detalle no se refresca tras una tarjeta hasta recargar; en el celular la tabla se desplaza en horizontal. Falta la QA del usuario; sin fusionar ni desplegar |
