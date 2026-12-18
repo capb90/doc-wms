@@ -1,0 +1,161 @@
+# Plan cerrado — Ajustes por los comentarios del cliente: tipo de mercancía opcional, pesos de Báscula sin motivo y pesos de CE como el legacy
+
+> **Fecha:** 17 de diciembre de 2026.
+>
+> **Estado:** **Propuesto.** Falta la aprobación del usuario y sus respuestas a P1 y P2 (§7).
+>
+> **Origen:** comentarios del cliente del 2026-12-17, aclarados con el usuario en la misma fecha. De los nueve puntos, seis eran de capacitación (tasa automática, lo más reciente arriba, país de la placa, N.º de producto, etiqueta general o por vehículo, cantidades en Báscula) y quedan fuera. Este plan cubre los otros tres:
+> 1. **Tipo de mercancía.** CE lo confundía con el producto y con la «naturaleza» del legacy. Decisión del usuario: «Dejarlo solo opcional, la etiqueta conservar la misma "Tipo de Mercancía"».
+> 2. **Corrección de pesos en Báscula.** El cliente: «Al momento de hacer una corrección de peso no debería pedir motivo de corrección […] si por ejemplo son 20 vehículos»; «El motivo de la corrección debería ir en el caso de báscula al momento de eliminar un tiquete en su totalidad»; y que la corrección no deje registro. El usuario aceptó la propuesta: sin motivo, sin el peso tachado en pantalla y **con la auditoría interna conservada**.
+> 3. **Pesos en «Editar ingreso» de CE.** El cliente pide poder editar el peso de la mercancía y que todo se recalcule para que cuadre con el levante y la declaración. Decisión del usuario: «Dejarlo igual al legacy la edición de pesos» (CE › Tickets Ingresos).
+>
+> **Base:** BE `develop` `cc93fa69`; FE `develop` `0ab286c`; docs `main` `e1cafb7`.
+>
+> **Rama:** `ac/ajustes-comentarios-cliente` en BE y FE, desde `develop`. Pasa a `develop` solo con la QA del usuario.
+>
+> **Migraciones:** ninguna. **Contratos:** sin campos nuevos ni quitados; cambian validaciones (§2).
+>
+> **Rutas:** `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/app/`, `L/` = `bodegas-legacy/modulos/mod_bascula/`.
+
+---
+
+## 1. Estado actual (con su fuente)
+
+### 1.1 Tipo de mercancía
+
+- Confirmar el depósito exige el tipo: `B/Wms.Application/ForeignTrade/Common/Services/DepositConfirmationRequirements.cs:125-127` (código `MERCHANDISE_TYPE`), y el requisito cuenta en la etapa «Datos principales» (`DepositStageRules.cs:86-87`). Lo fijó D57 del plan de F08 ronda 2 (`sprint-11/f08-operacion-facturas/plan-cerrado-f2-f08-ajustes-ronda-2-2026-12-01.md:529`, respuesta del usuario del 2026-12-01).
+- En CE, `F/features/foreign-trade/components/DepositMainDataStage.vue:449` dice «Obligatorio para confirmar.», y `DepositStageDetail.vue:132-133` lleva el requisito a esa etapa.
+- El catálogo es la clase de tarifa de `DEC-084` («Cebolla fresca», «Repuestos · tractomula»…), no la naturaleza. El legacy tenía aparte «Naturaleza de mercancía» (Peligrosa, Perecible, Delicada…) por entrada; la v2 no la tiene, y este plan no la agrega.
+- Sin tipo, el almacenamiento se cobra con la tarifa del cliente para «Todos» o con la base (`B/Wms.Application/Billing/Services/BillingResolver.cs:170-220`, `RuleSpecificity`). Facturación ya ve esos depósitos en «Depósitos sin cliente o tipo», con la columna «Mercancía» y el motivo «Falta» (`F/features/billing/components/PendingAssignmentsDialog.vue:56, 66`). Al asignar el tipo, el borrador del período se recalcula; si la factura ya salió, llega un aviso (D56 de F08 ronda 2).
+
+### 1.2 Motivo en las correcciones de Báscula
+
+| Dónde | Cuándo pide motivo | Fuente |
+| --- | --- | --- |
+| «Editar» de una entrada de depósito (proceso de Báscula) | Ciclo completo | FE `F/pages/operations/weighbridge/process/[entryLogId].vue:508-511, 866-872`; BE `B/Wms.Domain/Services/EntryCorrectionRules.cs:82-97` (`EnsureReason`), usado en `EntryCorrectionService.cs:144` |
+| «Corregir» una salida o un solo báscula | Ciclo completo | FE `F/features/weighbridge/components/ServiceCorrectionDialog.vue:57, 105-120` y `utils/service-correction.ts:40`; BE `UpdateServiceRecordCommandHandler.cs:66-70` (D35 de F03) |
+| «Modificar pesaje» (página del ciclo) | Siempre (10 caracteres o más) | FE `F/features/weighbridge/components/ModifyWeighingDialog.vue:46, 216-226`; BE `ModifyFirstWeightValidator.cs:16-18` y `ModifySecondWeightValidator.cs:16` |
+| Datos de Vigilancia (motivo de ingreso, fecha, placa) | Ciclo completo, o usuario sin rol Báscula | `F/features/entries/utils/correction-reason.ts:5`, `RegistrationVigilanceSection.vue:70` |
+| Fecha del pesaje | Siempre | `ModifyWeighingDateValidator.cs` |
+| Anular (entrada, salida, solo báscula, cobro, pesaje) | Siempre | `WeighbridgeEntryDialogs.vue:131-180`; `VoidEntry`, `VoidServiceRecord`, `VoidWeighing` |
+
+**Rastros de una corrección de peso:**
+- En pantalla, «Pesajes del ciclo» muestra el peso anterior tachado con «Corregido: {motivo}» (`F/features/weighbridge/components/WeighbridgeWeighingSummary.vue:56-62, 137`; datos en `utils/entry-detail.ts:198-213` y `pages/operations/weighbridge/cycles/[id].vue:79-80`). Lo usan el detalle en la fila de los historiales (`DEC-119` D19), la pantalla completa del ciclo y el detalle de la entrada.
+- El aviso «Peso modificado» (`WeightModified`) a CE y Admin, con «Razón: …», desde cuatro emisores: `EntryCorrectionService.cs:1060-1076`, `UpdateServiceRecordCommandHandler.cs:326-330`, `ModifyFirstWeightHandler.cs:89-94` y `ModifySecondWeightHandler.cs:113-118`.
+- La auditoría interna (`audit_logs`) y los campos del pesaje `OriginalWeight`, `WeightModifiedAt`, `WeightModifiedById` y `WeightModificationReason` (`B/Wms.Domain/Entities/Weighbridge/WeighbridgeWeighing.cs:43-51`). Sin motivo se guarda «Corrección en el registro de báscula» (`CorrectEntryLogCommand.ScaleRegistrationReason`).
+- El tiquete, los reportes y los Excel no muestran correcciones (búsqueda de `OriginalWeight` y `modificationReason`: solo los DTO de detalle y el resumen de pesajes).
+
+### 1.3 Pesos en «Editar ingreso» de CE
+
+**v2** (`F/features/foreign-trade/components/EntryEditForm.vue`, sección 4; captura del usuario del 2026-12-17):
+
+| Campo | v2 hoy | Legacy (CE › Tickets Ingresos › Editar) |
+| --- | --- | --- |
+| P. indicador | Editable (`:687`) | Solo lectura (`L/modificarentrada.php:1032`) |
+| P. vehículo / tara | Editable, «Digitada» (`:698-708`) | Calculada: indicador − mercancía, con cada tecla (`L/modificarentrada.php:836-842, 1036`) |
+| P. manifiesto | Editable, no mueve nada (`:716-726`) | Editable, no mueve nada (`:1041`) |
+| P. mercancía | Calculada: indicador − tara (`:216-230, 733-736`) | **Editable** (`:1044`) |
+| Motivo | No pide (motivo fijo `ENTRY_REASON`) | No pide |
+
+- El menú del legacy está en `bodegas-legacy/menus/menuizquierda.php:208` («Tickets Ingresos», sección Comercio Exterior). La repesa del legacy no se toca al editar: su actualización de la tara está comentada (`L/repesarentrada.php:63`).
+- **Backend:** la corrección ya guarda el peso de mercancía que llega (`EntryCorrectionService.cs:458-462`, `WarehouseStorageEntry.CorrectMerchandiseWeight`), lo valida mayor que cero y no mayor que el indicador (`B/Wms.Domain/Services/MerchandiseWeightRules.cs:19-29`) y calcula la tara sin repesaje como indicador − mercancía (`:34-36`). Hoy también acepta del actor CE un indicador o una tara del repesaje distintos y modifica esos pesajes (`EntryCorrectionService.cs:418-447`).
+- **Levantes:** en la v2, el «Ingreso» en peso es la suma del P. mercancía (D23 de F05, `NationalizationRules.EntryWeight`); en el legacy, la suma del P. manifiesto (`bodegas-legacy/modulos/mod_levantes/registrarlevante.php:451`). Con P. mercancía editable, el levante de la v2 cuadra con la declaración sin cambiar D23.
+- «Modificar pesaje» (Admin, Báscula, Facturación) corrige el indicador y la tara aunque el depósito esté confirmado (`ModifyFirstWeightHandler.cs:30-66`, sin chequeo del depósito).
+
+## 2. Decisiones
+
+### Cambio 1 — Tipo de mercancía opcional
+
+- **D1 — Confirmar ya no exige el tipo.** `DepositConfirmationRequirements.Evaluate` deja de sumar `MERCHANDISE_TYPE`, y el código sale de `DepositStageRules.MainDataRequirementCodes`. Si la constante y `HasMerchandiseType` del snapshot quedan sin uso, se quitan (`DepositConfirmationSnapshotReader.cs:123`, `DepositOverviewReader.cs:224`). Revierte D57 de F08 ronda 2. El FE quita `MERCHANDISE_TYPE` del mapa de etapas (`DepositStageDetail.vue:132-133`).
+- **D2 — La etiqueta sigue «Tipo de mercancía»** (decisión del usuario). Solo cambia la ayuda de `DepositMainDataStage.vue:449`: «Opcional. Si queda vacío, lo asigna Facturación.». El campo, el «+» y el guardado no cambian.
+- **D3 — Sin tipo, Facturación lo resuelve como antes de D57:** tarifa «Todos» o base hasta que se asigne; el depósito sale en «Depósitos sin cliente o tipo»; al asignarlo, se recalcula el borrador o llega el aviso de factura ya facturada (D56). Facturación no cambia. La carga inicial no pasa por Confirmar.
+
+### Cambio 2 — Correcciones de peso en Báscula sin motivo
+
+- **D4 — «Editar» de una entrada de depósito sin motivo.** `EntryCorrectionRules.EnsureReason` deja de exigirlo a Báscula con el ciclo completo: el motivo pasa a ser opcional para todos, y si llega, sigue entre 10 y 500 caracteres. El proceso de Báscula pierde la sección «Motivo de la corrección» y su chequeo (`[entryLogId].vue:508-511, 866-872`).
+- **D5 — «Corregir» de salida y solo báscula sin motivo.** `UpdateServiceRecordCommandHandler` deja de exigirlo con el ciclo completo (`:66-70`); el diálogo pierde el campo «Motivo de la corrección» y `correctionNeedsReason` sale si queda sin uso.
+- **D6 — «Modificar pesaje» sin «Razón de la modificación».** Los validadores de primer y segundo pesaje aceptan la razón vacía (si llega, máximo 500); los handlers guardan `ScaleRegistrationReason` cuando no llega. El diálogo pierde el campo.
+- **D7 — El motivo sigue al anular,** como pidió el cliente: entrada, salida, solo báscula, cobro y pesaje, sin cambios. La corrección de los datos de Vigilancia y de la fecha del pesaje, según **P1**.
+- **D8 — Sin el peso tachado en pantalla.** «Pesajes del ciclo» muestra solo el peso vigente: sale el peso anterior tachado con «Corregido: …» de `WeighbridgeWeighingSummary.vue` y los campos que lo alimentan en `entry-detail.ts` y en `cycles/[id].vue`. Aplica al detalle en la fila de los tres historiales, a la pantalla completa del ciclo y al detalle de la entrada. El API sigue devolviendo `originalWeight` y `modificationReason` (sin cambio de contrato).
+- **D9 — La auditoría interna se conserva** (propuesta aceptada por el usuario el 2026-12-17): `audit_logs` y los campos de corrección del pesaje siguen guardando quién, cuándo, el peso anterior y el motivo fijo. Solo Admin la ve, en Administración › Auditoría. El tiquete, los reportes y los Excel ya no muestran correcciones: no cambian.
+- **D10 — El aviso «Peso modificado», según P2.**
+
+### Cambio 3 — Pesos de «Editar ingreso» de CE como el legacy
+
+- **D11 — Los cuatro pesos como el legacy** (`L/modificarentrada.php:836-842, 1029-1044`):
+  - **P. indicador:** solo lectura.
+  - **P. vehículo / tara:** solo lectura, calculada como indicador − mercancía y recalculada con cada cambio de la mercancía, con la nota «P. indicador − P. mercancía».
+  - **P. manifiesto:** editable; no mueve los demás.
+  - **P. mercancía:** editable (`InputNumber`, es-CO, hasta 2 decimales).
+  - «Diferencia con el manifiesto» se mantiene. Sin motivo, como hoy.
+- **D12 — Con repesaje (tara real):** la tara muestra la del repesaje, solo lectura, y no cambia, como en el legacy, que no toca la repesa. P. mercancía sigue editable y guarda lo digitado, aunque difiera del neto («Se conserva», `DEC-118`). Si difiere del neto, sale la sugerencia «Neto del repesaje» con «Usar» (`AppSuggestionHint`), que lo copia al campo. Desaparecen `weightsEdited` y el recálculo por cambio de indicador o tara, que ya no se editan.
+- **D13 — Validación de P. mercancía,** con los mensajes del backend (`MerchandiseWeightRules`):
+  - si la entrada tiene indicador, es obligatorio, mayor que cero y no mayor que el indicador;
+  - sin indicador (entradas sin pesaje), es opcional y la tara muestra «—».
+  - Se envían el indicador y la tara guardados, sin cambio, y la mercancía digitada.
+- **D14 — El backend respalda D11.** Una regla pura en `EntryCorrectionRules`, usada en `ApplyWeightsAsync`, rechaza con 400 a CE si el indicador o la tara del repesaje difieren de los guardados: «Comercio Exterior no corrige el peso del indicador ni la tara del repesaje: los corrige Báscula con «Modificar pesaje».». Báscula no cambia. Admin, que edita con el mismo formulario, corrige esos pesos con «Modificar pesaje».
+- **D15 — Levantes y facturación sin cambio de reglas.** D23 de F05 queda: el «Ingreso» de Levantes es la suma del P. mercancía, así que corregirlo hace cuadrar el levante con la declaración. Guardar recalcula el almacenamiento como hoy (`EntryCorrectionService.cs:458-462`). Queda resuelto, por esta vía, el pendiente «Levantes: peso de ingreso ≠ legacy» del 2026-12-14.
+
+## 3. Fases
+
+| Fase | Repo | Qué | Criterio de salida |
+| --- | --- | --- | --- |
+| BE-1 | BE | D1, D4, D5, D6, D9, D10 (según P2), D14 y, según P1, D7. Pruebas: `DepositConfirmationRequirementsTests` (sin tipo confirma), `EntryCorrectionRulesTests` (motivo opcional para Báscula; regla de D14), integración de `EntryCorrectionTests`, `ServiceRecordCorrectionTests`, `WeightModificationAuthorTests`, `ModifyWeightMerchandiseTests` y `LateCustomerBillingTests` (`:57` deja de esperar `MERCHANDISE_TYPE`) | `dotnet build` y las pruebas de lo tocado en verde; commit y push |
+| FE-1 | FE | D1, D2, D4, D5, D6, D8 y, según P1, D7. Specs: `ServiceCorrectionDialog.spec.ts`, `RegistrationVigilanceSection.spec.ts` (si P1 = B), el resumen de pesajes y el proceso de Báscula | `yarn test` de lo tocado, `yarn typecheck` y lint sin errores nuevos; commit y push |
+| FE-2 | FE | D11 a D13 en `EntryEditForm.vue`; `EntryEditForm.spec.ts` (indicador y tara solo lectura, la tara sigue a la mercancía, repesaje con «Usar», validaciones y el cuerpo enviado) | Igual que FE-1 |
+| I | BE, FE, docs | Compuertas completas (§5 de `procesos/flujo-de-trabajo-agentes.md`); QA-CC-01 a 10 en local con el navegador; `DEC-124`; `contexto/estado.md`, este plan y `planes/README.md` | Casos en PASA; cifras antes y después |
+
+BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y FE-2 tocan archivos distintos.
+
+## 4. Casos de QA (fase I)
+
+| Caso | Qué se verifica |
+| --- | --- |
+| QA-CC-01 | Datos principales: «Tipo de mercancía» con la ayuda de D2; confirmar un depósito sin tipo confirma, y la etapa no cuenta el tipo |
+| QA-CC-02 | El depósito confirmado sin tipo sale en Facturación › «Depósitos sin cliente o tipo»; al asignarle el tipo, el borrador del período se recalcula |
+| QA-CC-03 | Báscula › «Editar» de una entrada con el ciclo completo: no hay campo de motivo y guarda un cambio de peso |
+| QA-CC-04 | «Corregir» una salida y un solo báscula con el ciclo completo, sin motivo |
+| QA-CC-05 | «Modificar pesaje» sin razón: guarda; «Pesajes del ciclo» muestra solo el peso nuevo en los tres lugares de D8; Auditoría (Admin) tiene el cambio con el peso anterior |
+| QA-CC-06 | Anular una entrada y un cobro sigue pidiendo motivo; Vigilancia y fecha del pesaje según P1 |
+| QA-CC-07 | Aviso «Peso modificado» según P2 |
+| QA-CC-08 | CE › Editar ingreso sin repesaje: indicador y tara solo lectura; digitar P. mercancía recalcula la tara; guarda; en Levantes, el «Ingreso» en peso del depósito cambia |
+| QA-CC-09 | CE › Editar ingreso con repesaje: la tara real no cambia; P. mercancía editable; «Usar» copia el neto |
+| QA-CC-10 | API: CE envía un indicador distinto → 400 con el mensaje de D14; Báscula corrige el indicador con «Modificar pesaje» en un depósito confirmado |
+
+## 5. Riesgos
+
+- **Depósitos confirmados sin tipo** se cobran con la tarifa «Todos» o la base hasta que Facturación asigne el tipo. Si la factura del período ya salió, no se recalcula (D56): Facturación recibe el aviso. Es el comportamiento anterior a D57.
+- **Menos contexto en la auditoría:** sin motivo, queda el texto fijo; quién, cuándo y el peso anterior se conservan (D9).
+- **CE deja de corregir el indicador y la tara** (`DEC-005`): lo decidió el usuario («igual al legacy»). Báscula, Admin y Facturación los corrigen con «Modificar pesaje», también con el depósito confirmado.
+- **Pruebas que fijan el motivo obligatorio** (BE y FE de §3): se ajustan a D4 a D6 sin tocar sus demás aserciones.
+- **El aviso «Peso modificado» sin motivo** pierde su «Razón»: con P2 = A, el texto termina en los cambios.
+
+## 6. Fuera de alcance
+
+- La «Naturaleza de mercancía» del legacy (Peligrosa, Perecible…): no la pidieron.
+- Cambiar D23 de F05 para que Levantes use el manifiesto (D15 lo vuelve innecesario).
+- Los seis comentarios de capacitación.
+
+## 7. Preguntas para el usuario
+
+- **P1 — Corrección de los datos de Vigilancia** (motivo de ingreso, fecha y placa, con el ciclo completo) **y de la fecha del pesaje:**
+  - **A (recomendada):** siguen pidiendo motivo. No son pesos, y el cliente pidió quitarlo de las correcciones de peso.
+  - **B:** también sin motivo, como D4 a D6.
+- **P2 — Aviso «Peso modificado» a CE y Admin:**
+  - **A (recomendada):** se mantiene, sin «Razón: …». CE se entera de que el peso cambió después de su revisión, lo que importa para cuadrar los levantes.
+  - **B:** deja de enviarse; el cambio queda solo en la auditoría.
+
+## 8. Mensajes de commit sugeridos
+
+- BE-1: `feat(ce,bascula): tipo de mercancía opcional al confirmar, correcciones de peso sin motivo y CE sin corregir el indicador (BE-1, comentarios del cliente)`
+- FE-1: `feat(ce,bascula): tipo de mercancía opcional y correcciones de peso sin motivo ni peso tachado (FE-1, comentarios del cliente)`
+- FE-2: `feat(ce): Editar ingreso con el peso de la mercancía editable y la tara calculada, como el legacy (FE-2, comentarios del cliente)`
+
+## 9. Registro de ejecución
+
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| BE-1 | Pendiente | | |
+| FE-1 | Pendiente | | |
+| FE-2 | Pendiente | | |
+| I | Pendiente | | |
