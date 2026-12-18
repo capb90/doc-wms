@@ -184,3 +184,69 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 | FE-1 | **Cerrada el 2026-12-17** | FE `c2633e3` | D1, D2, D4, D5, D6 y D8. Con D7: «Corregir» muestra el motivo, de 10 a 500 caracteres, solo si con el ciclo completo cambian la placa o la fecha y hora (con el ciclo abierto no se muestra: el API no lo pide). Fuentes simuladas de Báscula alineadas. Desvíos aceptados: la página del proceso y el mapa de etapas no tenían spec montado y se prueban leyendo la fuente (el comportamiento lo cubre la QA de I); `ServiceCorrectionDialog.spec.ts` usa `networkMode: "always"`, como otros specs. Specs tocados 50/50, carpetas afectadas 340/340; `yarn typecheck` sin errores; lint 395 → 394 errores, 559 avisos, 0 en lo tocado. Nota: `.orquestacion/ajustes-comentarios-cliente/fe-1-cierre.md` |
 | FE-2 | **Cerrada el 2026-12-17** | FE `ae2974d` | D11 a D13 en `EntryEditForm.vue`: sin repesaje, la tara es de solo lectura (indicador − mercancía) y la mercancía se digita; con repesaje, la tara real queda fija, el indicador recalcula la mercancía (`merchandiseAfterIndicator`) y «Usar» copia el neto. Funciones puras en `foreign-trade/utils/entry-edit-weights.ts`. Desvíos aceptados: «Indique el peso de la mercancía.» es un texto nuevo (el API no tiene uno para el campo vacío); sin repesaje, una tara calculada en 0 se envía como `null` (el contrato la pide positiva); la fuente simulada con repesaje no conserva una mercancía distinta del neto (el API real sí). `EntryEditForm.spec.ts` 15/15, carpetas de `foreign-trade` 229/229; `yarn typecheck` sin errores; lint 394 errores y 559 avisos, sin cambio. Nota: `.orquestacion/ajustes-comentarios-cliente/fe-2-cierre.md` |
 | I | **Cerrada el 2026-12-17** | docs `eebe0e7` | Compuertas completas en verde: `Wms.Tests` 4096 → 4111, `Wms.IntegrationTests` 1381 → 1384, `has-pending-model-changes` limpio, `yarn test` 2022 → 2047, `typecheck` 0, lint 395 → 394 errores, `build` correcto. QA-CC-01 a 10 en PASA en local sobre `wmsdb`, sin defectos ni commits de código. `DEC-124` con sus enmiendas (D57 de F08; D35, C-F03-16 y `QA2-F03-028` de F03; D30 y C-F01-92 de F01; el peso tachado de `DEC-119`); el pendiente «Levantes: peso de ingreso ≠ legacy», resuelto por D15. Observaciones para el usuario: un depósito confirmado sin tipo cobra la base (puede ser $ 0) hasta que Facturación asigne el tipo (D3); el aviso «Peso modificado» está configurado solo para Administración, y que CE lo reciba se activa en Administración › Notificaciones. Informe `planes/sprint-11/informe-qa-ajustes-comentarios-cliente-2026-12-17.md`. Falta la QA del usuario; sin fusionar ni desplegar |
+
+## 10. Adenda del 2026-12-17 — Imprimir desde la tabla de depósitos
+
+> **Estado:** **Propuesta.** Falta la aprobación del usuario y su respuesta a P3.
+>
+> **Pedido del usuario (2026-12-17):** «en `foreign-trade/imports` en la tabla en acciones está la opción de Imprimir la etiqueta, pero solo imprime la etiqueta general; agregar la opción de imprimir la etiqueta por vehículo y descargar el PDF del depósito; para no agregar otro botón de la etiqueta, dejar el que está y abra un modal con las dos opciones». Va con el comentario 6 del cliente (etiquetas «general o por carro», como el legacy), que se había dado por capacitación.
+>
+> **Rama:** la misma, `ac/ajustes-comentarios-cliente` (solo FE). Sin cambios de backend ni migraciones.
+
+### 10.1 Estado actual (con su fuente)
+
+- **La tabla** (`DepositListTable.vue`, compartida por Importación, Exportación e Inspección) tiene en la fila «Ver depósito» e «Imprimir etiqueta» (`:134-163`). Esa acción imprime directo la etiqueta general (`depositSource.label(…, "print")`, que suma una impresión) y no se ofrece en un depósito anulado.
+- **El detalle del depósito** (`DepositDetailHeader.vue:72-83`, `DepositStageDetail.vue:158-162, 222-233, 336-360`) ya tiene, en «Acciones», las tres impresiones por separado:
+  - «Imprimir etiqueta del depósito»;
+  - «Imprimir tarjeta por vehículo», que abre un diálogo con los camiones activos (placa · tiquete · cantidad) y un «Imprimir» por cada uno; solo si hay camiones y el depósito no está anulado;
+  - «Descargar PDF del depósito», siempre visible, también anulado.
+- **La fila expandida de la tabla** (`DepositListExpansion.vue:57-68`) ya ofrece «Tarjeta del vehículo» en cada camión. Es poco visible: el cliente no la encontró.
+- Los servicios existen: `depositSource.label`, `depositSource.pdf`, `useDepositEntries` y `useEntryPrints().printVehicleCard`.
+
+### 10.2 Decisiones
+
+- **D16 — El botón de imprimir de la fila abre un diálogo.**
+  - Conserva el icono `pi pi-print` y su lugar; no se agrega otro botón.
+  - Su texto pasa a «Imprimir etiqueta o PDF».
+  - El diálogo se titula «Imprimir · Depósito {número}», con el ancho y los cortes de los diálogos del detalle (`30rem`, `95vw` en el celular).
+- **D17 — Contenido del diálogo, según P3.** Con P3 = A, tres secciones, cada una con su botón y su indicador de carga:
+  1. **«Etiqueta del depósito»** («Imprimir», `pi pi-tag`). Es la impresión de hoy y sigue sumando a «Etiqueta impresa N veces».
+  2. **«Tarjeta por vehículo»:** la lista de camiones activos (placa · tiquete · cantidad), cada uno con «Imprimir», como el diálogo del detalle. Los camiones se cargan al abrir. Sin camiones, el texto «El depósito todavía no tiene vehículos.».
+  3. **«PDF del depósito»** («Descargar», `pi pi-file-pdf`).
+- **D18 — Depósito anulado.** El botón se ofrece en todos los estados. En un anulado, el diálogo muestra solo «PDF del depósito», como el detalle, que lo deja descargar.
+- **D19 — El diálogo no se cierra al imprimir,** para imprimir varias tarjetas seguidas. Un error sale en el aviso de siempre («No se pudo generar …»).
+- **D20 — Un solo componente para la lista de camiones.** La lista del diálogo del detalle se extrae a un componente compartido (por ejemplo `DepositVehicleCardList.vue`), que usan el detalle y el diálogo nuevo. El detalle no cambia a la vista.
+- **D21 — Las tres tablas.** El cambio vale para Importación, Exportación e Inspección, porque comparten `DepositListTable.vue`. El detalle del depósito y la fila expandida no cambian.
+
+### 10.3 Fase
+
+| Fase | Repo | Qué | Criterio de salida |
+| --- | --- | --- | --- |
+| FE-3 | FE | D16 a D21. Specs: `DepositListTable.spec.ts` (el botón abre el diálogo; anulado solo con el PDF) y uno del diálogo (las tres impresiones con el Id de la ruta, la lista de camiones, sin camiones, el error) | `yarn test` de lo tocado, `yarn typecheck` y lint sin errores nuevos; commit y push |
+| I-2 | FE, docs | QA-CC-11 a 13 en el navegador; `yarn test` completo, `typecheck`, lint y `build`; `DEC-124` ampliada; informe y estado | Casos en PASA |
+
+### 10.4 Casos de QA
+
+| Caso | Qué se verifica |
+| --- | --- |
+| QA-CC-11 | Importaciones: «Imprimir etiqueta o PDF» abre el diálogo; la etiqueta sale y el contador «Etiqueta impresa» del detalle sube; la tarjeta de un camión sale; el PDF se descarga |
+| QA-CC-12 | Un depósito anulado: el diálogo solo ofrece el PDF. Un depósito sin camiones: el texto de D17 |
+| QA-CC-13 | Exportación e Inspección: el mismo diálogo. El detalle del depósito sigue igual |
+
+### 10.5 Pregunta para el usuario
+
+- **P3 — Qué muestra el diálogo:**
+  - **A (recomendada):** las tres impresiones: etiqueta del depósito, tarjeta por vehículo y PDF del depósito. Todo lo que se imprime del depósito queda en un solo botón.
+  - **B:** solo las dos etiquetas (general y por vehículo), y el PDF como un tercer botón en la fila (`pi pi-file-pdf`).
+
+### 10.6 Mensajes de commit sugeridos
+
+- FE-3: `feat(ce): imprimir desde la tabla de depósitos con la etiqueta, la tarjeta por vehículo y el PDF en un diálogo (FE-3, comentarios del cliente)`
+- I-2: `docs(ajustes-comentarios-cliente): QA de la impresión desde la tabla de depósitos y DEC-124 ampliada`
+
+### 10.7 Registro de ejecución
+
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| FE-3 | Pendiente | | |
+| I-2 | Pendiente | | |
