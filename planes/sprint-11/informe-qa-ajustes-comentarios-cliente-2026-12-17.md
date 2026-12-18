@@ -12,6 +12,7 @@
 > **Datos:** preparados con la app; las consultas SQL fueron de solo lectura.
 > **Evidencias:** `planes/sprint-11/evidencias-ajustes-comentarios-cliente/` (38 capturas).
 > **Sin fusionar en `develop` ni desplegar:** esperan la QA y la aprobación del usuario.
+> **Adenda §10 (fase I-2, 2026-12-17):** imprimir desde la tabla de depósitos, en FE `f8a520f` (FE-3). Su QA y sus compuertas están en §9.
 
 ## 1. Compuertas (suite completa)
 
@@ -97,3 +98,63 @@ Ninguno en el código del plan. No se tocó código en esta fase.
 ## 8. Despliegue
 
 Sin migraciones ni cambios de contrato. En staging, los depósitos que hoy esperan solo el tipo para confirmarse se podrán confirmar al desplegar. Va a `develop` y a staging solo con la aprobación del usuario.
+
+## 9. Adenda §10 — Imprimir desde la tabla de depósitos (fase I-2)
+
+> **Fecha de corte:** 2026-12-17. **Plan:** §10 del plan (D16 a D21, P3 = A). **Decisión:** `DEC-124`, ampliada.
+> **Código probado:** rama `ac/ajustes-comentarios-cliente`, FE `f8a520f` (FE-3) y BE `83224c79`. El backend no cambió desde la fase I: no se repitieron sus suites. Sin commits de código en esta fase.
+> **Ambiente:** el mismo de la fase I: `wmsdb`, API de la rama en 5298 y frontend en 3019 (`wms-api-comentarios` y `wms-frontend-comentarios`). Los puertos del usuario (5281/3000, 5296/3016, 5297/3018) no estaban corriendo y no se tocaron. Navegador integrado a 1440 × 900 y a 375 × 812. **Los dos servidores se detuvieron al terminar.**
+> **Usuario:** `c_exterior`, con el formulario de inicio de sesión. Sin contraseñas en este documento.
+> **Cómo se leyeron los PDF:** en la página se interceptaron `window.open` y la descarga para leer el nombre, el tipo y el tamaño del archivo, sin abrir pestañas ni guardar archivos.
+
+### 9.1 Compuertas del frontend (suite completa)
+
+| Compuerta | Antes (fase I, FE `ae2974d`) | Después (FE `f8a520f`) | Resultado |
+| --- | --- | --- | --- |
+| `yarn test` | 2047 en 284 archivos | **2056 de 2056** en 285 archivos, exit 0 (+9 del spec nuevo del diálogo) | Verde |
+| `yarn typecheck` | 0 | **0** `error TS`, exit 0 (solo el aviso conocido de `vue-router/volar`) | Verde |
+| `yarn lint` | 394 errores, 559 avisos | **394 errores, 559 avisos** (953 problemas), exit 1; ninguno en los archivos de FE-3 | Sin cambio |
+| `yarn build` | Exit 0 | **Exit 0** («Build complete!») | Verde |
+
+Las cuatro se corrieron con el dev server detenido. Las suites del backend no se repitieron: BE sigue en `83224c79`, el mismo código que midió la fase I (§1).
+
+### 9.2 Datos
+
+- **Usados** (leídos con consultas de solo lectura en `wmsdb`):
+  - **importación con camiones:** 2026BA00023 (Confirmado; QAB505 · 2026T00044 y QCP501 · 2026T00059);
+  - **anulado:** 2026BA00031;
+  - **exportación:** 2026EXP00002 (Borrador; QF4ZG1 · 2026T00031);
+  - **inspección:** 2026INSP00003 (Borrador; QAF401 · 2026T00018);
+  - 2026BA00024 solo se abrió, para la vista sin camiones simulada.
+- **Cambiados por imprimir** (solo sube el registro de impresiones): 2026BA00023, de 0 a 4 impresiones (una etiqueta y tres tarjetas); 2026EXP00002 y 2026INSP00003, una etiqueta y una tarjeta cada uno (INSP00003, otra tarjeta desde la fila expandida). Los PDF del depósito no se registran.
+- **Creados:** ninguno.
+- **Sin tocar:** los datos que la fase I dejó al usuario (2026BA00026, 2026BA00025, 2026BA00030, 2026BA00012 y 2026BA00013).
+- **No preparable:** un depósito vivo (no anulado) sin camiones. La app anula el depósito cuando su último camión se anula (F3-08, `WeighbridgeEntryVoider`). Solo los depósitos migrados del legacy quedan confirmados sin camiones, y `wmsdb` no tiene ninguno. Crearlos exige la importación legacy de Administración, fuera del alcance.
+
+### 9.3 Casos
+
+| Caso | Resultado | Qué se vio | Evidencia |
+| --- | --- | --- | --- |
+| QA-CC-11 | PASA | Importación, pestaña Confirmado, 2026BA00023. El botón de la fila conserva `pi pi-print` y su tooltip es «Imprimir etiqueta o PDF». Abre «Imprimir · Depósito 2026BA00023» con «Etiqueta del depósito», «Tarjeta por vehículo» (QAB505 · 2026T00044 · 100 y QCP501 · 2026T00059 · 6, como el detalle) y «PDF del depósito». Salieron `etiqueta_2026BA00023.pdf`, `tarjeta_QAB505.pdf`, `tarjeta_QCP501.pdf` y `deposito_2026BA00023.pdf`, todos `application/pdf`, con el Id de la ruta (`foreign-trade/imports/{id}/label?action=print`, `…/entries/{entryId}/label?action=print` y `…/pdf`, 200), y el diálogo siguió abierto. El detalle pasó de «Etiqueta sin imprimir» a «Etiqueta impresa 3 veces» (observación 1). A 375 px el diálogo mide 356 px (`95vw`), sin desbordarse, y el PDF también se descarga | `qa-cc-11-detalle-etiqueta-sin-imprimir-antes.png`, `qa-cc-11-boton-imprimir-etiqueta-o-pdf.jpg`, `qa-cc-11-dialogo-tres-secciones.png`, `qa-cc-11-dialogo-abierto-tras-imprimir.jpg`, `qa-cc-11-detalle-etiqueta-impresa-despues.png`, `qa-cc-11-celular-acciones-de-la-fila.jpg`, `qa-cc-11-celular-dialogo.jpg` |
+| QA-CC-12 | PASA (el texto sin camiones, con una respuesta simulada) | **Anulado:** 2026BA00031 ofrece el botón en la pestaña Anulado. Su diálogo trae solo «PDF del depósito» (sin las secciones de etiqueta ni de camiones) y no consulta los camiones; `deposito_2026BA00031.pdf` se descarga. Probado a 375 px y a 1440 px. **Sin camiones:** no se puede preparar con datos reales (§9.2). Con el diálogo de 2026BA00024 abierto, se vació en la página la caché de su consulta de camiones, y la sección mostró «El depósito todavía no tiene vehículos.» (`vehicle-card-list-empty`). Lo cubre además el caso 5 de `DepositPrintDialog.spec.ts` | `qa-cc-12-celular-anulado-solo-pdf.jpg`, `qa-cc-12-anulado-solo-pdf.jpg`, `qa-cc-12-sin-camiones-respuesta-simulada.png` |
+| QA-CC-13 | PASA | **Exportación** (2026EXP00002) e **Inspección** (2026INSP00003): el mismo diálogo, con las tres secciones; la etiqueta, la tarjeta y el PDF salieron con el nombre de cada uno y con las rutas `foreign-trade/exports/{id}/…` y `foreign-trade/inspections/{id}/…` (200), sin cerrar el diálogo; a 375 px, en Inspección, el título largo pasa a dos líneas sin desbordarse. **Fila expandida** de 2026INSP00003: sigue «Tarjeta del vehículo» en el camión y descarga `tarjeta_QAF401.pdf`. **Detalle** de 2026BA00023: «Acciones» sigue con «Imprimir etiqueta del depósito», «Imprimir tarjeta por vehículo» y «Descargar PDF del depósito»; «Imprimir tarjeta por vehículo» abre el diálogo de siempre (placa · tiquete · cantidad e «Imprimir») e imprime `tarjeta_QCP501.pdf` sin cerrarse; igual a 375 px | `qa-cc-13-exportacion-dialogo.jpg`, `qa-cc-13-inspeccion-dialogo.jpg`, `qa-cc-13-celular-inspeccion-dialogo.jpg`, `qa-cc-13-fila-expandida-tarjeta-del-vehiculo.jpg`, `qa-cc-13-detalle-menu-acciones.jpg`, `qa-cc-13-detalle-imprimir-tarjeta-por-vehiculo.jpg`, `qa-cc-13-celular-detalle-tarjeta-por-vehiculo.jpg` |
+
+### 9.4 Defectos
+
+Ninguno en el código de la adenda. No se tocó código en esta fase.
+
+### 9.5 Observaciones (sin cambio; para el usuario)
+
+1. **«Etiqueta impresa N veces» cuenta también las tarjetas por vehículo.** El conteo del detalle (`GetLabelPrintsQuery`) suma todas las impresiones del depósito, las de la etiqueta y las de cada tarjeta (`DEC-057`, D20). En 2026BA00023 una etiqueta y dos tarjetas dieron «3 veces». La ficha del depósito cuenta solo la etiqueta. Es anterior a la adenda.
+2. **La cabecera del detalle no se refresca al imprimir una tarjeta.** Imprimir la etiqueta invalida el contador, pero una tarjeta no, ni desde el diálogo nuevo ni desde el detalle (en FE-2 tampoco lo hacía). La impresión sí se registra: 2026BA00023 mostró «4 veces» al recargar. Es anterior a la adenda.
+3. **En el celular, la tabla de depósitos no tiene vista de tarjetas.** `DepositListTable.vue` no activa `mobileCards`: a 375 px la tabla se desplaza en horizontal y el botón está en la columna «Acciones», al final. El diálogo sí se ajusta (`95vw`). Es anterior a la adenda.
+
+### 9.6 Lo que le queda por probar al usuario
+
+- **En local, con la rama** (las mismas entradas de `.claude/launch.json`, puertos 5298 y 3019):
+  - en Importación, «Imprimir etiqueta o PDF» de un depósito con camiones: la etiqueta, una tarjeta y el PDF, sin que el diálogo se cierre;
+  - un depósito anulado: solo el PDF;
+  - Exportación e Inspección: el mismo diálogo.
+- **Decidir sobre las observaciones 1 a 3** si alguna le estorba. Ninguna es de la adenda.
+- **Despliegue:** sin migraciones ni cambios de backend. Va a `develop` y a staging con el resto de la rama, solo con su aprobación.
+
