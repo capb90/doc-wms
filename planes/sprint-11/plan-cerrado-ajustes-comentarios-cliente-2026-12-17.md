@@ -250,5 +250,5 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| FE-3 | Pendiente | | |
+| FE-3 | **Cerrada el 2026-12-17** | FE `f8a520f` | D16 a D21: «Imprimir etiqueta o PDF» en la fila abre `DepositPrintDialog.vue` (etiqueta, tarjeta por vehículo y PDF; anulado, solo el PDF; no se cierra al imprimir); la lista de camiones pasó a `DepositVehicleCardList.vue`, compartida con el detalle, que no la consulta con su diálogo cerrado. Desvíos aceptados: mientras se genera la etiqueta, el PDF queda deshabilitado y al revés; los «Imprimir» de las tarjetas tienen un nombre accesible más descriptivo («Imprimir tarjeta: {placa}»), también en el detalle, sin cambiar el texto visible. `test/components/foreign-trade`, `test/unit/foreign-trade` y guardias 238/238 (spec nuevo del diálogo con 9 casos); `yarn typecheck` sin errores; lint 394 errores y 559 avisos, sin cambio. Nota: `.orquestacion/ajustes-comentarios-cliente/fe-3-cierre.md` |
 | I-2 | Pendiente | | |
