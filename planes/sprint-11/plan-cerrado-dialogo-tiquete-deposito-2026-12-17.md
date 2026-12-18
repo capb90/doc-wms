@@ -2,7 +2,7 @@
 
 > **Fecha:** 17 de diciembre de 2026.
 >
-> **Estado:** **Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = B** («P1 = A y P2 = B»). Una sesión por fase, orquestada (notas en `.orquestacion/dialogo-tiquete-deposito/`). BE-1 y FE-1 tocan repos distintos y corren en paralelo; I va al cerrar las dos. **BE-1 cerrada el 2026-12-17** (BE `81dc75a2`); **FE-1 cerrada el 2026-12-17** (FE `7e31ef3`); **fase I cerrada el 2026-12-17** (docs `d44a963`, `DEC-125`): compuertas en verde y QA-DT-01 a 05 en PASA, sin defectos. Falta la QA del usuario; sin fusionar ni desplegar.
+> **Estado:** **En `develop` y en staging como `v1.0.0-rc.9` el 2026-12-17** («Sí, fusiona y despliega»; fusiones BE `05805683`, FE `5ccc966`; CHANGELOG BE `7fbcd710`, FE `96583f6`; respaldo previo `688b2467`; sin migraciones); QA del usuario aprobada. **Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = B** («P1 = A y P2 = B»). Una sesión por fase, orquestada (notas en `.orquestacion/dialogo-tiquete-deposito/`). BE-1 y FE-1 tocan repos distintos y corren en paralelo; I va al cerrar las dos. **BE-1 cerrada el 2026-12-17** (BE `81dc75a2`); **FE-1 cerrada el 2026-12-17** (FE `7e31ef3`); **fase I cerrada el 2026-12-17** (docs `d44a963`, `DEC-125`): compuertas en verde y QA-DT-01 a 05 en PASA, sin defectos. QA del usuario aprobada; en `develop` y en staging como `v1.0.0-rc.9`.
 >
 > **Pedido del usuario (2026-12-17):** «en el detalle de un depósito en las entradas, se permite imprimir el ticket de una entrada pero no deja escoger las opciones como en báscula». La captura muestra el diálogo «Imprimir tiquete · {placa} · {tiquete}» de Báscula: «Qué imprimir» (Entrada, Tara, Repesaje), «Incluir recibo» y «Observación (opcional)».
 >
