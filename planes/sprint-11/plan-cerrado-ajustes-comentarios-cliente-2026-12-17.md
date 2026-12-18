@@ -2,7 +2,7 @@
 
 > **Fecha:** 17 de diciembre de 2026.
 >
-> **Estado:** **Ejecutado el 2026-12-17** (BE `83224c79`, FE `ae2974d`, docs `eebe0e7`, `DEC-124`); falta la QA del usuario. Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = A («Apruebo, arranca BE-1»). Una sesión por fase, orquestada (notas en `.orquestacion/ajustes-comentarios-cliente/`).
+> **Estado:** **En `develop` y en staging como `v1.0.0-rc.8` el 2026-12-17** («Sí, fusiona y despliega»; fusiones BE `517063da`, FE `5790726`; CHANGELOG BE `a77be50b`, FE `c714347`; respaldo previo `654cc788`; sin migraciones). Ejecutado el 2026-12-17 (BE `83224c79`, FE `ae2974d` y, con la adenda §10, `f8a520f`; docs `eebe0e7` y `e489338`, `DEC-124`); QA del usuario aprobada. Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = A («Apruebo, arranca BE-1»). Una sesión por fase, orquestada (notas en `.orquestacion/ajustes-comentarios-cliente/`).
 >
 > **Origen:** comentarios del cliente del 2026-12-17, aclarados con el usuario en la misma fecha. De los nueve puntos, seis eran de capacitación (tasa automática, lo más reciente arriba, país de la placa, N.º de producto, etiqueta general o por vehículo, cantidades en Báscula) y quedan fuera. Este plan cubre los otros tres:
 > 1. **Tipo de mercancía.** CE lo confundía con el producto y con la «naturaleza» del legacy. Decisión del usuario: «Dejarlo solo opcional, la etiqueta conservar la misma "Tipo de Mercancía"».
@@ -187,7 +187,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 ## 10. Adenda del 2026-12-17 — Imprimir desde la tabla de depósitos
 
-> **Estado:** **Ejecutada el 2026-12-17** (FE `f8a520f`, docs `e489338`); falta la QA del usuario. Aprobada por el usuario el 2026-12-17, con P3 = A («Apruebo con P3 = A»). Una sesión por fase, orquestada.
+> **Estado:** **Ejecutada el 2026-12-17** (FE `f8a520f`, docs `e489338`); QA del usuario aprobada; en `develop` y en staging con `v1.0.0-rc.8`. Aprobada por el usuario el 2026-12-17, con P3 = A («Apruebo con P3 = A»). Una sesión por fase, orquestada.
 >
 > **Pedido del usuario (2026-12-17):** «en `foreign-trade/imports` en la tabla en acciones está la opción de Imprimir la etiqueta, pero solo imprime la etiqueta general; agregar la opción de imprimir la etiqueta por vehículo y descargar el PDF del depósito; para no agregar otro botón de la etiqueta, dejar el que está y abra un modal con las dos opciones». Va con el comentario 6 del cliente (etiquetas «general o por carro», como el legacy), que se había dado por capacitación.
 >
