@@ -187,7 +187,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 ## 10. Adenda del 2026-12-17 — Imprimir desde la tabla de depósitos
 
-> **Estado:** **Propuesta.** Falta la aprobación del usuario y su respuesta a P3.
+> **Estado:** **Aprobada por el usuario el 2026-12-17, con P3 = A** («Apruebo con P3 = A»). Una sesión por fase, orquestada.
 >
 > **Pedido del usuario (2026-12-17):** «en `foreign-trade/imports` en la tabla en acciones está la opción de Imprimir la etiqueta, pero solo imprime la etiqueta general; agregar la opción de imprimir la etiqueta por vehículo y descargar el PDF del depósito; para no agregar otro botón de la etiqueta, dejar el que está y abra un modal con las dos opciones». Va con el comentario 6 del cliente (etiquetas «general o por carro», como el legacy), que se había dado por capacitación.
 >
@@ -209,7 +209,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
   - Conserva el icono `pi pi-print` y su lugar; no se agrega otro botón.
   - Su texto pasa a «Imprimir etiqueta o PDF».
   - El diálogo se titula «Imprimir · Depósito {número}», con el ancho y los cortes de los diálogos del detalle (`30rem`, `95vw` en el celular).
-- **D17 — Contenido del diálogo, según P3.** Con P3 = A, tres secciones, cada una con su botón y su indicador de carga:
+- **D17 — Contenido del diálogo (P3 = A):** tres secciones, cada una con su botón y su indicador de carga:
   1. **«Etiqueta del depósito»** («Imprimir», `pi pi-tag`). Es la impresión de hoy y sigue sumando a «Etiqueta impresa N veces».
   2. **«Tarjeta por vehículo»:** la lista de camiones activos (placa · tiquete · cantidad), cada uno con «Imprimir», como el diálogo del detalle. Los camiones se cargan al abrir. Sin camiones, el texto «El depósito todavía no tiene vehículos.».
   3. **«PDF del depósito»** («Descargar», `pi pi-file-pdf`).
@@ -234,6 +234,8 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 | QA-CC-13 | Exportación e Inspección: el mismo diálogo. El detalle del depósito sigue igual |
 
 ### 10.5 Pregunta para el usuario
+
+**Respuesta del usuario (2026-12-17):** «Apruebo con P3 = A». Resuelta en D17.
 
 - **P3 — Qué muestra el diálogo:**
   - **A (recomendada):** las tres impresiones: etiqueta del depósito, tarjeta por vehículo y PDF del depósito. Todo lo que se imprime del depósito queda en un solo botón.
