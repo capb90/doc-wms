@@ -208,7 +208,7 @@ BE-1 y FE-1 corren a la vez: FE-1 programa contra el contrato de §3 y la fase I
 
 ## 8. Fuera de este plan
 
-- Cambiar el «Ingreso» en peso de Levantes al manifiesto (pendiente del 2026-12-14; solo si un operario lo pide).
+- Cambiar el «Ingreso» en peso de Levantes al manifiesto (pendiente del 2026-12-14; solo si un operario lo pide). *(resuelto por `DEC-124`, 2026-12-17: CE edita el P. mercancía en «Editar ingreso», como el legacy, y el levante cuadra con la declaración sin cambiar D23 de F05)*
 - Bloquear el repesaje o la salida por tiquete de una entrada «Por repesar».
 - Las precargas de §1.2 que no deducen un tercero de otro.
 
