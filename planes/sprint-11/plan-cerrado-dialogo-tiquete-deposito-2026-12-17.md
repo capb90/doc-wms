@@ -2,13 +2,13 @@
 
 > **Fecha:** 17 de diciembre de 2026.
 >
-> **Estado:** **Propuesto.** Falta la aprobación del usuario y sus respuestas a P1 y P2 (§7).
+> **Estado:** **Aprobado por el usuario el 2026-12-17, con P1 = A y P2 = B** («P1 = A y P2 = B»). Una sesión por fase, orquestada (notas en `.orquestacion/dialogo-tiquete-deposito/`). BE-1 y FE-1 tocan repos distintos y corren en paralelo; I va al cerrar las dos.
 >
 > **Pedido del usuario (2026-12-17):** «en el detalle de un depósito en las entradas, se permite imprimir el ticket de una entrada pero no deja escoger las opciones como en báscula». La captura muestra el diálogo «Imprimir tiquete · {placa} · {tiquete}» de Báscula: «Qué imprimir» (Entrada, Tara, Repesaje), «Incluir recibo» y «Observación (opcional)».
 >
 > **Base:** BE `develop` `a77be50b`; FE `develop` `c714347` (`v1.0.0-rc.8`); docs `main` `6bebdf7`.
 >
-> **Rama:** `ac/dialogo-tiquete-deposito` desde `develop`, en FE (y en BE solo si P2 = B). Pasa a `develop` solo con la QA del usuario; la próxima etiqueta es `v1.0.0-rc.9`.
+> **Rama:** `ac/dialogo-tiquete-deposito` desde `develop`, en BE y FE (P2 = B). Pasa a `develop` solo con la QA del usuario; la próxima etiqueta es `v1.0.0-rc.9`.
 >
 > **Migraciones:** ninguna. **Contratos:** ninguno nuevo; se reutilizan C-F03-34 (detalle del ciclo), C-F03-35 (PDF con secciones y recibo) y C-F03-36 (observación).
 >
@@ -35,13 +35,14 @@
   - La etapa lo abre con `dialogs.value?.open("print", { kind: "cycle", id: entry.weighbridgeCycleId })`. Mientras se lee el pesaje, la fila muestra su espera, como hoy.
   - Si no se puede leer el pesaje, sale el aviso de siempre: «No se pudo abrir la entrada.».
   - La acción conserva su rótulo, su icono y su regla de visibilidad (vigente y con ciclo).
-- **D2 — Fila expandida de la tabla de depósitos (P1).**
-  - Con P1 = A, su «Tiquete» abre el mismo diálogo.
+- **D2 — Fila expandida de la tabla de depósitos (P1 = A).**
+  - Su «Tiquete» abre el mismo diálogo, en Importación, Exportación e Inspección.
   - El componente lee el detalle del ciclo al elegir la acción (`fetchWeighbridgeDetail`) y monta un solo `TicketPrintDialog` por fila expandida.
-- **D3 — La observación según el rol (P2).**
-  - **Con P2 = A:** Admin y Báscula la editan y se guarda al imprimir, como hoy. Para CE se ve de solo lectura, con la ayuda «Sale en el tiquete. La cambia Báscula.», y «Imprimir» no llama al `PATCH`; el tiquete sale con la observación guardada.
-  - El diálogo decide con `usePermissions().hasAnyRole([ROLES.Admin, ROLES.Scale])`, la misma regla que la política del API. No recibe una prop nueva.
-  - **Con P2 = B:** el API abre el `PATCH` de la observación a Admin, Báscula y CE (BE-1), y el diálogo no cambia.
+- **D3 — CE también edita la observación (P2 = B).**
+  - El `PATCH weighbridge/{id}/ticket-observations` (C-F03-36) pasa a una política nueva, `TicketObservationAccess` = Admin, Báscula y CE, en `WmsPolicyRoles.cs`.
+  - El resto de `WeighbridgeController` sigue en `ScaleAccess`. Como la política de la clase se suma a la del método, el endpoint sale de `WeighbridgeController`, con la misma ruta, el mismo cuerpo y la misma respuesta. Es el patrón del PDF, que ya se movió a `WeighbridgeCycleReadController` (`WeighbridgeController.cs:886-888`).
+  - Facturación, Bodega y Portería siguen sin poder guardarla (403). Báscula y Admin no pierden nada (`DEC-005`).
+  - El diálogo no cambia: la observación es editable para todos los que lo abren y se guarda al imprimir, como hoy.
 - **D4 — Báscula no cambia.** El diálogo se ve y funciona igual en el paso Tiquete, el historial, el drawer y `cycles/[id]`. Allí solo entran Admin y Báscula, que siempre editan la observación.
 - **D5 — Limpieza.** Si ya nadie usa `useEntryPrints().printTicket` y su `TICKET_SECTIONS` fijo (`deposit.queries.ts:14, 90-91`), se quitan. `printVehicleCard` y la «Tarjeta del vehículo» se quedan como están.
 - **D6 — El PDF no cambia.** Las secciones, los pesos y los rótulos siguen `DEC-120`. Imprimir sigue marcando la primera impresión del ciclo, como hoy desde el depósito y desde Báscula.
@@ -50,9 +51,9 @@
 
 | Fase | Repo | Qué | Criterio de salida |
 | --- | --- | --- | --- |
-| BE-1 *(solo si P2 = B)* | BE | El `PATCH weighbridge/{id}/ticket-observations` pasa a una política de Admin, Báscula y CE (sin abrir el resto de `WeighbridgeController`). Prueba de la política y de integración: CE guarda (200); Facturación no (403) | `dotnet build` y las pruebas de lo tocado; commit y push |
-| FE-1 | FE | D1 a D5. Specs: `DepositEntriesStage.spec.ts` («Tiquete» abre el diálogo con las casillas y no pide el PDF directo); un spec de la fila expandida si P1 = A; `TicketPrintDialog.spec.ts` (con P2 = A: CE ve la observación de solo lectura e imprime sin guardarla; Báscula la guarda como hoy) | `yarn test` de lo tocado, `yarn typecheck` y lint sin errores nuevos; commit y push |
-| I | FE, docs | QA-DT-01 a 05 en el navegador; `yarn test` completo, `typecheck`, lint y `build` (y `dotnet test` si hubo BE-1); `DEC-125`; `contexto/estado.md`, este plan y `planes/README.md` | Casos en PASA; cifras antes y después |
+| BE-1 | BE | D3: la política `TicketObservationAccess` y el endpoint fuera de `WeighbridgeController`, con la misma ruta y el mismo contrato. Pruebas: la fila nueva en `WmsPolicyRolesTests.cs` y, en integración, CE guarda (200), Facturación no (403) y Báscula sigue guardando | `dotnet build` y las pruebas de lo tocado; commit y push |
+| FE-1 | FE | D1, D2, D4 y D5 (D3 no cambia el frontend). Specs: `DepositEntriesStage.spec.ts` («Tiquete» abre el diálogo con las casillas y no pide el PDF directo) y uno de la fila expandida (lo mismo) | `yarn test` de lo tocado, `yarn typecheck` y lint sin errores nuevos; commit y push |
+| I | BE, FE, docs | QA-DT-01 a 05 en el navegador; `dotnet build`, `dotnet test` de `Wms.Tests` y `Wms.IntegrationTests`; `yarn test` completo, `typecheck`, lint y `build`; `DEC-125`; `contexto/estado.md`, este plan y `planes/README.md` | Casos en PASA; cifras antes y después |
 
 ## 4. Casos de QA (fase I)
 
@@ -60,13 +61,13 @@
 | --- | --- |
 | QA-DT-01 | Admin, Importaciones › detalle › Entradas › «Tiquete»: el diálogo es igual al de Báscula. Con el repesaje pendiente, «Repesaje» sale deshabilitada. Imprimir solo «Tara» da un PDF con esa sección; con «Incluir recibo», sale el recibo |
 | QA-DT-02 | Admin cambia la observación desde el depósito: sale en el PDF y Báscula la ve en su diálogo |
-| QA-DT-03 | Usuario de CE desde el detalle. Con P2 = A: la observación es de solo lectura y el tiquete sale sin error. Con P2 = B: la edita y queda guardada |
-| QA-DT-04 | Fila expandida de la tabla (si P1 = A): el mismo diálogo en Importación, Exportación e Inspección |
+| QA-DT-03 | Usuario de CE desde el detalle: cambia la observación, el tiquete sale con ella y Báscula la ve guardada |
+| QA-DT-04 | Fila expandida de la tabla: el mismo diálogo en Importación, Exportación e Inspección |
 | QA-DT-05 | Báscula: el diálogo sigue igual en el historial y en el paso Tiquete. Una entrada anulada o sin ciclo no ofrece «Tiquete» |
 
 ## 5. Riesgos
 
-- **403 de CE al guardar la observación:** lo cubre D3, con cualquiera de las dos respuestas a P2.
+- **403 de CE al guardar la observación:** lo resuelve D3. Mientras BE-1 no esté en el API, CE no podría imprimir desde el diálogo: BE-1 y FE-1 se fusionan juntas.
 - **Recarga tras imprimir:** `WeighbridgeEntryDialogs` emite `changed` y la etapa invalida `['foreign-trade']` y Báscula (`refreshAfterCorrection`). Es una recarga de más, sin efecto visible; se acepta para no tocar el componente compartido.
 - **Un clic extra:** quien imprimía con un clic ahora pasa por el diálogo. Es lo que pide el usuario y es igual que en Báscula.
 
@@ -78,6 +79,8 @@
 
 ## 7. Preguntas para el usuario
 
+**Respuesta del usuario (2026-12-17):** «P1 = A y P2 = B». Resueltas en D2 y D3.
+
 - **P1 — La fila expandida de la tabla de depósitos** («Pesajes y desglose de mercancía»), que también imprime el tiquete con secciones fijas:
   - **A (recomendada):** usa el mismo diálogo, para que el tiquete se imprima igual en todos lados.
   - **B:** se queda como está; solo cambia el detalle del depósito.
@@ -87,7 +90,7 @@
 
 ## 8. Mensajes de commit sugeridos
 
-- BE-1 (si P2 = B): `feat(bascula): CE puede guardar la observación del tiquete (BE-1, diálogo del tiquete en el depósito)`
+- BE-1: `feat(bascula): CE puede guardar la observación del tiquete (BE-1, diálogo del tiquete en el depósito)`
 - FE-1: `feat(ce): «Tiquete» del depósito abre el diálogo de impresión de Báscula (FE-1, diálogo del tiquete en el depósito)`
 - I: `docs(dialogo-tiquete-deposito): QA del diálogo del tiquete en el depósito y DEC-125`
 
@@ -95,6 +98,6 @@
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente (solo si P2 = B) | — | — |
+| BE-1 | Pendiente | — | — |
 | FE-1 | Pendiente | — | — |
 | I | Pendiente | — | — |
