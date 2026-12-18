@@ -51,14 +51,32 @@
 
 | Campo | v2 hoy | Legacy (CE › Tickets Ingresos › Editar) |
 | --- | --- | --- |
-| P. indicador | Editable (`:687`) | Solo lectura (`L/modificarentrada.php:1032`) |
+| P. indicador | Editable (`:687`) | Solo lectura hasta «Capturar», que trae la lectura de la báscula y deja el campo editable (`L/modificarentrada.php:462-467, 903-904, 1032`) |
 | P. vehículo / tara | Editable, «Digitada» (`:698-708`) | Calculada: indicador − mercancía, con cada tecla (`L/modificarentrada.php:836-842, 1036`) |
 | P. manifiesto | Editable, no mueve nada (`:716-726`) | Editable, no mueve nada (`:1041`) |
 | P. mercancía | Calculada: indicador − tara (`:216-230, 733-736`) | **Editable** (`:1044`) |
 | Motivo | No pide (motivo fijo `ENTRY_REASON`) | No pide |
 
 - El menú del legacy está en `bodegas-legacy/menus/menuizquierda.php:208` («Tickets Ingresos», sección Comercio Exterior). La repesa del legacy no se toca al editar: su actualización de la tara está comentada (`L/repesarentrada.php:63`).
-- **Backend:** la corrección ya guarda el peso de mercancía que llega (`EntryCorrectionService.cs:458-462`, `WarehouseStorageEntry.CorrectMerchandiseWeight`), lo valida mayor que cero y no mayor que el indicador (`B/Wms.Domain/Services/MerchandiseWeightRules.cs:19-29`) y calcula la tara sin repesaje como indicador − mercancía (`:34-36`). Hoy también acepta del actor CE un indicador o una tara del repesaje distintos y modifica esos pesajes (`EntryCorrectionService.cs:418-447`).
+- «Capturar» se habilita solo con la lectura de la báscula disponible (`consultapesa.php` lee la tabla `peso`, `L/modificarentrada.php:765-790`). La v2 no lee la báscula: el peso se digita, diferencia intencional (`analisis/auditoria-paridad-integral-2026-10-23/modulos/02-bascula/03-reglas-negocio.md`, R-30). En la v2, lo equivalente a «Capturar y cambiar» es digitar el indicador. Precisión del usuario del 2026-12-17: «el legacy sí le permite a CE modificarlo, presiona capturar y le permite cambiarlo».
+- **Backend:** la corrección ya guarda el peso de mercancía que llega (`EntryCorrectionService.cs:458-462`, `WarehouseStorageEntry.CorrectMerchandiseWeight`), lo valida mayor que cero y no mayor que el indicador (`B/Wms.Domain/Services/MerchandiseWeightRules.cs:19-29`) y calcula la tara sin repesaje como indicador − mercancía (`:34-36`). Hoy también acepta del actor CE una tara del repesaje distinta y modifica ese pesaje (`EntryCorrectionService.cs:434-447`).
+
+### 1.4 Pesos del registro de Báscula: legacy y v2
+
+| Campo | Legacy, nueva entrada (`L/registrarentradabascula.php:643-650, 742, 846-858`) | Legacy, modificar (`L/modificarentradabascula.php:403-408, 776-783, 951-963`) | v2, registro y «Editar» (`F/features/weighbridge/components/RegistrationWeights.vue`, `utils/registration-weights.ts:32-50`) |
+| --- | --- | --- | --- |
+| P. indicador | «Capturar» o digitado | Solo lectura hasta «Capturar» | Digitado (sin lectura de la báscula, R-30) |
+| Tara | Calculada: indicador − mercancía, no se digita | Igual | Igual; con repesaje, la real, solo lectura |
+| P. manifiesto | Al digitarlo, **siempre** copia su valor a la mercancía | Editable; no mueve la mercancía | Copia su valor a la mercancía **mientras la mercancía siga el manifiesto** (vacía o igual al manifiesto anterior) |
+| P. mercancía | Editable; recalcula la tara | Igual | Igual; además, no mayor que el indicador |
+| Motivo al corregir | No pide | No pide | Pide con el ciclo completo (lo quita el cambio 2) |
+
+La v2 de Báscula ya calcula los pesos como el legacy. Quedan tres diferencias:
+- la lectura de la báscula, que es intencional;
+- el manifiesto que, ya digitada otra mercancía, no la pisa;
+- el motivo, que quita el cambio 2.
+
+Este plan no toca las dos primeras (§6).
 - **Levantes:** en la v2, el «Ingreso» en peso es la suma del P. mercancía (D23 de F05, `NationalizationRules.EntryWeight`); en el legacy, la suma del P. manifiesto (`bodegas-legacy/modulos/mod_levantes/registrarlevante.php:451`). Con P. mercancía editable, el levante de la v2 cuadra con la declaración sin cambiar D23.
 - «Modificar pesaje» (Admin, Báscula, Facturación) corrige el indicador y la tara aunque el depósito esté confirmado (`ModifyFirstWeightHandler.cs:30-66`, sin chequeo del depósito).
 
@@ -82,18 +100,22 @@
 
 ### Cambio 3 — Pesos de «Editar ingreso» de CE como el legacy
 
-- **D11 — Los cuatro pesos como el legacy** (`L/modificarentrada.php:836-842, 1029-1044`):
-  - **P. indicador:** solo lectura.
-  - **P. vehículo / tara:** solo lectura, calculada como indicador − mercancía y recalculada con cada cambio de la mercancía, con la nota «P. indicador − P. mercancía».
+- **D11 — Los cuatro pesos como el legacy** (`L/modificarentrada.php:462-467, 836-842, 1029-1044`), con el indicador digitado porque la v2 no lee la báscula (§1.3):
+  - **P. indicador:** editable, como hoy. Es el equivalente a «Capturar» y cambiarlo del legacy. Al cambiarlo, la mercancía no cambia y la tara se recalcula, como `calculaTaras` del legacy.
+  - **P. vehículo / tara:** solo lectura, calculada como indicador − mercancía y recalculada con cada cambio del indicador o de la mercancía, con la nota «P. indicador − P. mercancía». Deja de digitarse, como en el legacy.
   - **P. manifiesto:** editable; no mueve los demás.
   - **P. mercancía:** editable (`InputNumber`, es-CO, hasta 2 decimales).
   - «Diferencia con el manifiesto» se mantiene. Sin motivo, como hoy.
-- **D12 — Con repesaje (tara real):** la tara muestra la del repesaje, solo lectura, y no cambia, como en el legacy, que no toca la repesa. P. mercancía sigue editable y guarda lo digitado, aunque difiera del neto («Se conserva», `DEC-118`). Si difiere del neto, sale la sugerencia «Neto del repesaje» con «Usar» (`AppSuggestionHint`), que lo copia al campo. Desaparecen `weightsEdited` y el recálculo por cambio de indicador o tara, que ya no se editan.
+- **D12 — Con repesaje (tara real):**
+  - La tara muestra la del repesaje, solo lectura, y no cambia, como en el legacy, que no toca la repesa. Se corrige con «Modificar pesaje».
+  - Cambiar el indicador recalcula la mercancía como indicador − tara real, igual que el registro de Báscula (`merchandiseAfterIndicator`).
+  - P. mercancía sigue editable y guarda lo digitado, aunque difiera del neto («Se conserva», `DEC-118`). Si difiere del neto, sale la sugerencia «Neto del repesaje» con «Usar» (`AppSuggestionHint`), que lo copia al campo.
+  - `weightsEdited` y el recálculo por cambio de la tara desaparecen.
 - **D13 — Validación de P. mercancía,** con los mensajes del backend (`MerchandiseWeightRules`):
   - si la entrada tiene indicador, es obligatorio, mayor que cero y no mayor que el indicador;
   - sin indicador (entradas sin pesaje), es opcional y la tara muestra «—».
-  - Se envían el indicador y la tara guardados, sin cambio, y la mercancía digitada.
-- **D14 — El backend respalda D11.** Una regla pura en `EntryCorrectionRules`, usada en `ApplyWeightsAsync`, rechaza con 400 a CE si el indicador o la tara del repesaje difieren de los guardados: «Comercio Exterior no corrige el peso del indicador ni la tara del repesaje: los corrige Báscula con «Modificar pesaje».». Báscula no cambia. Admin, que edita con el mismo formulario, corrige esos pesos con «Modificar pesaje».
+  - Se envían el indicador digitado, la tara del repesaje guardada (sin cambio) y la mercancía digitada.
+- **D14 — El backend respalda D11.** Una regla pura en `EntryCorrectionRules`, usada en `ApplyWeightsAsync` (`EntryCorrectionService.cs:434-447`), rechaza con 400 a CE si la tara del repesaje difiere de la guardada: «Comercio Exterior no corrige la tara del repesaje: la corrige Báscula con «Modificar pesaje».». El indicador de CE sigue como hoy. Báscula no cambia.
 - **D15 — Levantes y facturación sin cambio de reglas.** D23 de F05 queda: el «Ingreso» de Levantes es la suma del P. mercancía, así que corregirlo hace cuadrar el levante con la declaración. Guardar recalcula el almacenamiento como hoy (`EntryCorrectionService.cs:458-462`). Queda resuelto, por esta vía, el pendiente «Levantes: peso de ingreso ≠ legacy» del 2026-12-14.
 
 ## 3. Fases
@@ -118,15 +140,15 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 | QA-CC-05 | «Modificar pesaje» sin razón: guarda; «Pesajes del ciclo» muestra solo el peso nuevo en los tres lugares de D8; Auditoría (Admin) tiene el cambio con el peso anterior |
 | QA-CC-06 | Anular una entrada y un cobro sigue pidiendo motivo; Vigilancia y fecha del pesaje según P1 |
 | QA-CC-07 | Aviso «Peso modificado» según P2 |
-| QA-CC-08 | CE › Editar ingreso sin repesaje: indicador y tara solo lectura; digitar P. mercancía recalcula la tara; guarda; en Levantes, el «Ingreso» en peso del depósito cambia |
-| QA-CC-09 | CE › Editar ingreso con repesaje: la tara real no cambia; P. mercancía editable; «Usar» copia el neto |
-| QA-CC-10 | API: CE envía un indicador distinto → 400 con el mensaje de D14; Báscula corrige el indicador con «Modificar pesaje» en un depósito confirmado |
+| QA-CC-08 | CE › Editar ingreso sin repesaje: la tara es de solo lectura; digitar P. mercancía recalcula la tara; cambiar el indicador recalcula la tara y no la mercancía; guarda; en Levantes, el «Ingreso» en peso del depósito cambia |
+| QA-CC-09 | CE › Editar ingreso con repesaje: la tara real no cambia; cambiar el indicador recalcula la mercancía; P. mercancía editable; «Usar» copia el neto |
+| QA-CC-10 | API: CE envía una tara del repesaje distinta → 400 con el mensaje de D14; Báscula la corrige con «Modificar pesaje» en un depósito confirmado |
 
 ## 5. Riesgos
 
 - **Depósitos confirmados sin tipo** se cobran con la tarifa «Todos» o la base hasta que Facturación asigne el tipo. Si la factura del período ya salió, no se recalcula (D56): Facturación recibe el aviso. Es el comportamiento anterior a D57.
 - **Menos contexto en la auditoría:** sin motivo, queda el texto fijo; quién, cuándo y el peso anterior se conservan (D9).
-- **CE deja de corregir el indicador y la tara** (`DEC-005`): lo decidió el usuario («igual al legacy»). Báscula, Admin y Facturación los corrigen con «Modificar pesaje», también con el depósito confirmado.
+- **CE deja de digitar la tara** (`DEC-005`): el legacy nunca la dejó digitar, y el usuario pidió «igual al legacy». Sin repesaje, CE la mueve con el indicador o la mercancía; la del repesaje la corrigen Báscula, Admin y Facturación con «Modificar pesaje», también con el depósito confirmado.
 - **Pruebas que fijan el motivo obligatorio** (BE y FE de §3): se ajustan a D4 a D6 sin tocar sus demás aserciones.
 - **El aviso «Peso modificado» sin motivo** pierde su «Razón»: con P2 = A, el texto termina en los cambios.
 
@@ -134,6 +156,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 - La «Naturaleza de mercancía» del legacy (Peligrosa, Perecible…): no la pidieron.
 - Cambiar D23 de F05 para que Levantes use el manifiesto (D15 lo vuelve innecesario).
+- La lectura de la báscula («Capturar») y que el manifiesto pise siempre la mercancía en el registro de Báscula (§1.4).
 - Los seis comentarios de capacitación.
 
 ## 7. Preguntas para el usuario
@@ -147,7 +170,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 ## 8. Mensajes de commit sugeridos
 
-- BE-1: `feat(ce,bascula): tipo de mercancía opcional al confirmar, correcciones de peso sin motivo y CE sin corregir el indicador (BE-1, comentarios del cliente)`
+- BE-1: `feat(ce,bascula): tipo de mercancía opcional al confirmar, correcciones de peso sin motivo y CE sin corregir la tara del repesaje (BE-1, comentarios del cliente)`
 - FE-1: `feat(ce,bascula): tipo de mercancía opcional y correcciones de peso sin motivo ni peso tachado (FE-1, comentarios del cliente)`
 - FE-2: `feat(ce): Editar ingreso con el peso de la mercancía editable y la tara calculada, como el legacy (FE-2, comentarios del cliente)`
 
