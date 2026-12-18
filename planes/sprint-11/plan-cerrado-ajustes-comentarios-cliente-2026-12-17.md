@@ -180,7 +180,7 @@ BE-1 va primero porque FE-1 y FE-2 dependen de las validaciones nuevas. FE-1 y F
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | | |
+| BE-1 | **Cerrada el 2026-12-17** | BE `83224c79` | D1, D4, D5, D6, D10 y D14; sin migraciones. Reglas puras: `EntryCorrectionRules.EnsureReason(reason)` (motivo opcional, 10 a 500 si llega), `EnsureReweighTareUnchanged` (D14) y `WeightModificationReason` (D6). Desvíos aceptados: «Modificar pesaje» sin mínimo de 10 (el plan fija solo el máximo de 500); «Editar» de la entrada sin motivo guarda el respaldo que ya existía («Corrección del ingreso del camión {placa} (Báscula)»); la regla de D14 corre antes del rango de la tara. Por D7, «Corregir» de salida o solo báscula sigue pidiendo motivo si con el ciclo completo cambian la placa o la fecha (`CorrectEntryLog`). `Wms.Tests` 4111/4111; integración filtrada 96/96; build sin avisos nuevos. Nota: `.orquestacion/ajustes-comentarios-cliente/be-1-cierre.md` |
 | FE-1 | Pendiente | | |
 | FE-2 | Pendiente | | |
 | I | Pendiente | | |
