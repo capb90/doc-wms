@@ -4,7 +4,7 @@
 > - Una fase por sesión, en orden.
 > - Cuando el agente se detiene, revisas, haces el commit y abres una sesión nueva con la fase siguiente.
 >
-> **Plan:** `docs/planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md`, aprobado por el usuario el 2026-10-23.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md`, aprobado por el usuario el 2026-10-23.
 > **Modelo recomendado:**
 > - **Opus 5.5** para las fases grandes: 2, 3, 5, 6, 8, 11 y 12c.
 > - **Sonnet 5.5** para el resto.
@@ -21,7 +21,7 @@ Eres el implementador de la FASE indicada arriba del plan cerrado de brechas P1 
 ## Rutas
 - Raíz: /Volumes/Dock/Projects/bodegas_asociadas/code_workspace (rutas relativas a ella).
 - Backend: Backend/wms-api (.NET 10, EF Core 10, Postgres). Frontend: Frontend/wms (Nuxt 4, Yarn 4). Hub de documentación: docs/.
-- Plan: docs/planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md
+- Plan: docs/planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md
 
 ## Lee primero, en este orden
 1. Backend/wms-api/AGENTS.md y docs/README.md.

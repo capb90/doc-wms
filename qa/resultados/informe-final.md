@@ -313,7 +313,7 @@ DEF-F11-016 y DEF-F11-017, abiertos en S4, quedaron verificados en S5 sobre BE `
 **Cumplidas en S6:**
 - **Bloque de staging sin FALLA en P0:** F0 completo, F11-REG-001 a 013, E2E-01, la DIAN real y el humo (`F11-informe-S6-2026-10-06.md`).
 - **Anexo A cumplido en local y en staging:**
-  - fases 1 y 3 del plan de migración: `docs/planes/migracion-staging/resultados/informe-fase-1-repeticion.md` e `informe-fase-3.md`;
+  - fases 1 y 3 del plan de migración: `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md` e `informe-fase-3.md`;
   - FA-MIG-009 por rol, DEF-MIG-005/007/008 y la factura de un migrado en S6.
 
 **Cumplido después de S6:** DEF-F11-021 corregida, con la recuperación de contraseña y F0-LOG-008 re-ejecutadas en staging, y DEF-F11-020 verificada.
@@ -350,4 +350,4 @@ Los P1 de Báscula, Comercio Exterior y Facturación se ejecutaron por ID en S5:
 - Inventario de los P1 de F3, F5 y F6 ejecutados en S5: `F11-S5-inventario-P1.md`.
 - **S6 (staging):** `F11-informe-S6-2026-10-06.md` y evidencias `evidencias/F11/S6-*`. En staging no hubo SQL de escritura ni palancas.
 - **Re-test en staging posterior a S6** (DEF-F11-020, DEF-F11-021 y O-3, FE `8527144` / BE `84c712f`): `evidencias/F11/RT-S6-redespliegue-retest.txt`. Datos creados: el camión QSR301 («Solo báscula», tiquete 2026T00009, factura de báscula en Borrador por $20.000) y cinco respaldos manuales.
-- **Migración:** `docs/planes/migracion-staging/` (plan, informes de las fases 1 a 3 y fichas DEF-MIG).
+- **Migración:** `docs/planes/sprints-anteriores/migracion-staging/` (plan, informes de las fases 1 a 3 y fichas DEF-MIG).

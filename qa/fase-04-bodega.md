@@ -100,7 +100,7 @@ Validar la recepción de los camiones que vienen de báscula y de los que no pas
 | F4-RSB-010 | Lápiz desde Bodega | Con `bodega` y un conductor `QA-SEL` seleccionado: lápiz → cambiar el teléfono → «Guardar cambios». | Guarda (sin 403 en `PATCH /drivers/{id}`); el cambio se ve en Admin → Conductores (D13). | P1 | ROL |
 | F4-RSB-011 | Sin conductor | Completar el formulario sin conductor (o limpiar el select) → guardar. | No guarda; mensaje «Conductor requerido: selecciónelo o regístrelo con «+».» (D18). | P1 | VAL |
 
-> Casos 008-011 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`).
+> Casos 008-011 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`).
 
 ### 5.5 Ubicaciones por cantidad (UBI)
 

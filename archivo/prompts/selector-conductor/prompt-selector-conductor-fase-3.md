@@ -11,7 +11,7 @@ Esta fase tiene cuatro partes:
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que cita (`code_workspace/docs/contexto/contexto-negocio-wms-para-ia.md`).
-2. **El plan cerrado:** `code_workspace/docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`.
+2. **El plan cerrado:** `code_workspace/docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`.
    - Tu alcance es **§7**: casos, ejecución local, informe y documentación de usuario.
    - Las decisiones D1 a D20 (§2) son el resultado esperado.
    - §6 son los criterios de teclado y velocidad.
@@ -26,7 +26,7 @@ Esta fase tiene cuatro partes:
    - `docs/qa/fase-04-bodega.md` (bloque RSB);
    - `docs/qa/fase-09-roles-permisos.md` (bloque API);
    - `docs/videos/guiones/guiones-video-tutoriales.md` y `generar-pdf.md`;
-   - `docs/planes/migracion-staging/resultados/guia-pruebas-operarios.md`.
+   - `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`.
 
 ## Situación de partida
 - **Build a probar:**
@@ -65,7 +65,7 @@ Esta fase tiene cuatro partes:
    - En `fase-04-bodega.md`, agrega F4-RSB-008 a 011.
    - En `fase-09-roles-permisos.md`, agrega F9-API-022 a 025.
 
-   Usa el formato de tabla de cada documento: ID, Caso, Pasos, Resultado esperado, P y Tipo. Los pasos tienen que ser ejecutables por otra persona. Bajo la tabla CAM, agrega una nota: «Casos 003-005 reescritos y 013-022 agregados el 2026-10-XX por el selector de conductor (plan `docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`)». Pon la misma nota en los otros dos documentos.
+   Usa el formato de tabla de cada documento: ID, Caso, Pasos, Resultado esperado, P y Tipo. Los pasos tienen que ser ejecutables por otra persona. Bajo la tabla CAM, agrega una nota: «Casos 003-005 reescritos y 013-022 agregados el 2026-10-XX por el selector de conductor (plan `docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`)». Pon la misma nota en los otros dos documentos.
 2. **Preparación de datos** con `mig.vigilancia`: ingresa los camiones que necesites (`QSL101`…).
    - Motivo «Solo Báscula» para las pruebas de báscula.
    - Un motivo de descargue de importación para F3-REG-001.

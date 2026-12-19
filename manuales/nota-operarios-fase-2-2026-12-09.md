@@ -3,7 +3,7 @@
 > **Para:** operarios de Vigilancia, Báscula, Bodega, Comercio Exterior y Facturación de Bodegas Asociadas.
 > **Fecha:** 09/12/2026. **Ambiente:** staging (<https://app.100-60-89-139.sslip.io>), recreado el 08/12/2026 con la fase 2 (`DEC-106`).
 > **Código:** Backend `develop` `f1b9f98e` · Frontend `develop` `2c007c1`.
-> **Cómo probar:** `planes/migracion-staging/resultados/guia-pruebas-operarios.md`.
+> **Cómo probar:** `planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`.
 
 Desde la última vez que entraron (27/10/2026) el sistema cambió bastante. Esta nota dice lo que van a encontrar distinto. Las capacitaciones de Báscula y de Facturación de diciembre ya mostraron casi todo.
 
@@ -78,5 +78,5 @@ Desde la última vez que entraron (27/10/2026) el sistema cambió bastante. Esta
 ## Qué les pedimos
 
 1. Prueben su trabajo con la guía y anoten todo lo raro.
-2. Respondan las preguntas de su rol en `planes/migracion-staging/resultados/preguntas-operarios-fase-2-2026-12-09.md`.
+2. Respondan las preguntas de su rol en `planes/sprints-anteriores/migracion-staging/resultados/preguntas-operarios-fase-2-2026-12-09.md`.
 3. El operario de báscula mide el tiempo de registro (PRF-002, §10 de la guía).

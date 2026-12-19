@@ -1,7 +1,7 @@
 # 05 · Registro de brechas
 
 > Auditoría estática del 2026-10-23 (AG-05). **Prefijos:** `L/` = `bodegas-legacy/`, `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/app/`, `FT/` = `Backend/wms-api/Wms.Application/ForeignTrade/`.
-> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (fichas DEF-F5-*, DEF-F8-*, DEF-F10-001, DEF-F11-*), `docs/planes/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Donde hay antecedente se cita. No se registran como brecha las diferencias con decisión (van como `DIFERENCIA_INTENCIONAL` en la matriz) ni las ya registradas por otros módulos: BR-02-001 (la salida de báscula exige una orden previa), BR-03-002 (`POST warehouse/loading-orders` sin consumidor) y BR-03-003 (autorizaciones de salida inalcanzables).
+> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (fichas DEF-F5-*, DEF-F8-*, DEF-F10-001, DEF-F11-*), `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Donde hay antecedente se cita. No se registran como brecha las diferencias con decisión (van como `DIFERENCIA_INTENCIONAL` en la matriz) ni las ya registradas por otros módulos: BR-02-001 (la salida de báscula exige una orden previa), BR-03-002 (`POST warehouse/loading-orders` sin consumidor) y BR-03-003 (autorizaciones de salida inalcanzables).
 
 ## Resumen
 

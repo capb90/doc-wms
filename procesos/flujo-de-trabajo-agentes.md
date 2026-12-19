@@ -15,7 +15,7 @@
 
 Todo cambio que no sea trivial empieza con un **plan cerrado y sin ambigüedades**, que el usuario aprueba antes de tocar código (`DEC-001`).
 
-- **Dónde:** `docs/planes/plan-cerrado-<tema>-AAAA-MM-DD.md`, y una fila nueva en `planes/README.md`.
+- **Dónde:** en la carpeta del sprint en curso, `docs/planes/sprint-NN/` (hoy `sprint-12/`; su `README.md` dice si va en una subcarpeta por feature), como `plan-cerrado-<tema>-AAAA-MM-DD.md`, y una fila nueva en el `README.md` de ese sprint.
 - **Qué lleva:**
   - Cada duda resuelta, citando su fuente: decisión, código con `archivo:línea` o respuesta del usuario.
   - Decisiones numeradas `D1…Dn`. La numeración es propia de cada plan.
@@ -64,7 +64,7 @@ Informa las cifras: número de pruebas y errores de lint, antes y después.
 
 ## 7. Al cerrar el trabajo
 
-- Marca el estado en el plan (tabla de fases o bloque «Estado» de la fase) y en `planes/README.md`.
+- Marca el estado en el plan (tabla de fases o bloque «Estado» de la fase) y en el `README.md` de su sprint (`planes/sprint-NN/README.md`).
 - Actualiza `contexto/estado.md` si cambió algo del estado general. Si tomaste o recibiste una decisión nueva, agrégala a `contexto/decisiones.md`.
 - Entrega el mensaje de commit propuesto para cada repo.
 

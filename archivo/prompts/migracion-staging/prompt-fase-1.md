@@ -1,11 +1,11 @@
-Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**. Es la prueba con datos reales (E19) de la herramienta de importación de la Fase 6 de paridad, que hasta hoy solo se probó con CSV sintéticos.
+Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**. Es la prueba con datos reales (E19) de la herramienta de importación de la Fase 6 de paridad, que hasta hoy solo se probó con CSV sintéticos.
 
 **Tu trabajo es ejecutar y verificar, no corregir código.** Si la herramienta falla por un defecto, lo documentas como ficha `DEF-MIG-NNN` y sigues con lo que no dependa de él.
 
 ## Lee primero (en este orden)
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
-2. **El plan completo:** `docs/planes/migracion-staging/plan-migracion-legacy-staging.md`, en especial §2 (decisiones D1 a D6), §3 (reglas comunes) y §4 (esta fase y su criterio OK).
-3. `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`:
+2. **El plan completo:** `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`, en especial §2 (decisiones D1 a D6), §3 (reglas comunes) y §4 (esta fase y su criterio OK).
+3. `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`:
    - §C.6 (≈ líneas 2671-2716);
    - F6-01 a F6-04 (≈ 2718-3015), en especial **las consultas de exportación** de F6-02 (≈ 2815-2850) y F6-03 (≈ 2920-2953) y las tablas de mapeo (≈ 2789-2812).
 4. **El código de la herramienta:**
@@ -41,7 +41,7 @@ Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `d
 - Trabaja en `code_workspace/db_legacy/trabajo/`, que no es repositorio. Crea `consultas/`, `csv/` y `extractos/`.
 - Ejecuta las consultas de F6-02 y F6-03 tal como están. Si alguna necesita ajuste para este dump (columnas, codificación o el `saldo` y la `trm_ingreso` que la consulta deja en NULL), guarda la versión usada y explica la diferencia.
 - **Ajuste D2:** en el CSV de depósitos, `ultimo_fin_facturado = 2026-09-30` para todos los depósitos vivos. Documenta cuántos tenían otra fecha y su rango original.
-- Registra cada CSV con su consulta, filas, codificación y **SHA-256** en `docs/planes/migracion-staging/resultados/registro-csv-fase-1.md`. Ese conjunto es el que se congela para la fase 3.
+- Registra cada CSV con su consulta, filas, codificación y **SHA-256** en `docs/planes/sprints-anteriores/migracion-staging/resultados/registro-csv-fase-1.md`. Ese conjunto es el que se congela para la fase 3.
 
 **4. Carga.**
 - Usa el Admin y el orden del §3.4 del plan.
@@ -60,7 +60,7 @@ Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `d
   - las facturas de los últimos 6 meses del dump (`facturaciigo`/`detallefactura`), con precios unitarios por cliente, servicio y modalidad;
   - `cliente.dias_facturacion`;
   - el código PHP.
-- Propón el mapeo a v2 en `docs/planes/migracion-staging/resultados/mapeo-tarifas-propuesto.md`:
+- Propón el mapeo a v2 en `docs/planes/sprints-anteriores/migracion-staging/resultados/mapeo-tarifas-propuesto.md`:
   - precios base por servicio y modalidad;
   - convenios por cliente, con fórmula y parámetros;
   - mínimos;
@@ -87,12 +87,12 @@ Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `d
 - **No imprimas secretos:** ni contraseñas, ni tokens, ni valores de `.env`. El token del Admin se usa en memoria y no se escribe en evidencias.
 - **En `wms_migracion` no se escribe con SQL.** Todo va por el API; el SQL es solo de lectura para verificar. En MariaDB también solo lectura, salvo la carga del dump.
 - **No toques `wmsdb`, el contenedor `mysql57`, staging ni producción.**
-- **No cambies código, configuración versionada ni migraciones.** Si la herramienta tiene un defecto, abre `DEF-MIG-NNN` en `docs/planes/migracion-staging/resultados/defectos/` con la plantilla `docs/qa/plantillas/defecto.md`: pasos, CSV de ejemplo **anonimizado**, resultado esperado y obtenido, y la pista técnica.
+- **No cambies código, configuración versionada ni migraciones.** Si la herramienta tiene un defecto, abre `DEF-MIG-NNN` en `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` con la plantilla `docs/qa/plantillas/defecto.md`: pasos, CSV de ejemplo **anonimizado**, resultado esperado y obtenido, y la pista técnica.
 - Si un defecto bloquea el criterio OK, termina lo que no dependa de él y detente.
 - Textos en español.
 
 ## Entrega y detención
-1. **Informe** `docs/planes/migracion-staging/resultados/informe-fase-1.md`:
+1. **Informe** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1.md`:
    - tiempos de cada paso (OK-8);
    - conteos legacy frente a v2 por entidad;
    - errores por fila clasificados;
@@ -106,6 +106,6 @@ Eres el ejecutor de la **Fase 1 — Migración del legacy en local** del plan `d
    - el veredicto: **OK para pasar a la fase 2**, o **No OK**, con la lista de lo que hay que corregir.
 2. Las fichas `DEF-MIG-NNN`, si las hay.
 3. El estado del ambiente que dejas: el contenedor `legacy-mariadb` y la base `wms_migracion` quedan **arriba** para revisión; los CSV, congelados.
-4. **El mensaje de commit** de la documentación, listo para pegar: `docs(migracion): fase 1, migración del legacy en local y verificación con datos reales (E19)`. Lleva un resumen por línea y la línea de coautoría que corresponde a tu modelo, e incluye **solo** `docs/planes/migracion-staging/`.
+4. **El mensaje de commit** de la documentación, listo para pegar: `docs(migracion): fase 1, migración del legacy en local y verificación con datos reales (E19)`. Lleva un resumen por línea y la línea de coautoría que corresponde a tu modelo, e incluye **solo** `docs/planes/sprints-anteriores/migracion-staging/`.
 
 **Detente ahí.** La fase 2 (despliegue a staging) empieza solo con autorización del usuario.

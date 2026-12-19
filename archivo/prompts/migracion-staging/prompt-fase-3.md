@@ -1,4 +1,4 @@
-Eres el ejecutor de la **Fase 3 — Migración del legacy en staging** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Cargas en staging **el mismo conjunto de CSV v3** que salió OK en local, por el API, con las mismas tarifas, y demuestras que el resultado es **idéntico al de local**. No haces operaciones nuevas: las pruebas de flujo son de la Fase 4.
+Eres el ejecutor de la **Fase 3 — Migración del legacy en staging** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Cargas en staging **el mismo conjunto de CSV v3** que salió OK en local, por el API, con las mismas tarifas, y demuestras que el resultado es **idéntico al de local**. No haces operaciones nuevas: las pruebas de flujo son de la Fase 4.
 
 **Tu trabajo es ejecutar y verificar, no corregir código.** Un defecto nuevo va como `DEF-MIG-009` en adelante.
 
@@ -113,7 +113,7 @@ Entra a `https://app.100-60-89-139.sslip.io` como Admin y revisa:
 - Textos en español.
 
 ## Entrega y detención
-1. **Informe** `docs/planes/migracion-staging/resultados/informe-fase-3.md`:
+1. **Informe** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md`:
    - las verificaciones previas y el respaldo «antes de migrar»;
    - la carga por entidad con sus tiempos, comparada con local;
    - la conciliación;
@@ -125,6 +125,6 @@ Entra a `https://app.100-60-89-139.sslip.io` como Admin y revisa:
    - el respaldo «staging migrado»;
    - el veredicto: **staging migrado e idéntico a local, listo para la Fase 4**, o lo que falta.
 2. **Fichas `DEF-MIG-009` en adelante,** si las hay.
-3. **El mensaje de commit:** `docs(migracion): fase 3, migración del legacy en staging idéntica a local`, con la línea de coautoría que corresponde a tu modelo. Incluye solo `docs/planes/migracion-staging/`.
+3. **El mensaje de commit:** `docs(migracion): fase 3, migración del legacy en staging idéntica a local`, con la línea de coautoría que corresponde a tu modelo. Incluye solo `docs/planes/sprints-anteriores/migracion-staging/`.
 
 **Detente ahí.** La Fase 4 (QA en staging) empieza solo con autorización del usuario.

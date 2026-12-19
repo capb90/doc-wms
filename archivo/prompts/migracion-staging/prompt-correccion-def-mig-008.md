@@ -1,15 +1,15 @@
-Eres el implementador de la corrección de **DEF-MIG-008** (ubicaciones de bodega que no reflejan el legacy y datos de ejemplo sembrados) y de una mejora de configuración de staging (las llaves de DataProtection), dentro del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**: hay que quitar semillas con una migración sin romper pruebas ni ambientes, y cambiar el importador. **Tu trabajo es el código, la migración y el plan de exportación.** La recarga en local y el redespliegue de staging los hace otro agente con `prompt-actualizacion-fases-1-2.md`.
+Eres el implementador de la corrección de **DEF-MIG-008** (ubicaciones de bodega que no reflejan el legacy y datos de ejemplo sembrados) y de una mejora de configuración de staging (las llaves de DataProtection), dentro del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**: hay que quitar semillas con una migración sin romper pruebas ni ambientes, y cambiar el importador. **Tu trabajo es el código, la migración y el plan de exportación.** La recarga en local y el redespliegue de staging los hace otro agente con `prompt-actualizacion-fases-1-2.md`.
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
 2. **El plan:** §2 (D1 a D6) y §3 (reglas comunes).
-3. **La ficha** `docs/planes/migracion-staging/resultados/defectos/DEF-MIG-008.md` completa, con la pista técnica y la lista de verificación, y `resultados/informe-fase-2.md` §5 (advertencia de DataProtection).
+3. **La ficha** `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-008.md` completa, con la pista técnica y la lista de verificación, y `resultados/informe-fase-2.md` §5 (advertencia de DataProtection).
 4. **El código:**
    - `Wms.Infrastructure/Persistence/SeedDataExtensions.cs` (todas las semillas) y `AppDbContext.cs` (≈ líneas 260-275, donde se llaman);
    - `Wms.Application/Administration/LegacyImport/Importers/LocationsImporter.cs`, `LegacyIdMapService` y `MasterRowParser` (o el parser de ubicaciones);
    - la entidad de ubicación (`SetAvailability`);
    - `Wms.Api/Program.cs` y la configuración de servicios (para DataProtection).
-5. `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`: F6-02, la consulta de ubicaciones (≈ líneas 2847-2849) y su regla de capacidad 1 (≈ 2679).
+5. `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`: F6-02, la consulta de ubicaciones (≈ líneas 2847-2849) y su regla de capacidad 1 (≈ 2679).
 6. `deploy/staging/compose.staging.yaml`, `scripts/deploy-staging.sh` (`bootstrap`) y `deploy/staging/README.md`.
 
 Implementa en este orden: **1 → 2 → 3 → 4**.

@@ -9,10 +9,10 @@
 > 2. creas el bucket privado de Lightsail Object Storage para el respaldo externo, en otra región, y guardas `BACKUP_S3_ACCESS_KEY_ID` y `BACKUP_S3_SECRET_ACCESS_KEY` en el mismo archivo;
 > 3. tienes a mano un celular Android y un iPhone para escanear una guía impresa.
 >
-> **Plan:** `docs/planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md` §16, con su §16.4 (2026-10-26).
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md` §16, con su §16.4 (2026-10-26).
 > **Modelo recomendado:** Opus 5.5.
 >
-> **Después de esta fase (`DEC-043`, 2026-10-27):** staging se recrea y se migra de nuevo con `docs/planes/plan-cerrado-staging-limpio-legacy-2026-10-27.md`. Los operarios entran después de ese reinicio, no al cerrar esta fase.
+> **Después de esta fase (`DEC-043`, 2026-10-27):** staging se recrea y se migra de nuevo con `docs/planes/sprints-anteriores/plan-cerrado-staging-limpio-legacy-2026-10-27.md`. Los operarios entran después de ese reinicio, no al cerrar esta fase.
 >
 > Al terminar la fase, este prompt y `prompt-plan-brechas-paridad-p1-2026-10-23.md` se mueven a `docs/archivo/prompts/brechas-paridad-p1/`.
 
@@ -28,7 +28,7 @@ Eres el ejecutor de la FASE 13 del plan cerrado de brechas P1 del WMS de Bodegas
 
 ## Lee primero, en este orden
 1. Backend/wms-api/AGENTS.md y docs/README.md.
-2. docs/planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md:
+2. docs/planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md:
    - §16 completo, incluido §16.4, que es tu alcance;
    - §13, el procedimiento de respaldos;
    - §15.3, los casos P0 para el humo;
@@ -117,7 +117,7 @@ Eres el ejecutor de la FASE 13 del plan cerrado de brechas P1 del WMS de Bodegas
    - el veredicto: listo para el reinicio limpio de DEC-043 (los operarios entran después de él), con condiciones o no.
 2. Actualiza:
    - docs/contexto/estado.md §3: último despliegue, commits, migraciones y respaldo previo, y saca de la tabla los commits ya desplegados;
-   - docs/planes/registro-ejecucion-brechas-p1-2026-10-24.md: una sección «Fase 13»;
+   - docs/planes/sprints-anteriores/registro-ejecucion-brechas-p1-2026-10-24.md: una sección «Fase 13»;
    - la fila 13 de §17 del plan;
    - docs/planes/README.md: el plan pasa a «Ejecutado» si todo pasa;
    - docs/qa/resultados/defectos/INDICE.md, si hubo fichas.

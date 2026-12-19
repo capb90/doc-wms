@@ -10,8 +10,8 @@ Es un documento **corto y explícito** para los operarios y el administrador del
 **Nada más:** sin arquitectura, sin términos técnicos, sin historial del proyecto. **Máximo 4 páginas.**
 
 ## Fuentes (léelas, no las copies enteras)
-1. `docs/planes/migracion-staging/resultados/guia-pruebas-operarios.md`: la guía completa. Toma de ahí los pasos por rol, los datos de práctica (§4) y las tarifas.
-2. `docs/planes/migracion-staging/resultados/informe-fase-5.md`: §5 (cuentas), §6 (datos de práctica) y §11 (pendientes).
+1. `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`: la guía completa. Toma de ahí los pasos por rol, los datos de práctica (§4) y las tarifas.
+2. `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-5.md`: §5 (cuentas), §6 (datos de práctica) y §11 (pendientes).
 3. **Credenciales,** archivos locales fuera de git:
    - `code_workspace/db_legacy/trabajo/credenciales-operarios-staging.local.md`: las contraseñas iniciales de las 5 cuentas `operario.*`;
    - `code_workspace/db_legacy/trabajo/.admin-staging.local`: la contraseña del `admin`.
@@ -110,7 +110,7 @@ Una tabla con letra grande:
 ## Dónde se guarda (obligatorio)
 - **El PDF tiene contraseñas:** guárdalo **solo** en `code_workspace/db_legacy/trabajo/entrega/guia-rapida-wms.pdf`, con permisos **600**. Esa carpeta **no es un repositorio**.
 - **El HTML fuente con contraseñas** va en la misma carpeta, también con permisos 600.
-- **Versión sin contraseñas para git (opcional):** guárdala en `docs/planes/migracion-staging/resultados/guia-rapida-wms-sin-credenciales.pdf`, con la tabla de la página 2 diciendo «la entrega el administrador» en lugar de las contraseñas.
+- **Versión sin contraseñas para git (opcional):** guárdala en `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-rapida-wms-sin-credenciales.pdf`, con la tabla de la página 2 diciendo «la entrega el administrador» en lugar de las contraseñas.
 - **No subas, envíes ni publiques el PDF con contraseñas** a ningún servicio: correo, nube, chat ni artefactos. Lo entrega el usuario.
 - **En el chat y en cualquier informe, no escribas ninguna contraseña.**
 

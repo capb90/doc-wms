@@ -20,8 +20,8 @@ Eres el redactor técnico que **actualiza los guiones de los video tutoriales** 
      - `docs/qa/00-plan-maestro.md` §10, con las reglas de negocio confirmadas;
      - `docs/qa/resultados/informe-final.md` y las fichas en `docs/qa/resultados/defectos/`;
      - los planes de las Olas en `code_workspace/ajustes/` (`plan_implementacion_ola2.md`, `plan_implementacion_ola3.md` y el de la Ola 1);
-     - `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` y `docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md`.
-   - **Lo que verán los operarios:** `docs/planes/migracion-staging/resultados/guia-pruebas-operarios.md`, con los pasos ya probados por rol.
+     - `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` y `docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md`.
+   - **Lo que verán los operarios:** `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`, con los pasos ya probados por rol.
 
 ## Qué hacer
 

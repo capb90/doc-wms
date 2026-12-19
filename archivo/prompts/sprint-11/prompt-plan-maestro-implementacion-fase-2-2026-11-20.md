@@ -82,7 +82,7 @@ Puedes proponer ajustes a la lista de features que deja M3 (por ejemplo, separar
    - §6 (pendientes del cliente y consideraciones);
    - §7 (matriz de cobertura).
 4. Los wireframes de docs/levantamiento-2026-11/fase_2-mockups/ (HTML estático; se abren con el navegador).
-5. Como precedentes de formato: docs/planes/paridad-legacy/contrato-api-paridad.md (contrato de API, §0 de convenciones) y un plan cerrado reciente, docs/planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md. Lee también el plan de correos por rol (M5).
+5. Como precedentes de formato: docs/planes/sprints-anteriores/paridad-legacy/contrato-api-paridad.md (contrato de API, §0 de convenciones) y un plan cerrado reciente, docs/planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md. Lee también el plan de correos por rol (M5).
 6. El código de develop, para delimitar cada feature y detectar dónde chocan dos features (entidades, servicios y páginas compartidas). Cita archivo:línea.
 
 ## Entregable

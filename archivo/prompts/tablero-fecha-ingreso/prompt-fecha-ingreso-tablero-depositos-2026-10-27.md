@@ -5,7 +5,7 @@
 > 2. Copia el bloque de abajo y cambia la primera línea: `FASE = 1` o `FASE = 2`.
 > 3. Al terminar, el agente entrega el resumen y los mensajes de commit. Tú haces los commits (`DEC-003`) y lanzas la fase siguiente en otra sesión nueva.
 >
-> **Plan:** `docs/planes/plan-cerrado-fecha-ingreso-tablero-depositos-2026-10-27.md`, aprobado el 2026-10-27.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-fecha-ingreso-tablero-depositos-2026-10-27.md`, aprobado el 2026-10-27.
 > **Modelo recomendado:** Opus 5.5 en las dos fases.
 >
 > **Orden:**
@@ -27,7 +27,7 @@ Eres el ejecutor de la fase indicada arriba del plan cerrado «Fecha de ingreso 
 - Staging (solo en la fase 2): frontend https://app.100-60-89-139.sslip.io · API https://api.100-60-89-139.sslip.io/api/v1.
 
 ## Lee primero
-1. docs/planes/plan-cerrado-fecha-ingreso-tablero-depositos-2026-10-27.md completo:
+1. docs/planes/sprints-anteriores/plan-cerrado-fecha-ingreso-tablero-depositos-2026-10-27.md completo:
    - §0, las instrucciones;
    - §1, las decisiones F1–F8, que mandan sobre el resto del plan;
    - la sección de tu fase: §2 para la fase 1, §3 para la fase 2;

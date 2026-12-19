@@ -186,7 +186,7 @@ Es la única fuente del frontend para lo que F08 crea, cambia o retira (`PM/` R3
 
 ### 2.0 Convenciones
 
-Rigen `D/planes/paridad-legacy/contrato-api-paridad.md` §0 y C-F01-00 (`P01/` §2.0): base `/api/v1`, JSON en camelCase, enums como texto, `DateOnly` como `yyyy-MM-dd` (día de Colombia), respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true`, orden con `sortField` (lista blanca) y `sortOrder`, filtros por columna (texto: contiene, sin mayúsculas ni tildes; enums separados por coma; fechas `<campo>From` y `<campo>To`), errores *ProblemDetails* con `description` y `errors[]`. Mensajes de error de C-F01-00 sin cambios («No se puede ordenar por «{campo}».»). IDs: `C-F08-mm` y `QA2-F08-nnn`.
+Rigen `D/planes/sprints-anteriores/paridad-legacy/contrato-api-paridad.md` §0 y C-F01-00 (`P01/` §2.0): base `/api/v1`, JSON en camelCase, enums como texto, `DateOnly` como `yyyy-MM-dd` (día de Colombia), respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true`, orden con `sortField` (lista blanca) y `sortOrder`, filtros por columna (texto: contiene, sin mayúsculas ni tildes; enums separados por coma; fechas `<campo>From` y `<campo>To`), errores *ProblemDetails* con `description` y `errors[]`. Mensajes de error de C-F01-00 sin cambios («No se puede ordenar por «{campo}».»). IDs: `C-F08-mm` y `QA2-F08-nnn`.
 
 **Lo que F08 consume de otras features:**
 

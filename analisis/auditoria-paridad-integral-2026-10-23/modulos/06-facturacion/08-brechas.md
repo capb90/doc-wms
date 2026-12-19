@@ -1,7 +1,7 @@
 # 06-facturacion — 08 Registro de brechas
 
 > AG-06 · 2026-10-23 · Estático. **Prefijos:** `L/` = `bodegas-legacy/`; `B/` = `Backend/wms-api/`; `F/` = `Frontend/wms/app/`.
-> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (153 fichas; F6, F7, F8, F9, F11), `docs/planes/migracion-staging/resultados/defectos/DEF-MIG-*.md` y `docs/contexto/estado.md` §4 y §6. Ninguna de las 14 tiene ficha. Se citan las fichas y riesgos relacionados.
+> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (153 fichas; F6, F7, F8, F9, F11), `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-*.md` y `docs/contexto/estado.md` §4 y §6. Ninguna de las 14 tiene ficha. Se citan las fichas y riesgos relacionados.
 
 ## Resumen
 

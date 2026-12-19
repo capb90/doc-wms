@@ -47,7 +47,7 @@ La estimación del 90 % no se sostiene como medida de paridad, aunque sí descri
 | **Paridad estática** | **24,4 %** | 54 / 221. `NO_VERIFICADO` no cuenta como completo |
 | Paridad estática con diferencias autorizadas | 60,6 % | (54 + 80) / 221 (antes 59,7 %) |
 | Cubiertas salvo detalles menores | 85,5 % | (54 + 80 + 55 `PARCIAL` con solo brechas BAJA) / 221 (antes 82,4 %). Indicador de lectura, no de paridad |
-| **Paridad validada** | **30,8 %** | 68 / 221 (antes 67): `COMPLETO_CODIGO` o `DIFERENCIA_INTENCIONAL` con una ejecución ya documentada en `docs/qa/resultados/` o `docs/planes/migracion-staging/resultados/`, citada en la fila |
+| **Paridad validada** | **30,8 %** | 68 / 221 (antes 67): `COMPLETO_CODIGO` o `DIFERENCIA_INTENCIONAL` con una ejecución ya documentada en `docs/qa/resultados/` o `docs/planes/sprints-anteriores/migracion-staging/resultados/`, citada en la fila |
 | Capacidades evaluables con alguna ejecución documentada | 124 (56,1 %) | Incluye las `PARCIAL`: QA probó la función V2, no la equivalencia |
 | Capacidades evaluables pendientes de QA | 97 | Sin ninguna ejecución documentada (`07-pendientes-no-verificados.md`) |
 | `SOLO_V2` confirmadas | 68 | 56 con alguna ejecución documentada |

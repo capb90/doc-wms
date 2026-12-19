@@ -149,7 +149,7 @@ Es la única fuente del frontend para lo que F01 cambia (`PM/` R3). F02 lo maque
 
 ### 2.0 Convenciones
 
-Rige `D/planes/paridad-legacy/contrato-api-paridad.md` §0 (líneas 11-77): base `/api/v1` (las rutas de este contrato son relativas a ella), JWT, JSON en camelCase, enums como texto (`"Draft"`), fechas ISO 8601 con zona y `DateOnly` como `yyyy-MM-dd` en día de Colombia, respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true` para todo, errores *ProblemDetails* con `description` y `errors[]`, motivos de 10 a 500 caracteres (recortados) y políticas por rol. Regla del frontend: mostrar `errors[].description` si la lista no está vacía; si no, `description`.
+Rige `D/planes/sprints-anteriores/paridad-legacy/contrato-api-paridad.md` §0 (líneas 11-77): base `/api/v1` (las rutas de este contrato son relativas a ella), JWT, JSON en camelCase, enums como texto (`"Draft"`), fechas ISO 8601 con zona y `DateOnly` como `yyyy-MM-dd` en día de Colombia, respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true` para todo, errores *ProblemDetails* con `description` y `errors[]`, motivos de 10 a 500 caracteres (recortados) y políticas por rol. Regla del frontend: mostrar `errors[].description` si la lista no está vacía; si no, `description`.
 
 **C-F01-00 · Orden y filtros por columna en el servidor** (convención, D9 y D10; fase 1). Aplica a cada listado marcado «orden y filtros (C-F01-00)» en su ficha.
 

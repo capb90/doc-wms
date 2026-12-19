@@ -4,7 +4,7 @@
 > **Origen:** pedido del usuario del 2026-11-05. En staging, al modificar un pesaje en báscula, el aviso por correo llegó a `capb.dev@gmail.com`, y el usuario esperaba que llegara al correo del administrador que tiene configurado en la aplicación.
 > **Problema:**
 > - Los avisos por correo no usan el correo de los usuarios. `NotificationOrchestrator.NotifyRoleAsync` (`B/Wms.Api/Services/NotificationOrchestrator.cs:69`) crea la notificación dentro de la aplicación para los usuarios activos del rol, pero para el correo solo pasa el nombre del rol a `NotificationService.NotifyRoleAsync`.
-> - `NotificationService.NotifyRoleAsync` (`B/Wms.Infrastructure/Services/NotificationService.cs:517`) ignora el rol para elegir destinatarios y llama a `SendToAdminsAsync` (`:619`), que envía siempre a `Notifications:AdminEmails` (`:30`). En staging esa lista sale de `NOTIFICATIONS_ADMIN_EMAILS` en `deploy/staging/.env.staging` y se dejó en `capb.dev@gmail.com` (`planes/migracion-staging/resultados/informe-fase-2.md`, D4).
+> - `NotificationService.NotifyRoleAsync` (`B/Wms.Infrastructure/Services/NotificationService.cs:517`) ignora el rol para elegir destinatarios y llama a `SendToAdminsAsync` (`:619`), que envía siempre a `Notifications:AdminEmails` (`:30`). En staging esa lista sale de `NOTIFICATIONS_ADMIN_EMAILS` en `deploy/staging/.env.staging` y se dejó en `capb.dev@gmail.com` (`planes/sprints-anteriores/migracion-staging/resultados/informe-fase-2.md`, D4).
 > - Cambiar el correo del usuario Admin en la aplicación no tiene efecto sobre estos avisos. Solo lo tiene sobre la recuperación de contraseña y el aviso de respaldo fallido (`BackupFailureMailer`).
 >
 > **Base:** BE `develop` `aa69633`; docs `main`.
@@ -122,7 +122,7 @@ Solo con el «sí» explícito del usuario, paso a paso (`DEC-006`).
 **Estado (2026-12-09): hecha con el despliegue final** (`DEC-106`). El código de esta fase llegó a staging con BE `67c572f2` (F4, 2026-12-08) y sigue en `f1b9f98e`.
 - Paso 1: staging tiene un solo Admin activo, `admin`, con el correo del usuario.
 - Paso 2: lo cubrió el despliegue de F4; no hubo un redespliegue aparte.
-- Paso 3 (QA-DF-05): en el ciclo de prueba de AAA119 se cambió el P. indicador de 32.000 a 32.100 kg con motivo. El log del API dice «Notified 1 users for notification type WeightModified» y «Email enviado a 1 destinatarios», y el usuario confirmó que el correo llegó. Evidencia: `db_legacy/trabajo/despliegue-final/evidencias/staging/f5/qa-df-05-log.txt` (correos enmascarados). Informe: `planes/migracion-staging/resultados/informe-despliegue-final-f5-2026-12-09.md`.
+- Paso 3 (QA-DF-05): en el ciclo de prueba de AAA119 se cambió el P. indicador de 32.000 a 32.100 kg con motivo. El log del API dice «Notified 1 users for notification type WeightModified» y «Email enviado a 1 destinatarios», y el usuario confirmó que el correo llegó. Evidencia: `db_legacy/trabajo/despliegue-final/evidencias/staging/f5/qa-df-05-log.txt` (correos enmascarados). Informe: `planes/sprints-anteriores/migracion-staging/resultados/informe-despliegue-final-f5-2026-12-09.md`.
 - `NOTIFICATIONS_ADMIN_EMAILS` no se tocó.
 
 ---

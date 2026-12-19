@@ -1,4 +1,4 @@
-Eres el ejecutor de la **actualización de las Fases 1 y 2** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas, después de la corrección de **DEF-MIG-008**: semillas de ejemplo eliminadas, ubicaciones del legacy completas y llaves de DataProtection persistentes. Modelo recomendado: **Sonnet 5.5**. Tienes dos tareas:
+Eres el ejecutor de la **actualización de las Fases 1 y 2** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas, después de la corrección de **DEF-MIG-008**: semillas de ejemplo eliminadas, ubicaciones del legacy completas y llaves de DataProtection persistentes. Modelo recomendado: **Sonnet 5.5**. Tienes dos tareas:
 - **(A)** repetir la carga en local con la consulta de ubicaciones nueva y volver a congelar el conjunto de CSV;
 - **(B)** redesplegar staging con el build nuevo, **sin recrear su base**.
 
@@ -76,11 +76,11 @@ Eres el ejecutor de la **actualización de las Fases 1 y 2** del plan `docs/plan
 - **Sin commits:** entrega los mensajes.
 
 ## Entrega y detención
-1. **Informe** `docs/planes/migracion-staging/resultados/informe-actualizacion-fases-1-2.md`:
+1. **Informe** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-actualizacion-fases-1-2.md`:
    - **A:** conteos comparados con la repetición, ubicaciones, productos, conciliación, el total del primer período, la guía y el conjunto v3 con sus hashes;
    - **B:** artefactos, despliegue, verificación y pendientes cerrados;
    - el veredicto: **listo para la Fase 3** o lo que falta.
 2. **Ficha DEF-MIG-008:** una fila «Verificado» o «Reabierto» con la evidencia.
-3. **El mensaje de commit:** `docs(migracion): recarga local con las ubicaciones del legacy y redespliegue de staging (DEF-MIG-008)`, con la línea de coautoría que corresponde a tu modelo. Incluye solo `docs/planes/migracion-staging/`.
+3. **El mensaje de commit:** `docs(migracion): recarga local con las ubicaciones del legacy y redespliegue de staging (DEF-MIG-008)`, con la línea de coautoría que corresponde a tu modelo. Incluye solo `docs/planes/sprints-anteriores/migracion-staging/`.
 
 **Detente ahí.** La Fase 3 (migración en staging) empieza solo con autorización del usuario.

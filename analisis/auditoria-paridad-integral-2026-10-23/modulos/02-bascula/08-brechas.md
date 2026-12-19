@@ -1,6 +1,6 @@
 # 02-bascula — 08 Brechas
 
-> AG-02 · 2026-10-23 · Estático. Antes de cada brecha se buscó ficha en `docs/qa/resultados/defectos/` (`INDICE.md`, 153 fichas; las de báscula son DEF-F3-001…019, DEF-F4-003, DEF-F8-003/008/009, DEF-F11-004/007…011/016/018/019/023…026), en `docs/planes/migracion-staging/resultados/defectos/DEF-MIG-*` y en `docs/contexto/estado.md` §4. Ninguna de las brechas siguientes tiene ficha propia; donde hay un riesgo del plan de QA o un caso sin ejecutar se cita.
+> AG-02 · 2026-10-23 · Estático. Antes de cada brecha se buscó ficha en `docs/qa/resultados/defectos/` (`INDICE.md`, 153 fichas; las de báscula son DEF-F3-001…019, DEF-F4-003, DEF-F8-003/008/009, DEF-F11-004/007…011/016/018/019/023…026), en `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-*` y en `docs/contexto/estado.md` §4. Ninguna de las brechas siguientes tiene ficha propia; donde hay un riesgo del plan de QA o un caso sin ejecutar se cita.
 > **PRF-002** (cronometraje ≤ 30 s, `estado.md` §4 n.º 1) sigue pendiente: no se registra como brecha nueva, se cita en la matriz (CF-L103) y no se da por validado.
 
 ## Resumen

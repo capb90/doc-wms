@@ -10,7 +10,7 @@
 
 ## 0. Instrucciones para el ejecutor
 
-1. **Lecturas mínimas:** `D/procesos/flujo-de-trabajo-agentes.md`, este plan, `D/planes/migracion-staging/resultados/mapeo-tarifas-propuesto.md` §1 (el análisis de octubre sobre las mismas facturas) y `L/acuerdos/t1-ter/informe-t1-ter-carga-inicial-2026.md` (cómo se tradujo la hoja de convenios).
+1. **Lecturas mínimas:** `D/procesos/flujo-de-trabajo-agentes.md`, este plan, `D/planes/sprints-anteriores/migracion-staging/resultados/mapeo-tarifas-propuesto.md` §1 (el análisis de octubre sobre las mismas facturas) y `L/acuerdos/t1-ter/informe-t1-ter-carga-inicial-2026.md` (cómo se tradujo la hoja de convenios).
 2. **Una fase por indicación del usuario:** A, B y C, en ese orden. Cada fase cierra con su reporte y espera el «sigue».
 3. **Datos reales:**
    - Todo lo que tenga nombres, NIT o valores por cliente se queda en `C/`, y eso incluye las capturas de pantalla.

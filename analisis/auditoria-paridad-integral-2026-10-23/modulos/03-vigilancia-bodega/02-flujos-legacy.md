@@ -64,6 +64,6 @@
 
 ## Incertidumbres
 
-- Uso real de secciones: la migración encontró 9 bodegas activas y solo 6 secciones (`docs/planes/migracion-staging/plan-migracion-legacy-staging.md:65`), lo que sugiere que la ubicación por secciones se usaba poco.
+- Uso real de secciones: la migración encontró 9 bodegas activas y solo 6 secciones (`docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md:65`), lo que sugiere que la ubicación por secciones se usaba poco.
 - Si «Liberar Bodega» se usaba con su defecto de rango (F3.3) no es verificable sin datos.
 - El efecto de `eliminarsalida.php` sobre posiciones se tomó del plan backend F4-02 sin reabrir el script.

@@ -1,9 +1,9 @@
-Eres el implementador de la corrección de **DEF-MIG-007** y de dos observaciones menores de la repetición de la Fase 1 del plan de migración del WMS de Bodegas Asociadas (`docs/planes/migracion-staging/plan-migracion-legacy-staging.md`). Modelo recomendado: **Sonnet 5.5**. Es un cambio acotado en el PDF de la guía, una línea del plan de paridad y una revisión de redondeo. **Se corrige antes de la Fase 2**, para que la imagen que se despliega en staging ya lo lleve.
+Eres el implementador de la corrección de **DEF-MIG-007** y de dos observaciones menores de la repetición de la Fase 1 del plan de migración del WMS de Bodegas Asociadas (`docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`). Modelo recomendado: **Sonnet 5.5**. Es un cambio acotado en el PDF de la guía, una línea del plan de paridad y una revisión de redondeo. **Se corrige antes de la Fase 2**, para que la imagen que se despliega en staging ya lo lleve.
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
-2. `docs/planes/migracion-staging/resultados/informe-fase-1-repeticion.md`: §8, «Hallazgo nuevo», y §12, «Defectos y observaciones», con O-1 y O-3.
-3. `docs/planes/migracion-staging/resultados/defectos/DEF-MIG-007.md`.
+2. `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md`: §8, «Hallazgo nuevo», y §12, «Defectos y observaciones», con O-1 y O-3.
+3. `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-007.md`.
 4. El código:
    - `Wms.Application/ForeignTrade/Common/Services/DispatchGuidePdfService.cs` (≈ líneas 485-520: la carga del contexto de la guía y la tabla de líneas);
    - `Wms.Domain/Entities/ForeignTrade/ImportWarehouseStorage.cs` (`ManifestNumber`);
@@ -41,7 +41,7 @@ Eres el implementador de la corrección de **DEF-MIG-007** y de dos observacione
 
 ## 2. O-1 (documentación): el orden de la consulta de levantes no es estable
 
-- **Problema:** la consulta de levantes del plan (`docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`, ≈ línea 3008) termina en `ORDER BY D.nro_deposito, L.nro_levante, L.nro_aceptacion, PB.id_producto`. Ese orden no es total: una reexportación trae las mismas filas en otro orden y cambia el hash del CSV.
+- **Problema:** la consulta de levantes del plan (`docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`, ≈ línea 3008) termina en `ORDER BY D.nro_deposito, L.nro_levante, L.nro_aceptacion, PB.id_producto`. Ese orden no es total: una reexportación trae las mismas filas en otro orden y cambia el hash del CSV.
 - **Cambio:** agrega al final del `ORDER BY` el identificador único de la fila de `producto_levante` (`PL.id_productolevante` o el nombre real de la columna; verifícalo en `bodegas-legacy/bodegas_schema.sql`).
 - **Revisa también** si la consulta de depósitos (≈ línea 2975) tiene un orden total. Si no lo tiene, agrégale una columna de desempate.
 - Agrega una nota de una línea con la razón.
@@ -94,7 +94,7 @@ En `wms_migracion`, que quedó arriba con el API local en el puerto 5291 y el bu
 2. `dotnet test` de `Wms.Tests` y `Wms.IntegrationTests` en verde (1694 y 286 antes de esta corrección). Reporta los totales.
 3. `has-pending-model-changes` sin cambios.
 4. Si tocaste el frontend por O-3: `yarn test`, `yarn build` y `yarn lint` (no más de 279 errores).
-5. `git status`: solo los archivos de este alcance, este prompt y los documentos de `docs/planes/migracion-staging/`.
+5. `git status`: solo los archivos de este alcance, este prompt y los documentos de `docs/planes/sprints-anteriores/migracion-staging/`.
 
 ## Entrega
 Responde con:

@@ -7,7 +7,7 @@
 > - el código PHP del legacy y su esquema (`bodegas-legacy/bodegas_schema.sql`);
 > - consultas **de solo lectura** sobre la copia del legacy en el contenedor local `legacy-mariadb`, cargada desde `db_legacy/backupBodegas.sql`.
 >
-> **Qué no se hizo:** no se modificó código, datos, staging ni el plan `planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md`.
+> **Qué no se hizo:** no se modificó código, datos, staging ni el plan `planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md`.
 > **Datos personales:** este documento solo tiene **cifras agregadas**, sin clientes, agencias, personas ni números de documento (`DEC-007`). Las extracciones de trabajo se hicieron fuera del repo y no se versionan.
 > **Antecedente:** `analisis/revision-fob-cif-migracion-v2-2026-10-08.md`, cuyos dos hallazgos este análisis confirma y amplía.
 
@@ -142,7 +142,7 @@ Como referencia, el peso bruto tiene una correlación de 0,16 y la cantidad reci
 **Lectura:**
 
 - El porcentaje real baja a medida que sube el valor del lote.
-- Los importes fijos que más se repiten sugieren cargos por camión en los lotes grandes; por ejemplo, $110.075 = $92.500 + IVA, que `planes/migracion-staging/resultados/mapeo-tarifas-propuesto.md` ya asociaba a camiones de 33 t.
+- Los importes fijos que más se repiten sugieren cargos por camión en los lotes grandes; por ejemplo, $110.075 = $92.500 + IVA, que `planes/sprints-anteriores/migracion-staging/resultados/mapeo-tarifas-propuesto.md` ya asociaba a camiones de 33 t.
 
 ### 4.6 Simulación de T1 frente a lo que facturó el legacy
 

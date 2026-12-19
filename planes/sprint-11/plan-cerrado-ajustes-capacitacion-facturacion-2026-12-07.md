@@ -186,7 +186,7 @@ Los nombres exactos de rutas y campos los fija BE siguiendo los vecinos (`Billin
 
 ## 8. Fuera de este plan
 
-- **Hallazgo 10, barrido de reportes (P4):** va en un análisis propio, `D/analisis/analisis-barrido-reportes-legacy-v2-AAAA-MM-DD.md`. Parte del mapeo de la paridad (`D/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.5) y de los 15 reportes del menú; corre cada uno sobre datos migrados y de la fase 2, busca columnas vacías por cambios del modelo (como D25) y compara con lo que mostraba el legacy, sin copiar datos reales al informe. Su resultado es la lista de defectos y brechas, y después, su plan de corrección. El defecto del neto de §1 (9 bis) ya queda corregido aquí.
+- **Hallazgo 10, barrido de reportes (P4):** va en un análisis propio, `D/analisis/analisis-barrido-reportes-legacy-v2-AAAA-MM-DD.md`. Parte del mapeo de la paridad (`D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §C.5) y de los 15 reportes del menú; corre cada uno sobre datos migrados y de la fase 2, busca columnas vacías por cambios del modelo (como D25) y compara con lo que mostraba el legacy, sin copiar datos reales al informe. Su resultado es la lista de defectos y brechas, y después, su plan de corrección. El defecto del neto de §1 (9 bis) ya queda corregido aquí.
 
 ## 9. Contratos fijados en las fases
 

@@ -1,4 +1,4 @@
-Eres el ejecutor de QA de la **continuación de la Fase 4 — QA en staging (sesión S6)** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**.
+Eres el ejecutor de QA de la **continuación de la Fase 4 — QA en staging (sesión S6)** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**.
 
 Un agente anterior hizo la mayor parte de las pruebas con el Admin, pero **no terminó**:
 - no se crearon las cuentas por rol, así que no se probó nada con permisos de rol;

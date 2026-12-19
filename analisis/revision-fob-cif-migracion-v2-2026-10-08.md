@@ -20,7 +20,7 @@ Evidencias:
 
 **Efecto:** un importe registrado como CIF en el legacy pasa a verse como FOB sin descontar flete ni seguro. Además, los nuevos registros solicitan FOB, por lo que pueden mezclarse importes históricos CIF con importes nuevos FOB en una misma suma. Ejemplo ilustrativo: si un documento tiene FOB USD 10.000 y CIF USD 11.100, copiar los 11.100 y llamarlos FOB no conserva el significado.
 
-El [plan de frontend](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md:1053) declara que «CIF USD» es FOB porque el campo se llama `fob_dolares`. El [calculador de pólizas](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/Backend/wms-api/Wms.Application/Reports/Common/PolicySummaryCalculator.cs:12) repite esa premisa. El nombre de una columna no demuestra qué importe se digitó. El legacy también tiene rótulos FOB en otros lugares, por lo que tampoco basta con cambiar todo a CIF sin verificar documentos reales.
+El [plan de frontend](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:1053) declara que «CIF USD» es FOB porque el campo se llama `fob_dolares`. El [calculador de pólizas](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/Backend/wms-api/Wms.Application/Reports/Common/PolicySummaryCalculator.cs:12) repite esa premisa. El nombre de una columna no demuestra qué importe se digitó. El legacy también tiene rótulos FOB en otros lugares, por lo que tampoco basta con cambiar todo a CIF sin verificar documentos reales.
 
 ## 2. Hallazgo de prioridad alta: el valor comercial del depósito se asume CIF para facturar
 
@@ -60,7 +60,7 @@ dotnet test Wms.Tests/Wms.Tests.csproj --no-restore --filter 'FullyQualifiedName
 
 Verifican conversión USD/COP, redondeo, conservación de la tasa al editar, agrupación de levantes, no multiplicación del importe por producto dentro del archivo, importación de valor/moneda y cálculos porcentuales. No demuestran si el importe fuente era FOB o CIF.
 
-El [informe de migración local](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/migracion-staging/resultados/informe-fase-1-repeticion.md:131) documentó igualdad de importes y pesos para 107 de 107 levantes y, en su sección de facturación, 128 de 128 cálculos coincidentes. El [informe de staging](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/migracion-staging/resultados/informe-fase-3.md:269) documentó el cotejo con local. Son verificaciones numéricas históricas, no una validación documental independiente de FOB/CIF.
+El [informe de migración local](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md:131) documentó igualdad de importes y pesos para 107 de 107 levantes y, en su sección de facturación, 128 de 128 cálculos coincidentes. El [informe de staging](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:269) documentó el cotejo con local. Son verificaciones numéricas históricas, no una validación documental independiente de FOB/CIF.
 
 La conciliación automática compara stock y cantidades nacionalizadas; [no recibe FOB, CIF, moneda ni TRM](/Volumes/Dock/Projects/bodegas_asociadas/code_workspace/Backend/wms-api/Wms.Application/Administration/LegacyImport/Common/DepositReconciler.cs:11). Por tanto, un resultado «Ok» no certifica esos conceptos.
 

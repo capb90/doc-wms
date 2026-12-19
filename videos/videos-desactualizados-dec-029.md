@@ -1,6 +1,6 @@
 # Videos publicados que `DEC-029` deja desactualizados
 
-> **Fecha:** 25 de octubre de 2026. **Origen:** `planes/plan-cerrado-dec-029-fob-cif-2026-10-25.md`, D8 y §4.
+> **Fecha:** 25 de octubre de 2026. **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md`, D8 y §4.
 > **Código de referencia:** Backend `develop` `dafd573` · Frontend `develop` `d838535`.
 > **Publicación revisada:** `video-tutoriales-trabajo/salida/publicacion/` (81 subtítulos `.vtt`, sin `.srt`). Solo lectura: no se editan los `.vtt` ni los videos publicados.
 > **Regrabar en una tarea aparte (D8).** Los guiones (`videos/guiones/guiones-video-tutoriales.md`) y los scripts de grabación (`Frontend/wms/tools/video-tutoriales/`) ya tienen los textos nuevos.

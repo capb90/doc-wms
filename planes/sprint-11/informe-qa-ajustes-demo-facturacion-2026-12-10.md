@@ -67,7 +67,7 @@ Las compuertas del FE se corrieron de nuevo sobre el commit final `89d011e`; las
 
 ## 4. Nota para Facturación (D34)
 
-En staging hay **103 clientes activos con «Plazo de pago (días)» en 0**, de 1.149 configuraciones de facturación activas (conteo de solo lectura del 2026-12-10, un `SELECT` por SSH según `procesos/despliegue-staging.md`). Con plazo 0, sus facturas a crédito vencen el mismo día en que se facturan, y desde `DEC-109` una factura vencida hace más de 30 días frena las salidas del cliente. Conviene que Facturación revise el plazo de cada uno antes del próximo despliegue o justo después; la pregunta va como FAC-16 en `planes/migracion-staging/resultados/preguntas-operarios-fase-2-2026-12-09.md`.
+En staging hay **103 clientes activos con «Plazo de pago (días)» en 0**, de 1.149 configuraciones de facturación activas (conteo de solo lectura del 2026-12-10, un `SELECT` por SSH según `procesos/despliegue-staging.md`). Con plazo 0, sus facturas a crédito vencen el mismo día en que se facturan, y desde `DEC-109` una factura vencida hace más de 30 días frena las salidas del cliente. Conviene que Facturación revise el plazo de cada uno antes del próximo despliegue o justo después; la pregunta va como FAC-16 en `planes/sprints-anteriores/migracion-staging/resultados/preguntas-operarios-fase-2-2026-12-09.md`.
 
 ## 5. Conversión de D23
 

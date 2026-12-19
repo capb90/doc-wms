@@ -2,7 +2,7 @@
 
 > AG-07 · 2026-10-23 · Auditoría estática. Rutas relativas a `code_workspace/`.
 > **Prefijos:** `L:` = `bodegas-legacy/`; `INV:` = `bodegas-legacy/modulos/mod_inventario/`; `FE:` = `Frontend/wms/app/`; `BE:` = `Backend/wms-api/`; `WHQ:` = `Backend/wms-api/Wms.Application/Warehouse/Queries/`; `REPQ:` = `Backend/wms-api/Wms.Application/Reports/Queries/`.
-> **Fichas existentes revisadas antes de registrar:** `docs/qa/resultados/defectos/INDICE.md` (DEF-F7-001…012, DEF-F4-008, DEF-F9-004, DEF-F8-009, DEF-F11-018), `docs/planes/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Ninguna ficha cubre estas brechas; donde hay relación se cita.
+> **Fichas existentes revisadas antes de registrar:** `docs/qa/resultados/defectos/INDICE.md` (DEF-F7-001…012, DEF-F4-008, DEF-F9-004, DEF-F8-009, DEF-F11-018), `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Ninguna ficha cubre estas brechas; donde hay relación se cita.
 
 ## Resumen
 
@@ -31,7 +31,7 @@ Por criticidad: CRÍTICA 0 · ALTA 0 · MEDIA 4 · BAJA 9.
 - **ID funcional:** CF-L210.a, CF-L210.b, CF-L232.
 - **Descripción:** el legacy exportaba a Excel los dos diarios (`INV:reportediario.php:198`; `INV:reportediariosalidas.php`, mismo bloque de iconos). En la V2 solo tienen PDF.
 - **Esperado:** «los reportes que se exportan a excel debe ser los mismos que en la version legacy» (`bodegas-legacy/docs/legacy_analysis/DECISIONES_REVISION.md` §2.E.18; GAP-017 «dejar en Excel los mismos reportes que el legacy»).
-- **Actual:** `FE:pages/reports/daily-incoming-goods.vue` y `daily-outgoing-goods.vue` no usan `useExcelExport` ni `exportRowsToExcel` (búsqueda en `FE:pages`); solo «Descargar PDF» (`daily-incoming-goods.vue:66-120,171-176`). El plan frontend F5-11 no los incluyó en su tabla (`docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md` F5-11).
+- **Actual:** `FE:pages/reports/daily-incoming-goods.vue` y `daily-outgoing-goods.vue` no usan `useExcelExport` ni `exportRowsToExcel` (búsqueda en `FE:pages`); solo «Descargar PDF» (`daily-incoming-goods.vue:66-120,171-176`). El plan frontend F5-11 no los incluyó en su tabla (`docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md` F5-11).
 - **Capa:** frontend. **Categoría:** FRONTEND.
 - **Impacto:** quien saca el diario para cuadrar o enviar a la DIAN no puede trabajarlo en hoja de cálculo; incumple una decisión explícita del negocio.
 - **Criticidad:** MEDIA — función secundaria (hay PDF), pero contradice una decisión documentada.
@@ -115,7 +115,7 @@ Por criticidad: CRÍTICA 0 · ALTA 0 · MEDIA 4 · BAJA 9.
 - **ID funcional:** CF-L232.
 - **Descripción:** `FE:components/app/AppTable.vue:260-265,470-475` muestra por defecto «Exportar» y llama `exportCSV` de PrimeVue, que exporta las filas cargadas. En tablas `lazy` es solo la página: historial de Vigilancia (`FE:pages/operations/entries/history.vue:268`), auditoría (`FE:pages/admin/audit/index.vue:142`) y maestros.
 - **Esperado:** exportación completa (GAP-017; DF12: Excel con la utilidad común y `all=true`).
-- **Actual:** CSV parcial sin aviso; ya anotado y no corregido (`docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md` §G.8).
+- **Actual:** CSV parcial sin aviso; ya anotado y no corregido (`docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md` §G.8).
 - **Capa:** frontend. **Categoría:** FRONTEND.
 - **Impacto:** archivos incompletos sin aviso.
 - **Criticidad:** BAJA — pantallas de maestros y consulta, no informes legacy.
@@ -127,7 +127,7 @@ Por criticidad: CRÍTICA 0 · ALTA 0 · MEDIA 4 · BAJA 9.
 
 - **ID funcional:** CF-L213.
 - **Descripción:** el legacy tenía «M/cia Nacionalizada» (productos con nacionalizado > 0 y sus levantes) y «M/cia Sin Nacionalizar» (productos con saldo > 0 y pendiente > 0) (`INV:reportenacionalizados.php:50-75,329-374`; `INV:reportesinnacionalizar.php:305-337`).
-- **Actual:** no hay informe equivalente ni está en el mapa del plan (`docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.5.0). Se aproxima con el listado de importaciones (filtro de estado del depósito, donde un levante parcial ya cuenta como «Nacionalizado»: `BE:Wms.Application/ForeignTrade/Queries/GetImportDeposits/GetImportDepositsHandler.cs:38-39`) y con el inventario general (columnas Entran / Nalzdos. / Saldo y levantes, sin filtro por pendiente: `REPQ:GetGeneralInventory/GetGeneralInventoryQuery.cs:18-33`). Términos buscados: `nacionaliz`, `PendingToNationalize`, `SinNacionalizar`, `Nationalized` en `BE:Wms.Application/Reports`, `FE:pages/reports`, `FE:components/layout/AppMenu.vue`.
+- **Actual:** no hay informe equivalente ni está en el mapa del plan (`docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §C.5.0). Se aproxima con el listado de importaciones (filtro de estado del depósito, donde un levante parcial ya cuenta como «Nacionalizado»: `BE:Wms.Application/ForeignTrade/Queries/GetImportDeposits/GetImportDepositsHandler.cs:38-39`) y con el inventario general (columnas Entran / Nalzdos. / Saldo y levantes, sin filtro por pendiente: `REPQ:GetGeneralInventory/GetGeneralInventoryQuery.cs:18-33`). Términos buscados: `nacionaliz`, `PendingToNationalize`, `SinNacionalizar`, `Nationalized` en `BE:Wms.Application/Reports`, `FE:pages/reports`, `FE:components/layout/AppMenu.vue`.
 - **Capa:** frontend y backend. **Categoría:** FRONTEND / BACKEND.
 - **Impacto:** CE no obtiene en un paso la lista de productos pendientes de nacionalizar (sí la de abandono, desde 30 días).
 - **Criticidad:** BAJA — se puede reconstruir desde el inventario general.

@@ -25,7 +25,7 @@ Eres el ejecutor QA de la ronda de preproducción del WMS de Bodegas Asociadas (
 - Escribes solo en estos lugares:
   - docs/qa/resultados/ (informe, registro de datos, fichas DEF, INDICE.md y evidencias/PRE/);
   - docs/qa/README.md (una fila);
-  - la sección «Ronda QA de preproducción» de docs/planes/registro-ejecucion-brechas-p1-2026-10-24.md.
+  - la sección «Ronda QA de preproducción» de docs/planes/sprints-anteriores/registro-ejecucion-brechas-p1-2026-10-24.md.
 - Bases de datos:
   - SOLO trabajas sobre wms_qa_preprod, clonada de wms_migracion;
   - prohibido modificar wms_migracion, wmsdb o las bases de grabación;

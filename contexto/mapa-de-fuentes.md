@@ -25,12 +25,15 @@
 | --- | --- |
 | `contexto/` | Negocio y glosario, convenciones técnicas, estado, decisiones y este mapa. **Empieza aquí.** |
 | `procesos/` | Cómo trabajar: plan cerrado, QA y defectos, verificación local, despliegue a staging |
-| `planes/` | Planes cerrados con su estado. Índice en `planes/README.md` |
-| `planes/paridad-legacy/` | Plan backend, plan frontend y contrato API de la paridad con el legacy (fases 1–6) |
+| `planes/` | Planes cerrados con su estado, por sprint. Índice en `planes/README.md` y uno por carpeta |
+| `planes/sprint-12/` | Sprint en curso (desde el 2026-12-19): levantamiento de diciembre (consolidación, análisis funcional, plan de trabajo) y su implementación. Plan maestro y tablero en su `README.md` |
+| `planes/sprints-anteriores/` | Planes de septiembre y octubre de 2026 (paridad, migración a staging, brechas P1, correcciones de QA, `DEC-029`/`DEC-057`/`DEC-058`, staging limpio y permisos por usuario, diferido) |
+| `planes/sprints-anteriores/paridad-legacy/` | Plan backend, plan frontend y contrato API de la paridad con el legacy (fases 1–6) |
 | `planes/sprint-11/` | Implementación de la fase 2 (`DEC-080`, `DEC-081`): plan maestro, matriz de seguimiento y plan de correos por rol (P0) en la raíz; cada feature en su carpeta `fNN-<tema>/`, con su plan cerrado y sus prompts. El prompt del plan maestro, en `archivo/prompts/sprint-11/` |
-| `planes/migracion-staging/` | Plan de migración del legacy a staging y sus resultados (informes, `DEF-MIG-*`, guía de operarios) y el procedimiento de congelamiento del corte real (`procedimiento-corte-operaciones-abiertas.md`) |
-| `analisis/` | Análisis previos a una decisión (motor de acuerdos, permisos granulares, FOB/CIF) |
+| `planes/sprints-anteriores/migracion-staging/` | Plan de migración del legacy a staging y sus resultados (informes, `DEF-MIG-*`, guía de operarios) y el procedimiento de congelamiento del corte real (`procedimiento-corte-operaciones-abiertas.md`) |
+| `analisis/` | Análisis previos a una decisión (motor de acuerdos, permisos granulares, FOB/CIF, cotejos y barridos). Índice en `analisis/README.md` |
 | `levantamiento-2026-11/` | Visita de noviembre de 2026 ya procesada: lo que muestran los videos de Comercio Exterior (sin volver a verlos) y la paridad del flujo de depósitos y levantes. Las fuentes originales están en `documentos/Levantamiento staging/`, fuera del repo |
+| `levantamiento-2026-12/` | Visita de diciembre de 2026 (cierre de la capacitación y flujos con cada operario): el documento de hallazgos del usuario (`Hallazgos.docx`), la consolidación (fase 1) y el análisis funcional (fase 2) del sprint 12. Las fuentes con datos reales están fuera del repo, en `documentos/Levantamiento 2026-12/` |
 | `qa/` | Campaña QA de octubre: plan maestro, fases F0–F11, plan de corrección, plantillas, informes, fichas `DEF-*` y evidencias |
 | `videos/` | Guiones de los video tutoriales, plan de producción y PDF de guiones |
 | `manuales/` | Manual de usuario (PDF de julio), manual de báscula y manual de facturación (con avisos de vigencia) |
@@ -60,7 +63,7 @@
 | Ruta | Contenido |
 | --- | --- |
 | `bodegas-legacy/legacy-analysis/` | Análisis base del legacy (23-sep-2026): arquitectura, rutas, catálogo funcional, reglas, modelo de datos, riesgos. Empieza por `LEGACY_CONTEXT_FOR_AGENT.md` |
-| `bodegas-legacy/docs/legacy_analysis/` | Comparación con el WMS y paridad (29-sep-2026): `LEGACY_VS_NEW.md`, `FUNCTIONAL_GAPS.md`, `BUSINESS_RULE_GAPS.md`, `BASCULA_PARITY.md`, `ROADMAP.md`, `DECISIONES_REVISION.md`. Sus decisiones se aplicaron en `docs/planes/paridad-legacy/` |
+| `bodegas-legacy/docs/legacy_analysis/` | Comparación con el WMS y paridad (29-sep-2026): `LEGACY_VS_NEW.md`, `FUNCTIONAL_GAPS.md`, `BUSINESS_RULE_GAPS.md`, `BASCULA_PARITY.md`, `ROADMAP.md`, `DECISIONES_REVISION.md`. Sus decisiones se aplicaron en `docs/planes/sprints-anteriores/paridad-legacy/` |
 | `bodegas-legacy/bodegas_schema.sql` | Esquema del legacy |
 | `db_legacy/backupBodegas.sql` | **Volcado completo** del legacy (MariaDB 10.1.38). Fuente de la migración |
 | `db_legacy/db.sql` | Volcado truncado. **No usar** |

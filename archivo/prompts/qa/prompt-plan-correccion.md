@@ -17,7 +17,7 @@ Actúa como **arquitecto de software líder** del WMS de Bodegas Asociadas: fron
 | 5 | `code_workspace/docs/qa/resultados/F0…F10-informe-*.md` | Contexto de cada defecto, observaciones (OBS-*) y respuestas del usuario en cada checkpoint. |
 | 6 | `code_workspace/docs/qa/fase-11-regresion-cierre.md` | Suite de regresión y re-test con los que se validará tu plan. |
 | 7 | Código: `code_workspace/Frontend/wms/app/**`, `code_workspace/Backend/wms-api/**` y, cuando una ficha hable de paridad, el legacy en `code_workspace/bodegas-legacy/**` | Verificar la causa raíz de cada defecto. |
-| 8 | `code_workspace/docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md` y la sección de backlog del documento de contexto (#1). El documento de contexto cita `ajustes/historias-usuario-linear-2026-09-10.md`, pero no está en el workspace: si no lo encuentras, trabaja con el contexto y el plan de paridad. | Backlog WMS-n y decisiones DF/GAP que algunas fichas citan. |
+| 8 | `code_workspace/docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md` y la sección de backlog del documento de contexto (#1). El documento de contexto cita `ajustes/historias-usuario-linear-2026-09-10.md`, pero no está en el workspace: si no lo encuentras, trabaja con el contexto y el plan de paridad. | Backlog WMS-n y decisiones DF/GAP que algunas fichas citan. |
 
 Los defectos se detectaron con el build **FE `1501cd6` / BE `191d4b1`** (los de F0–F3, con FE `41c19cd`/`a5289ce`). Antes de planear cada defecto, compara con el `HEAD` actual de ambos repositorios (`git log` desde esos commits). Si un defecto ya está corregido en código posterior, márcalo «Corregido en `<commit>` — solo re-test» y no le planifiques trabajo.
 

@@ -41,7 +41,7 @@ Interruptor (`StakeholderHeader.vue:22`, `ProductHeader.vue:20`, `drivers/index.
 
 ## I-08 · Carga masiva de ciudades (CF-V012)
 
-`CityImportDialog.vue` → `administration-service.ts:194` (`postForm`) → `POST /api/v1/administration/cities/import` (multipart: `file` ≤ 2 MB, `headerRows`, `dryRun`) (`CitiesController.cs:99-129`) → `ImportCitiesHandler.cs:16-87`: por fila crea o actualiza por `LegacyId`, rechaza ids repetidos en el archivo, simula sin guardar con `dryRun`. Respuesta `ImportCitiesResultDto` (coincide con `IImportCitiesResult`). Se usó en la migración a staging: 1.781 filas, 1.774 creadas, 7 rechazadas (`docs/planes/migracion-staging/resultados/informe-fase-3.md:89,106-107`).
+`CityImportDialog.vue` → `administration-service.ts:194` (`postForm`) → `POST /api/v1/administration/cities/import` (multipart: `file` ≤ 2 MB, `headerRows`, `dryRun`) (`CitiesController.cs:99-129`) → `ImportCitiesHandler.cs:16-87`: por fila crea o actualiza por `LegacyId`, rechaza ids repetidos en el archivo, simula sin guardar con `dryRun`. Respuesta `ImportCitiesResultDto` (coincide con `IImportCitiesResult`). Se usó en la migración a staging: 1.781 filas, 1.774 creadas, 7 rechazadas (`docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:89,106-107`).
 
 ## I-09 · Sesión (CF-V001, CF-V002)
 

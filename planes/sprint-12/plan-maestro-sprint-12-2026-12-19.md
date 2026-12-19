@@ -1,0 +1,85 @@
+# Plan maestro del sprint 12 — levantamiento de diciembre de 2026
+
+> **Fecha:** 2026-12-19. **Estado:** Propuesto por el usuario el 2026-12-19 (tres fases); fase 1 redactada, espera su aprobación.
+> **Corte:** `v1.0.0-rc.9` en staging (2026-12-17) · Backend `develop` `7fbcd710` · Frontend `develop` `96583f6`.
+> **Tablero del sprint:** `planes/sprint-12/README.md`. **Material del levantamiento:** `levantamiento-2026-12/README.md`.
+
+## 1. Objetivo
+
+El 2026-12-18 el usuario visitó al cliente para terminar la capacitación con los operarios y recorrer con cada uno sus flujos en el sistema. Lo encontrado quedó en `levantamiento-2026-12/Hallazgos.docx`. Este sprint convierte ese documento en cambios construidos, probados y desplegados, en tres fases con una aprobación del usuario entre cada una, como se hizo con el levantamiento de noviembre (`levantamiento-2026-11/`, `planes/sprint-11/`).
+
+## 2. Fuentes
+
+| Código | Fuente | Ubicación | Qué aporta |
+| --- | --- | --- | --- |
+| F1 | Documento de hallazgos del usuario | `levantamiento-2026-12/Hallazgos.docx` (sha256 `de4ea61f…f072da`, modificado el 2026-12-19 a las 09:55, hora de Colombia) | 49 puntos en ocho secciones (notificaciones, Báscula, Bodega, Comercio Exterior, Facturación, Reportes, Configuración, Auditoría y Administración) y una indicación de entrega |
+| F2 | Informe diario de ingresos del legacy | `documentos/Levantamiento 2026-12/INFORME INGRESO.pdf` (**fuera del repo**: importadores, placas y manifiestos reales) | Formato que pide el hallazgo del «Diario de ingresos» |
+| F3 | Inventario manual del operario | `documentos/inventario_manual.xlsx` (**fuera del repo**: datos reales) | Control de levantes que el operario lleva a mano porque aún no puede registrarlos en la aplicación |
+| F4 | Rediseño de los modales de Bodega hecho con IA | Lienzo de Claude Design «Modales de bodega simplificados»: <https://claude.ai/artifact/C4ASXj7VRAeNeLZBRWc1DU> | Recepción física y Ejecutar salida simplificadas; tres opciones de inventario en una sola vista |
+
+Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`. Los documentos del hub omiten nombres de personas, placas y empresas (`DEC-007`).
+
+## 3. Fases
+
+| Fase | Objetivo | Entregable | Compuerta |
+| --- | --- | --- | --- |
+| **1. Consolidación documental** | Organizar, depurar y clasificar lo expresado por los operarios, sin perder de dónde salió cada cosa | `levantamiento-2026-12/fase_1-consolidacion-hallazgos-AAAA-MM-DD.md` | El usuario responde los pendientes de aclaración y aprueba la consolidación |
+| **2. Análisis funcional** | Por cada hallazgo: el problema real (verificado en el código de `develop` y en el legacy), las reglas de negocio involucradas, el impacto y el requerimiento que resulta | `levantamiento-2026-12/fase_2-analisis-funcional-AAAA-MM-DD.md` y los rediseños en Claude Design | El usuario aprueba el análisis; las decisiones nuevas pasan a `contexto/decisiones.md` |
+| **3. Plan de trabajo e implementación** | Ordenar los requerimientos en frentes, escribir sus planes cerrados y ejecutarlos | `planes/sprint-12/plan-maestro-implementacion-sprint-12-AAAA-MM-DD.md` y un plan cerrado por frente en `planes/sprint-12/fNN-<tema>/` | Cada plan, aprobado antes del código (`DEC-001`); cada frente, con la QA del usuario antes de `develop`; staging solo con su «sí» |
+
+### 3.1. Fase 1 — Consolidación documental
+
+- **Hace:** transcribe el documento sin cambiarle el sentido (anexo con los párrafos numerados), separa los párrafos que traen varios pedidos en hallazgos atómicos, clasifica cada uno por módulo, pantalla y tipo, lo vincula con las decisiones vigentes y con el levantamiento de noviembre, agrupa los temas que cruzan módulos, registra las propuestas de solución que trae el texto como **no aprobadas** y lista las dudas de interpretación.
+- **No hace:** no lee código para juzgar un hallazgo, no decide comportamientos, no prioriza ni estima. Una duda sobre **qué se dijo** se pregunta aquí (`PA-2xx`, respondida como `C-2xx`); una duda sobre **qué hacer** pasa a la fase 2.
+- **Cierra cuando:** cada párrafo del documento tiene destino en la matriz de trazabilidad, los pendientes de aclaración están respondidos y el usuario aprueba.
+
+### 3.2. Fase 2 — Análisis funcional
+
+- **Insumo:** la consolidación aprobada.
+- **Por cada hallazgo o agrupación:** comportamiento hoy en la v2 (con `archivo:línea`) y en el legacy; problema real (defecto, falta de capacitación, regla que falta o cambio de alcance); reglas de negocio y validaciones; impacto en otros módulos, en los datos existentes, en las decisiones vigentes y frente a la DIAN; requerimiento resultante (`RQ-2xx`) con sus criterios de aceptación.
+- **Análisis que el documento pide de forma expresa:** anulaciones en Báscula y su efecto en depósitos, salidas, guías y facturas; anulación de un depósito; salida cancelada frente a guía anulada; descartar una factura en pendientes; opciones para ocultar «sobre vehículo»; unidades de las tarifas en las fórmulas.
+- **Rediseños antes del código** (el documento los pide «en /design»): inventario en una sola vista, modales de Recepción física y Ejecutar salida (parte de F4), detalle de la factura, auditoría y vista del dueño. Se hacen en Claude Design con los estilos reales de la app (`contexto/patrones-de-interfaz.md` y el aspecto de `localhost:3000`).
+- **Decisiones:** ninguna sin el usuario. Cada respuesta queda como `AF-2xx` con fecha y sus palabras; si choca con una `DEC` vigente, se le muestra el choque y decide él.
+- **Dónde corre:** lo decide el usuario al aprobar la fase 1. La recomendación es una sesión propia (Opus 5.5, esfuerzo alto) con un prompt en esta carpeta, módulo por módulo, como el análisis de noviembre (`archivo/prompts/levantamiento-2026-11/prompt-analisis-funcional-fase-2-2026-11-18.md`).
+
+### 3.3. Fase 3 — Plan de trabajo e implementación
+
+- **Plan maestro de implementación:** frentes (`fNN-<tema>`), orden y dependencias, lotes de despliegue, ramas, migraciones, compuertas de prueba y QA. Se escribe con una sola ronda de preguntas al usuario.
+- **Indicación del usuario sobre la entrega:** Auditoría y Administración van **al final**; lo demás se puede desplegar sin ellas.
+- **Por frente:** plan cerrado aprobado → fases BE, FE e integración en sesiones orquestadas (Opus 5.5, alto) → QA en local → QA del usuario → `develop` → staging con su «sí», como en el sprint 11.
+
+## 4. Convenciones del sprint
+
+**Identificadores (serie 200).** No chocan con los de noviembre (`H-001`–`H-086`, `PR-01`–`PR-32`, `C-01`–`C-19`, `AF-01`–`AF-137`):
+
+| Prefijo | Qué es | Fase |
+| --- | --- | --- |
+| `H-2xx` | Hallazgo atómico | 1 |
+| `PA-2xx` / `C-2xx` | Pendiente de aclaración / su respuesta | 1 |
+| `PR-2xx` | Propuesta de solución que trae el documento (**no aprobada**) | 1 |
+| `RV-2xx` | Referencia visual (diseños, PDF, hojas) | 1 |
+| `AG-2xx` | Agrupación de hallazgos que cruzan módulos | 1 |
+| `RQ-2xx` | Requerimiento | 2 |
+| `AF-2xx` | Decisión del usuario en el análisis | 2 |
+
+**Carpetas.** `levantamiento-2026-12/` guarda las fases 1 y 2. `planes/sprint-12/` guarda este plan, su tablero (`README.md`) y una carpeta por frente, `fNN-<tema>/`, con **todo** lo del frente: plan cerrado, prompts, informe de QA y evidencias. Así la raíz del sprint no se llena de carpetas `evidencias-*` como pasó en el sprint 11.
+
+**Commits.** El hub trabaja en `main`; el agente hace commit y push de los documentos de cada fase (`DEC-081`). Antes de cada commit se revisa `git diff --cached`, porque otras sesiones pueden estar escribiendo en el hub.
+
+## 5. Registro de fases
+
+| Fase | Estado | Fecha | Commits | Notas |
+| --- | --- | --- | --- | --- |
+| Organización de `planes/` | Ejecutada | 2026-12-19 | docs (este commit) | La raíz quedó con el índice y las carpetas por sprint: `sprint-12/`, `sprint-11/` y `sprints-anteriores/`. Los planes de septiembre y octubre pasaron a `sprints-anteriores/` sin renombrarse; los prompts ejecutados, a `archivo/prompts/`; el índice de análisis, a `analisis/README.md`. Se corrigieron las referencias del hub, de los `AGENTS.md` de los repos y de las herramientas de exportación de `db_legacy/trabajo/consultas/` |
+| 1. Consolidación documental | **Redactada; espera la aprobación del usuario** | 2026-12-19 | docs (este commit) | `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md`: 57 hallazgos (`H-201` a `H-257`), 11 choques con decisiones vigentes, 12 agrupaciones. Los seis pendientes de aclaración se respondieron el 2026-12-19 (`C-201` a `C-206`) |
+| 2. Análisis funcional | Pendiente | — | — | Empieza con la fase 1 aprobada |
+| 3. Plan de trabajo e implementación | Pendiente | — | — | Empieza con la fase 2 aprobada |
+
+## 6. Riesgos
+
+| ID | Riesgo | Cómo se maneja |
+| --- | --- | --- |
+| R1 | `Hallazgos.docx` sigue abierto en Word y puede cambiar después de consolidado | La fase 1 cita la versión por su sha256; si el usuario lo edita, se rehace el cruce de los párrafos cambiados |
+| R2 | Varios hallazgos describen cobros dobles tras una anulación (entrada o guía) con staging en uso por los operarios | La fase 1 los marca como defecto observado; si el usuario quiere adelantarlos, se sacan del sprint como corrección urgente a `develop` |
+| R3 | Algunos pedidos contradicen decisiones recientes (por ejemplo, el tipo de mercancía en el depósito) | La fase 1 marca el choque; la fase 2 se lo muestra al usuario y no reabre nada sin su respuesta |
+| R4 | Los rediseños pueden crecer más que el resto del sprint | Cada rediseño se aprueba en Claude Design antes de su plan; los de Auditoría y Administración van en el último lote |

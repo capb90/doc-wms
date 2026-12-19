@@ -2,7 +2,7 @@
 
 > ## ⏸ Estado: REEMPLAZADO y DIFERIDO
 >
-> - **Reemplazado** por `plan-cerrado-permisos-por-usuario-2026-10-07.md`. Las decisiones del usuario (P01 a P14 del plan) llevaron a un modelo distinto de la opción A que se recomienda aquí: cada usuario se configura desde cero y las reglas del API se calculan a partir de los permisos.
+> - **Reemplazado** por `planes/sprints-anteriores/plan-cerrado-permisos-por-usuario-2026-10-07.md`. Las decisiones del usuario (P01 a P14 del plan) llevaron a un modelo distinto de la opción A que se recomienda aquí: cada usuario se configura desde cero y las reglas del API se calculan a partir de los permisos.
 > - **Diferido** el 7 de octubre de 2026: el sistema sale a producción con el modelo de roles actual. No hubo solicitud del cliente.
 > - Se conserva como referencia del estado del código a esa fecha. Su §2, «Cómo funciona hoy», sigue describiendo bien el modelo de roles vigente.
 > - **Una afirmación ya no aplica:** «los cambios de esquema los genera el usuario» (§4.1). Hoy las migraciones las opera el agente con `dotnet ef`.

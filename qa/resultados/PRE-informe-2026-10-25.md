@@ -388,7 +388,7 @@ Ningún BLOCKER. Los defectos abiertos de antes (DEF-F11-023, 024 y 026, MINOR d
 
 ## 11. Anexo — Re-test de DEF-F11-030 y DEF-F11-034 (2026-10-25)
 
-Fase 4 de `planes/plan-cerrado-correccion-def-f11-030-034-2026-10-25.md`. Local, sobre la copia `wms_qa_preprod` que se conservó (§10).
+Fase 4 de `planes/sprints-anteriores/plan-cerrado-correccion-def-f11-030-034-2026-10-25.md`. Local, sobre la copia `wms_qa_preprod` que se conservó (§10).
 
 - **Builds:**
   - BE `b3de3cc`, más la corrección de DEF-F11-035 sin commit;
@@ -443,7 +443,7 @@ En el primer intento, E2E-17 usó otro depósito y la salida respondió 409: «L
 
 ## 12. Anexo — Re-test de DEF-F11-029, 031, 032 y 033 (2026-10-25)
 
-Plan `planes/plan-cerrado-correccion-def-f11-029-033-2026-10-25.md`. Local, sobre la copia `wms_qa_preprod` que se conservó (§10).
+Plan `planes/sprints-anteriores/plan-cerrado-correccion-def-f11-029-033-2026-10-25.md`. Local, sobre la copia `wms_qa_preprod` que se conservó (§10).
 
 - **Builds:**
   - BE `390eb0e`, más la corrección sin commit;
@@ -481,7 +481,7 @@ Plan `planes/plan-cerrado-correccion-def-f11-029-033-2026-10-25.md`. Local, sobr
 
 ## 13. Fase 13 — Despliegue y QA en staging (2026-10-27)
 
-Fase 13 de `planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md` (§16 y §16.4), con el prompt `archivo/prompts/brechas-paridad-p1/prompt-fase-13-staging-2026-10-26.md`. El usuario aprobó cada paso sobre staging en el chat. Sin cambios de código, sin SQL de escritura y sin commits.
+Fase 13 de `planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md` (§16 y §16.4), con el prompt `archivo/prompts/brechas-paridad-p1/prompt-fase-13-staging-2026-10-26.md`. El usuario aprobó cada paso sobre staging en el chat. Sin cambios de código, sin SQL de escritura y sin commits.
 
 ### 13.1 Entorno y despliegue
 

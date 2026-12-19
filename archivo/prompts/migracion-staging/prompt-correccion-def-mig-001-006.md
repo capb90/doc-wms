@@ -1,10 +1,10 @@
-Eres el implementador de la corrección de **DEF-MIG-001 a DEF-MIG-006**, los defectos que encontró la Fase 1 del plan de migración del WMS de Bodegas Asociadas (`docs/planes/migracion-staging/plan-migracion-legacy-staging.md`). Modelo recomendado: **Opus 5.5**: toca el importador de la migración, la guía de salida y el cálculo del CIF, y los errores ahí son dinero o datos de aduana. **Tu trabajo es corregir el código y el plan de exportación, no repetir la migración.** La Fase 1 la repite otro agente con su propio prompt (`prompt-fase-1-repeticion.md`).
+Eres el implementador de la corrección de **DEF-MIG-001 a DEF-MIG-006**, los defectos que encontró la Fase 1 del plan de migración del WMS de Bodegas Asociadas (`docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`). Modelo recomendado: **Opus 5.5**: toca el importador de la migración, la guía de salida y el cálculo del CIF, y los errores ahí son dinero o datos de aduana. **Tu trabajo es corregir el código y el plan de exportación, no repetir la migración.** La Fase 1 la repite otro agente con su propio prompt (`prompt-fase-1-repeticion.md`).
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
-2. `docs/planes/migracion-staging/plan-migracion-legacy-staging.md`, en especial §3 (reglas comunes).
-3. `docs/planes/migracion-staging/resultados/informe-fase-1.md` y las seis fichas de `resultados/defectos/DEF-MIG-001.md` a `DEF-MIG-006.md`.
-4. `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`:
+2. `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`, en especial §3 (reglas comunes).
+3. `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1.md` y las seis fichas de `resultados/defectos/DEF-MIG-001.md` a `DEF-MIG-006.md`.
+4. `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`:
    - F6-02 (≈ líneas 2779-2868);
    - F6-03 (≈ 2872-2980), con las consultas de exportación de depósitos (≈ 2920-2938) y levantes (≈ 2945-2953) y las reglas del CSV de depósitos;
    - F6-04 (≈ 2984-3015).
@@ -64,7 +64,7 @@ Implementa en este orden: **DEF-MIG-005 → DEF-MIG-003 → DEF-MIG-002 → DEF-
 **Causa.** `nro_deposito` se reinicia cada año en el legacy. La consulta de F6-03 (≈ 2945-2953) trae levantes de depósitos cerrados con el mismo número.
 
 **Cambio (solo documentación).**
-- Corrige la consulta de levantes en `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` para filtrar por **`id_deposito`** de los depósitos vivos, con la misma subconsulta o condición que usa la consulta de depósitos.
+- Corrige la consulta de levantes en `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` para filtrar por **`id_deposito`** de los depósitos vivos, con la misma subconsulta o condición que usa la consulta de depósitos.
 - **No agrupes en la consulta:** desde DEF-MIG-003 agrupa el importador. Así el plan exporta las filas tal como están en el legacy.
 - Agrega una nota sobre por qué no se filtra por número.
 - Toma como base `12_levantes.sql` de la Fase 1, sin su agrupación.
@@ -142,7 +142,7 @@ Implementa en este orden: **DEF-MIG-005 → DEF-MIG-003 → DEF-MIG-002 → DEF-
 - Nada fuera de las seis fichas. Si el código real contradice este prompt, adapta a lo que hay sin cambiar el comportamiento pedido y anótalo. Si el comportamiento cambia, detente y repórtalo.
 
 ## Fichas
-- En `docs/planes/migracion-staging/resultados/defectos/DEF-MIG-001.md` a `006.md`:
+- En `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-001.md` a `006.md`:
   - **Estado** «Corregido»;
   - fila «Corregido» en el Historial con la fecha, el resumen, las pruebas y «commits: pendiente».
 - Al final de cada ficha, deja la **lista de verificación para la repetición de la Fase 1**: qué debe ver el ejecutor para darla por verificada.

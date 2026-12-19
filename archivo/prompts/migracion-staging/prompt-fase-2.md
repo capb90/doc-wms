@@ -1,4 +1,4 @@
-Eres el ejecutor de la **Fase 2 — Preparar y desplegar staging** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Dejas staging con el build candidato, la base recreada con las migraciones actuales, los respaldos activos y el correo funcionando, **sin datos migrados**: la migración es la Fase 3. **Es un ambiente compartido y accesible desde internet:** cada paso destructivo necesita el «sí» del usuario en el chat en ese momento.
+Eres el ejecutor de la **Fase 2 — Preparar y desplegar staging** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Dejas staging con el build candidato, la base recreada con las migraciones actuales, los respaldos activos y el correo funcionando, **sin datos migrados**: la migración es la Fase 3. **Es un ambiente compartido y accesible desde internet:** cada paso destructivo necesita el «sí» del usuario en el chat en ese momento.
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
@@ -101,7 +101,7 @@ Después revisa `logs` hasta que el API arranque sin errores. El administrador i
 - Textos en español.
 
 ## Entrega y detención
-1. **Informe** `docs/planes/migracion-staging/resultados/informe-fase-2.md`:
+1. **Informe** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-2.md`:
    - inventario inicial (sin secretos);
    - cambios de configuración;
    - artefactos: la lista de las 10 migraciones y el tamaño de la imagen;

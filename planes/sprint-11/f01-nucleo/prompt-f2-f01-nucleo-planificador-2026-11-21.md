@@ -60,7 +60,7 @@ El plan maestro ya está aprobado y fija las features, el orden, las convencione
    - para F01: §2.1 f, §2.2 f (salidas y salida de patio), §2.3 f (confirmación, edición, valor y amparados), §3.5, §3.6, §3.7, §3.8 y en §4 cada AF dueña de F01;
    - para F02: §3.1, §3.2 y §3.3, y en §4 las AF dueñas de F02.
 6. Los wireframes docs/levantamiento-2026-11/fase_2-mockups/transversales.html (P-TR-01 a P-TR-06 y P-TR-09 a P-TR-11) y, para ver cómo se usan los componentes compartidos, bascula.html y comercio-exterior.html.
-7. Como precedentes de formato: docs/planes/paridad-legacy/contrato-api-paridad.md (§0 y C-F1-01) y docs/planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md.
+7. Como precedentes de formato: docs/planes/sprints-anteriores/paridad-legacy/contrato-api-paridad.md (§0 y C-F1-01) y docs/planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md.
 8. El código de fase-2 que cita el plan maestro en §2.2, y todo lo que F01 y F02 tocan. Cita archivo:línea.
 
 ## Entregables

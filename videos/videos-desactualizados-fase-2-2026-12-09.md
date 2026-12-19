@@ -32,7 +32,7 @@ Esta lista reemplaza, para la fase 2, a `videos-desactualizados-dec-029.md` y `v
 | `manuales/nota-operarios-hallazgos-2026-10-26.md` | Histórico | La reemplaza `manuales/nota-operarios-fase-2-2026-12-09.md` |
 | `manuales/preguntas-frecuentes-operarios.md` | Por revisar | Varias respuestas hablan de órdenes de cargue y de la contraseña temporal |
 | `manuales/mapa-flujo-camion.html` y `.pdf` | Por revisar | Comprobar los nombres de las etapas de la salida |
-| `planes/migracion-staging/resultados/guia-rapida-wms-sin-credenciales.pdf` | Desactualizado | Es de octubre; la guía vigente es `guia-pruebas-operarios.md` |
+| `planes/sprints-anteriores/migracion-staging/resultados/guia-rapida-wms-sin-credenciales.pdf` | Desactualizado | Es de octubre; la guía vigente es `guia-pruebas-operarios.md` |
 | `videos/Guiones_Video_Tutoriales_WMS.pdf` y `videos/guiones/guiones-video-tutoriales.md` | Desactualizados | La regrabación los actualiza primero, con los scripts de `Frontend/wms/tools/video-tutoriales/` |
 
 ## 3. Qué falta

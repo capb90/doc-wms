@@ -25,7 +25,7 @@ Fuera de alcance: plan técnico, diseño de base de datos o de API, estimación,
 | Mockups del usuario | `docs/levantamiento_staging/mockups/` | MK-01 a MK-06 de la fase 1; MK-01 v2 (`modelo_bascula/formulario_registro_v2`), MK-07 (`detalle_pesaje`), MK-08 (`modal_recepcion_bodega`), MK-09 (`recepcion_directa_bodega`) y MK-10 (`orden_de_salida_bodega`), aportados durante el análisis |
 | Excel de convenios | `docs/levantamiento_staging/CONVENIO 23-24-25-26.xlsx` | Hoja 2026: patrones de tarifa, responsables, importadores y razón social. Se cita solo en cifras (§12.21) |
 | Decisiones y contexto del hub | `docs/contexto/decisiones.md`, `estado.md`, `contexto-negocio-wms-para-ia.md`, `convenciones-tecnicas.md` | Decisiones vigentes (DEC-xxx) que se contrastan en la sección 5 |
-| Planes cerrados citados | `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` y los planes de corrección | P16, CHG-36 y lo construido para DEC-014 |
+| Planes cerrados citados | `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` y los planes de corrección | P16, CHG-36 y lo construido para DEC-014 |
 | Código de la v2 | `Backend/wms-api` `develop` `aa69633`; `Frontend/wms` `develop` `8c7f20e` | Comportamiento de hoy, citado con ruta y línea |
 | Legacy | `bodegas-legacy/` (código PHP) y el legacy en local | Comportamiento del sistema anterior, citado con ruta y línea |
 | Volcados del legacy | `db_legacy/` | Solo cifras agregadas: repesajes y tipos de salida. Sin datos de personas |
@@ -2157,7 +2157,7 @@ Solo las que el usuario aprobó reabrir, con la decisión del análisis que lo a
 | DEC-050 (BR-02-001) | Báscula no pesa la salida sin una orden de cargue existente | Báscula crea la salida en Borrador con placa, conductor y transportadora | AF-30, AF-37 | 3.7 |
 | DEC-050 (BR-02-010) | Báscula corrige solo pesos, fecha, observación, conductor y vehículo; CE corrige documento y mercancía solo en Borrador | Báscula corrige todo el ingreso hasta la confirmación; CE en cualquier estado, salvo lo levantado o despachado | AF-26 | 3.6 |
 | DEC-016 (WMS-17) | Se conserva la orden de cargue y su flujo | La orden de cargue se reemplaza por la salida de mercancía, con tipo y estado | AF-30 | 3.7 |
-| P16 del plan de paridad (`planes/paridad-legacy/plan-backend-paridad-legacy.md:65`) | Una orden y una guía por camión; no se construye la salida global | Salida global con varios tiquetes en una guía, cobrada una vez | AF-28, AF-29, AF-33 | 3.7 |
+| P16 del plan de paridad (`planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md:65`) | Una orden y una guía por camión; no se construye la salida global | Salida global con varios tiquetes en una guía, cobrada una vez | AF-28, AF-29, AF-33 | 3.7 |
 | CHG-36 del plan de corrección | El segundo pesaje del ingreso exige la llegada registrada en Bodega | Sin bloqueo; la alerta de Bodega vigila el atraso | AF-14 | 2.1, 2.2 |
 | Lo construido para DEC-014 (BAS-07) | Báscula registra el tipo de carga y las unidades de carga al pesar | Las registra Comercio Exterior al editar el ingreso. El texto de DEC-014 no cambia | AF-27 | 3.6 |
 | DEC-058 (tablero de depósitos) | Tablero de CE con una columna por estado, scroll infinito y buscador por columna | Menú «Depósitos» por tipo con tabla maestro-detalle y filtro por estado y fechas | AF-72 | 2.3 |

@@ -56,7 +56,7 @@
 
 ## 4. Fuera de alcance por decisión
 
-Colmotores (importador 70): CF-L148, CF-L157, CF-L161 y las ramas VIN de CF-L149 y CF-L162 (`docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` §A.3). Se buscó `vin`, `vines`, `Colmotores` en `B/Wms.Application/ForeignTrade`, `B/Wms.Domain/Entities/ForeignTrade`, `B/Wms.Domain/Entities/Warehouse/LoadingOrder*.cs`, `DispatchGuide*.cs`, `F/features/foreign-trade` y `F/pages/foreign-trade`: sin resultados.
+Colmotores (importador 70): CF-L148, CF-L157, CF-L161 y las ramas VIN de CF-L149 y CF-L162 (`docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §A.3). Se buscó `vin`, `vines`, `Colmotores` en `B/Wms.Application/ForeignTrade`, `B/Wms.Domain/Entities/ForeignTrade`, `B/Wms.Domain/Entities/Warehouse/LoadingOrder*.cs`, `DispatchGuide*.cs`, `F/features/foreign-trade` y `F/pages/foreign-trade`: sin resultados.
 
 ## 5. Anomalías legacy observadas (no se replican)
 

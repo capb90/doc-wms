@@ -23,7 +23,7 @@ El análisis cubre el ciclo de un depósito en Comercio Exterior: ingreso por b�
 | `documentos/Levantamiento staging/Comercio exterior.txt` y `revision_hallazgos.md` | Transcripción de las sesiones y revisión del usuario (PA-01 a PA-25) |
 | Código legacy (`bodegas-legacy/modulos/`) | Reglas detrás de cada pantalla |
 | Código v2 (`Backend/wms-api`, `Frontend/wms`) | Comportamiento actual |
-| `contexto/decisiones.md` y `planes/paridad-legacy/` | Decisiones que explican las diferencias intencionales (DEC-0xx, P1–P17, DF1–DF4) |
+| `contexto/decisiones.md` y `planes/sprints-anteriores/paridad-legacy/` | Decisiones que explican las diferencias intencionales (DEC-0xx, P1–P17, DF1–DF4) |
 
 Fuera de alcance: Colmotores (importador 70: prefijo `EC`, VIN) y acceso y roles. La carpeta `ajustes/` citada en algunos planes ya no existe (`contexto/mapa-de-fuentes.md` §7).
 
@@ -193,7 +193,7 @@ En la v2 cada unidad de carga (▣) es una entidad que lleva su propia mercancí
 | Qué | Legacy | v2 | Tipo |
 | --- | --- | --- | --- |
 | Cardinalidad documento–camión | 1 ingreso : N pesajes, por `pesaje.id_ingreso` | 1 depósito : N entradas, por `WarehouseStorageEntry.WarehouseStorageId`; el ciclo lleva `ServiceRecordId` | Igual |
-| Entidad «ingreso» aparte del depósito | `ingreso`, con su propio estado y formulario (`L/mod_ingresos/modificaringreso.php:89-111`) | No existe; los datos del documento se completan en el depósito en Borrador (P2, `planes/paridad-legacy/plan-backend-paridad-legacy.md:259-285`) | Intencional |
+| Entidad «ingreso» aparte del depósito | `ingreso`, con su propio estado y formulario (`L/mod_ingresos/modificaringreso.php:89-111`) | No existe; los datos del documento se completan en el depósito en Borrador (P2, `planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md:259-285`) | Intencional |
 | Tiquete sin ingreso, ingreso sin tiquetes | Hay repesajes sin `id_ingreso` e ingresos que quedan huérfanos (ver «Correcciones» abajo) | No hay entrada sin depósito. Anular el último camión anula el depósito (`B/Wms.Application/Weighbridge/Commands/VoidWeighing/VoidWeighingCommandHandler.cs:306-315`) | Mejora |
 | Reutilizar el documento al pesar | El operario elige en un autocompletado por tipo y número de documento, que muestra la transportadora; se excluyen solo los eliminados (`L/mod_bascula/seleccionardocumercial.php:13-18`). Si no elige, se crea un ingreso `incompleto` (`registrarentradabascula.php:66-80`) | El operario elige un depósito abierto del mismo tipo y número (normalizado) o «Es otro documento» (DEC-057 D1, `InitiateStorageWeighingHandler.cs:270-274`). Abierto = Borrador o Confirmado, sin cierre de camiones, no migrado y no descartado (`StorageDocumentLookup.cs:28-37`, `:245-257`; `StorageDocumentMatcher.cs:109-115`). En ninguno de los dos la transportadora es parte de la clave | Igual |
 | Camión con varios documentos | «Vehículo con varios Doc.» (sin uso en el volcado: ningún pesaje «agrupado»): un pesaje por documento; el primero cobra y los demás quedan «agrupados» en $0. Cada documento puede usar un ingreso existente, aunque ya tenga depósito, y su mercancía entra en él (`L/mod_bascula/registrarentradavariascp.php:83-111`, `:201-213`) | Un ciclo con una entrada por documento. El principal va al depósito que elige el operario; el segundo crea siempre un depósito nuevo, cobrado en $0, y se rechaza si su documento ya tiene uno abierto (DEC-057 D5, `InitiateStorageWeighingHandler.cs:962-968`, `:1061-1137`) | **Brecha** (riesgo de paridad) |

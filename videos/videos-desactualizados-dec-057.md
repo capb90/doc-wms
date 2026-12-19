@@ -1,7 +1,7 @@
 # Videos publicados que `DEC-057` y `DEC-058` dejan desactualizados
 
-> **Fecha:** 26 de octubre de 2026. **Origen:** `planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md`, §7.
-> **Código de referencia:** Backend `develop` `a8d06dd` · Frontend `develop` `18f79f1`. El §5 (`DEC-058`, agregado el 2026-10-26 por `planes/plan-cerrado-correccion-dec-057-2026-10-26.md` §6) se revisó contra Backend `911399c` · Frontend `e1e871a`.
+> **Fecha:** 26 de octubre de 2026. **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md`, §7.
+> **Código de referencia:** Backend `develop` `a8d06dd` · Frontend `develop` `18f79f1`. El §5 (`DEC-058`, agregado el 2026-10-26 por `planes/sprints-anteriores/plan-cerrado-correccion-dec-057-2026-10-26.md` §6) se revisó contra Backend `911399c` · Frontend `e1e871a`.
 > **Publicación revisada:** `video-tutoriales-trabajo/salida/publicacion/` (subtítulos `.vtt` de las series 3, 5 y 7). Solo lectura: no se editan los `.vtt` ni los videos publicados.
 > **Regrabar en una tarea aparte**, como los de `videos-desactualizados-dec-029.md`. A diferencia de `DEC-029`, este plan **no** ajustó los guiones (`videos/guiones/guiones-video-tutoriales.md`) ni los scripts de grabación (`Frontend/wms/tools/video-tutoriales/`): la tarea de regrabación los actualiza primero.
 

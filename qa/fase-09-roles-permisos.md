@@ -127,7 +127,7 @@ Cada caso: llamar al endpoint con el token del rol indicado y verificar el códi
 | F9-API-028 | `GET /public/dispatch-guides/verify/{token}` (sin sesión) | Sin token de sesión | **Debe** responder 200 con un token válido: número, empresa, fechas, estado, depósito(s), destino, productos y placa parcialmente oculta. **Nunca** conductor, destinatario, cliente, documentos, teléfonos ni valores. Token alterado o inexistente: 404 con el mismo mensaje. Desde la consulta 31 del minuto por IP: 429. | P0 | SEG |
 | F9-API-029 | `PATCH /administration/system-parameters/{id}` de `GUIDE_CODE_TYPE` | Todos salvo Admin | 403. Admin: `QR` y `BARCODE` 200; otro valor 400 «El parámetro GUIDE_CODE_TYPE solo admite QR o BARCODE.». Queda auditado. | P1 | SEG |
 
-> Casos 022-025 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`).
+> Casos 022-025 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`).
 
 ### 4.5 Navegación, 401 y 403 (NAV)
 

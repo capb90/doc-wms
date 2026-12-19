@@ -1,6 +1,6 @@
 # 03 · Vigilancia y Bodega — Registro de brechas
 
-> 11 brechas: 0 CRÍTICA, 0 ALTA, 2 MEDIA, 9 BAJA. Antes de registrar cada una se buscó en `docs/qa/resultados/defectos/` (153 fichas e `INDICE.md`), en `docs/planes/migracion-staging/resultados/defectos/` y en `docs/contexto/estado.md` §4 (términos: `PATCH entry-logs`, `UpdateEntryLog`, `warehouse/loading-orders`, `departure-authorizations`, `autorización de salida`, `redonde`, `auditor` + `montacarg`): ninguna está ya registrada. Las fichas relacionadas que existen se citan en cada brecha. `BE` = `Backend/wms-api/`, `FE` = `Frontend/wms/app/`.
+> 11 brechas: 0 CRÍTICA, 0 ALTA, 2 MEDIA, 9 BAJA. Antes de registrar cada una se buscó en `docs/qa/resultados/defectos/` (153 fichas e `INDICE.md`), en `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` y en `docs/contexto/estado.md` §4 (términos: `PATCH entry-logs`, `UpdateEntryLog`, `warehouse/loading-orders`, `departure-authorizations`, `autorización de salida`, `redonde`, `auditor` + `montacarg`): ninguna está ya registrada. Las fichas relacionadas que existen se citan en cada brecha. `BE` = `Backend/wms-api/`, `FE` = `Frontend/wms/app/`.
 
 ## Búsquedas de ausencia (para las afirmaciones «no existe»)
 
@@ -84,9 +84,9 @@
 - **ID funcional:** CF-L168, CF-L169.
 - **Descripción:** la migración crea las ubicaciones, pero no lo que hay en cada una.
 - **Esperado:** los saldos vivos llegan con su posición, o hay una decisión que acepte reubicarlos.
-- **Actual:** `LocationsImporter` crea ubicaciones desde `bodega`/`seccion` (`BE/Wms.Application/Administration/LegacyImport/Importers/LocationsImporter.cs:118-123`); `DepositsImporter` no carga `productodetalle_x_seccion` ni placements (búsqueda arriba). El plan F4-01 lo deja como «riesgo» con datos iniciales opcionales, no como decisión (`docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`, F4-01 «Esquema» y «Riesgo»).
+- **Actual:** `LocationsImporter` crea ubicaciones desde `bodega`/`seccion` (`BE/Wms.Application/Administration/LegacyImport/Importers/LocationsImporter.cs:118-123`); `DepositsImporter` no carga `productodetalle_x_seccion` ni placements (búsqueda arriba). El plan F4-01 lo deja como «riesgo» con datos iniciales opcionales, no como decisión (`docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`, F4-01 «Esquema» y «Riesgo»).
 - **Capa / categoría:** Backend · `PERSISTENCIA`.
-- **Impacto:** tras el corte real (`estado.md` §4.7) todo el stock migrado queda «por ubicar». El legacy tenía 6 secciones en 9 bodegas (`docs/planes/migracion-staging/plan-migracion-legacy-staging.md:65`): uso bajo.
+- **Impacto:** tras el corte real (`estado.md` §4.7) todo el stock migrado queda «por ubicar». El legacy tenía 6 secciones en 9 bodegas (`docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md:65`): uso bajo.
 - **Criticidad:** BAJA.
 - **Dependencias:** BR-03-004; corte real.
 - **Acción recomendada:** confirmar con el negocio si se reubica a mano o se agrega la exportación de posiciones activas al CSV de depósitos.
@@ -132,7 +132,7 @@
 - **ID funcional:** CF-L174.b.
 - **Descripción:** diferencia de regla sin decisión escrita.
 - **Esperado (legacy):** `eliminarobservacion.php:44-52` marca `eliminado` sin motivo.
-- **Actual:** `POST warehouse/novelties/{id}/void` exige motivo de 10 a 500 caracteres (`BE/Wms.Api/Controllers/v1/WarehouseNoveltiesController.cs:117-130`; mensaje en `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` F4-03 regla 4).
+- **Actual:** `POST warehouse/novelties/{id}/void` exige motivo de 10 a 500 caracteres (`BE/Wms.Api/Controllers/v1/WarehouseNoveltiesController.cs:117-130`; mensaje en `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` F4-03 regla 4).
 - **Capa / categoría:** Backend · `REGLAS_NEGOCIO`.
 - **Impacto:** positivo para la trazabilidad; un paso más para el operario.
 - **Criticidad:** BAJA.

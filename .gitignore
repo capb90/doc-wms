@@ -10,3 +10,5 @@ credenciales*
 # Videos de levantamiento
 levantamiento_staging/*.MOV
 levantamiento_staging/*.mov
+# Archivos de bloqueo de Office (documento abierto en Word o Excel)
+~$*

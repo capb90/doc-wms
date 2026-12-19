@@ -1,7 +1,7 @@
 # 08-procesos-infra-fuera-alcance — 08 Brechas
 
 > AG-08 · 2026-10-23 · Estático. **Prefijos:** `L/` = `bodegas-legacy/`; `B/` = `Backend/wms-api/`; `F/` = `Frontend/wms/app/`; `D/` = `docs/`.
-> **Antes de registrar se revisaron:** `D/qa/resultados/defectos/INDICE.md` (153 fichas; DEF-F3-001 y DEF-F11-020, Verificadas, siguen corregidas en el código: `B/Wms.Infrastructure/Persistence/SeedDataExtensions.cs:99`, `BackupService.cs:55,118,297-310`), `D/planes/migracion-staging/resultados/defectos/DEF-MIG-001…008` (Verificadas), las observaciones O-1, O-2 y O-3 de los informes de migración y `D/contexto/estado.md` §4.
+> **Antes de registrar se revisaron:** `D/qa/resultados/defectos/INDICE.md` (153 fichas; DEF-F3-001 y DEF-F11-020, Verificadas, siguen corregidas en el código: `B/Wms.Infrastructure/Persistence/SeedDataExtensions.cs:99`, `BackupService.cs:55,118,297-310`), `D/planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-001…008` (Verificadas), las observaciones O-1, O-2 y O-3 de los informes de migración y `D/contexto/estado.md` §4.
 > **No se registran como brecha** porque ya están pendientes: FOB/CIF de la migración (`estado.md` §4 n.º 8), el corte real (n.º 7), vaciar staging (n.º 6), la baja de Azure test (n.º 9) y la publicación de los videos (n.º 10). Tampoco las diferencias con decisión (`DIFERENCIA_INTENCIONAL`), ni las posiciones de bodega no migradas (ya es BR-03-006).
 
 ## Resumen
@@ -33,7 +33,7 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 - **Descripción:** el código permite destinos Local y S3, como manda P14. Pero en staging, y en la plantilla de producción, el único destino es una carpeta del mismo servidor. Si falla un respaldo, solo se avisa dentro de la aplicación.
 - **Comportamiento esperado:** una política de producción con al menos una copia fuera del servidor y un aviso de fallo que llegue aunque nadie abra el sistema (`L/docs/legacy_analysis/ROADMAP.md:29`, fase 0.3: «definir la política de respaldo de producción»).
 - **Comportamiento actual:**
-  - destino `local-staging` en `/opt/wms/backups` (`D/planes/migracion-staging/resultados/informe-fase-5.md:57`), montado desde el mismo host (`B/deploy/staging/compose.staging.yaml:91-92`);
+  - destino `local-staging` en `/opt/wms/backups` (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-5.md:57`), montado desde el mismo host (`B/deploy/staging/compose.staging.yaml:91-92`);
   - la plantilla de producción repite un destino Local en `/opt/wms/backups` con el dominio por definir (`B/deploy/postman/produccion.postman_environment.json`);
   - S3 nunca se configuró fuera de la prueba con `s3mock` de la fase 6;
   - el aviso de fallo usa `sendEmail: false` (`B/Wms.Application/Administration/Backups/Common/BackupService.cs:281`).
@@ -64,7 +64,7 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 ## BR-08-003 · La prórroga del legacy no se migra
 
 - **ID funcional:** CF-V081, CF-V081.a, CF-V081.e (efecto en CF-L140 del módulo 04).
-- **Descripción:** el legacy marca la prórroga en `deposito.prorroga` (`L/bodegas_schema.sql:272`; `L/modulos/mod_depositos/registrarprorroga.php:39`) y con ella extiende el plazo de abandono a 60 días (RN-024; `L/menus/evaluaabandonos.php:10-12`). El CSV de depósitos no trae esa columna (`D/planes/paridad-legacy/plan-backend-paridad-legacy.md:2884-2887`) y el importador no registra `ExtensionRegisteredAt`.
+- **Descripción:** el legacy marca la prórroga en `deposito.prorroga` (`L/bodegas_schema.sql:272`; `L/modulos/mod_depositos/registrarprorroga.php:39`) y con ella extiende el plazo de abandono a 60 días (RN-024; `L/menus/evaluaabandonos.php:10-12`). El CSV de depósitos no trae esa columna (`D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md:2884-2887`) y el importador no registra `ExtensionRegisteredAt`.
 - **Comportamiento esperado:** un depósito migrado con prórroga en el legacy tiene plazo de 60 días en V2 y no admite otra prórroga.
 - **Comportamiento actual:** V2 lo trata como depósito sin prórroga: plazo de 30 días (`B/Wms.Application/ForeignTrade/Common/Services/AbandonmentCalculator.cs:29-44`). Además, `RegisterExtension` deja registrar una segunda (`B/Wms.Domain/Entities/ForeignTrade/ImportWarehouseStorage.cs:34,128-139`).
 - **Capa:** backend (importador) y consulta de exportación.
@@ -81,10 +81,10 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 - **ID funcional:** CF-V081, CF-V081.e.
 - **Descripción:** la importación cubre maestros, saldos vivos y levantes (P13). No hay importador ni procedimiento escrito para lo que esté a medias el día del corte: órdenes de cargue o salidas registradas sin despachar, cobros de báscula «por facturar» (`L/modulos/mod_bascula/cobrarcartera.php`, menú «Cobros Pendientes» en `L/menus/menuizquierda.php:201`) y facturas emitidas con saldo.
 - **Comportamiento esperado:** `ROADMAP.md:27` (0.1) pide contar «órdenes y guías abiertas» y «períodos sin facturar», y el plan del corte real debe decir qué se hace con cada una: cerrarlas en el legacy antes del corte, recrearlas a mano en V2 o importarlas.
-- **Comportamiento actual:** `LegacyImportEntity` no tiene esas entidades (`B/Wms.Domain/Enums/LegacyImportEntity.cs:7-20`). El orden del corte (`D/planes/migracion-staging/plan-migracion-legacy-staging.md` §3.4) no las menciona. Lo despachado parcialmente sí entra, como `salen` en el saldo.
+- **Comportamiento actual:** `LegacyImportEntity` no tiene esas entidades (`B/Wms.Domain/Enums/LegacyImportEntity.cs:7-20`). El orden del corte (`D/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` §3.4) no las menciona. Lo despachado parcialmente sí entra, como `salen` en el saldo.
 - **Capa:** proceso de migración.
 - **Categoría:** VALIDACION_PENDIENTE.
-- **Evidencia:** las citadas; búsqueda «abiertas», «en curso», «cartera», «por facturar» en `D/planes/migracion-staging/`: solo la limpieza de operaciones de QA (`plan-migracion-legacy-staging.md:172`).
+- **Evidencia:** las citadas; búsqueda «abiertas», «en curso», «cartera», «por facturar» en `D/planes/sprints-anteriores/migracion-staging/`: solo la limpieza de operaciones de QA (`plan-migracion-legacy-staging.md:172`).
 - **Impacto:** en la ventana del corte, una orden a medio cargar o un cobro pendiente puede perderse o duplicarse.
 - **Criticidad:** MEDIA. Afecta escenarios específicos del día del corte, no la operación diaria.
 - **Dependencias:** corte real (`estado.md` §4 n.º 7).
@@ -94,12 +94,12 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 ## BR-08-005 · Dos depósitos vivos con el mismo número legacy no se pueden migrar
 
 - **ID funcional:** CF-V081, CF-V081.a, CF-V081.c.
-- **Descripción:** el legacy reinicia la numeración cada año (DEF-MIG-002: 9.682 depósitos con 4.755 números). El plan admite que puede haber «dos depósitos vivos con el mismo número de años distintos» (`D/planes/paridad-legacy/plan-backend-paridad-legacy.md:2983`), pero solo lo resuelve en el orden de la consulta. El importador agrupa las filas por `nro_deposito` (`B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs:73`) y `legacy_number` es único (`B/Wms.Infrastructure/Persistence/Configurations/Warehouse/WarehouseStorageConfiguration.cs:54-57`).
+- **Descripción:** el legacy reinicia la numeración cada año (DEF-MIG-002: 9.682 depósitos con 4.755 números). El plan admite que puede haber «dos depósitos vivos con el mismo número de años distintos» (`D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md:2983`), pero solo lo resuelve en el orden de la consulta. El importador agrupa las filas por `nro_deposito` (`B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs:73`) y `legacy_number` es único (`B/Wms.Infrastructure/Persistence/Configurations/Warehouse/WarehouseStorageConfiguration.cs:54-57`).
 - **Comportamiento esperado:** los dos depósitos se migran como distintos y se concilian cada uno con el suyo.
 - **Comportamiento actual:** las filas de los dos se mezclan en un grupo y se rechazan juntas («los datos del depósito … no coinciden», `:93-96`, o «producto repetido», `:154-157`). La conciliación y los levantes también buscan por número (`Commands/ReconcileDeposits/ReconcileDepositsCommand.cs:78-83`; `Importers/ReleasesImporter.cs:96`).
 - **Capa:** backend y esquema.
 - **Categoría:** PERSISTENCIA.
-- **Evidencia:** las citadas. En el volcado de junio de 2024 no ocurrió: 128 de 128 migrados (`D/planes/migracion-staging/resultados/informe-fase-3.md:99`).
+- **Evidencia:** las citadas. En el volcado de junio de 2024 no ocurrió: 128 de 128 migrados (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:99`).
 - **Impacto:** con un volcado nuevo, un depósito vivo de un año anterior con el mismo número que uno del año en curso quedaría sin migrar. La simulación lo mostraría, pero sin camino para cargarlo.
 - **Criticidad:** MEDIA. Es un caso específico, detectable, que bloquea la migración de esos depósitos.
 - **Dependencias:** corte real.
@@ -109,9 +109,9 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 ## BR-08-006 · El número legacy del depósito no se ve ni se busca
 
 - **ID funcional:** CF-V081, CF-V081.e.
-- **Descripción:** el backend guarda `legacy_number`, pero ningún DTO lo expone y ninguna búsqueda lo usa. `ROADMAP.md:113` (6.3) pedía conservarlo «como referencia». El plan frontend lo dejó como hallazgo, no como decisión (`D/planes/paridad-legacy/plan-frontend-paridad-legacy.md:2327,2699`, §G.12).
+- **Descripción:** el backend guarda `legacy_number`, pero ningún DTO lo expone y ninguna búsqueda lo usa. `ROADMAP.md:113` (6.3) pedía conservarlo «como referencia». El plan frontend lo dejó como hallazgo, no como decisión (`D/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:2327,2699`, §G.12).
 - **Comportamiento esperado:** durante la transición, el operario puede buscar un depósito migrado por el número que tiene en sus papeles y etiquetas del legacy.
-- **Comportamiento actual:** «Buscar BA0042 → No se encontraron depósitos» (FA-MIG-010, `D/planes/migracion-staging/resultados/informe-fase-1.md:165`, «PASA con nota conocida»).
+- **Comportamiento actual:** «Buscar BA0042 → No se encontraron depósitos» (FA-MIG-010, `D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1.md:165`, «PASA con nota conocida»).
 - **Capa:** backend (DTO, filtros) y frontend.
 - **Categoría:** FRONTEND.
 - **Evidencia:** búsqueda `LegacyNumber` en `B/Wms.Application` fuera de `LegacyImport`: sin resultados. Búsqueda `legacyNumber` en `F/`: sin resultados.
@@ -125,7 +125,7 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 
 - **ID funcional:** CF-V081, CF-V081.c.
 - **Descripción:**
-  - (a) `DepositReconciler` exige que lo nacionalizado de V2 sea igual al legacy (`B/Wms.Application/Administration/LegacyImport/Common/DepositReconciler.cs:58-60`) y no descuenta los levantes registrados después de migrar, como sí hace con los movimientos de stock. Es la observación O-2 (`D/planes/migracion-staging/resultados/informe-fase-1-repeticion.md`, §6).
+  - (a) `DepositReconciler` exige que lo nacionalizado de V2 sea igual al legacy (`B/Wms.Application/Administration/LegacyImport/Common/DepositReconciler.cs:58-60`) y no descuenta los levantes registrados después de migrar, como sí hace con los movimientos de stock. Es la observación O-2 (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md`, §6).
   - (b) La segunda carga de un depósito ya migrado se informa como error de fila, no como omitido (`Importers/DepositsImporter.cs:83-85`; `informe-fase-1.md:122`).
 - **Comportamiento esperado:** la conciliación distingue un descuadre de una operación nueva, y la recarga idempotente se informa como «omitido», igual que en las demás entidades.
 - **Comportamiento actual:** sale `Difference` con un levante nuevo, y los errores de la recarga se mezclan con los reales.
@@ -231,7 +231,7 @@ Por criticidad: CRÍTICA 0 · ALTA 1 · MEDIA 5 · BAJA 8 (total 14).
 - **Comportamiento actual:** un CSV de ciudades en Windows-1252 entra con caracteres de reemplazo en «Ñ» y en las tildes, sin error.
 - **Capa:** backend.
 - **Categoría:** BACKEND.
-- **Evidencia:** las citadas. En la migración, el exportador generó UTF-8 y no hubo mojibake (`D/planes/migracion-staging/resultados/informe-fase-1.md:48,57`).
+- **Evidencia:** las citadas. En la migración, el exportador generó UTF-8 y no hubo mojibake (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1.md:48,57`).
 - **Impacto:** bajo, porque el procedimiento ya exporta en UTF-8.
 - **Criticidad:** BAJA.
 - **Dependencias:** ninguna.

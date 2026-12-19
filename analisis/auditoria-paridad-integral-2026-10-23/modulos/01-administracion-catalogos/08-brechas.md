@@ -1,6 +1,6 @@
 # 08 — Brechas · 01-administracion-catalogos
 
-> **Fecha:** 2026-10-23. Antes de registrar cada brecha se buscaron fichas en `docs/qa/resultados/defectos/` (índice de 153), `docs/planes/migracion-staging/resultados/defectos/` (8) y los pendientes de `docs/contexto/estado.md` §4. Ninguna brecha de este registro tiene ficha `DEF-*`; donde hay una observación de QA se cita.
+> **Fecha:** 2026-10-23. Antes de registrar cada brecha se buscaron fichas en `docs/qa/resultados/defectos/` (índice de 153), `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` (8) y los pendientes de `docs/contexto/estado.md` §4. Ninguna brecha de este registro tiene ficha `DEF-*`; donde hay una observación de QA se cita.
 > **Totales:** 8 brechas · CRÍTICA 0 · ALTA 0 · MEDIA 1 · BAJA 7.
 
 ## BR-01-001 · Embalajes: no se pueden retirar y el borrado deja productos sin embalaje
@@ -55,7 +55,7 @@
   - **SIA:** ciudad (`mod_sias/registrarsia.php:57`).
   - **Persona/conductor:** licencia de conducción, email, dirección y ciudad; el legacy excluye NIT y deja el apellido opcional (`mod_personas/registrarpersona.php:83,106`).
   - **Vehículo:** número de motor, chasis y modelo (`mod_vehiculos/registrarvehiculo.php:82`).
-- **Comportamiento actual:** `Stakeholder` guarda nombre, tipo y número de documento, matrícula mercantil, estado comercial y UAP (`Backend/wms-api/Wms.Domain/Entities/Stakeholder/Stakeholder.cs:42-58`); dirección, teléfono y país van en contactos (`StakeholderContactInfo.cs:7-16`). `Driver` guarda nombres, apellidos, documento, país y teléfono (`Backend/wms-api/Wms.Domain/Entities/Logistics/Driver.cs:8-17`) y acepta NIT (`CreateDriverValidator.cs:22-25`). `Vehicle` guarda placa, transportadora, país y tipo (`Vehicle.cs:10-17`). La migración (F6-02) solo exporta las columnas que V2 guarda (`docs/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.6, F6-02).
+- **Comportamiento actual:** `Stakeholder` guarda nombre, tipo y número de documento, matrícula mercantil, estado comercial y UAP (`Backend/wms-api/Wms.Domain/Entities/Stakeholder/Stakeholder.cs:42-58`); dirección, teléfono y país van en contactos (`StakeholderContactInfo.cs:7-16`). `Driver` guarda nombres, apellidos, documento, país y teléfono (`Backend/wms-api/Wms.Domain/Entities/Logistics/Driver.cs:8-17`) y acepta NIT (`CreateDriverValidator.cs:22-25`). `Vehicle` guarda placa, transportadora, país y tipo (`Vehicle.cs:10-17`). La migración (F6-02) solo exporta las columnas que V2 guarda (`docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §C.6, F6-02).
 - **Capa:** backend, frontend y persistencia. **Categoría:** REGLAS_NEGOCIO.
 - **Impacto:** pérdida de información de referencia de los maestros; ningún flujo V2 la usa hoy. Si un documento externo (factura, guía, reporte para la DIAN) necesita el DV o la ciudad del cliente, no se puede imprimir.
 - **Criticidad:** BAJA — sin efecto en procesos esenciales.
@@ -70,7 +70,7 @@
 - **Comportamiento esperado:** el que decida el negocio. En la frontera (Ipiales) circulan vehículos colombianos y ecuatorianos.
 - **Comportamiento actual:** el segundo vehículo con la misma placa y otro país recibe 409 «La placa … ya existe.».
 - **Capa:** backend. **Categoría:** REGLAS_NEGOCIO.
-- **Impacto:** caso borde: un camión no se podría registrar con su país real; el operario tendría que alterar la placa. La migración rechazó 49 vehículos por placa inválida, no por duplicado (`docs/planes/migracion-staging/resultados/informe-fase-3.md:110`), así que no hay evidencia de que ocurra en los datos.
+- **Impacto:** caso borde: un camión no se podría registrar con su país real; el operario tendría que alterar la placa. La migración rechazó 49 vehículos por placa inválida, no por duplicado (`docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:110`), así que no hay evidencia de que ocurra en los datos.
 - **Criticidad:** BAJA — escenario específico, sin casos observados.
 - **Dependencias:** relacionada con DEF-F1-005 (placa duplicada por mayúsculas; Verificado), que es otra cosa.
 - **Acción recomendada:** confirmar con el negocio; si aplica, índice único (placa, país) y búsqueda por placa + país.
@@ -117,4 +117,4 @@
 
 Van como `DIFERENCIA_INTENCIONAL` en la matriz: acceso, usuarios y permisos (DEC-030, plan-backend §A.3); catálogos fijos de documentos comerciales, modalidades, requisitos, naturaleza, tipos de bodega y tipos de identificación (DECISIONES_REVISION.md §3.6, plan-frontend §A.3); resoluciones (DEC-024, DEC-012); prefijos (plan-backend §A.3, DEC-012); unidades de carga como maestro (DEC-014, GAP-023); vehículos por convenio (GAP-018); representantes, marca y carrocería, ocupación y fotos (DECISIONES_REVISION.md §3.7); alerta de TRM (DEC-023).
 
-**Riesgo anotado sin brecha:** con los tipos de identificación fijos, 8 conductores con cédula de extranjería y 2 transportadoras (62 vehículos en cascada) no se migraron (`docs/planes/migracion-staging/resultados/informe-fase-3.md:106-111`). La decisión se cumple; conviene que el negocio confirme que esos conductores pueden registrarse con pasaporte.
+**Riesgo anotado sin brecha:** con los tipos de identificación fijos, 8 conductores con cédula de extranjería y 2 transportadoras (62 vehículos en cascada) no se migraron (`docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:106-111`). La decisión se cumple; conviene que el negocio confirme que esos conductores pueden registrarse con pasaporte.

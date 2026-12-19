@@ -101,7 +101,7 @@ Validar el banco de trabajo de báscula de punta a punta: cola, tipos de operaci
 | F3-CAM-021 | Solo teclado | Desde el campo anterior: Tab al select → escribir 3-4 caracteres → Enter → Tab. Luego: «+» con teclado, Esc; y «Guardar» sin conductor. | Se elige el conductor sin ratón y sin clics extra; Enter en el filtro elige la opción y **no** guarda la ficha; el modal abre con el foco en «Tipo de Documento» y Esc lo cierra; «Guardar» sin conductor lleva el foco al select (§6 del plan del selector). | P1 | UX |
 | F3-CAM-022 | Conductor inactivo | Admin → Conductores: desactivar `QA-SEL Dos`. En Báscula, buscar `QA-SEL Dos` y su documento. | No aparece en el select (`isActive=true`). | P2 | RN |
 
-> Casos 003-005 reescritos y 013-022 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`).
+> Casos 003-005 reescritos y 013-022 agregados el 2026-10-08 por el selector de conductor (plan `docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`).
 
 ### 6.3 Registro del ingreso con depósito (REG)
 

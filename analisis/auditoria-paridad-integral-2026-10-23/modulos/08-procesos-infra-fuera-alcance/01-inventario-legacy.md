@@ -17,7 +17,7 @@ Capacidades V2 de la parte A (sin equivalente legacy o reemplazo ampliado): resp
 
 ## 2. Parte B — exclusiones (Colmotores y portal)
 
-Fuente de la exclusión en todas las filas: `D/planes/paridad-legacy/plan-backend-paridad-legacy.md:32` (§A.3), `D/planes/paridad-legacy/plan-frontend-paridad-legacy.md:34` (§A.3), `L/docs/legacy_analysis/MIGRATION_MATRIX.md:14` («Alcance, decisión del 2026-09-24») y la fila de cada capacidad en §«Excluidas del alcance» (`:221-285`). `CF-L217` está excluida como «Acceso, autenticación y roles» (`MIGRATION_MATRIX.md:265`).
+Fuente de la exclusión en todas las filas: `D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md:32` (§A.3), `D/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:34` (§A.3), `L/docs/legacy_analysis/MIGRATION_MATRIX.md:14` («Alcance, decisión del 2026-09-24») y la fila de cada capacidad en §«Excluidas del alcance» (`:221-285`). `CF-L217` está excluida como «Acceso, autenticación y roles» (`MIGRATION_MATRIX.md:265`).
 
 Permisos legacy de los tres módulos (variable `$modulo` antes de `evaluaPermiso`): `seriales` (20 scripts), `salidas` (5) y `bodegas` (4). Varios scripts no exigen sesión (sin `aut_verifica`): `mod_colmotores/{consultarconductor,consultarempresatransporte,eliminarobservacion,imprimirobservacion,listarvoltajescolmotores,modificarobservacion,numerarsalida,seleccionarvin,seleccionarvinexistencia,subiractualizacion,subirsoportes}.php`, `mod_lecturas/{eliminarvincargue,seleccionarplaca}.php`, `L/migrarplacas.php` y varias páginas de `reportesweb/` (`daily.php`, `descargue.php`, `reporteocupacionbodegas.php`, `ubicacionvehiculos.php`…). Es una anomalía del legacy, sin efecto en V2.
 

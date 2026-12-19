@@ -369,7 +369,7 @@ flowchart LR
 
 ### 5.1 Contrato (parte 0)
 
-Parte de `D/planes/paridad-legacy/contrato-api-paridad.md` §0 (líneas 11-77), que sigue vigente: base `/api/v1`, JWT, JSON en camelCase, enums como texto, fechas ISO 8601 con zona y `DateOnly` como `yyyy-MM-dd` en hora de Colombia, respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true` para todo, errores *ProblemDetails* con `description` y `errors[]`, motivos de 10 a 500 caracteres y políticas por rol.
+Parte de `D/planes/sprints-anteriores/paridad-legacy/contrato-api-paridad.md` §0 (líneas 11-77), que sigue vigente: base `/api/v1`, JWT, JSON en camelCase, enums como texto, fechas ISO 8601 con zona y `DateOnly` como `yyyy-MM-dd` en hora de Colombia, respuesta `{ data, pagination }`, `pageSize` de 1 a 50 con `all=true` para todo, errores *ProblemDetails* con `description` y `errors[]`, motivos de 10 a 500 caracteres y políticas por rol.
 
 Se agrega:
 
@@ -521,7 +521,7 @@ Toda fase informa las cifras antes y después: pruebas, errores de lint y casos 
 
 ### 7.3 Despliegue final (M25)
 
-Lleva su propio plan cerrado, que se escribe mientras corre F09, a partir de `D/planes/plan-cerrado-staging-limpio-legacy-2026-10-27.md`. Sus pasos, todos con el «sí» del usuario:
+Lleva su propio plan cerrado, que se escribe mientras corre F09, a partir de `D/planes/sprints-anteriores/plan-cerrado-staging-limpio-legacy-2026-10-27.md`. Sus pasos, todos con el «sí» del usuario:
 
 1. Respaldo de staging en el destino local. *(Antes «en los dos destinos»; `DEC-044`, 2026-12-02: staging ya no tiene bucket externo.)*
 2. Despliegue de `develop` (con F01 a F09) y reinicio de la base con todas las migraciones.

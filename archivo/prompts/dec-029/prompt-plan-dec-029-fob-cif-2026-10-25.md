@@ -6,7 +6,7 @@
 > 3. Al terminar, el agente entrega el resumen y el mensaje de commit. Tú haces el commit (`DEC-003`) y lanzas la fase siguiente en otra sesión nueva.
 > 4. Archivado el 2026-10-25, tras la fase 3 (BE `dafd573`, FE `d838535`; la fase 3, de docs, sin commit al archivarlo).
 >
-> **Plan:** `docs/planes/plan-cerrado-dec-029-fob-cif-2026-10-25.md`, aprobado el 2026-10-25.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md`, aprobado el 2026-10-25.
 
 ---
 
@@ -16,7 +16,7 @@ FASE = 1
 Eres el ejecutor de la fase indicada arriba del plan cerrado de DEC-029 del WMS de Bodegas Asociadas. El plan ya está aprobado: impleméntalo tal como está, sin rediseñarlo. Ejecutas SOLO esa fase.
 
 ## Lee primero
-1. docs/planes/plan-cerrado-dec-029-fob-cif-2026-10-25.md completo:
+1. docs/planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md completo:
    - decisiones D1–D9 (mandan sobre el resto del plan);
    - la sección de tu fase: §2 (fase 1), §3 (fase 2) o §4 (fase 3);
    - riesgos (§5) y estado de las fases (§6).

@@ -1,4 +1,4 @@
-Eres el ejecutor de la **Fase 5 — Staging listo para los operarios** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Dejas staging con los **datos migrados limpios**, las tarifas reales de montacargas, una cuenta por rol para los operarios, datos de práctica sacados del legacy y una guía de pruebas por rol, para que los operarios prueben todo sin ayuda.
+Eres el ejecutor de la **Fase 5 — Staging listo para los operarios** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Sonnet 5.5**. Dejas staging con los **datos migrados limpios**, las tarifas reales de montacargas, una cuenta por rol para los operarios, datos de práctica sacados del legacy y una guía de pruebas por rol, para que los operarios prueben todo sin ayuda.
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
@@ -100,7 +100,7 @@ Muestra al usuario:
 - **Lista en el informe** cada dato creado o elegido, con su número de depósito, placa, OC y factura.
 
 ### 8. Guía de pruebas para operarios
-**Archivo:** `docs/planes/migracion-staging/resultados/guia-pruebas-operarios.md`, en español, para personas que no son técnicas.
+**Archivo:** `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`, en español, para personas que no son técnicas.
 
 **Contenido general:**
 - La URL de la aplicación.
@@ -139,12 +139,12 @@ Muestra al usuario:
   - los archivos subidos anteriores se mueven, no se borran.
 - **Sin secretos:** ni contraseñas, ni tokens, ni valores de `.env`. Las credenciales se leen de los archivos locales sin imprimirlas.
 - **Datos reales:** la guía y el informe citan depósitos por número y vehículos por placa, que son datos operativos de prueba. **Nunca** llevan nombres, documentos ni teléfonos de personas naturales: los conductores se citan como «conductor migrado del vehículo X».
-- **No cambies código.** Solo puedes tocar `deploy/staging/README.md`, si la ruta de los archivos subidos está mal, y los documentos de `docs/planes/migracion-staging/`.
+- **No cambies código.** Solo puedes tocar `deploy/staging/README.md`, si la ruta de los archivos subidos está mal, y los documentos de `docs/planes/sprints-anteriores/migracion-staging/`.
 - **Sin commits:** entrega los mensajes.
 - Textos en español.
 
 ## Entrega y detención
-1. **Informe de entrega** `docs/planes/migracion-staging/resultados/informe-fase-5.md`:
+1. **Informe de entrega** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-5.md`:
    - respaldos (antes de F5, restaurado y listo para operarios);
    - la aprobación con su hora;
    - la restauración y su verificación;

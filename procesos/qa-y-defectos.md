@@ -15,7 +15,7 @@
 | Fichas de defecto e índice | `qa/resultados/defectos/DEF-*.md` e `INDICE.md` |
 | Evidencias (capturas, respuestas del API, PDF) | `qa/resultados/evidencias/` y `qa/resultados/muestras-f*/` |
 | Datos de prueba usados | `qa/resultados/registro-datos-qa.md` y `registro-datos-qa-f11.md` |
-| Defectos de la migración a staging | `planes/migracion-staging/resultados/defectos/DEF-MIG-*.md` |
+| Defectos de la migración a staging | `planes/sprints-anteriores/migracion-staging/resultados/defectos/DEF-MIG-*.md` |
 | Plantillas (defecto, informe de fase, registro de datos) | `qa/plantillas/` |
 
 ## 2. Identificadores

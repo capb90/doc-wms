@@ -5,7 +5,7 @@
 > 2. Copia el bloque de abajo y cambia `FASE = 1` por la fase que toca: 1 a 6, en orden.
 > 3. Al terminar, el agente entrega el resumen y los mensajes de commit. Tú haces el commit (`DEC-003`) y lanzas la fase siguiente en otra sesión nueva.
 >
-> **Plan:** `docs/planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md`, aprobado el 2026-10-26.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md`, aprobado el 2026-10-26.
 > **Modelo recomendado:** Opus 5.5 para las fases 1, 2, 3 y 4; Sonnet 5.5 para la 5 y la 6.
 >
 > Cuando termine la fase 6 y se haga su commit, este prompt se mueve a `docs/archivo/prompts/dec-057/`. Después sigue la fase 13 del plan P1, con `prompt-fase-13-staging-2026-10-26.md`.
@@ -22,7 +22,7 @@ Eres el ejecutor de la fase indicada arriba del plan cerrado de DEC-057 (hallazg
 - Backend: Backend/wms-api (.NET 10, EF Core 10, Postgres). Frontend: Frontend/wms (Nuxt 4, Yarn 4). Documentación: docs/.
 
 ## Lee primero
-1. docs/planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md completo:
+1. docs/planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md completo:
    - §0, las instrucciones;
    - §1, las decisiones D1–D24, que mandan sobre el resto del plan;
    - la sección de tu fase;

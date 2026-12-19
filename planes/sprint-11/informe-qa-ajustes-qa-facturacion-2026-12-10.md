@@ -105,7 +105,7 @@
 - **`contexto/estado.md`.** El hito del 2026-12-10. El pendiente 16 ya no lleva la conversión de los generales.
 - **`planes/README.md` y el plan.** Fase I cerrada, salvo la fusión (§5 y §10 del plan).
 - **`procesos/despliegue-staging.md` §3.** El próximo despliegue ya no corre la conversión.
-- **`manuales/nota-operarios-fase-2-2026-12-09.md` y `planes/migracion-staging/resultados/guia-pruebas-operarios.md`.** Vuelve el «Facturar a» general y las facturas de varios servicios salen en «Consolidadas».
+- **`manuales/nota-operarios-fase-2-2026-12-09.md` y `planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`.** Vuelve el «Facturar a» general y las facturas de varios servicios salen en «Consolidadas».
 - **`qa/resultados/defectos/`.** Fichas `DEF-F11-037` y `DEF-F11-038` y sus filas en `INDICE.md`.
 
 ## 5. Desvíos

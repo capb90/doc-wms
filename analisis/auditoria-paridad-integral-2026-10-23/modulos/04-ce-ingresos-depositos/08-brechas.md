@@ -1,7 +1,7 @@
 # 04 — Registro de brechas
 
 > Auditoría estática del 2026-10-23 (AG-04). Prefijos: `L/` = `bodegas-legacy/`, `B/` = `Backend/wms-api/`, `F/` = `Frontend/wms/app/`.
-> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (fichas DEF-F5-*, DEF-F11-*), `docs/planes/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Donde ya había antecedente se cita.
+> Antes de registrar cada brecha se revisaron `docs/qa/resultados/defectos/INDICE.md` (fichas DEF-F5-*, DEF-F11-*), `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` y `docs/contexto/estado.md` §4. Donde ya había antecedente se cita.
 > No se registran como brecha: las diferencias con decisión (matriz, `DIFERENCIA_INTENCIONAL`) ni el pendiente FOB/CIF del valor de la mercancía, que ya existe (`docs/contexto/estado.md` §4 n.º 8, `docs/analisis/revision-fob-cif-migracion-v2-2026-10-08.md`; se cita en CF-L124).
 
 ## Resumen
@@ -78,7 +78,7 @@ Por criticidad: CRÍTICA 0 · ALTA 0 · MEDIA 3 · BAJA 9.
 - **Comportamiento actual:** hay que cambiar el filtro a «En abandono» o «Todos».
 - **Capa:** frontend.
 - **Categoría:** FRONTEND.
-- **Evidencia:** `F/pages/foreign-trade/abandonment/index.vue:51-55`; `F/features/foreign-trade/components/AbandonmentSummaryAlert.vue:21`; legacy `L/modulos/mod_depositos/listardepositosprorroga.php:121-130`. QA lo vio con «Todos» (`F11-informe-S5-2026-10-06.md:144`, `:175`). El plan frontend F2-07 fijó «En alerta» por defecto (`docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md:1128`): el código cumple el plan, pero el plan no es una decisión de §A y deja fuera a los vencidos.
+- **Evidencia:** `F/pages/foreign-trade/abandonment/index.vue:51-55`; `F/features/foreign-trade/components/AbandonmentSummaryAlert.vue:21`; legacy `L/modulos/mod_depositos/listardepositosprorroga.php:121-130`. QA lo vio con «Todos» (`F11-informe-S5-2026-10-06.md:144`, `:175`). El plan frontend F2-07 fijó «En alerta» por defecto (`docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:1128`): el código cumple el plan, pero el plan no es una decisión de §A y deja fuera a los vencidos.
 - **Impacto:** un depósito ya vencido puede pasar desapercibido.
 - **Criticidad:** BAJA — se corrige con un clic; la información está.
 - **Dependencias:** ninguna.
@@ -108,7 +108,7 @@ Por criticidad: CRÍTICA 0 · ALTA 0 · MEDIA 3 · BAJA 9.
 - **Comportamiento actual:** no existen; en Confirmado hay que devolver a corrección para cambiar observaciones.
 - **Capa:** backend y frontend.
 - **Categoría:** REGLAS_NEGOCIO.
-- **Evidencia:** `L/modulos/mod_ingresos/modificaringreso.php:89-110`, `:482-494`; `B/Wms.Domain/Entities/Warehouse/WarehouseStorage.cs:433-440` (`UpdateDraftInfo` solo en Borrador); búsqueda `Volume`, `Conditions`, `Incoterm` en `WarehouseStorage.cs`, `ServiceRecord.cs`, `ImportWarehouseStorage.cs`: sin resultados. Plan frontend F1-07 los cita en el legacy y no los incluye (`docs/planes/paridad-legacy/plan-frontend-paridad-legacy.md:676`). En el legacy, condiciones y observaciones se borraban al modificar (defecto, `modificaringreso.php:490`, `:494`).
+- **Evidencia:** `L/modulos/mod_ingresos/modificaringreso.php:89-110`, `:482-494`; `B/Wms.Domain/Entities/Warehouse/WarehouseStorage.cs:433-440` (`UpdateDraftInfo` solo en Borrador); búsqueda `Volume`, `Conditions`, `Incoterm` en `WarehouseStorage.cs`, `ServiceRecord.cs`, `ImportWarehouseStorage.cs`: sin resultados. Plan frontend F1-07 los cita en el legacy y no los incluye (`docs/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:676`). En el legacy, condiciones y observaciones se borraban al modificar (defecto, `modificaringreso.php:490`, `:494`).
 - **Impacto:** bajo; la migración no los trae.
 - **Criticidad:** BAJA.
 - **Dependencias:** migración (módulo 08) si se agregan.

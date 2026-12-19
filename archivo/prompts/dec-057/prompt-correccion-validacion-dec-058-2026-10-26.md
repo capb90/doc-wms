@@ -6,7 +6,7 @@
 > 3. Al terminar, el agente entrega el resumen y los mensajes de commit. Tú haces los commits (`DEC-003`) y lanzas la fase siguiente en otra sesión nueva.
 > 4. Para las verificaciones en pantalla, ten levantado el API local sobre `wms_qa_preprod` y abre tú la sesión en el navegador integrado cuando el agente la pida.
 >
-> **Plan:** `docs/planes/plan-cerrado-correccion-validacion-dec-058-2026-10-26.md`, aprobado el 2026-10-26.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-correccion-validacion-dec-058-2026-10-26.md`, aprobado el 2026-10-26.
 > **Modelo recomendado:** Opus 5.5 para la fase 1 y Sonnet 5.5 para la 2.
 >
 > Cuando termine la fase 2 y se haga su commit, este prompt se mueve a `docs/archivo/prompts/dec-057/`. Después sigue la fase 13 del plan P1, con `prompt-fase-13-staging-2026-10-26.md`.
@@ -24,7 +24,7 @@ Eres el ejecutor de la fase indicada arriba del plan cerrado de corrección de l
 - El backend (Backend/wms-api) no se toca en este plan.
 
 ## Lee primero
-1. docs/planes/plan-cerrado-correccion-validacion-dec-058-2026-10-26.md completo:
+1. docs/planes/sprints-anteriores/plan-cerrado-correccion-validacion-dec-058-2026-10-26.md completo:
    - §0, las instrucciones;
    - §1, las decisiones R1–R10, que mandan sobre el resto del plan;
    - la sección de tu fase;
@@ -36,7 +36,7 @@ Eres el ejecutor de la fase indicada arriba del plan cerrado de corrección de l
    | 1 | §2 | FE Báscula: R1–R6 |
    | 2 | §3 | FE Páginas (R7, R8, R10) y documentación (R9, casos QA y registro) |
 
-2. Del plan anterior, docs/planes/plan-cerrado-correccion-dec-057-2026-10-26.md:
+2. Del plan anterior, docs/planes/sprints-anteriores/plan-cerrado-correccion-dec-057-2026-10-26.md:
    - §1.3 (B1–B9);
    - la fila de la fase 3 del §7;
    - el bloque «Validación» del §7.

@@ -83,7 +83,7 @@
 
 ### 3.3 Fuera de alcance
 
-- **Colmotores** (no se migra, `D/planes/paridad-legacy/plan-backend-paridad-legacy.md` §A.3):
+- **Colmotores** (no se migra, `D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §A.3):
   - en `mod_inventario/`: `reportegeneralvehiculos.php`, `reportepatioexterno.php`, `reportegeneralcolmotores.php`, `reportedetalladocolmotores.php` y `reportevines.php`;
   - `modulos/mod_colmotores/comparacionarchivo.php`;
   - el portal `L/reportesweb/` para `tipo_acceso ≤ 2` (`entrada.php:3-4`): almacenamiento, vines, voltajes, entregas, inventario, novedades, ocupación del patio, etc.

@@ -1,4 +1,4 @@
-Eres el ejecutor de QA de la **Fase 4 — QA en staging (sesión S6)** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**.
+Eres el ejecutor de QA de la **Fase 4 — QA en staging (sesión S6)** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**.
 
 Ejecutas en el **ambiente desplegado y con los datos migrados** lo que el informe final del QA dejó «Diferido a staging»: `docs/qa/resultados/informe-final.md` §8. También confirmas en staging las correcciones de la migración. Al terminar actualizas el informe final del QA.
 
@@ -91,7 +91,7 @@ Si el usuario lo autoriza en el chat, restaura el respaldo «staging migrado» e
 - **Datos reales:** los informes no llevan datos de personas naturales; los depósitos se citan por su número.
 - **Fichas:**
   - un defecto del producto va como `DEF-F11-020` en adelante, en `docs/qa/resultados/defectos/`;
-  - un defecto de la migración va como `DEF-MIG-009` en adelante, en `docs/planes/migracion-staging/resultados/defectos/`.
+  - un defecto de la migración va como `DEF-MIG-009` en adelante, en `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/`.
 - **No cambies código ni configuración.**
 - **Sin commits:** entrega los mensajes.
 - Textos en español.

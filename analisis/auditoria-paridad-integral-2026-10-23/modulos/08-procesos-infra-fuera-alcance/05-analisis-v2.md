@@ -38,7 +38,7 @@
 | Aspecto | Dónde | Estado |
 | --- | --- | --- |
 | Encender el job, hora y carpeta temporal | `B/Wms.Api/appsettings.json:19-23` (apagado por defecto); `B/deploy/staging/compose.staging.yaml:78-82` (activo en staging) | Configuración |
-| Destinos | Registros en `backup_destinations` creados por API después del despliegue (runbook `:180-192`) | Dato operativo. En staging hay un solo destino, `local-staging` (`D/planes/migracion-staging/resultados/informe-fase-5.md:57`) |
+| Destinos | Registros en `backup_destinations` creados por API después del despliegue (runbook `:180-192`) | Dato operativo. En staging hay un solo destino, `local-staging` (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-5.md:57`) |
 | Carpeta del destino Local | Volumen `/opt/wms/backups` del mismo servidor (`compose.staging.yaml:91-92`) | Configuración: **sin copia fuera del servidor** (BR-08-001) |
 | Destino S3 | Código listo; credenciales por entorno (`README.md:197-203`) | No configurado en staging ni en la plantilla de producción (`B/deploy/postman/produccion.postman_environment.json`: `local-produccion`, `/opt/wms/backups`, dominio `CAMBIAR-DOMINIO-API`) |
 | Archivos subidos | `Storage__Type: "Local"` en staging (`compose.staging.yaml:55-57`) y en Azure test (`B/infra/main.tf:112-114`) | Con otro tipo de almacenamiento no se copian (BR-08-002) |
@@ -51,7 +51,7 @@
 
 | Endpoint | Política | Handler | Consumidor |
 | --- | --- | --- | --- |
-| `POST administration/legacy-import/{entity}` (multipart `file`, `headerRows=1`, `dryRun=true`) | `AdminOnly` (`B/Wms.Api/Controllers/v1/LegacyImportController.cs:24-27`) | `ImportLegacyFileCommandHandler` | Ninguno en `F/` (DF3). Operado por API en la migración (`D/planes/migracion-staging/plan-migracion-legacy-staging.md` §3.3) |
+| `POST administration/legacy-import/{entity}` (multipart `file`, `headerRows=1`, `dryRun=true`) | `AdminOnly` (`B/Wms.Api/Controllers/v1/LegacyImportController.cs:24-27`) | `ImportLegacyFileCommandHandler` | Ninguno en `F/` (DF3). Operado por API en la migración (`D/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` §3.3) |
 | `GET administration/legacy-import/batches`, `/batches/{id}` | `AdminOnly` | `GetImportBatchesQuery`, `GetImportBatchByIdQuery` | Ídem |
 | `POST administration/legacy-import/reconciliation` | `AdminOnly` | `ReconcileDepositsCommandHandler` (no escribe) | Ídem |
 | `POST administration/legacy-import/open-billing` (`warehouseStorageIds` opcional) | `AdminOnly` | `OpenMigratedBillingCommandHandler` | Ídem |
@@ -62,7 +62,7 @@
 - **Solo Admin:** sí, en los cinco endpoints de importación y en los seis de respaldo (atributo de clase `AdminOnly` → `SystemRolesCode.Admin`, `B/Wms.Domain/Security/WmsPolicyRoles.cs:31`).
 - **Simulación:** sí, es el valor por defecto. Recorre el mismo camino, con restricciones, dentro de una transacción que se revierte. El lote queda como bitácora (`ImportLegacyFileCommandHandler.cs:41-86`). **Límite conocido** (FA-MIG-002): la simulación de las entidades dependientes exige los maestros cargados en firme.
 - **Transaccional:** una transacción por archivo. Guarda las filas válidas e informa las inválidas. Un error de base revierte todo y deja un lote con el error (`:65-75`). En depósitos, una fila mala deja sin migrar el depósito completo (`B/Wms.Application/Administration/LegacyImport/Importers/DepositsImporter.cs:78-117`). La apertura de facturación va en una transacción por depósito (`OpenMigratedBillingCommand.cs:97-129`).
-- **Idempotente:** sí, por `legacy_id_map` (`LegacyImporterBase.cs:46-50`), por depósito ya migrado (`DepositsImporter.cs:83-85`, que se informa como error) y por levante existente (`ReleasesImporter.cs:117`). Validado en FA-MIG-004 (`D/planes/migracion-staging/resultados/informe-fase-1-repeticion.md` §5.4).
+- **Idempotente:** sí, por `legacy_id_map` (`LegacyImporterBase.cs:46-50`), por depósito ya migrado (`DepositsImporter.cs:83-85`, que se informa como error) y por levante existente (`ReleasesImporter.cs:117`). Validado en FA-MIG-004 (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md` §5.4).
 - **Conciliación:** `Ok`/`Difference`/`NotMigrated` por fila. Descuenta los movimientos de V2 posteriores a la migración, pero no los levantes nuevos (`DepositReconciler.cs:51-64`; observación O-2 → BR-08-007).
 - **Codificación:** UTF-8 o Windows-1252 en el importador común (`Common/LegacyCsvReader.cs:33-46`). Las ciudades solo se leen como UTF-8 (`CitiesController.cs:117`) → BR-08-013.
 
@@ -73,7 +73,7 @@
 | Ciudades con `dias` | Sí | `CitiesController.cs:99` (F2-06) |
 | Embalajes, cuadrillas, ubicaciones | Sí | `LegacyImportEntity.cs:9-11`; ubicaciones con capacidad 1 (desviación 3 del plan) |
 | Clientes, agencias, transportadoras, vehículos, conductores, productos | Sí | `LegacyImportEntity.cs:12-17`. Lo que V2 no guarda (fotos, marca y carrocería, representantes) se descarta por GAP-023 |
-| Depósitos vivos con saldo, nacionalizado, CIF y moneda | Sí | `DepositsImporter.cs` (128 depósitos y 133 filas en la prueba, `D/planes/migracion-staging/resultados/informe-fase-3.md:99`) |
+| Depósitos vivos con saldo, nacionalizado, CIF y moneda | Sí | `DepositsImporter.cs` (128 depósitos y 133 filas en la prueba, `D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:99`) |
 | Levantes de los vivos | Sí | `ReleasesImporter.cs` (agrupados, DEF-MIG-003) |
 | Último período facturado | Sí, como inicio de facturación | `LegacyDepositRowParser.cs:44-45` |
 | **Prórroga del depósito** (`deposito.prorroga`) | **No** | BR-08-003 |
@@ -100,7 +100,7 @@
 | **Orden** | `GetNotificationsHandler.cs:35-36`: `OrderBy(CreatedAt).ThenBy(Id)`, ascendente. El panel y la página 1 muestran **los más antiguos** → BR-08-014 |
 | Reconexión | Si el primer `start()` falla, la conexión queda nula y no se reintenta hasta un nuevo inicio de sesión (`signalr.client.ts:58-64`). La escucha se intenta adjuntar 5 veces en 5 s (`useNotifications.ts:82-96`). No hay sondeo de respaldo → BR-08-010 |
 | Correo (CF-V087) | `B/Wms.Infrastructure/Services/NotificationService.cs`: todo correo va a `Notifications:AdminEmails` (`:30-33,619-635`), con `Notifications:Enabled` (`:36`). Hora en UTC (`:124,201,298,403,490,594`). `NotifyUsersAsync` con correo lo envía como rol «Users» (`NotificationOrchestrator.cs:52-60`) → BR-08-009. Lo usan 7 flujos con `sendEmail: true` (búsqueda en `B/Wms.Application`): recepción sin báscula, cargue, correcciones de peso y de fecha, validación de depósito y vencimiento de facturas. `B/EMAIL_CONFIGURATION.md` solo documenta el SMTP de recuperación de contraseña, no `Notifications:*` |
-| Navegación | La página no enlaza la entidad (`D/planes/paridad-legacy/plan-frontend-paridad-legacy.md:2700`, §G.13; F7-NOT-007 OBS) → incluido en BR-08-010 |
+| Navegación | La página no enlaza la entidad (`D/planes/sprints-anteriores/paridad-legacy/plan-frontend-paridad-legacy.md:2700`, §G.13; F7-NOT-007 OBS) → incluido en BR-08-010 |
 
 ## 5. Centro de ayuda — CF-V083
 

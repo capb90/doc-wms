@@ -1,6 +1,6 @@
 # Informe de fase — SEL Selector de conductor (Fase 3 del plan: QA local)
 
-> Plan: `code_workspace/docs/planes/plan-cerrado-selector-conductor-2026-10-08.md` §7. Casos registrados en `fase-03-bascula.md` §6.2 (CAM), `fase-04-bodega.md` §5.4 (RSB) y `fase-09-roles-permisos.md` §4.4 (API).
+> Plan: `code_workspace/docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md` §7. Casos registrados en `fase-03-bascula.md` §6.2 (CAM), `fase-04-bodega.md` §5.4 (RSB) y `fase-09-roles-permisos.md` §4.4 (API).
 > Resultado esperado: decisiones D1 a D20 (§2) y criterios de teclado (§6) del plan.
 
 ## 1. Datos de la ejecución

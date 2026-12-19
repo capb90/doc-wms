@@ -8,7 +8,7 @@ Eres el implementador de la **Fase 1 (backend)** del selector de conductor del W
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que cita (`code_workspace/docs/contexto/contexto-negocio-wms-para-ia.md`).
-2. **El plan cerrado:** `code_workspace/docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`, aprobado por el usuario el 2026-10-08. Léelo entero. Tu alcance es **§4**, más las decisiones D3, D4, D5 y D13 de §2. El resto es contexto.
+2. **El plan cerrado:** `code_workspace/docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`, aprobado por el usuario el 2026-10-08. Léelo entero. Tu alcance es **§4**, más las decisiones D3, D4, D5 y D13 de §2. El resto es contexto.
 3. **El código que vas a tocar:**
    - `Wms.Application/Logistics/Drivers/Queries/GetAllDrivers/` (consulta y handler);
    - `Wms.Domain/Security/WmsPolicyRoles.cs`;

@@ -1,13 +1,13 @@
-Eres el ejecutor de la **repetición de la Fase 1 — Migración del legacy en local** del plan `docs/planes/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**. La primera ejecución dio **No OK** (`resultados/informe-fase-1.md`). Ya están corregidos y con commit **DEF-MIG-001 a DEF-MIG-006**. Tu objetivo es repetir la fase desde una base limpia, con las **consultas del plan corregidas** y sin paliativos, y dar el veredicto OK o No OK para pasar a la Fase 2.
+Eres el ejecutor de la **repetición de la Fase 1 — Migración del legacy en local** del plan `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md` del WMS de Bodegas Asociadas. Modelo recomendado: **Opus 5.5**. La primera ejecución dio **No OK** (`resultados/informe-fase-1.md`). Ya están corregidos y con commit **DEF-MIG-001 a DEF-MIG-006**. Tu objetivo es repetir la fase desde una base limpia, con las **consultas del plan corregidas** y sin paliativos, y dar el veredicto OK o No OK para pasar a la Fase 2.
 
 **Tu trabajo es ejecutar y verificar, no corregir código.** Un defecto nuevo va como ficha `DEF-MIG-007` en adelante.
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que indica.
-2. **El plan:** `docs/planes/migracion-staging/plan-migracion-legacy-staging.md`, §2 a §4.
+2. **El plan:** `docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`, §2 a §4.
 3. **El prompt de la primera ejecución** (`prompt-fase-1.md`). Sus reglas valen aquí sin cambios: datos reales fuera de git, sin secretos, en la base v2 no se escribe con SQL, y `wmsdb`, `mysql57`, staging y producción no se tocan.
 4. **El informe de la primera ejecución** y las fichas `DEF-MIG-001` a `006`, con su fila «Corregido» y su lista de verificación.
-5. `docs/planes/paridad-legacy/plan-backend-paridad-legacy.md`: las **consultas corregidas** de F6-02 y F6-03 y el formato nuevo del CSV de depósitos, con las columnas opcionales `valor_mercancia` y `moneda`.
+5. `docs/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md`: las **consultas corregidas** de F6-02 y F6-03 y el formato nuevo del CSV de depósitos, con las columnas opcionales `valor_mercancia` y `moneda`.
 
 ## Situación de partida
 - **Build:** los commits de la corrección de DEF-MIG-001 a 006. Anota los hashes que encuentres.
@@ -61,7 +61,7 @@ Eres el ejecutor de la **repetición de la Fase 1 — Migración del legacy en l
    **No repitas** FA-MIG-005 ni FA-MIG-006 (codificación y límites): no cambiaron. Cítalos con la evidencia de la primera ejecución.
 
 ## Entrega y detención
-1. **Informe** `docs/planes/migracion-staging/resultados/informe-fase-1-repeticion.md`:
+1. **Informe** `docs/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1-repeticion.md`:
    - tiempos;
    - conteos;
    - errores por fila clasificados, comparados con la primera ejecución;
@@ -74,6 +74,6 @@ Eres el ejecutor de la **repetición de la Fase 1 — Migración del legacy en l
    - el veredicto: **OK para pasar a la Fase 2**, o **No OK**, con lo que falta.
 2. **Fichas.** En cada `DEF-MIG-001` a `006`, una fila «Verificado» o «Reabierto», con la evidencia. Las fichas nuevas van desde `DEF-MIG-007`.
 3. **El estado del ambiente que dejas:** `legacy-mariadb`, `wms_migracion` y Mailpit arriba, y los CSV v2 congelados.
-4. **El mensaje de commit** de la documentación, listo para pegar: `docs(migracion): repetición de la fase 1 con las consultas corregidas y verificación de DEF-MIG-001 a 006`. Lleva la línea de coautoría que corresponde a tu modelo e incluye **solo** `docs/planes/migracion-staging/`.
+4. **El mensaje de commit** de la documentación, listo para pegar: `docs(migracion): repetición de la fase 1 con las consultas corregidas y verificación de DEF-MIG-001 a 006`. Lleva la línea de coautoría que corresponde a tu modelo e incluye **solo** `docs/planes/sprints-anteriores/migracion-staging/`.
 
 **Detente ahí.** La Fase 2 (despliegue a staging) empieza solo con autorización del usuario.

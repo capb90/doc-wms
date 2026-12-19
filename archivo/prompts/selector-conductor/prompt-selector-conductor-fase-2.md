@@ -2,7 +2,7 @@ Eres el implementador de la **Fase 2 (frontend)** del selector de conductor del 
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que cita (`code_workspace/docs/contexto/contexto-negocio-wms-para-ia.md`).
-2. **El plan cerrado** `code_workspace/docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`, aprobado el 2026-10-08. Léelo entero; tu alcance es **§5 y §6**, con las decisiones **D6 a D19** de §2. §7 y §8 (QA y staging) son fases posteriores: no las ejecutes.
+2. **El plan cerrado** `code_workspace/docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`, aprobado el 2026-10-08. Léelo entero; tu alcance es **§5 y §6**, con las decisiones **D6 a D19** de §2. §7 y §8 (QA y staging) son fases posteriores: no las ejecutes.
 3. **El código que vas a tocar o imitar** (todo en `Frontend/wms`):
    - `app/features/entries/components/DriverForm.vue` (el formulario que va al modal), `CreateDriverDialog.vue` (no se toca; solo referencia de modal);
    - `app/features/entries/services/driver-service.ts`, `composables/useDrivers.ts`, `composables/useMutations.ts` (`useCreateDriver`, `useUpdateDriver`), `types/driver.ts`;

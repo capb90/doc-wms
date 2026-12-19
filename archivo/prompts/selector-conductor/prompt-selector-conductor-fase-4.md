@@ -6,7 +6,7 @@ Redespliegas staging **sin recrear la base**, verificas el selector con las cuen
 
 ## Lee primero
 1. `Backend/wms-api/AGENTS.md` y el documento de contexto que cita (`code_workspace/docs/contexto/contexto-negocio-wms-para-ia.md`).
-2. **Plan cerrado:** `code_workspace/docs/planes/plan-cerrado-selector-conductor-2026-10-08.md`. Tu alcance es **§8**. Los casos están en §7.1 y las decisiones (§2) dan el resultado esperado.
+2. **Plan cerrado:** `code_workspace/docs/planes/sprints-anteriores/plan-cerrado-selector-conductor-2026-10-08.md`. Tu alcance es **§8**. Los casos están en §7.1 y las decisiones (§2) dan el resultado esperado.
 3. **Informe de la Fase 3:** `docs/qa/resultados/SEL-informe-2026-10-08.md`, con su anexo de re-test y la sección «Staging» que vas a completar. Fichas:
    - `DEF-F11-022`, `025` y `027`, en «Corregido»: se verifican aquí;
    - `DEF-F11-023`, `024` y `026`, MINOR «Nuevo»: siguen abiertos.
@@ -15,7 +15,7 @@ Redespliegas staging **sin recrear la base**, verificas el selector con las cuen
    - sin SQL de escritura;
    - no se borran volúmenes ni se recrea la base.
 5. **Procedimiento de despliegue:** `Backend/wms-api/deploy/staging/README.md` y `scripts/deploy-staging.sh`.
-6. **Contexto de staging:** `docs/planes/migracion-staging/resultados/guia-pruebas-operarios.md`. Staging ya está en manos de operarios, con cuentas `operario.*` y datos de práctica P1-P6.
+6. **Contexto de staging:** `docs/planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md`. Staging ya está en manos de operarios, con cuentas `operario.*` y datos de práctica P1-P6.
 
 ## Situación de partida
 - **Staging hoy:** BE `84c712f` / FE `8527144`, con 11 migraciones. Tiene:
@@ -142,7 +142,7 @@ Redespliegas staging **sin recrear la base**, verificas el selector con las cuen
    - en `DEF-F11-022`, `025` y `027`, una fila «Verificado» (staging, fecha y hashes) o «Reabierto»;
    - los defectos nuevos van desde `DEF-F11-028`, con ficha propia;
    - actualiza `INDICE.md`: estados, totales y una nota de actualización en el encabezado.
-4. **Plan de migración** (`docs/planes/migracion-staging/plan-migracion-legacy-staging.md`): agrega una línea al estado de la Fase 5 con la fecha, los hashes, «sin migraciones», los respaldos y el veredicto.
+4. **Plan de migración** (`docs/planes/sprints-anteriores/migracion-staging/plan-migracion-legacy-staging.md`): agrega una línea al estado de la Fase 5 con la fecha, los hashes, «sin migraciones», los respaldos y el veredicto.
 5. **Guía de operarios.** Si `guia-pruebas-operarios.md` necesita algo más tras ver el selector en staging, anótalo como pendiente. No la edites en esta fase.
 6. **Resumen al usuario y mensajes de commit propuestos.** Cada mensaje termina con la línea de coautoría de tu modelo:
    - frontend: `docs(qa): selector de conductor verificado en staging`;

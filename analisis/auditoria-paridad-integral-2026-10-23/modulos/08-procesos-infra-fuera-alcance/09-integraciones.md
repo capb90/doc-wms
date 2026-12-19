@@ -21,7 +21,7 @@ Host → `DatabaseBackupBackgroundService.ExecuteAsync` (`B/Wms.Api/BackgroundJo
 → `BackupService.RunScheduledAsync` (`BackupService.cs:79-104`): `ShouldRunToday` decide si corre y `ScheduledKind` si es `Daily` o `Monthly`
 → T-01 desde `ExecuteAsync`.
 
-Configuración: `B/deploy/staging/compose.staging.yaml:78-82`. Validado: corrida `96640179` `Daily` `Succeeded` el 07/10 a las 02:00 (`D/planes/migracion-staging/resultados/informe-fase-5.md:44,136-137`).
+Configuración: `B/deploy/staging/compose.staging.yaml:78-82`. Validado: corrida `96640179` `Daily` `Succeeded` el 07/10 a las 02:00 (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-5.md:44,136-137`).
 
 ### T-03 · Restauración (CF-V080.e)
 
@@ -29,7 +29,7 @@ Operador con SSH al servidor → `docker cp` del `.dump` → `pg_restore --clean
 
 ### T-04 · Carga de un CSV legacy (CF-V081.a)
 
-Exportación MySQL fuera de la aplicación, con las consultas de `D/planes/paridad-legacy/plan-backend-paridad-legacy.md` §C.6. CSV con `;` en UTF-8.
+Exportación MySQL fuera de la aplicación, con las consultas de `D/planes/sprints-anteriores/paridad-legacy/plan-backend-paridad-legacy.md` §C.6. CSV con `;` en UTF-8.
 → `POST /api/v1/administration/legacy-import/{entity}` (multipart: `file`, `headerRows`, `dryRun`) → `LegacyImportController.Import` (`B/Wms.Api/Controllers/v1/LegacyImportController.cs:39-54`): `AdminOnly`; archivo vacío → 400
 → `ImportLegacyFileCommandHandler.Handle` (`…/Commands/ImportLegacyFile/ImportLegacyFileCommandHandler.cs:23-97`). Hace en orden:
   1. `ParseEntity`: entidad desconocida → 400.
@@ -51,7 +51,7 @@ CSV de depósitos reexportado el día del corte → `POST …/legacy-import/reco
   2. `LoadAsync(número legacy)`: depósito migrado, productos, levantes y movimientos que no son `MigrationOpening`.
   3. `DepositReconciler.Reconcile`.
 
-→ `DepositReconciliationDto` (resumen, filas y errores). No escribe nada (verificado en `D/planes/migracion-staging/resultados/informe-fase-1.md:127-133`).
+→ `DepositReconciliationDto` (resumen, filas y errores). No escribe nada (verificado en `D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-1.md:127-133`).
 
 ### T-06 · Apertura de la facturación de los migrados (CF-V081.d)
 
@@ -60,7 +60,7 @@ Tarifas configuradas a mano (P13, `DEC-041`) → `POST …/legacy-import/open-bi
   2. `Commit`.
   3. `StorageBillingNotifier.NotifyBillingWarningsAsync`, que avisa a Facturación de la TRM pendiente y de las advertencias.
 
-→ `[{ id, número, número legacy, Opened | Skipped | Failed, mensaje }]`. Validado: 128 Opened en staging (`D/planes/migracion-staging/resultados/informe-fase-3.md:27,192`).
+→ `[{ id, número, número legacy, Opened | Skipped | Failed, mensaje }]`. Validado: 128 Opened en staging (`D/planes/sprints-anteriores/migracion-staging/resultados/informe-fase-3.md:27,192`).
 
 ### T-07 · Aviso en tiempo real (CF-V082)
 

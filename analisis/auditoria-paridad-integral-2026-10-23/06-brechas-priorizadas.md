@@ -1,8 +1,8 @@
 # 06 — Brechas priorizadas
 
 > **Fecha:** 2026-10-23. Auditoría estática. Consolida los 8 registros `modulos/<NN>-<modulo>/08-brechas.md` sin repetir su análisis.
-> **Actualización del 2026-10-24:** las 20 brechas del plan `planes/plan-cerrado-brechas-paridad-p1-2026-10-23.md` (más BR-07-001 y, en parte, BR-07-004 y BR-07-005) se implementaron en las fases 1 a 12 del plan; la columna «Estado» del §4 lo dice por brecha. Falta el despliegue y el QA en staging (fase 13) y corregir DEF-F11-028. La auditoría se escribió el 2026-10-23, antes de esas correcciones; el resto de este documento describe ese momento.
-> **Ninguna brecha estaba corregida ni se había implementado nada al escribir esta auditoría.** Ninguna duplica una ficha `DEF-*` abierta: los agentes revisaron `docs/qa/resultados/defectos/` y `docs/planes/migracion-staging/resultados/defectos/` antes de registrar cada una, y citan las fichas relacionadas.
+> **Actualización del 2026-10-24:** las 20 brechas del plan `planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23.md` (más BR-07-001 y, en parte, BR-07-004 y BR-07-005) se implementaron en las fases 1 a 12 del plan; la columna «Estado» del §4 lo dice por brecha. Falta el despliegue y el QA en staging (fase 13) y corregir DEF-F11-028. La auditoría se escribió el 2026-10-23, antes de esas correcciones; el resto de este documento describe ese momento.
+> **Ninguna brecha estaba corregida ni se había implementado nada al escribir esta auditoría.** Ninguna duplica una ficha `DEF-*` abierta: los agentes revisaron `docs/qa/resultados/defectos/` y `docs/planes/sprints-anteriores/migracion-staging/resultados/defectos/` antes de registrar cada una, y citan las fichas relacionadas.
 
 ## 1. Conteo
 

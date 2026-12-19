@@ -5,7 +5,7 @@
 > 2. Copia el bloque de abajo y cambia `FASE = 1` por la fase que toca: de la 1 a la 5, en orden.
 > 3. Al terminar, el agente entrega el resumen y los mensajes de commit. Tú haces los commits (`DEC-003`) y lanzas la fase siguiente en otra sesión nueva.
 >
-> **Plan:** `docs/planes/plan-cerrado-correccion-dec-057-2026-10-26.md`.
+> **Plan:** `docs/planes/sprints-anteriores/plan-cerrado-correccion-dec-057-2026-10-26.md`.
 > **Modelo recomendado:** Opus 5.5 para las fases 1 a 4; Sonnet 5.5 para la 5.
 >
 > Cuando termine la fase 5 y se haga su commit, este prompt se mueve a `docs/archivo/prompts/dec-057/`, y sigue la fase 13 con `prompt-fase-13-staging-2026-10-26.md`.
@@ -18,7 +18,7 @@ FASE = 1
 Eres el ejecutor de la fase indicada arriba del plan cerrado de corrección de la revisión de DEC-057 y de los ajustes visuales de DEC-058, en el WMS de Bodegas Asociadas. El plan ya está aprobado: impleméntalo tal como está, sin rediseñarlo. Ejecutas SOLO esa fase.
 
 ## Lee primero
-1. docs/planes/plan-cerrado-correccion-dec-057-2026-10-26.md completo:
+1. docs/planes/sprints-anteriores/plan-cerrado-correccion-dec-057-2026-10-26.md completo:
    - §0, las instrucciones;
    - §1, las decisiones C1–C5, U1–U9, B1–B9 y K1–K5, que mandan sobre el resto del plan;
    - la sección de tu fase;
@@ -34,7 +34,7 @@ Eres el ejecutor de la fase indicada arriba del plan cerrado de corrección de l
    | 5 | §6 | Documentación y QA |
 
 2. docs/contexto/decisiones.md: DEC-057, DEC-058, DEC-010 y DEC-005.
-3. En las fases 1 y 3, las decisiones D1, D12 y D13 de docs/planes/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md.
+3. En las fases 1 y 3, las decisiones D1, D12 y D13 de docs/planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md.
 4. Backend/wms-api/AGENTS.md, Frontend/wms/AGENTS.md, docs/contexto/convenciones-tecnicas.md y docs/procesos/flujo-de-trabajo-agentes.md.
 5. Para verificar en pantalla, docs/procesos/verificacion-local.md.
 
