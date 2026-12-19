@@ -7,4 +7,4 @@
 
 | Plan | Fecha | Estado | Notas |
 | --- | --- | --- | --- |
-| `planes/sprint-12/plan-maestro-sprint-12-2026-12-19.md` | 2026-12-19 | **Propuesto; fase 1 redactada, espera la aprobación del usuario** | Tres fases con aprobación del usuario entre cada una. Organización de `planes/` hecha el 2026-12-19. Fase 1: `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md` (57 hallazgos, 11 choques con decisiones vigentes, `C-201` a `C-206` respondidas) |
+| `planes/sprint-12/plan-maestro-sprint-12-2026-12-19.md` | 2026-12-19 | **Propuesto; fase 1 aprobada el 2026-12-19; fase 2 lista para arrancar** | Tres fases con aprobación del usuario entre cada una. Organización de `planes/` hecha el 2026-12-19 (docs `ebdac7a`). Fase 1: `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md` (57 hallazgos, 11 choques con decisiones vigentes, `C-201` a `C-208`). Fase 2: `planes/sprint-12/prompt-analisis-funcional-fase-2-2026-12-19.md` |

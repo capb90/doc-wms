@@ -5,7 +5,7 @@ Material de la visita a Bodegas Asociadas del 2026-12-18, en la que se terminó 
 | Archivo | Qué tiene |
 | --- | --- |
 | `Hallazgos.docx` | **Fuente original**, escrita por el usuario: 49 puntos en ocho secciones y una indicación de entrega. La consolidación cita la versión con sha256 `de4ea61f…f072da`; si el documento cambia, hay que rehacer el cruce de los párrafos cambiados |
-| `fase_1-consolidacion-hallazgos-2026-12-19.md` | **Fase 1.** Consolidación documental: 57 hallazgos atómicos (`H-201` a `H-257`) por módulo, con tipo, origen, cita literal, lectura y vínculos con las decisiones vigentes, el levantamiento de noviembre y los planes del sprint 11; 11 choques con decisiones vigentes; 12 agrupaciones (`AG-2xx`), 5 propuestas no aprobadas (`PR-2xx`), 5 referencias visuales (`RV-2xx`), 6 aclaraciones del usuario (`C-201` a `C-206`), matriz de trazabilidad y consideraciones para la fase 2. Anexo A: transcripción literal (`P-01` a `P-50`) |
+| `fase_1-consolidacion-hallazgos-2026-12-19.md` | **Fase 1, aprobada el 2026-12-19.** Consolidación documental: 57 hallazgos atómicos (`H-201` a `H-257`) por módulo, con tipo, origen, cita literal, lectura y vínculos con las decisiones vigentes, el levantamiento de noviembre y los planes del sprint 11; 11 choques con decisiones vigentes; 12 agrupaciones (`AG-2xx`), 5 propuestas no aprobadas (`PR-2xx`), 5 referencias visuales (`RV-2xx`), 8 aclaraciones del usuario (`C-201` a `C-208`), matriz de trazabilidad y consideraciones para la fase 2. Anexo A: transcripción literal (`P-01` a `P-50`) |
 
 ## Fuentes fuera del repo
 

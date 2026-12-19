@@ -1,6 +1,6 @@
 # Plan maestro del sprint 12 — levantamiento de diciembre de 2026
 
-> **Fecha:** 2026-12-19. **Estado:** Propuesto por el usuario el 2026-12-19 (tres fases); fase 1 redactada, espera su aprobación.
+> **Fecha:** 2026-12-19. **Estado:** Propuesto por el usuario el 2026-12-19 (tres fases). **Fase 1 aprobada el 2026-12-19**; fase 2 lista para arrancar.
 > **Corte:** `v1.0.0-rc.9` en staging (2026-12-17) · Backend `develop` `7fbcd710` · Frontend `develop` `96583f6`.
 > **Tablero del sprint:** `planes/sprint-12/README.md`. **Material del levantamiento:** `levantamiento-2026-12/README.md`.
 
@@ -70,9 +70,9 @@ Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`
 
 | Fase | Estado | Fecha | Commits | Notas |
 | --- | --- | --- | --- | --- |
-| Organización de `planes/` | Ejecutada | 2026-12-19 | docs (este commit) | La raíz quedó con el índice y las carpetas por sprint: `sprint-12/`, `sprint-11/` y `sprints-anteriores/`. Los planes de septiembre y octubre pasaron a `sprints-anteriores/` sin renombrarse; los prompts ejecutados, a `archivo/prompts/`; el índice de análisis, a `analisis/README.md`. Se corrigieron las referencias del hub, de los `AGENTS.md` de los repos y de las herramientas de exportación de `db_legacy/trabajo/consultas/` |
-| 1. Consolidación documental | **Redactada; espera la aprobación del usuario** | 2026-12-19 | docs (este commit) | `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md`: 57 hallazgos (`H-201` a `H-257`), 11 choques con decisiones vigentes, 12 agrupaciones. Los seis pendientes de aclaración se respondieron el 2026-12-19 (`C-201` a `C-206`) |
-| 2. Análisis funcional | Pendiente | — | — | Empieza con la fase 1 aprobada |
+| Organización de `planes/` | Ejecutada | 2026-12-19 | docs `ebdac7a`; BE `2f8f8ec0`; FE `e302e8d` (rutas en los `AGENTS.md`) | La raíz quedó con el índice y las carpetas por sprint: `sprint-12/`, `sprint-11/` y `sprints-anteriores/`. Los planes de septiembre y octubre pasaron a `sprints-anteriores/` sin renombrarse; los prompts ejecutados, a `archivo/prompts/`; el índice de análisis, a `analisis/README.md`. Se corrigieron las referencias del hub, de los `AGENTS.md` de los repos y de las herramientas de exportación de `db_legacy/trabajo/consultas/` |
+| 1. Consolidación documental | **Aprobada por el usuario el 2026-12-19** («Solo tengo estos dos comentarios. y apruebo») | 2026-12-19 | docs `ebdac7a` y este commit | `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md`: 57 hallazgos (`H-201` a `H-257`), 11 choques con decisiones vigentes, 12 agrupaciones. Seis pendientes respondidos (`C-201` a `C-206`) y dos comentarios al aprobar: H-224 soporta los dos casos de cobro (`C-207`) y la auditoría suma volumen y acceso restringido (`C-208`) |
+| 2. Análisis funcional | **Lista para arrancar** | 2026-12-19 | — | Prompt: `planes/sprint-12/prompt-analisis-funcional-fase-2-2026-12-19.md` (sesión propia, Opus 5.5, esfuerzo alto) |
 | 3. Plan de trabajo e implementación | Pendiente | — | — | Empieza con la fase 2 aprobada |
 
 ## 6. Riesgos

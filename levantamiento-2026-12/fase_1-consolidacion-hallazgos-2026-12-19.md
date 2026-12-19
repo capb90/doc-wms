@@ -1,5 +1,7 @@
 # Consolidación de hallazgos — visita del 2026-12-18 (fase 1)
 
+**Estado: aprobada por el usuario el 2026-12-19** («Solo tengo estos dos comentarios. y apruebo»), con los dos comentarios registrados como `C-207` y `C-208`.
+
 Corte: 2026-12-19. Fase 1 del sprint 12 (`planes/sprint-12/plan-maestro-sprint-12-2026-12-19.md` §3.1). Versión del sistema en la visita: `v1.0.0-rc.9` en staging · Backend `develop` `7fbcd710` · Frontend `develop` `96583f6`.
 
 > **Alcance.** Documento solo documental. Organiza, depura y clasifica lo que se recogió en la visita, y conserva de dónde salió cada cosa. No lee código para juzgar un hallazgo, no decide comportamientos, no prioriza ni estima. Todo lo que el documento pide es una **solicitud**: ninguna pasa a la fase 2 como comportamiento aprobado, y las soluciones que el texto sugiere se registran como **propuestas no aprobadas** (`PR-2xx`).
@@ -14,7 +16,7 @@ Corte: 2026-12-19. Fase 1 del sprint 12 (`planes/sprint-12/plan-maestro-sprint-1
 2. Separa los párrafos que traen varios pedidos: los 49 puntos dan **57 hallazgos atómicos** (`H-201` a `H-257`).
 3. Clasifica cada hallazgo por módulo, pantalla, tipo y origen.
 4. Lo vincula con las decisiones vigentes (`DEC-xxx`), con el levantamiento de noviembre (`H-0xx`, `PR-xx`, `AF-xx`) y con el plan del sprint 11 donde se construyó lo que toca, y **marca los choques** con decisiones vigentes para que la fase 2 se los muestre al usuario.
-5. Agrupa los temas que cruzan módulos (`AG-2xx`), registra las referencias visuales (`RV-2xx`) y las aclaraciones del usuario (`C-201` a `C-206`).
+5. Agrupa los temas que cruzan módulos (`AG-2xx`), registra las referencias visuales (`RV-2xx`) y las aclaraciones del usuario (`C-201` a `C-208`).
 
 **Tipos de hallazgo.**
 
@@ -41,7 +43,7 @@ Corte: 2026-12-19. Fase 1 del sprint 12 (`planes/sprint-12/plan-maestro-sprint-1
 | F2 | Informe diario de mercancías ingresadas del legacy, del 2026-12-18 | `documentos/Levantamiento 2026-12/INFORME INGRESO.pdf`, **fuera del repo** | Formato que cita P-45 (`RV-204`) |
 | F3 | Inventario manual del operario | `documentos/inventario_manual.xlsx`, **fuera del repo** | Control de levantes que el operario lleva a mano (`RV-205`) |
 | F4 | Lienzo de Claude Design «Modales de bodega simplificados» | <https://claude.ai/artifact/C4ASXj7VRAeNeLZBRWc1DU> (versión `1797686594-a5f0`) | Rediseño de Recepción física y Ejecutar salida, y tres opciones de inventario en una vista (`RV-201` a `RV-203`) |
-| F5 | Aclaraciones del usuario a esta consolidación (2026-12-19) | §2.1 | `C-201` a `C-206` |
+| F5 | Aclaraciones del usuario a esta consolidación y comentarios al aprobarla (2026-12-19) | §2.1 | `C-201` a `C-208` |
 | Ref. | Decisiones, levantamiento de noviembre y planes del sprint 11 | `contexto/decisiones.md`, `levantamiento-2026-11/`, `planes/sprint-11/` | Solo para los vínculos; las citas se verificaron en `decisiones.md` |
 
 Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`.
@@ -56,6 +58,8 @@ Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`
 | C-204 | PA-204 | P-44, «reports/policies en el menú cambiarlo a Facturación»: ¿qué cambia? | «Es mover el ítem del menú que está en el grupo de Aduana pasarlo al de Facturación, es un cambio en el menú» | H-252 |
 | C-205 | PA-205 | P-45, «quitar los pesos» del Diario de ingresos: ¿cuáles? | «Quitar todos»: el diario de ingresos no lleva ninguna columna de peso | H-253 |
 | C-206 | PA-206 | P-33, «se divide kg/1000 y se aproxima al mayor si está por encima .5»: ¿cómo se redondea? | «Entera; ,5 sube»: 32,2 t → 32 t; 32,5 t → 33 t; 32,6 t → 33 t | H-241 |
+| C-207 | — (comentario al aprobar) | H-224 | «Debe soportar los dos casos, el actual y ampliar al que se describe H-224»: se conserva el cobro de hoy (una vez por guía) y se agrega el de un cobro por cada depósito de la guía consolidada | H-224 |
+| C-208 | — (comentario al aprobar) | H-256 | «Adicional la tabla de auditoría genera demasiados registros que no se van a leer. También analizar si hay alguna posibilidad de encriptar la info o utilizar una base de datos alterna para que la DIAN no tenga acceso a estos datos, solo se quiere que administración o un superusuario los vea» | H-256 |
 
 ## 3. Resumen
 
@@ -79,7 +83,7 @@ Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`
 | Propuestas no aprobadas (`PR-2xx`) | 5 |
 | Referencias visuales (`RV-2xx`) | 5 |
 | Agrupaciones (`AG-2xx`) | 12 |
-| Aclaraciones (`C-2xx`) | 6; pendientes de aclaración abiertos: 0 |
+| Aclaraciones (`C-2xx`) | 8 (seis respuestas a pendientes y dos comentarios al aprobar); pendientes de aclaración abiertos: 0 |
 
 **Párrafos que se separaron:** P-05 (H-205 y H-206), P-19 (H-220 y H-221), P-27 (H-229 a H-232), P-28 (H-233 y H-234) y P-29 (H-235 a H-237).
 
@@ -300,12 +304,12 @@ Formato: módulo y pantalla; tipo, origen y estado; qué se dijo (cita de F1 con
 - **Lectura:** «Confirmar» sale del menú «Acciones» y queda como botón visible a su lado.
 - **Vínculos:** noviembre AF-73, PR-17; P-F05 D39 («Confirmar» dentro del menú «Acciones»). Agrupación AG-203.
 
-#### H-224 — Guías consolidadas: un cobro por cada depósito
+#### H-224 — Guías consolidadas: también un cobro por cada depósito
 
 - **Pantalla:** cobro de la guía de salida.
-- **Tipo:** Ajuste · **Origen:** Operarios · **Estado:** Consolidado con aclaración (C-203) · **⚠ Choca** con `DEC-080` (AF-33).
+- **Tipo:** Ajuste · **Origen:** Operarios · **Estado:** Consolidado con aclaración (C-203, C-207) · **⚠ Choca** con `DEC-080` (AF-33), que se amplía.
 - **Qué se dijo (P-22):** «Actualmente para las guías consolidadas (más de 1 deposito), se cobra por guía, en el nuevo sistema solo se permite el cobro de 1 guía, ampliar el cobro para soportar el caso actual.»
-- **Lectura (C-203):** una guía que lleva varios depósitos debe generar un cobro por cada depósito; hoy la v2 la cobra una sola vez.
+- **Lectura (C-203, C-207):** el sistema debe soportar los dos casos: el de hoy, en que la guía se cobra una sola vez, y el de una guía consolidada que genera un cobro por cada depósito que lleva. Cuándo aplica cada uno lo define la fase 2.
 - **Vínculos:** `DEC-080`, que acoge AF-33 («una guía, un cobro»: cada guía se cobra una vez aunque la global reúna varios tiquetes); `DEC-041`; noviembre AF-32, H-042, PR-21; `planes/sprint-11/f01-nucleo/plan-cerrado-f2-f01-nucleo-2026-11-21.md` D36, D47; P-F06 D3. Agrupación AG-205.
 
 #### H-225 — La banda de la etiqueta dice «Inspección física»
@@ -569,10 +573,12 @@ Formato: módulo y pantalla; tipo, origen y estado; qué se dijo (cita de F1 con
 #### H-256 — Auditoría que cuente la historia de un depósito
 
 - **Pantalla:** `/admin/audit`.
-- **Tipo:** Rediseño · **Origen:** Usuario, a partir de comentarios de la administración (C-201) · **Estado:** Consolidado con aclaración (C-201: con diseño previo en Claude Design).
+- **Tipo:** Rediseño (con análisis de volumen y de acceso) · **Origen:** Usuario, a partir de comentarios de la administración (C-201) · **Estado:** Consolidado con aclaración (C-201: con diseño previo en Claude Design; C-208).
 - **Qué se dijo (P-49):** «Rediseñar la auditoria "/admin/audit" la tabla es confusa para una persona no tecnológica. El objetivo principal de la auditoria es que el administrador pueda ver lo que paso con un depósito (durante todo el flujo) o una entrada de solo bascula y los cambios que se hicieron, desde la información que se ingresó inicialmente y la edición que se hicieron de los datos, el motivo (si lo tiene) y quien lo realizo. Algo similar a una trazabilidad pero que muestra es la evolución de los datos, Especialmente controlar el dinero y los datos clave que pueden conllevar a multas o sanciones por parte de la DIAN. Algunas ocasiones se han cometido errores humanos que conllevaron a sanciones y no se pudo saber quién fue el responsable y lo que paso.»
 - **Lectura:** la tabla de auditoría no la entiende alguien sin formación técnica. Se pide una vista que muestre, para un depósito o una entrada de solo báscula, cómo evolucionaron sus datos desde el registro inicial: cada edición, su motivo y quién la hizo, con foco en el dinero y en los datos que pueden causar sanciones de la DIAN. El origen es que hubo errores con sanción sin que se supiera quién los cometió.
-- **Vínculos:** `DEC-124` (D9, auditoría de las correcciones de peso, solo Admin); `DEC-055` (los procesos automáticos no dejan `audit_logs`); noviembre AF-127; `planes/sprint-11/f02-base/plan-cerrado-f2-f02-base-2026-11-21.md` (Auditoría). Agrupaciones AG-206 y AG-212.
+- **Comentario al aprobar (C-208):** «Adicional la tabla de auditoria genera demaciados registros que no se van a leer. Tambien analizar si hay alguna posibilidad de encriptar la info o utilizar una base de datos alterna para que la DIAN no tenga acceso a estos datos, solo se quiere que administración o un superusuario los vea.»
+- **Lectura de C-208:** además del rediseño, se pide revisar el volumen de la auditoría (hoy guarda muchos registros que nadie va a leer) y analizar cómo restringir su consulta a la administración o a un superusuario: cifrar la información o guardarla en una base de datos aparte.
+- **Vínculos:** `DEC-124` (D9, auditoría de las correcciones de peso, solo Admin); `DEC-055` (los procesos automáticos no dejan `audit_logs`); `DEC-030` (seis roles: hoy no existe un «superusuario»); noviembre AF-127; `planes/sprint-11/f02-base/plan-cerrado-f2-f02-base-2026-11-21.md` (Auditoría). Agrupaciones AG-206 y AG-212.
 
 #### H-257 — Vista para el dueño con los datos del negocio
 
@@ -646,7 +652,7 @@ Cada párrafo del documento tiene destino; no queda ninguno sin tratar.
 | P-19 | Comercio Exterior | H-220, H-221 | — | AG-201 |
 | P-20 | Comercio Exterior | H-222 | — | AG-201 |
 | P-21 | Comercio Exterior | H-223 | — | AG-203 |
-| P-22 | Comercio Exterior | H-224 | C-203 | AG-205 |
+| P-22 | Comercio Exterior | H-224 | C-203, C-207 | AG-205 |
 | P-23 | Comercio Exterior | H-225 | — | AG-209 |
 | P-24 | Comercio Exterior | H-226 | PR-202 | — |
 | P-25 | Comercio Exterior | H-227 | — | AG-207 |
@@ -673,7 +679,7 @@ Cada párrafo del documento tiene destino; no queda ninguno sin tratar.
 | P-46 | Reportes | H-254 | — | — |
 | P-47 | Configuración | H-255 | — | AG-209 |
 | P-48 | Auditoría y Administración | — | Indicación de entrega: este lote va al final (§1, plan maestro §3.3) | AG-212 |
-| P-49 | Auditoría y Administración | H-256 | C-201 | AG-206, AG-212 |
+| P-49 | Auditoría y Administración | H-256 | C-201, C-208 | AG-206, AG-212 |
 | P-50 | Auditoría y Administración | H-257 | C-201 | AG-206, AG-212 |
 
 ## 9. Consideraciones para la fase 2
@@ -686,7 +692,9 @@ Cada párrafo del documento tiene destino; no queda ninguno sin tratar.
 6. **Rediseños antes del código (AG-206).** Inventario (H-216 con H-251), modales de Bodega (H-214, con F4 como punto de partida), detalle de la factura (H-250), auditoría (H-256) y vista del dueño (H-257). Se hacen en Claude Design con los estilos de la app (`contexto/patrones-de-interfaz.md` y el aspecto de `localhost:3000`). Los dos últimos van en el lote final (P-48).
 7. **Datos por confirmar en el código.** Qué alertas de Bodega se repiten y por qué (H-201, con P-F04 D35–D36); qué muestra hoy el PDF como responsable (H-217); qué hace hoy el cobro de una guía consolidada (H-224); por qué el PDF consolidado imprime un solo servicio (H-244); qué pesos faltan en Pendientes › Báscula (H-247).
 8. **Puntos con más de una lectura.** Qué es una «línea» en Pendientes (H-246); el formato del país bajo la placa, que el texto escribe «ECU, CO» (H-240); si «Cancelada» sigue existiendo en Salidas (H-236); el diario de ingresos sin pesos se aparta del legacy, que trae «PESO Kg» (H-253, C-205).
-9. **Contexto de operación.** Un descargue puede tardar hasta una semana (H-213): afecta las alertas de atraso, la marca «sobre vehículo» y los tiempos de la recepción.
+9. **Información interna frente a la DIAN (H-211, H-212, H-256).** Ocultar «sobre vehículo» y restringir la auditoría a la administración son controles internos. El análisis debe separar lo que es control interno de lo que la norma aduanera obliga a registrar, conservar o poner a disposición de la DIAN como depósito habilitado, y confirmar con el usuario que ninguna de las opciones (ocultar en pantalla, restringir por rol, cifrar o llevar la auditoría a otra base) deja de cumplir esas obligaciones.
+10. **Volumen de la auditoría (C-208).** Qué se registra hoy en `audit_logs`, cuánto crece y qué sirve para reconstruir la historia de un depósito; de ahí sale qué conservar, resumir o dejar de registrar.
+11. **Contexto de operación.** Un descargue puede tardar hasta una semana (H-213): afecta las alertas de atraso, la marca «sobre vehículo» y los tiempos de la recepción.
 
 ## Anexo A. Transcripción literal de `Hallazgos.docx`
 
