@@ -3,7 +3,7 @@
 > **Fecha:** 20 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-20.
 > **Origen:**
 > - `DEC-126` (`contexto/decisiones.md:931`) y el análisis funcional `levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md` (`RQ-201` a `RQ-258`, `AF-201` a `AF-321`), con los diseños del lienzo «Sprint 12 · Rediseños de la fase 2» (§0.4 del análisis);
-> - lo que ya estaba decidido en el pedido (`planes/sprint-12/prompt-plan-implementacion-fase-3-2026-12-19.md`);
+> - lo que ya estaba decidido en el pedido (`archivo/prompts/sprint-12/prompt-plan-implementacion-fase-3-2026-12-19.md`);
 > - las respuestas del usuario a la ronda de preguntas del 2026-12-20 (`M-201` a `M-212`) y las seis preguntas de §5 del análisis, cerradas el mismo día (`M-213` a `M-218`), y su ajuste del nombre de la ubicación (`M-219`).
 >
 > **Base de código leída:** BE `develop` `2f8f8ec0` · FE `develop` `e302e8d` · docs `main` `3cefae0`. Los tres repos estaban limpios. Staging corre `v1.0.0-rc.9`.
