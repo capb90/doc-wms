@@ -28,6 +28,7 @@ Todo cambio que no sea trivial empieza con un **plan cerrado y sin ambigüedades
 
 - En la fase 2 se trabaja con ramas (`DEC-081`): `fase-2` en cada repo de código y una rama `f2/fNN-<tema>` por feature. El resto de los cambios sale de `develop` en su propia rama y vuelve a `develop`.
 - El agente hace commit al cerrar cada fase, push de su rama y las fusiones que fija el plan maestro de la fase 2 §5.3. `fase-2` pasa a `develop` solo después de la QA del usuario.
+- En el sprint 12 cada frente trabaja en `s12/fNN-<tema>` desde `develop` y vuelve a `develop` después de su integración y de la QA del usuario (`DEC-127`; plan maestro de implementación del sprint 12, §5.2).
 - Una fase a la vez, en el orden del plan. Cada fase parte del código que dejó la anterior.
 - Si el texto del plan choca con una de sus decisiones en un caso borde, gana la decisión. Se aplica y se menciona en una línea, sin pedir aprobación (`DEC-002`).
 - Los defectos bloqueantes que aparezcan se corrigen antes de pasar a la fase siguiente.
@@ -55,6 +56,8 @@ Toda fase cierra con:
 - Los casos QA de la fase en PASA, si el plan los define.
 
 Informa las cifras: número de pruebas y errores de lint, antes y después.
+
+En el sprint 12, cada fase corre las pruebas de lo que tocó y la suite completa corre en `develop` antes de cada despliegue de lote (`DEC-127`; plan maestro de implementación del sprint 12, §6).
 
 ## 6. Corrección de defectos
 

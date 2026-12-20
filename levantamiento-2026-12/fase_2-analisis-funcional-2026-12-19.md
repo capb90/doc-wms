@@ -1077,6 +1077,7 @@ stateDiagram-v2
 - El código y el nombre de la ubicación del sistema son `PATIO-V` en todas las pantallas, reportes, exportes, en la ficha del QR y en el aviso de que no se puede borrar.
 - Ninguna pantalla de inventario ni ningún exporte dice «Sobre vehículo».
 - Facturación calcula igual que hoy.
+- **Precisado el 2026-12-20 (M-219 del plan maestro de implementación del sprint 12):** el código y el nombre de la ubicación del sistema los cambia el usuario cuando quiera en Administración › Ubicaciones; `PATIO-V` es el valor inicial. En ninguna parte de la app sale «sobre el vehículo»: la marca de la entrada y la fórmula de Facturación toman el nombre configurado.
 
 **RQ-232 — Exportes aduaneros: nacionalizado y no nacionalizado** (H-251; `AF-259`, `AF-260`)
 - **Nacionalizado:** los depósitos de importación «Nacionalizado» con saldo.

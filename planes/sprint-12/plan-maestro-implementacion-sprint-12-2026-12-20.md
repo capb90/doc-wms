@@ -490,7 +490,7 @@ Cada lote sigue `D/procesos/despliegue-staging.md` y el runbook `B/deploy/stagin
 | R11 | Tras cada despliegue quedan datos de prueba incoherentes en staging (M-205 a M-207) | Aceptado por el usuario: los operarios hacen pruebas nuevas. El registro del despliegue lo dice |
 | R12 | Un frente del lote siguiente termina antes de que se despliegue el anterior y espera en su rama | Aceptado (§4, regla 6). Al fusionar, trae `develop` y repite las pruebas de lo tocado |
 | R13 | Videos, manuales y casos QA de la campaña quedan desactualizados | Fuera de este alcance; cada registro de despliegue lista lo que cambió para los operarios |
-| R14 | Los `AGENTS.md` y `procesos/flujo-de-trabajo-agentes.md` hablan de `fase-2` y `f2/fNN`, y de la suite completa en cada fase | Propuesta de texto en el anexo A, que se aplica solo con el «sí» del usuario |
+| R14 | Los `AGENTS.md` y `procesos/flujo-de-trabajo-agentes.md` hablan de `fase-2` y `f2/fNN`, y de la suite completa en cada fase | Anexo A, aplicado el 2026-12-20 con el «sí» del usuario |
 | R15 | La DIAN no permite dejar mercancía sobre el vehículo y la bodega lo hace (M-215). Con `PATIO-V` o el nombre que el cliente elija (M-219), en una inspección los reportes muestran una ubicación de bodega mientras la mercancía sigue en el vehículo, y eso puede leerse como ocultar la práctica | Decisión del cliente, registrada aquí. La marca de la entrada se conserva y no se borra ningún dato. El nombre lo cambia el usuario cuando quiera, si su asesor aduanero lo pide |
 
 ---
@@ -589,13 +589,13 @@ Al terminar tu parte, marca este prompt «Ejecutado» en su encabezado, actualiz
 
 ## 12. Confirmado al aprobar
 
-- **Q1 — La planilla de envío del depósito (S10).** `AF-236` dice «la de hoy se copia a las entradas», y el cuarto criterio de `RQ-223` pide que, tras la migración, las entradas de un depósito con planilla la muestren (`A/` §2.4 d regla 5 y f). Con M-205 a M-207 («no gastar tiempo arreglando datos de staging que son de prueba»), este plan no la copia y conserva la columna del depósito. El usuario aprobó el plan así el 2026-12-20: la planilla no se copia. Los anexos A.1 a A.5 siguen sin aplicar y esperan su «sí» uno por uno.
+- **Q1 — La planilla de envío del depósito (S10).** `AF-236` dice «la de hoy se copia a las entradas», y el cuarto criterio de `RQ-223` pide que, tras la migración, las entradas de un depósito con planilla la muestren (`A/` §2.4 d regla 5 y f). Con M-205 a M-207 («no gastar tiempo arreglando datos de staging que son de prueba»), este plan no la copia y conserva la columna del depósito. El usuario aprobó el plan así el 2026-12-20: la planilla no se copia. Los anexos A.1 a A.5 se aplicaron después, el mismo día, con su «sí».
 
 ---
 
-## Anexo A — Cambios propuestos al hub y a los `AGENTS.md` (no aplicados)
+## Anexo A — Cambios al hub y a los `AGENTS.md` (aplicados)
 
-Se aplican solo con el «sí» del usuario. Este plan no los ejecuta.
+Aplicados el 2026-12-20 con el «sí» del usuario, con este texto. A.1 llevó además las marcas «*Precisada por `DEC-127`*» en `DEC-081` y `DEC-126`.
 
 **A.1 `contexto/decisiones.md`** — decisión nueva al final de la sección 10:
 

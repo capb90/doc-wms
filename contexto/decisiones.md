@@ -346,6 +346,8 @@ Respuestas del usuario a las diferencias con el legacy que no tenían decisión,
 - **La salida en Borrador reserva stock** (precisa AF-30): lo disponible para otra salida ya descuenta lo que reservan las salidas en Borrador; confirmar emite la guía y descuenta el stock (AF-36).
 - **Fuente:** el usuario, en la sesión del 2026-11-20.
 
+*Precisada por `DEC-127` (2026-12-20): en el sprint 12 cada frente trabaja en `s12/fNN-<tema>` desde `develop` y vuelve a `develop` después de su integración y de la QA del usuario, en el orden de cuatro lotes.*
+
 **DEC-082 — Formato numérico es-CO** (2026-11-26, QA manual de F05). Todo número que el sistema muestra, imprime o escribe sale en es-CO: coma decimal y punto de miles (`1.234,56`), con una sola utilidad por repo (`app/shared/utils/format.ts` en el frontend, `WmsCulture` en el backend). COP sin decimales; otras monedas con 2; pesos, cantidades, porcentajes y TRM con hasta 2, sin ceros de relleno. Los campos numéricos aceptan la coma y también el punto como separador decimal. Confirma CHG-88 (`DEF-F10-006`) y responde el hallazgo 7b de `planes/sprint-11/qa-manual/hallazgos-int-F05.md`, que pedía `1,234.56`. El legacy no tenía regla: no se copian sus formatos (plan `planes/sprint-11/plan-cerrado-f2-separadores-numericos-2026-11-26.md`, D2). Fuente: el usuario, 2026-11-26.
 - **Precisiones de la ejecución** (2026-11-27; BE `08a1f72`, FE `3b7656a`):
   - **Los `0.####` del backend** (mensajes de error y de auditoría, PDF de novedades) conservan sus hasta 4 decimales y no llevan punto de miles: solo ganan la cultura (`1234,5`, no `1.234,5`). El backend no cambia la cantidad de decimales de los textos que ya arma (D5 del plan).
@@ -958,3 +960,14 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
   - los cambios CHG-08, CHG-22 y CHG-51;
   - los patrones PI-08 y PI-35.
 - **Fuente:** el usuario, sección por sección (AF-216, AF-220, AF-232, AF-239, AF-261, AF-284, AF-289, AF-298 y AF-319) y al cierre (AF-321).
+
+*Precisada por `DEC-127` (2026-12-20): M-219 del plan maestro de implementación del sprint 12 precisa AF-251 y AF-252. El código y el nombre de la ubicación del sistema los cambia el usuario; `PATIO-V` es el valor inicial y «sobre el vehículo» no sale en ninguna parte de la app.*
+
+**DEC-127 — Implementación del sprint 12** (2026-12-20). Respuestas del usuario a la ronda del plan maestro de implementación (`planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md`, M-201 a M-219).
+- **Frentes y partes:** diez frentes `fNN-<tema>`. Cada uno tiene una parte de backend y una de frontend que corren en paralelo, y una integración. El frontend maqueta sin datos simulados; la integración conecta los servicios.
+- **Ramas** (precisa `DEC-081` para el sprint 12): cada frente en `s12/fNN-<tema>` desde `develop`; pasa a `develop` con `--no-ff` después de su integración y de la QA del usuario en local, en el orden de los lotes.
+- **Pruebas:** cada fase corre las pruebas de lo que tocó; la suite completa corre en `develop` antes de cada despliegue de lote.
+- **Staging en cuatro lotes:** L1 f01 y f02; L2 f03 a f06; L3 f07 a f09; L4 f10.
+- **Datos de staging:** son de prueba; no se cuentan, corrigen ni rellenan.
+- **Pendientes de §5 del análisis:** cerrados; ningún RQ cambia. La ubicación del sistema se llama `PATIO-V` al inicio y el usuario cambia su código y su nombre cuando quiera; «sobre el vehículo» no sale en ninguna parte de la app (M-219). Es decisión del cliente, aunque la DIAN no permite dejar mercancía sobre el vehículo. La auditoría se conserva completa; si hace falta cifrarla, en la misma base y en un plan aparte.
+- **Fuente:** el usuario, el 2026-12-20.
