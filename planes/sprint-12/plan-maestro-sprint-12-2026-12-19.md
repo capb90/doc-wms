@@ -1,6 +1,6 @@
 # Plan maestro del sprint 12 — levantamiento de diciembre de 2026
 
-> **Fecha:** 2026-12-19. **Estado:** Propuesto por el usuario el 2026-12-19 (tres fases). **Fase 1 aprobada el 2026-12-19**; fase 2 lista para arrancar.
+> **Fecha:** 2026-12-19. **Estado:** Propuesto por el usuario el 2026-12-19 (tres fases). **Fases 1 y 2 aprobadas el 2026-12-19**; fase 3 lista para arrancar con el plan maestro de implementación.
 > **Corte:** `v1.0.0-rc.9` en staging (2026-12-17) · Backend `develop` `7fbcd710` · Frontend `develop` `96583f6`.
 > **Tablero del sprint:** `planes/sprint-12/README.md`. **Material del levantamiento:** `levantamiento-2026-12/README.md`.
 
@@ -72,14 +72,15 @@ Las rutas de F2 y F3 son relativas a `/Volumes/Dock/Projects/bodegas_asociadas/`
 | --- | --- | --- | --- | --- |
 | Organización de `planes/` | Ejecutada | 2026-12-19 | docs `ebdac7a`; BE `2f8f8ec0`; FE `e302e8d` (rutas en los `AGENTS.md`) | La raíz quedó con el índice y las carpetas por sprint: `sprint-12/`, `sprint-11/` y `sprints-anteriores/`. Los planes de septiembre y octubre pasaron a `sprints-anteriores/` sin renombrarse; los prompts ejecutados, a `archivo/prompts/`; el índice de análisis, a `analisis/README.md`. Se corrigieron las referencias del hub, de los `AGENTS.md` de los repos y de las herramientas de exportación de `db_legacy/trabajo/consultas/` |
 | 1. Consolidación documental | **Aprobada por el usuario el 2026-12-19** («Solo tengo estos dos comentarios. y apruebo») | 2026-12-19 | docs `ebdac7a` y este commit | `levantamiento-2026-12/fase_1-consolidacion-hallazgos-2026-12-19.md`: 57 hallazgos (`H-201` a `H-257`), 11 choques con decisiones vigentes, 12 agrupaciones. Seis pendientes respondidos (`C-201` a `C-206`) y dos comentarios al aprobar: H-224 soporta los dos casos de cobro (`C-207`) y la auditoría suma volumen y acceso restringido (`C-208`) |
-| 2. Análisis funcional | **Lista para arrancar** | 2026-12-19 | — | Prompt: `planes/sprint-12/prompt-analisis-funcional-fase-2-2026-12-19.md` (sesión propia, Opus 5.5, esfuerzo alto) |
-| 3. Plan de trabajo e implementación | Pendiente | — | — | Empieza con la fase 2 aprobada |
+| 2. Análisis funcional | **Aprobado por el usuario el 2026-12-19**, sección por sección (`AF-320` y `AF-321` aprueban el documento y las decisiones) | 2026-12-19 | docs `0ce732c` | `levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md`: 58 requerimientos (`RQ-201` a `RQ-258`; solo H-213 queda sin requerimiento, por ser contexto) y 121 decisiones (`AF-201` a `AF-321`). `DEC-126` enmienda 12 decisiones vigentes y precisa otras 6; patrones `PI-08` y `PI-35`. Cuatro rediseños aprobados en el lienzo «Sprint 12 · Rediseños de la fase 2» (§0.4 del análisis). Ninguna corrección urgente (`AF-202`). Seis preguntas abiertas para el cliente o la DIAN (§5 del análisis). Prompt archivado en `archivo/prompts/sprint-12/` |
+| 3. Plan de trabajo e implementación | **Lista para arrancar** | 2026-12-19 | — | Primero el plan maestro de implementación, con el prompt `planes/sprint-12/prompt-plan-implementacion-fase-3-2026-12-19.md` (sesión propia, Opus 5.5, esfuerzo alto). Después, un plan cerrado por frente |
 
 ## 6. Riesgos
 
 | ID | Riesgo | Cómo se maneja |
 | --- | --- | --- |
 | R1 | `Hallazgos.docx` sigue abierto en Word y puede cambiar después de consolidado | La fase 1 cita la versión por su sha256; si el usuario lo edita, se rehace el cruce de los párrafos cambiados |
-| R2 | Varios hallazgos describen cobros dobles tras una anulación (entrada o guía) con staging en uso por los operarios | La fase 1 los marca como defecto observado; si el usuario quiere adelantarlos, se sacan del sprint como corrección urgente a `develop` |
+| R2 | Varios hallazgos describen cobros dobles tras una anulación (entrada o guía) con staging en uso por los operarios | La fase 1 los marca como defecto observado. El 2026-12-19 el usuario decidió que ninguno sale como corrección urgente (`AF-202`): van en el orden que fije el plan de implementación |
 | R3 | Algunos pedidos contradicen decisiones recientes (por ejemplo, el tipo de mercancía en el depósito) | La fase 1 marca el choque; la fase 2 se lo muestra al usuario y no reabre nada sin su respuesta |
 | R4 | Los rediseños pueden crecer más que el resto del sprint | Cada rediseño se aprueba en Claude Design antes de su plan; los de Auditoría y Administración van en el último lote |
+| R5 | Seis reglas dependen de lo que respondan el cliente o la DIAN (§5 del análisis): manifiesto en exportación, firma del conductor, «sobre vehículo» y `PATIO-V`, peso en el Diario de ingresos, recepción anulada y auditoría | El plan de implementación construye con la regla aprobada y dice qué cambia en cada frente si la respuesta es otra. El resguardo técnico de la auditoría espera la respuesta 6 |
