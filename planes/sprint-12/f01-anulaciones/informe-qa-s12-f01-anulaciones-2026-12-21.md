@@ -126,9 +126,9 @@ Los 54 casos pasan. Para preparar los datos se usó el API con el usuario de cad
 
 ### Observaciones (no son defectos de f01)
 
-- **Reporte diario de báscula:** la fila del ciclo anulado se lista sin marca de anulada y suma en los pesos totales; solo el total facturado la excluye, que es lo que pide D22. Si se quiere marcar la fila, queda como propuesta.
-- **Página de una factura anulada:** sigue mostrando «Saldo por cobrar» y «Vence el…» de antes de anularla. Es la cabecera de hoy, que f08 rediseña (D33).
-- **Aviso «Revise la factura…»:** muestra el valor sin `$`. Es el texto de antes de f01.
+- **Reporte diario de báscula:** la fila del ciclo anulado se lista sin marca de anulada y suma en los pesos totales; solo el total facturado la excluye, que es lo que pide D22. Si se quiere marcar la fila, queda como propuesta. **Corregida el 2026-12-21** (`wms-api` `a537f601`, `wms-web` `bf0be0b8`): la fila del pesaje o la entrada anulados trae `isVoided`, sale en rojo con «Anulado» en la pantalla y en el PDF (en el Excel, «· Anulado» en el tiquete), y sus pesos ya no suman en bruto, tara ni neto.
+- **Página de una factura anulada:** sigue mostrando «Saldo por cobrar» y «Vence el…» de antes de anularla. Es la cabecera de hoy, que f08 rediseña (D33). **Corregida el 2026-12-21** (`wms-web` `bf0be0b8`): la franja de montos de una anulada queda en tres celdas, sin «Saldo por cobrar», «Vence el» ni «% pagado», y el «Resumen» sin «Saldo por cobrar». «Vencimiento» de «Datos de la factura» no cambia.
+- **Aviso «Revise la factura…»:** muestra el valor sin `$`. Es el texto de antes de f01. **Corregida el 2026-12-21** (`wms-api` `a537f601`): el total va con «$», como el aviso de D15.
 - **Factura unida en Pendientes › Báscula:** `QAF-SIIGO-UNI1` salió en esa pestaña como «Tiquete 2026EXP00003».
 - **Valor del pesaje anulado:** la vista previa y el resultado de un pesaje que es parte de una unida muestran solo su parte ($ 26.250 de los $ 249.530). Es lo que diseñó `WeighingVoidOwnTotals`.
 - **Detalle de la entrada corregida (045):** en Pendientes, «Pesos (kg)» sigue mostrando el neto del ciclo (18.000), no el peso corregido de la mercancía. Es el bloque de antes de f01.
@@ -159,4 +159,4 @@ Pantallas: Pendientes (pestañas y detalle), diálogo de anular factura y grupo,
 
 - **QA local del usuario:** pendiente. La fusión en `develop` se hizo sin ella, por la autorización transmitida por la sesión que orquesta.
 - `F08.InvoicePaymentsTests.M7` (BE) y las 2 de `mocks.spec.ts` (FE, `m7`) siguen fallando por la fecha de los datos sembrados, antes y después de f01.
-- Las observaciones de §3 quedan como candidatas para otra ronda; ninguna bloquea f01.
+- Las observaciones de §3 quedan como candidatas para otra ronda; ninguna bloquea f01. Las tres primeras se corrigieron el 2026-12-21 a pedido del usuario (`wms-api` `a537f601`, `wms-web` `bf0be0b8`, en la rama `s12/f01-anulaciones`).
