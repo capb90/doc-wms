@@ -14,7 +14,7 @@
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md`: `admin`, `c_exterior`, `facturacion`, `bodega`, `bascula` y `vigilancia`. Sin contraseñas en este documento.
 > **Datos:** inventados. «Cliente QA F06», placas `QAF601` a `QAF606`, planillas `PL-F06-1` y `PL-F06-2`, manifiesto `DIAN-F06-601` (§7).
 > **Evidencias:** `planes/sprint-12/f06-reportes-menu/evidencias/` (prefijo `qa12-f06-NNN-`).
-> **Estado:** los 19 casos en PASA. **En espera de la QA del usuario.** Sin CHANGELOG y sin fusionar en `develop`.
+> **Estado:** los 19 casos en PASA. **QA del usuario aprobada y fusionada en `develop`** el 2026-12-21 (BE `7330baca`, FE `74f5361a`; §9). Sin etiqueta y sin despliegue.
 
 ## 1. Compuertas
 
@@ -42,7 +42,7 @@
 **Defecto de BE-1 corregido (BE `775b77a2`).** Los depósitos despachados no salían en el select.
 - **Causa:** el endpoint filtraba por `IsActive`, y cerrar un depósito lo desactiva (`WarehouseStorage.Close`). La prueba no lo veía porque sembraba un «Cerrado» activo, estado que la app no produce.
 - **Corrección:** solo se excluyen los anulados. La siembra de la prueba pone `IsActive` como el dominio; así, sin la corrección fallan 3 de las 11 pruebas y con ella pasan todas.
-- **D12:** dice «activos y no anulados», pero también lista Borrador, Confirmado y Cerrado y busca que se consulten los despachados (RQ-247, AF-287). Se siguió esa intención (`DEC-002`).
+- **D12:** dice «activos y no anulados», pero también lista Borrador, Confirmado y Cerrado y busca que se consulten los despachados (RQ-247, AF-287). Se siguió esa intención (`DEC-002`), y el plan quedó enmendado.
 
 ## 3. Búsqueda del depósito que llega por `?deposito=`
 
@@ -116,3 +116,14 @@ Con el frontend en `http://localhost:3000` y los usuarios de prueba por rol. Tod
 4. **Menú (003 a 005).** Con `admin` y `facturacion`, «Póliza» está en Reportes › Facturación; con `c_exterior`, suelta al final de Reportes.
 5. **Servicios (017, 018), como `admin`.** Configuración › Operación › Servicios: no hay «Nuevo servicio»; edite, desactive y active `QA_F06`.
 6. **Celular (019).** Movimientos por depósito a 375 px: la lista cabe en el campo y la página no se desplaza a los lados.
+
+## 9. Cierre
+
+QA del usuario aprobada el 2026-12-21 («QA aprobada, fusiona»), sin ajustes.
+
+- **L1:** etiquetado `v1.0.0-rc.10`, sin desplegar. El usuario decidió fusionar sin esperarlo, como con f03, f04 y f05.
+- **`develop`:** no traía nada nuevo; la rama ya lo contenía.
+- **CHANGELOG `[Unreleased]`:** BE `caf7ee79`, FE `1f910449`.
+- **Fusión con `--no-ff` y push:** BE `7330baca`, FE `74f5361a`. El código de `develop` es idéntico al de la rama probada.
+- **Comprobado en `develop`:** `dotnet build` 0 errores; `yarn typecheck` 0 errores. No se repitieron las pruebas: el código no cambió desde §1.
+- API (5281) y frontend (3000) siguen arriba, ya sobre `develop`.

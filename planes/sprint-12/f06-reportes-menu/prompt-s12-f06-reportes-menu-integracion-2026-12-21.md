@@ -1,5 +1,7 @@
 # Prompt — Integración de f06 «Reportes, menú y configuración» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando BE-1 y FE-1 de f06 estén cerradas** en `s12/f06-reportes-menu`.
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/` (la I toca los dos repos y `docs`).
