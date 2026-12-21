@@ -1,6 +1,6 @@
 # Registro del despliegue del lote 1 (`v1.0.0-rc.10`)
 
-> **Fecha:** 21 de diciembre de 2026. **Estado:** compuerta del lote en verde y etiqueta `v1.0.0-rc.10` puesta; **despliegue pendiente** del «sí» del usuario.
+> **Fecha:** 21 de diciembre de 2026. **Estado:** compuerta del lote en verde y etiqueta `v1.0.0-rc.10` puesta. `v1.0.0-rc.10` no se desplegó sola: llegó a staging dentro de `v1.0.0-rc.11` el mismo día, con sus tres migraciones (registro del L2, §6).
 > **Plan:** `planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md` §6.5 y §8 (`DEC-127`). El L1 se cierra en `develop`; desde el L2, cada lote se cierra en su rama `s12/lN-cierre` (M-221).
 
 ## 1. Qué entra
@@ -11,7 +11,7 @@
 | f02 «Báscula» | `planes/sprint-12/f02-bascula/plan-cerrado-s12-f02-bascula-2026-12-20.md` | BE `d1aa6413`, FE `1c9ef2b5` |
 
 - **Etiqueta:** `v1.0.0-rc.10`, anotada, en BE `a7222c08` y FE `1e1b2aae` (`develop`, commit del `CHANGELOG.md`), con push.
-- **Migraciones nuevas desde `v1.0.0-rc.9`** (las tres de f01): `InvoiceOneStepCancellation`, `AddInvoiceAlertsAndDiscard` y `AddReceptionVoid`. Quedan 54. `has-pending-model-changes` limpio. `deploy/staging/artifacts/staging.sql` regenerado con `--idempotent`.
+- **Migraciones nuevas desde `v1.0.0-rc.9`** (las tres de f01): `InvoiceOneStepCancellation`, `AddInvoiceAlertsAndDiscard` y `AddReceptionVoid`. Quedan 55. `has-pending-model-changes` limpio. `deploy/staging/artifacts/staging.sql` regenerado con `--idempotent`.
 - **Datos de staging:** ninguno se cuenta, corrige ni rellena (§7).
 
 ## 2. Compuerta del lote (§6.5)
@@ -46,7 +46,7 @@ Ninguna cambia un comportamiento: son pruebas que quedaron viejas.
 
 ## 5. Despliegue (§8)
 
-Pendiente del «sí» del usuario para cada acción. Se despliega desde worktrees en la etiqueta, dispuestos como `<carpeta>/Backend/wms-api` y `<carpeta>/Frontend/wms`, con enlaces a `.env.deploy` y `.env.staging` del checkout. `deploy-staging.sh version` responde `v1.0.0-rc.10` (backend `a7222c08ae1f`, frontend `1e1b2aaece82`).
+No se desplegó por separado: el usuario dijo «Todavía no» a `v1.0.0-rc.10` y después «Si despliega» a `v1.0.0-rc.11`, que la contiene. El despliegue, el respaldo y la revisión están en `planes/sprint-12/despliegues/registro-despliegue-l2-2026-12-21.md` §6. Lo que sigue era el plan de este lote. Se despliega desde worktrees en la etiqueta, dispuestos como `<carpeta>/Backend/wms-api` y `<carpeta>/Frontend/wms`, con enlaces a `.env.deploy` y `.env.staging` del checkout. `deploy-staging.sh version` responde `v1.0.0-rc.10` (backend `a7222c08ae1f`, frontend `1e1b2aaece82`).
 
 1. Ventana con los operarios y sesión de Admin en el panel del navegador (la abre el usuario).
 2. Respaldo manual (`POST administration/backups/run`): *pendiente*.

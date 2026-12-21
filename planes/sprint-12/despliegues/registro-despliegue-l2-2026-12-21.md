@@ -1,6 +1,6 @@
 # Registro del despliegue del lote 2 (`v1.0.0-rc.11`)
 
-> **Fecha:** 21 de diciembre de 2026. **Estado:** compuerta del lote en verde en `s12/l2-cierre`, etiqueta `v1.0.0-rc.11` puesta y la rama de vuelta en `develop`; **despliegue pendiente** del «sí» del usuario.
+> **Fecha:** 21 de diciembre de 2026. **Estado:** compuerta del lote en verde en `s12/l2-cierre`, etiqueta `v1.0.0-rc.11` puesta, la rama de vuelta en `develop` y **`v1.0.0-rc.11` en staging** desde las 18:27 (hora de Colombia), con el L1 dentro.
 > **Plan:** `planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md` §6.5 y §8 (`DEC-127`). Es el primer lote que se cierra en su rama `s12/lN-cierre` (M-221): `develop` quedó libre para el L3 desde que se cortó.
 
 ## 1. Qué entra
@@ -14,9 +14,9 @@
 
 - **Rama de cierre:** `s12/l2-cierre`, cortada de `develop` en BE `7330baca` y FE `74f5361a`, con push.
 - **Etiqueta:** `v1.0.0-rc.11`, anotada, en BE `bcbbaba6` y FE `cb2f9f4a` (`s12/l2-cierre`, commit del `CHANGELOG.md`), con push.
-- **Migraciones nuevas desde `v1.0.0-rc.10`:** `AddDepositResponsibleAndEntryShippingForm` (f04), `AddDepositNationalizedSwitch`, `AddImportReleaseNumbers` y `SystemLocationPatioV` (f05). Quedan 58. `has-pending-model-changes` limpio. `deploy/staging/artifacts/staging.sql` regenerado con `--idempotent` en el worktree de la etiqueta; trae las cuatro del L2 y las tres del L1.
+- **Migraciones nuevas desde `v1.0.0-rc.10`:** `AddDepositResponsibleAndEntryShippingForm` (f04), `AddDepositNationalizedSwitch`, `AddImportReleaseNumbers` y `SystemLocationPatioV` (f05). Quedan 59. `has-pending-model-changes` limpio. `deploy/staging/artifacts/staging.sql` regenerado con `--idempotent` en el worktree de la etiqueta; trae las cuatro del L2 y las tres del L1.
 - **Datos de staging:** ninguno se cuenta, corrige ni rellena (§7). Al arrancar, el API recalcula el estado aduanero guardado de los depósitos existentes (f05); lo hace el sistema, no el agente.
-- **Con el L1:** staging sigue en `v1.0.0-rc.9`. `v1.0.0-rc.11` contiene `v1.0.0-rc.10`, cuyo despliegue espera el «sí» del usuario.
+- **Con el L1:** staging estaba en `v1.0.0-rc.9`. `v1.0.0-rc.10` no se desplegó por separado: `v1.0.0-rc.11` la contiene y su `migrate` aplicó también las tres migraciones del L1.
 
 ## 2. Compuerta del lote (§6.5)
 
@@ -53,10 +53,17 @@ En staging, Facturación no se ve afectada: `GET warehouse/system-location` lo l
 
 ## 6. Despliegue (§8)
 
-Pendiente del «sí» del usuario para cada acción. Se despliega desde worktrees desacoplados en la etiqueta, dispuestos como `<carpeta>/Backend/wms-api` y `<carpeta>/Frontend/wms`, con enlaces a `.env.deploy` y `.env.staging` del checkout. `deploy-staging.sh version` responde `v1.0.0-rc.11` (backend `bcbbaba6329d`, frontend `cb2f9f4a411d`).
+Con la aprobación del usuario («Si despliega», 2026-12-21), desde worktrees desacoplados en la etiqueta, dispuestos como `<carpeta>/Backend/wms-api` y `<carpeta>/Frontend/wms`, con enlaces a `.env.deploy` y `.env.staging` del checkout. `deploy-staging.sh version` respondió `v1.0.0-rc.11` (backend `bcbbaba6329d`, frontend `cb2f9f4a411d`).
 
-1. Ventana con los operarios y sesión de Admin en el panel del navegador (la abre el usuario).
-2. Respaldo manual (`POST administration/backups/run`): *pendiente*.
-3. `backend`, `migrate` (las cuatro migraciones del L2, más las tres del L1 si `v1.0.0-rc.10` no se desplegó antes), `up`, `frontend` y `smoke`: *pendientes*.
-4. Revisión con el rol afectado, sin guardar datos (§8, L2): Bodega, los dos modales nuevos; CE, el bloque de números de levante y el interruptor; Reportes › Inventario con sus tres exportes; el Diario de ingresos sin pesos; Admin renombra la ubicación del sistema y el nombre nuevo sale en Recepción, CE, Inventario, la ficha y Tarifas, y el agente la deja en `PATIO-V` al terminar: *pendiente*.
-5. `contexto/estado.md` §3: *pendiente*.
+1. **Sesión de Admin:** ya estaba abierta en el panel del navegador (`GET user/me` con el rol Administrador). Antes del despliegue: `v1.0.0-rc.9`, 137 pendientes, 154 facturas y 113 depósitos.
+2. **Respaldo manual previo:** `48296c07` (`Manual`, `Succeeded`, 4,6 MB), a las 18:25 (hora de Colombia).
+3. **Pasos, de 18:25 a 18:27:** `backend` (carga la imagen) → `migrate` (59 migraciones aplicadas, las mismas del repo: las 4 del L2 y las 3 del L1; 6 roles) → `up` (solo se recreó `wms-api`) → `frontend` → `smoke` (OK; `GET /version` = `1.0.0-rc.11`, commit `bcbbaba6329d`).
+4. **Revisión como Admin, sin guardar nada:**
+   - El pie dice «v1.0.0-rc.11» y los conteos no cambian (137 pendientes, 154 facturas, 113 depósitos).
+   - La ubicación del sistema es `PATIO-V` (código y nombre), por la migración `SystemLocationPatioV`.
+   - Reportes › Inventario abre agrupado por depósito, con «Exportar»; Bodega ya no tiene «Inventario» en el menú.
+   - El Diario de ingresos no trae ningún campo de peso, en el informe, el depósito ni el camión, y el camión trae su planilla (`shippingFormNumber`).
+   - Movimientos por depósito responde con su lista de depósitos.
+   - El detalle de tres depósitos de importación trae el estado de dos valores (`SinNacionalizar`), el interruptor y el bloque de números de levante.
+   - **No se hizo** la parte de §8 que guarda datos: renombrar la ubicación del sistema y volver a `PATIO-V`. Tampoco se abrieron los dos modales de Bodega, que piden una recepción en curso. Quedan para las pruebas de los operarios o para cuando el usuario lo pida.
+5. **`contexto/estado.md` §3:** actualizado.
