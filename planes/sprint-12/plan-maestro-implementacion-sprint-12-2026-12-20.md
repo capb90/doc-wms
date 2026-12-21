@@ -7,7 +7,7 @@
 > - las respuestas del usuario a la ronda de preguntas del 2026-12-20 (`M-201` a `M-212`) y las seis preguntas de §5 del análisis, cerradas el mismo día (`M-213` a `M-218`), y su ajuste del nombre de la ubicación (`M-219`).
 >
 > **Base de código leída:** BE `develop` `2f8f8ec0` · FE `develop` `e302e8d` · docs `main` `3cefae0`. Los tres repos estaban limpios. Staging corre `v1.0.0-rc.9`.
-> **Alcance:** reparte los 58 requerimientos en 10 frentes; fija su orden, sus lotes de despliegue, sus reglas comunes, sus compuertas y la transición de datos, y deja la plantilla del plan cerrado de cada frente. No escribe los planes cerrados, no toca código y no estima esfuerzo.
+> **Alcance:** reparte los 58 requerimientos en 10 frentes, más `RQ-259`, agregado a f07 el 2026-12-20 después de la aprobación (`M-220`, anexo B); fija su orden, sus lotes de despliegue, sus reglas comunes, sus compuertas y la transición de datos, y deja la plantilla del plan cerrado de cada frente. No escribe los planes cerrados, no toca código y no estima esfuerzo.
 > **Rutas:** relativas a `code_workspace/`. Prefijos: `B/` = `Backend/wms-api/`; `F/` = `Frontend/wms/app/`; `FT/` = `Frontend/wms/test/`; `D/` = `docs/`; `A/` = el análisis (`D/levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md`). Cada cita `archivo:línea` se confirmó con grep en la base de arriba.
 
 ---
@@ -72,6 +72,13 @@ Mandan sobre el resto de este plan y sobre los planes cerrados de cada frente (`
 | S12 | Verificaciones de §7.3 de `A/` | H-203 se reproduce en local en la primera fase de f02, antes de corregir; el saldo de la etiqueta de `RQ-222`, en la BE de f04; los reportes con la factura anulada en un paso, en la I de f01 | §7.3 de `A/` |
 | S13 | Lotes y suite completa (M-202 con M-204) | Como cada lote pasa a staging, la suite completa corre en `develop` antes de cada despliegue de lote. La del L4 coincide con el final del sprint | M-202, M-204 |
 
+
+### 1.4. Agregadas después de la aprobación
+
+| # | Tema | Qué decide | Palabras del usuario |
+| --- | --- | --- | --- |
+| M-220 | Cliente dado de alta desde Facturación sin tarifa ni configuración (`RQ-259`) | Nace de dos preguntas del usuario del 2026-12-20, no de un hallazgo de la visita. Hoy, lo que Facturación configura después del alta rápida (tarifa o configuración de facturación) no llega al borrador ya abierto del depósito. Se agrega a f07 como `RQ-259` (anexo B). Las decisiones funcionales que deja abiertas se le preguntan al usuario en la ronda del plan cerrado de f07, y si se recalcula al crear la tarifa, se reabre la regla de `DEC-043` para los borradores | «Sí, agrégalo a f07» |
+
 ---
 
 ## 2. Frentes
@@ -88,7 +95,7 @@ Cada frente tiene su carpeta `D/planes/sprint-12/fNN-<tema>/` con su plan cerrad
 | f04 | Comercio Exterior | Responsable del PDF; conductor y empresa precargados; «INSPECCIÓN FÍSICA»; «Ampara» de inspección; planilla por entrada; pestañas de Salidas; alta rápida de ciudad | RQ-219 a RQ-225 (7) | AF-233 a AF-238, `C-202` | 2.4 | CE › detalle (Entradas y encabezado); PDF del depósito y etiquetas; ficha del QR; CE › Salidas (lista y formulario); columna de planilla del Diario de ingresos. Sin diseño previo | BE, FE, I | f01, f02 | BE y FE, `s12/f04-comercio-exterior` | L2 |
 | f05 | Inventario y levantes | Números de levante sin datos; estado de dos valores con interruptor; aviso a Báscula; inventario en una vista con tres exportes; ubicación del sistema con nombre configurable (`PATIO-V` al inicio) y sin «sobre el vehículo» en ninguna parte (M-219) | RQ-226 a RQ-232 (7) | AF-240 a AF-252, AF-254 a AF-260 | 2.5 | Reportes › Inventario (`#artboard-Inventario`, `#artboard-InventarioExportar`, `#artboard-InventarioUbicaciones`, `#artboard-InventarioMovil`); CE › Levantes (`#artboard-LevantesCE`); etiqueta y ficha; Administración › Notificaciones y › Ubicaciones; los textos de la marca en Bodega, CE y Tarifas | BE, FE, I | f04 | BE y FE, `s12/f05-inventario-levantes` | L2 |
 | f06 | Reportes, menú y configuración | «Cliente» en el Diario de salidas; «Póliza» en Facturación; Diario de ingresos sin pesos; select con búsqueda en Movimientos; sin «Nuevo servicio» | RQ-244 a RQ-248 (5) | AF-285 a AF-288, `C-204`, `C-205` | 2.7 | Diario de salidas, menú, Diario de ingresos, Movimientos por depósito, Administración › Servicios. Sin diseño previo | BE, FE, I | f04, f05 | BE y FE, `s12/f06-reportes-menu` | L2 |
-| f07 | Facturación: cliente, tipo y cobros | El tipo sale de CE y lo cambia Facturación en Pendientes con su franja; guía con un cobro por depósito; toneladas enteras; «N.º» y país en Cobros por servicio; pesos en Pendientes › Báscula | RQ-233, RQ-234, RQ-235, RQ-237, RQ-238, RQ-239, RQ-242 (7) | AF-262 a AF-264, AF-266 a AF-268, AF-272, AF-273, AF-283, `C-203`, `C-206`, `C-207` | 2.6 | CE › «Datos principales»; emisión de la guía; Pendientes (panel y Báscula); Cobros por servicio; «¿Cómo se calculó?». Sin diseño previo | BE, FE, I | f01, f05 | BE y FE, `s12/f07-facturacion-cobros` | L3 |
+| f07 | Facturación: cliente, tipo y cobros | El tipo sale de CE y lo cambia Facturación en Pendientes con su franja; guía con un cobro por depósito; toneladas enteras; «N.º» y país en Cobros por servicio; pesos en Pendientes › Báscula; lo que se configura después del alta rápida del cliente llega al borrador abierto (`RQ-259`) | RQ-233, RQ-234, RQ-235, RQ-237, RQ-238, RQ-239, RQ-242, RQ-259 (8) | AF-262 a AF-264, AF-266 a AF-268, AF-272, AF-273, AF-283, `C-203`, `C-206`, `C-207` | 2.6 | CE › «Datos principales»; emisión de la guía; Pendientes (panel y Báscula); Cobros por servicio; «¿Cómo se calculó?». Sin diseño previo | BE, FE, I | f01, f05 | BE y FE, `s12/f07-facturacion-cobros` | L3 |
 | f08 | La factura | Importador en el PDF y el detalle; PDF del grupo de contado; líneas a mano y «Otros servicios»; detalle de la factura rediseñado | RQ-236, RQ-240, RQ-241, RQ-243 (4) | AF-265, AF-269 a AF-271, AF-274 a AF-282 | 2.6 | «Facturar» de crédito; detalle de la factura (`#artboard-FacturaCredito`, `#artboard-FacturaContado`, `#artboard-FacturaMovil`); PDF de la factura y del grupo | BE, FE, I | f01, f07 | BE y FE, `s12/f08-detalle-factura` | L3 |
 | f09 | Alertas y acciones visibles | Correo de Bodega una vez, en rojo; «Semana sin tasa» una vez; dos acciones visibles; «Finalizar montacargas» en naranja; «Confirmar» visible | RQ-249 a RQ-253 (5) | AF-290 a AF-297 | 2.8 | Historiales de Báscula, CE › Salidas, Facturas y Archivadas, Bodega › Recepción, CE › detalle; correos. Sin diseño previo | BE, FE, I | f01, f04, f08 | BE y FE, `s12/f09-alertas-acciones` | L3 |
 | f10 | Auditoría e indicadores | Rol Auditor oculto con cuenta sembrada; auditoría por expediente con PDF; se audita lo que cuenta la historia; Indicadores del negocio | RQ-254 a RQ-258 (5) | AF-299 a AF-319 | 2.9 | Indicadores (`#artboard-Indicadores`, `#artboard-IndicadoresMovil`); Auditoría (`#artboard-AuditoriaDeposito`, `#artboard-AuditoriaDineroDian`, `#artboard-AuditoriaTercero`, `#artboard-AuditoriaUsuario`, `#artboard-AuditoriaBusqueda`); menú y barra del Auditor; Administración › Usuarios; «Olvidé mi contraseña» | BE, FE, I | f01 a f09 | BE y FE, `s12/f10-auditoria-indicadores` | L4 |
@@ -139,11 +146,11 @@ El orden de §4 resuelve cada choque: el frente posterior parte de lo que dejó 
 | f04 | RQ-219, RQ-220, RQ-221, RQ-222, RQ-223, RQ-224, RQ-225 | 7 |
 | f05 | RQ-226, RQ-227, RQ-228, RQ-229, RQ-230, RQ-231, RQ-232 | 7 |
 | f06 | RQ-244, RQ-245, RQ-246, RQ-247, RQ-248 | 5 |
-| f07 | RQ-233, RQ-234, RQ-235, RQ-237, RQ-238, RQ-239, RQ-242 | 7 |
+| f07 | RQ-233, RQ-234, RQ-235, RQ-237, RQ-238, RQ-239, RQ-242, RQ-259 | 8 |
 | f08 | RQ-236, RQ-240, RQ-241, RQ-243 | 4 |
 | f09 | RQ-249, RQ-250, RQ-251, RQ-252, RQ-253 | 5 |
 | f10 | RQ-254, RQ-255, RQ-256, RQ-257, RQ-258 | 5 |
-| **Total** | | **58** |
+| **Total** | | **59** (58 del análisis y `RQ-259`, agregado con `M-220`) |
 
 Notas de asignación:
 
@@ -247,7 +254,7 @@ Cerrados el 2026-12-20 con las respuestas del usuario (M-208, `M-213` a `M-218`)
 
 ### 3.8. Conteos verificados
 
-- **RQ:** 58 en el rango RQ-201 a RQ-258, cada uno en un solo frente; ninguno repetido ni sin destino.
+- **RQ:** 58 en el rango RQ-201 a RQ-258, cada uno en un solo frente; ninguno repetido ni sin destino. Después de la aprobación se sumó `RQ-259`, en f07 (`M-220`): 59 en total.
 - **AF:** 121 en el rango AF-201 a AF-321: 109 con frente, 2 de reparto, 8 vistos buenos y 2 de cierre.
 - **§7.2:** 11 filas · **§7.3:** 3 verificaciones · **§7.4:** 10 decisiones · **§5:** 6 pendientes · **§4.3:** 14 filas. Todas con frente.
 
@@ -625,3 +632,35 @@ Y en «Una fase por turno», reemplazar «actualiza el estado en el plan y en la
 **A.5 `levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md`** — nota al final de `RQ-231`, sin tocar el resto del análisis:
 
 > - **Precisado el 2026-12-20 (M-219 del plan maestro de implementación del sprint 12):** el código y el nombre de la ubicación del sistema los cambia el usuario cuando quiera en Administración › Ubicaciones; `PATIO-V` es el valor inicial. En ninguna parte de la app sale «sobre el vehículo»: la marca de la entrada y la fórmula de Facturación toman el nombre configurado.
+
+---
+
+## Anexo B — Requisito agregado después de la aprobación
+
+**RQ-259 — Lo que Facturación configura después del alta rápida del cliente llega al borrador abierto** (`M-220`, 2026-12-20; frente f07)
+
+*Origen.* Dos preguntas del usuario del 2026-12-20: qué pasa si, después de dar de alta un cliente desde el modal «Asignar cliente y tipo» de `/billing` y asignarlo al depósito, Facturación le crea una tarifa que aplicaría al período ya abierto, y qué pasa con ese cliente sin configuración de facturación. No viene de un hallazgo de la visita.
+
+*Hoy* (BE `develop` `edaeb926`, FE `develop` `55b558e`):
+- El alta rápida crea solo el tercero, con su rol, su correo y su teléfono (`B/Wms.Application/Stakeholders/Commands/QuickCreateStakeholder/QuickCreateStakeholderHandler.cs:83`). Asignarlo al depósito abre el primer período con su borrador.
+- Sin acuerdo, el período cobra con la tarifa base del servicio, el precio base o, sin ninguno, el valor mínimo (`B/Wms.Application/Billing/Services/BillingResolver.cs:38`), con las tarifas vigentes el día de inicio del período (`B/Wms.Application/Billing/Common/Services/StorageBillingService.cs:180`).
+- Sin configuración, el período se abre con el ciclo de 15 días (`B/Wms.Application/Billing/Common/Services/BillingCycleCatalog.cs:29`) y con el mismo cliente en «Facturar a» (`StorageBillingService.cs:558`). Al emitir rigen el plazo de 30 días (`B/Wms.Application/Billing/Common/Services/BillingService.cs:17`, leído en `B/Wms.Application/Billing/Commands/IssueInvoice/IssueInvoiceHandler.cs:154`) y ninguna retención. Sin límite de crédito no se bloquea por cupo, pero sí por mora.
+- Crear la tarifa no recalcula facturas (`B/Wms.Application/Agreements/Commands/AddAgreementTariff/AddAgreementTariffHandler.cs:16`; regla de `DEC-043`), y guardar la configuración tampoco toca el período ni el borrador.
+- El borrador toma la tarifa nueva solo si otro evento lo recalcula (un camión tardío, una corrección de pesos o de CE, una salida, la recepción, la tasa semanal), y solo si la tarifa rige desde el inicio del período. Facturación no puede forzarlo, salvo anulando el borrador y refacturándolo (`B/Wms.Application/Billing/Commands/ReissueInvoice/ReissueInvoiceCommandHandler.cs:113`). Del borrador solo edita las notas y el detalle.
+- El cliente no sale en «Clientes y acuerdos» hasta tener configuración o tarifas (`F/features/rates/contracts/customer-agreement.ts:15`), y `/billing` no avisa que quedó sin configurar.
+
+*Problema real.* Regla que falta: lo que Facturación completa después del alta rápida no llega al borrador abierto, o llega en un momento cualquiera y sin relación con el cambio.
+
+*Requerimiento.* Cuando Facturación crea o cambia la tarifa o la configuración de facturación de un cliente, sus borradores de almacenamiento abiertos quedan al día según la regla que se decida. Además, Facturación sabe qué clientes quedaron sin configuración.
+
+*Decisiones funcionales abiertas* (las decide el usuario en la ronda del plan cerrado de f07; la recomendación es del orquestador y no está aprobada):
+1. **Tarifa nueva o cambiada con un borrador abierto:** recalcular al momento los borradores abiertos del cliente, o solo avisar y darle a Facturación un «Recalcular». También, qué «Vigente desde» propone la tarifa cuando el cliente ya tiene un período abierto. *Recomendación:* recalcular al momento, como ya hacen las correcciones de CE (`DEF-F11-030`), y proponer como «Vigente desde» el inicio del período abierto más antiguo.
+2. **Configuración guardada con un borrador abierto:** si el borrador toma el «Facturar a» nuevo, y si el ciclo nuevo cambia el fin del período abierto o rige desde la renovación. *Recomendación:* el «Facturar a» pasa al borrador, y el ciclo rige desde la renovación, como el cambio del ciclo por omisión (F07 ajustes, D48).
+3. **Cliente sin configuración:** cómo se entera Facturación: un aviso en el modal al crearlo, una marca en Pendientes, o el cliente en «Clientes y acuerdos» con «Sin configuración». *Recomendación:* que salga en «Clientes y acuerdos» con «Sin configuración».
+
+*Criterios de aceptación* (se ajustan con esas respuestas):
+- Un cliente creado con el alta rápida y asignado a un depósito, al que después se le crea una tarifa que rige desde el inicio del período, la ve aplicada en su borrador abierto según la regla decidida, sin esperar otro evento. «¿Cómo se calculó?» muestra la tarifa del cliente.
+- Una factura ya emitida no cambia (F08, ronda 2, D56).
+- La configuración guardada después del alta se aplica al borrador abierto como se decida en el punto 2.
+- Facturación ve qué clientes no tienen configuración, según el punto 3.
+

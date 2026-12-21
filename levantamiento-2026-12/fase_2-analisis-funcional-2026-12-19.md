@@ -1412,6 +1412,8 @@ H-249 (acciones de la tabla de facturas) va en 2.8.
 - En el celular, las tablas se desplazan de lado, como hoy.
 - La factura de contado en grupo muestra «—» en la fecha.
 
+> - **Agregado el 2026-12-20 (`M-220` del plan maestro de implementación del sprint 12):** `RQ-259`, para que lo que Facturación configura después del alta rápida de un cliente llegue al borrador abierto. Está en el anexo B de `planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md`, en el frente f07; el resto del análisis no cambia.
+
 #### g. Pantallas
 
 | Pantalla | Cambio | RQ | Diseño |
