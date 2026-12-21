@@ -159,7 +159,7 @@ Con los datos de I-2 y un depósito con cuatro productos, como 2026BA00052. A 14
 
 ## 10. Enmienda 1: celdas combinadas (rowspan) en vez de fila de grupo
 
-> **Estado:** Propuesta (2026-12-21); espera la aprobación del usuario.
+> **Estado:** Aprobada por el usuario el 2026-12-21 con P3 = A y P4 = A («Aprobada, P3=A y P4=A»).
 > **Origen:** en su QA de I-3, el usuario pidió: «Se podria agrupar de esta forma mejor: https://primevue.dev/datatable/#row-group», con una captura del ejemplo «RowSpan». En ese ejemplo, la columna que agrupa ocupa una sola celda alta al lado de las filas del grupo.
 > **Qué cambia:** la tabla de escritorio. Se reemplazan D45, D46 y la técnica de D52. Siguen igual:
 > - D44: con otro orden no hay grupos;
@@ -233,3 +233,10 @@ Boceto a 1440 px (orden por Depósito):
 - **P4 — Subtotales en la celda Depósito:**
   - **A (recomendada):** «n productos · Saldo {n}» (D55).
   - **B:** ninguno, solo el número y el ingreso. Los totales quedan solo al pie.
+
+### 10.5. Registro de ejecución
+
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| FE-6 | Pendiente | — | — |
+| I-4 | Pendiente | — | — |
