@@ -1,0 +1,752 @@
+# Plan cerrado — Sprint 12 · f05 Inventario y levantes
+
+> **Fecha:** 21 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-21.
+> **Origen:**
+> - `DEC-126`; plan maestro de implementación (`planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md`, `DEC-127`): fila f05 de §2, choques de §2.1, filas 4 y 5 de §3.3, M-202, M-203, M-205, M-215, M-219, S1 y S9, y R6, R9 y R15.
+> - RQ-226 a RQ-232 y AF-240 a AF-252 y AF-254 a AF-260 (`levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md` §2.5).
+> - Diseños aprobados del lienzo «Sprint 12 · Rediseños de la fase 2», página «2.5 Inventario», versión `1797721068-d003` (`#artboard-Inventario`, `#artboard-InventarioExportar`, `#artboard-InventarioUbicaciones`, `#artboard-InventarioMovil`, `#artboard-LevantesCE`).
+> - Respuestas del usuario a este plan (2026-12-21, D1 a D6).
+>
+> **Base:** BE `develop` `d1aa6413` · FE `develop` `1c9ef2b5` (con f01 y f02) · docs `main` `5095b3d`. Rama: `s12/f05-inventario-levantes` en los dos repos.
+> **Partes:** BE · FE · I. **Migraciones:** `AddDepositNationalizedSwitch` (BE-1), `AddImportReleaseNumbers` (BE-2) y `SystemLocationPatioV` (BE-4).
+> **Lote:** L2 (`v1.0.0-rc.11`), con f03, f04 y f06. Orden de fusión: f03 → f04 → **f05** → f06. f05 empieza cuando f04 esté en `develop`. Nadie del L2 entra a `develop` antes de que el L1 esté en staging como `v1.0.0-rc.10` (M-203).
+> **Rutas:** relativas a `code_workspace/`. Prefijos: `B/` = `Backend/wms-api/`; `F/` = `Frontend/wms/app/`; `FT/` = `Frontend/wms/test/`; `D/` = `docs/`; `A/` = el análisis (`D/levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md`). Cada cita `archivo:línea` se confirmó con grep en la base de arriba.
+
+---
+
+## 0. Instrucciones para el ejecutor
+
+- **Lecturas mínimas:**
+  - `D/README.md`, el `AGENTS.md` de tu repo y `D/procesos/flujo-de-trabajo-agentes.md`;
+  - del plan maestro, §1, §5 y §6;
+  - de este plan, §0, §2, §3 y la fila de tu fase en §9.
+  - El resto, por secciones, cuando tu fase lo cite.
+- **Rama y git (§5.2 del plan maestro):**
+  - `s12/f05-inventario-levantes` sale de `develop`. Al empezar cada fase, `git fetch` y fusiona `develop` en la rama.
+  - **f05 empieza después de que f04 entre a `develop`** (y con él f03). La primera fase de cada repo parte de ese `develop`, no de la base de arriba.
+- **Citas:** antes de editar, confirma con grep cada `archivo:línea` que use tu fase.
+  - f03 y f04 cambian código que f05 toca (§1.7, R1 y R2).
+  - Si una cita se movió solo de línea, sigue y anótalo en el registro.
+  - Si el código cambió de forma, **detente y pregunta** con todas las dudas en un solo mensaje.
+- **Migraciones:** solo BE-1, BE-2 y BE-4, con `dotnet ef … --project Wms.Infrastructure --startup-project Wms.Api` y solo contra la base local (`DEC-004`).
+  - Nunca a mano: si no sale como esperas, corrige el modelo y regénerala.
+  - Antes de generar, trae `develop`: f04 deja una migración y el snapshot es único (R3).
+  - Al cerrar la fase, `dotnet ef migrations has-pending-model-changes` limpio.
+- **`DEC-002`:** si un caso borde choca con una Dn, gana la Dn; se aplica y se menciona en una línea.
+- **Sin credenciales ni datos de personas reales** en código, pruebas, informes ni commits (`DEC-007`). Placas, números de levante y documentos de los casos QA son inventados.
+- **Staging:** no se toca. El despliegue del L2 lo hace la sesión que orquesta, con el «sí» del usuario; al terminar deja la ubicación del sistema en `PATIO-V` (§8 del plan maestro).
+- **Pruebas que ya fallaban** el 2026-12-21 sin ser de f01 ni de f02: `InvoicePaymentsTests.M7` y dos de `mocks.spec.ts` (fechas de prueba vencidas) y, a veces, `ExitCustomerRequiredTests` (placas aleatorias repetidas). Si siguen fallando, el informe las nombra y no se atribuyen a f05.
+
+## 1. Estado actual
+
+### 1.1. Estado aduanero del depósito (RQ-228)
+
+**La regla.**
+- Del producto, tres valores según lo levantado frente a lo ingresado: `NationalizationRules.ProductStatus(entered, released, hasReleases)` (`B/Wms.Application/ForeignTrade/Common/Services/NationalizationRules.cs:46-54`).
+- Del depósito, «Nacionalizado» si algún producto tiene levante: `DepositStatus(IEnumerable<bool>)` (`:61-64`). El enum tiene tres valores, `NotNationalized`, `Partial` y `Nationalized` (`:4-9`); el depósito nunca sale `Partial`.
+- «Ingresado» es `DepositCoverage.EnteredQuantity`: la suma de las cantidades de las entradas vigentes, o lo declarado si no hay entradas (`B/Wms.Application/ForeignTrade/Common/Services/DepositCoverage.cs:36-39`).
+- El tope del levante, en cambio, usa `ReceivedQuantity`, lo recibido por Bodega (`B/Wms.Application/ForeignTrade/Commands/RegisterImportRelease/RegisterImportReleaseCommandHandler.cs:49-55`; `NationalizationBalance.PendingToNationalize` en `NationalizationBalance.cs:34-35`). **Hoy hay dos bases.**
+
+**El estado guardado.**
+- `ImportWarehouseStorage.Status` (`ImportLabelsStatus`: `SinNacionalizar`, `Nacionalizado`; `B/Wms.Domain/Entities/ForeignTrade/ImportWarehouseStorage.cs:13`).
+- Lo recalcula `RecalculateTotals(releases)` (`:102-111`) con el privado `RecalculateStatus` (`:117-122`): `NationalizedQuantity > 0`.
+- Lo llaman el registro (`RegisterImportReleaseCommandHandler.cs:85`), la edición (`UpdateImportRelease…Handler`, `:117`), el retiro (`WithdrawImportReleaseCommandHandler.cs:97-98`) y el importador del legacy (`ReleasesImporter.cs:165`).
+- Lo leen solo el retiro (`WithdrawImportReleaseCommandHandler.cs:80`, `:110`) y las estadísticas (`B/Wms.Application/Reports/Queries/GetOperationalStatistics/GetOperationalStatisticsHandler.cs:186-187`).
+
+**Quién usa la regla** (grep de `NationalizationRules.`, `ImportLabelsStatus.`, `NationalizationStatus` y `HasReleases`):
+
+| Uso | Hoy | Cita |
+| --- | --- | --- |
+| Resumen del depósito de CE (listas, detalle, ficha, trazabilidad) | Producto con `EnteredQuantity` (`:203`, `:204`); depósito con `DepositStatus` (`:258-261`) | `B/Wms.Application/ForeignTrade/Common/Services/DepositOverviewReader.cs` |
+| Lista de depósitos de CE | Lee el resumen | `B/Wms.Application/ForeignTrade/Queries/GetDeposits/GetDepositsHandler.cs:210` |
+| Detalle del depósito de importación | Lee el resumen | `B/Wms.Application/ForeignTrade/Queries/GetImportDepositDetail/GetImportDepositDetailHandler.cs:220`, `:285`; DTO `ImportDepositDetailDto.cs:110` |
+| Ficha del QR | Lee el resumen; producto `:110`, depósito `:144` | `B/Wms.Application/Warehouse/Queries/GetDepositSheet/GetDepositSheetHandler.cs`; `DepositSheetRules.cs:63-67` |
+| Trazabilidad | Lee el resumen | `B/Wms.Application/Traceability/GetTraceabilityTruck.cs:560`, `:654`; DTO `TraceabilityDtos.cs:159`, `:170` |
+| Lista y contadores de Levantes | `DepositStatus` por «tiene levantes» (`ReleaseDepositRules.cs:41-46`); filtro `:31`, `:38`; contador `Partial` siempre 0 (`:59-64`) | `B/Wms.Application/ForeignTrade/Queries/GetReleases/GetReleasesHandler.cs`; DTO `ReleaseSummaryDto` (`ReleaseDepositRowDto.cs:32`) |
+| Lista de Facturación | SQL «tiene levantes» (`:248-256`, `:293`) y `CustomsStatusOf` (`:331-338`) | `B/Wms.Application/Billing/Deposits/GetBillingDepositsQuery.cs`; enum `:27-30` |
+| Etiqueta (banda) | `hasReleases = Releases.Count > 0` (`:85`) → `LabelStatusRules.For(Import, hasReleases)` (`:109`) | `B/Wms.Application/ForeignTrade/Common/Services/LabelGenerationService.cs`; `Pdf/LabelStatus.cs:24-37` |
+| Estadísticas | Cuentan el estado guardado | `GetOperationalStatisticsHandler.cs:186-187` |
+| Etapa Levantes (avance) | `EnteredQuantity` (`DepositOverviewReader.cs:236`); etapa pendiente si `ReleasePercent < 100` o hay diferencia de peso | `B/Wms.Application/ForeignTrade/Common/Services/DepositStageRules.cs:184` |
+| Peso por producto | Solo `EntryWeight`, no el estado: **sin cambio** | `DepositProductWeights.cs:54`, `GetReleasesHandler.cs:197` |
+
+**Salidas.** Una salida de importación solo despacha lo que cubren los levantes de cada producto (`B/Wms.Application/Exits/Commands/UpsertExitCommand.cs:233-238`; `ExitAvailability.cs:21-22`, `:34-40`; `NationalizationBalance.cs:85-86`). No miran el estado.
+
+**Frontend.**
+- `NATIONALIZATION_LABEL` con tres valores y su tono (`F/features/foreign-trade/utils/deposit-display.ts:67-77`); `customsStatusLabel`/`customsStatusSeverity` (`:80-83`).
+- El encabezado usa los tres (`F/features/foreign-trade/components/DepositDetailHeader.vue:151-155`).
+- Lista de Levantes: «Sin nacionalizar» manda `NotNationalized` y `Partial` (`F/pages/foreign-trade/releases/index.vue:44-58`); el esquema `nationalizationStatusSchema` tiene tres valores y el resumen trae `partial` (`F/features/foreign-trade/contracts/release.ts:8`, `:84`).
+- Ficha: `F/features/warehouse/utils/deposit-sheet-display.ts:12-24`, `:29-31`; `DepositSheetHeader.vue:36-40`; `DepositSheetProducts.vue:36`, `:72-73`.
+- Trazabilidad: `F/features/traceability/utils/truck-file.ts:298`, `:434-435`.
+- Etapa Levantes: pendiente = ingresado − levantado (`F/features/foreign-trade/utils/release-quantity.ts:32-42`); el peso por nacionalizar = peso de ingreso − peso levantado (`:41`).
+
+### 1.2. Levantes y números (RQ-226, RQ-227)
+
+- Un levante exige número, aceptación, fecha, cantidad y peso (`RegisterImportReleaseCommandValidator.cs:17-33`). El número tiene hasta 100 caracteres y un índice no único (`B/Wms.Infrastructure/Persistence/Configurations/ForeignTrade/ImportReleaseConfiguration.cs:16`, `:39-40`).
+- No hay nada «provisional».
+- **Duplicados:** `ReleaseDuplicateRules` normaliza con `Trim().ToUpperInvariant()` y responde 409 si el número está en otro depósito, en el mismo producto o empareja mal con la aceptación (`B/Wms.Application/ForeignTrade/Common/Services/ReleaseDuplicateRules.cs:19-73`). La consulta está en `ReleaseDuplicateLookup.cs:12-39`; el registro la llama en `RegisterImportReleaseCommandHandler.cs:58-60`.
+- **El prefijo** es solo del frontend: `PrefixedField.ReleaseNumber`, precargado en `F/features/foreign-trade/components/DepositReleasesStage.vue:126-129`. El número se digita sin sugerencias (`F/features/foreign-trade/components/ReleaseEditableRow.vue:236-246`, `v-model` en `:238`; prefijo `:106-108`, `:117-124`; cuerpo `:183`).
+- **Etiqueta:**
+  - el bloque de levantes sale de `LabelNationalizationText.For(Releases)` (`LabelGenerationService.cs:110`), que devuelve nulo sin levantes (`Pdf/LabelNationalizationText.cs:26-30`; filas `:37-46`);
+  - lo pintan `Pdf/V2/V2LabelRenderer.cs:147-148`, `:301-327` y `LegacyImportLabelRenderer.cs:134-150`;
+  - «Ampara» sale de los levantes (`LabelGenerationService.cs:99-104`; `LabelAmpara.cs:20-35`) y es de f04.
+- **Rutas** (`B/Wms.Api/Controllers/v1/ForeignTradeController.cs`, `[Route("foreign-trade")]`, `ForeignTradeAccess` `:50-51`):
+  - `GET imports/{id}` `:95`; `POST imports/{id}/releases` `:164`; `PATCH imports/{id}/releases/{releaseId}` `:196`;
+  - `GET imports/{id}/label` `:230`; `GET imports/{id}/entries/{entryId}/label` `:259`; `GET imports/{id}/pdf` `:286`.
+  - Retiro: `POST imports/{id}/releases/{releaseId}/withdraw` (`ImportReleaseActionsController.cs:32`).
+  - `{id}` es el Id de `ImportWarehouseStorage`.
+
+### 1.3. Avisos (RQ-229)
+
+- `DepositDenationalized` (`B/Wms.Domain/Enums/NotificationTypeCode.cs:23`) en el catálogo: «Depósito sin nacionalizar», evento «Se retira el levante que nacionalizaba un depósito», módulo `ForeignTrade`, roles `[ForeignTrade]`, sin correo (`B/Wms.Domain/Notifications/NotificationTypeCatalog.cs:74-76`).
+- Lo dispara solo el retiro, después del guardado, con el mensaje «El depósito {n} quedó sin nacionalizar tras retirar el levante {r}: reimprima la etiqueta.» (`WithdrawImportReleaseCommandHandler.cs:110-141`).
+- No hay aviso cuando un depósito se nacionaliza.
+- **Semilla:** `NotificationTypeConfiguration.cs:36-45` siembra nombre, evento, módulo y correo desde el catálogo (nombre único, `:28`). `NotificationTypeRoleConfiguration.cs:22-26` siembra los roles. Cambiar el catálogo genera la migración.
+- **Pruebas que fijan el catálogo:**
+  - `B/Wms.Tests/Notifications/NotificationTypeCatalogTests.cs`: lista esperada `:14-53`, 34 tipos `:59`, 38 roles `:74`, 10 con correo `:75`, 10 de Comercio Exterior `:108`;
+  - `NotificationTypeUsageTests` (cada tipo se usa como `NotificationTypeCode.X`);
+  - `B/Wms.IntegrationTests/…/NotificationTypesEndpointTests.cs:39`, `:70` y `NotificationTypeTestData.cs`.
+- **Frontend:** enum de códigos en `F/features/users/contracts/notification.ts:10-25`; `.length(NOTIFICATION_TYPE_COUNT)` en `F/features/administration/contracts/notification-type.ts:9`, `:21`.
+- **Rutas:** `GET` y `PUT administration/notification-types` (`B/Wms.Api/Controllers/v1/NotificationTypesController.cs:19`, `:24`, `:35`).
+
+### 1.4. Las tres páginas de inventario (RQ-230, RQ-232)
+
+**Bodega › Inventario** (`F/pages/warehouse/inventory/index.vue`, 413 líneas):
+- roles `:52` (Admin y Bodega); pestañas `:57-61`; Existencias `:76-84` con acciones `:103-106` (`:114-129`); Movimientos `:138-177` con Excel; Ubicaciones `:184-200`;
+- «Escanear etiqueta» a `/escanear` (`:266-274`); tarjetas en el celular (`:239`, `:311`, `:348`);
+- diálogos `ProductPlacementsDialog` (`:390-395`), `NoveltyFormDialog` (`:397`) y el drawer `LocationContentPanel` (`:378-388`); etiqueta «Sistema» (`:362`);
+- usa `GET warehouse/inventory/movements` (`B/Wms.Api/Controllers/v1/WarehouseController.cs:403-410`), `inventory/stock/{id}` (`:447-462`) e `inventory/deposits` (`:468`), con `WarehouseAccess` (`:50-53`).
+
+**Reportes › Inventario general** (`F/pages/reports/general-inventory.vue`):
+- roles `:29`; filtros `:47-55`; columnas `:323-375`; totales `:377-387`; Excel `:144-159` con `general-inventory-excel.ts` (`:21-44`); servicio `reports-service.ts:198-212`.
+- API `GET reports/general-inventory` y `…/locations` (`B/Wms.Api/Controllers/v1/InventoryReportsController.cs:33-43`, `:51-59`), `InventoryReportAccess`.
+- `GetGeneralInventoryHandler.cs`: excluye anulados `:21-23`; con saldo `:25-26`; orden fijo `:102-105`; ubicaciones `:138-142`, `:159-163`; levantado `:144-146`; números `:147-151`, `:187-189`; «Por nacionalizar» `:182-184`; totales `:83-99`. Parámetros en `GetGeneralInventoryQuery.cs:18-33`.
+
+**Reportes › Aduana › Inventario nacionalizado** (`F/pages/reports/nationalized-inventory.vue`):
+- roles `:28`; rango `:35-58`; PDF `:65-78`; Excel de 18 columnas `:81-158`; componente `NationalizedInventoryReport.vue`; fuente `nationalized-inventory.source.ts`, listada en `FT/unit/guards/mock-sources.spec.ts:103`.
+- API `NationalizedInventoryReportController.cs` con `ForeignTradeAccess` (`:17`): `GET` `:29-37` y PDF `:42-50`. Consulta `GetNationalizedInventoryQuery.cs:32-39`, `:66-85`, `:113-138`.
+- `NationalizedInventoryPdfService.cs`: título «INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO» (`:21`), firmas (`:24`), encabezados (`:26-30`), carta horizontal (`:77`), registro en DI (`:182`).
+
+**Menú** (`F/components/layout/menu-model.ts`): Bodega › Inventario `:95`; Reportes › Inventario general `:154-159`; «Inventario nacionalizado» `:183` (Admin y CE); «Póliza» `:185` (f06). La guardia `FT/unit/guards/list-pattern-routes.ts` tiene `/warehouse/inventory` en PATTERN (`:39`) y los dos reportes en OUTSIDE (`:103`, `:105`); `list-pattern.spec.ts:34-44` exige cada ruta del menú en una sola lista. Pruebas del menú: `FT/unit/layout/app-menu.spec.ts` (`:49-63`, `:107-115`, `:143`, `:152-168`, `:186-196`, `:252-263`, `:276-283`), `FT/components/layout/AppMenu.spec.ts:42`, `AppMenuItem.spec.ts:82-91`.
+
+**Lo que se reutiliza.**
+- `AppDataTable` (modo servidor, filtros de columna, filas expandibles, `mobileCards`); su exporte propio es un solo botón de Excel (`:520-530`), que aquí no sirve.
+- `useColumnFilters`, `AppFilterPopover` (solo lo usa `PendingListFilters.vue`), `DepositTableBlock` (PI-13).
+- Movimientos por depósito en `/reports/warehouse-movements?deposito=` (`F/pages/reports/warehouse-movements.vue:99`; enlace en `deposit-sheet-display.ts:92-93`); API `movements-report` con `InventoryReportAccess` (`WarehouseMovementsReportController.cs:35-52`).
+- Lo pendiente por ubicar: `B/Wms.Application/Warehouse/Queries/GetProductPlacements/` (`PlacementDtos.cs:3`).
+- Los últimos movimientos con tope: `GetDepositSheetHandler.cs:290-303` (`MovementLimit`).
+- Ubicaciones: `GET warehouse/locations` con `LocationReadAccess` (Admin, Bodega, CE, Facturación; `B/Wms.Api/Controllers/v1/WarehouseLocationsController.cs:57-58`); contenido `GET warehouse/locations/{id}/placements` con `WarehouseAccess` (`WarehousePlacementsController.cs:100`).
+
+**Políticas** (`B/Wms.Domain/Security/WmsPolicyRoles.cs`): `WarehouseAccess` `:52`, `ForeignTradeAccess` `:55`, `ScaleAccess` `:56`, `InventoryReportAccess` `:108-111` (Admin, Bodega, CE, Facturación), `ConfigurationAccess` `:122` (Admin, CE, Facturación), `LocationReadAccess` `:150-153`. Fijadas en `WmsPolicyRolesTests.cs:37`, `:43`, `:45`; autorización de los controladores en `ControllerAuthorizationTests.cs:48-51`.
+
+### 1.5. Ubicación del sistema (RQ-231, M-219)
+
+- `B/Wms.Domain/Entities/Warehouse/WarehouseLocation.cs`:
+  - `OnVehicleCode = "SOBRE-VEHICULO"` `:9`, `OnVehicleName = "Sobre vehículo"` `:10`, `OnVehicleId` `:11`;
+  - mensaje «La ubicación «Sobre vehículo» es del sistema: no se modifica ni se borra.» `:12-13`;
+  - `IsSystem` `:24`; `EnsureEditable` (409) `:77-81`; `Update(name, capacity, aisle, rack, level)` `:83-108`, sin código; `SetAvailability` `:110-115`.
+- Configuración: capacidad > 0 salvo el sistema (`WarehouseLocationConfiguration.cs:13`); código 50 y nombre 200 (`:16-17`); código único (`idx_warehouse_location_code_unique`, `:29`); semilla `:33-46`, sembrada por `20261125152641_ReceptionPerEntry.cs:41`.
+- Comandos en `B/Wms.Application/Warehouse/Commands/Location/`: crear (409 «Ya existe una ubicación con el código '{code}'.», `:20-26`), editar (sin código), borrar (`EnsureEditable`, `:21`).
+- Rutas: `PATCH` y `DELETE warehouse/locations/{id}` con `ConfigurationAccess` (`WarehouseLocationsController.cs:80-81`, `:99-100`).
+- **Quién reconoce la ubicación:** por Id, solo `ReceptionRules.cs:44`. Por código, el importador (`B/Wms.Application/Administration/LegacyImport/Importers/LocationsImporter.cs:100-107`, mensaje `:101-102`; además `_byCode` `:120-127` enlaza en silencio un código que ya existe). El resto lee código y nombre de la base.
+- **Fórmula:**
+  - semilla en `B/Wms.Infrastructure/Persistence/SeedDataExtensions.cs`: Id `5b99753a-a013-4b60-ba27-b620521caf29` `:525`, código `UNLOADED_OR_ON_VEHICLE` `:526`, nombre «Descargada o sobre vehículo» `:527`, parámetro `ratePerVehicle` «Tarifa por vehículo (mercancía sobre el vehículo)» `:531`;
+  - tabla `formula_types` (`name`, `parameter_schema` jsonb; `FormulaTypeConfiguration.cs:14-30`), sembrada por `20261128230052_StorageFormulasAndEntryVehicleMark`;
+  - calculadora `UnloadedOrOnVehicleFormulaCalculator.cs:15`, con la marca `WarehouseStorageEntry.StaysOnVehicle` (`:38`, `:209`) llevada a `FormulaTruck` (`FormulaContext.cs:41`) en `StorageBillingService.cs:131` y `PreviewFormulaHandler.cs:70`;
+  - «¿Cómo se calculó?»: `FormulaExplanation.cs:117-127`, literal «sobre el vehículo» en `:126`, guardado en `LineCalculationDetail.Explanation` (`:46`);
+  - el detalle de la línea lee `formulaType.Name` en vivo (`InvoiceLineCalculationProjection.cs:68-75`);
+  - API `GET FormulaType` y `GET FormulaType/{code}` (`FormulaTypeController.cs:13`, `:17`, `:25`); vista previa `POST billing/formula-preview` (`BillingPreviewController.cs:61`).
+- **Plantilla de acuerdos:** `AgreementTemplateCatalog.cs:67-68` (`FindFormula` por nombre o código, `AgreementImportRules.SameText` `:115`); exporte `AgreementImportService.cs:201`, `AgreementTemplateWorkbook.cs:443`; texto fijo `AgreementTemplateWorkbook.cs:489`.
+
+**Textos visibles con «sobre el vehículo» o «sobre vehículo»** (grep de los dos repos; los comentarios no cuentan):
+
+| Repo | Texto | Cita | Quién |
+| --- | --- | --- | --- |
+| BE | Nombre y mensaje de la ubicación | `WarehouseLocation.cs:10`, `:12-13` | f05 |
+| BE | Nombre de la fórmula y rótulo del parámetro | `SeedDataExtensions.cs:527`, `:531` | f05 |
+| BE | «¿Cómo se calculó?» | `FormulaExplanation.cs:126` | f05 |
+| BE | Auditoría y motivo de la marca en CE | `SetEntryStaysOnVehicleCommandHandler.cs:49`, `:57` | f05 |
+| BE | Motivo del recálculo en la recepción | `CreateReceptionCommandHandler.cs:245` (a `StorageRecalculationTrigger.cs:253`, `:260`, `:276`, `:283`, `:298`, `:384`, `:391`) | f05 |
+| BE | Hoja de instrucciones de la plantilla | `AgreementTemplateWorkbook.cs:489` | f05 |
+| BE | Mensaje del importador | `LocationsImporter.cs:102` | f05 |
+| FE | Helper de la marca de Bodega (lo crea f03, D8 de su plan) | `F/features/warehouse/utils/on-vehicle-text.ts` | f03 lo crea; f05 lo cambia |
+| FE | Bodega, hoy (f03 los pasa al helper) | `ReceptionDialog.vue:121`, `:294`; `ReceptionProductRows.vue:128`; `direct/[entryLogId].vue:308-309`; `ReceptionDetail.vue:48`, `:103` | f03 |
+| FE | Historial de recepciones | `history.vue:149` | f03 la quita |
+| FE | CE › etapa Bodega | `F/features/foreign-trade/components/DepositWarehouseStage.vue:77`, `:138-147` | f05 |
+| FE | Tarifas | `F/features/rates/utils/formula-form.ts:119`, `:158`; `formula-guide.ts:92-96`, `:199`; `FormulaSimulator.vue:225` | f05 |
+| FE | Facturación | `F/features/billing/utils/line-calculation.ts:127` | f05 |
+| FE | Ubicaciones | `F/pages/admin/locations/index.vue:172` | f05 |
+
+`F/features/rates/utils/formula-guide.ts:95` dice «MCIA SOBREVEHICULO»: lo atrapa la guardia (§2, D29). `ReceptionDetail.vue:103` compara con el código `'SOBRE-VEHICULO'`. La página de Ubicaciones deshabilita el código (`:192-193`) y muestra el tooltip del sistema (`:171-175`). El contrato del frontend limita código y nombre a 30 y 100 (`F/features/warehouse/contracts/location.ts:11-19`); el backend, a 50 y 200.
+
+El plan maestro contaba 33 archivos del backend y 17 del frontend (R9). En la base son 32 a 34 del backend sin migraciones, casi todos comentarios, y 15 de la app del frontend. Los textos visibles son los de la tabla.
+
+### 1.6. Guardias que f05 copia
+
+- `B/Wms.Tests/Guards/InternalCodeTextGuardTests.cs`: recorre los literales de cadena con Roslyn en `Wms.Application` y `Wms.Domain` (`:19`), salta `Migrations` (`:84-87`) y exige más de 300 archivos leídos (`:46`).
+- `B/Wms.Tests/Common/NumberCultureGuardTests.cs`: lista de excepciones en `:34`.
+- `FT/unit/guards/source-guards.spec.ts`: `sourceFiles` `:13`, `withoutComments` `:133-137`, bloque `INTERNAL_CODE` `:189-224`.
+
+### 1.7. Lo que dejan f03 y f04 (planes aprobados el 2026-12-21)
+
+- **f03** (aprobado el 2026-12-21, D8 y D9 de su plan):
+  - crea el helper `F/features/warehouse/utils/on-vehicle-text.ts` con el texto de hoy (`ON_VEHICLE_SWITCH_LABEL`, `ON_VEHICLE_LOCATION_LABEL`, `ON_VEHICLE_SWITCH_HINT`), usado por el modal de la recepción, `ReceptionProductRows.vue`, la recepción directa y el detalle;
+  - quita la etiqueta del historial;
+  - deja `ReceptionDetail.vue:103` comparando por código: lo cambia f05 (R1 de f03).
+- **f04** (aprobado el 2026-12-21; D1, D6, D7, D11, D18 y D29 de su plan):
+  - columna `ResponsibleUserId` en `warehouse_storages` y el método `WarehouseStorage.RecordForeignTradeEdit(Guid userId)`, que cada comando de CE llama antes de su `SaveChanges`. La lista de f04 ya incluye el registro, la edición y el retiro de levantes. **f05 lo llama en sus comandos nuevos** (D8, D10);
+  - la banda «INSPECCIÓN FÍSICA», «Ampara» y la ficha con «Inspección física»;
+  - el encabezado del depósito sin planilla de envío;
+  - una migración, `AddDepositResponsibleAndEntryShippingForm`.
+
+## 2. Decisiones
+
+### 2.1. Respuestas del usuario (2026-12-21)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D1 | **Base del saldo por nacionalizar: lo recibido.**<br>• Saldo por nacionalizar del producto = `ReceivedQuantity` − lo levantado (`NationalizationBalance.PendingToNationalize`), la base del tope del levante.<br>• Un depósito está al 100 % si al menos un producto tiene recibido > 0 y todos tienen saldo por nacionalizar ≤ `NationalizationBalance.Tolerance` (`:28`).<br>• La etapa Levantes, su avance, el estado de cada producto y la diferencia de peso pasan a la misma base: `DepositOverviewReader.cs:203-204`, `:236`, `ReleaseDepositRules.cs:41-46` y, en el frontend, `release-quantity.ts` con `receivedQuantity` (`DepositStorageProductDto.cs:30`).<br>• `DepositCoverage.EnteredQuantity` sigue para lo amparado | «Cantidad del depósito (Recomendada)»; RQ-228 («saldo por nacionalizar cero») |
+| D2 | **Estado guardado, un solo cálculo.**<br>• `ImportWarehouseStorage.Status` guarda la regla nueva: «Nacionalizado» si el interruptor está activo o el depósito está al 100 % (D1); si no, «Sin nacionalizar».<br>• La regla es pura: `NationalizationRules.DepositStatus(bool switchOn, IEnumerable<(decimal received, decimal released)>)`.<br>• La aplica un servicio, `DepositCustomsStatusRefresher`, antes del `SaveChanges` de cada comando que cambia levantes, el interruptor o lo recibido (D13), con las entidades en seguimiento. Devuelve la transición.<br>• `RecalculateStatus` sale de la entidad; `RecalculateTotals` solo suma.<br>• Todos los lectores leen la columna: el resumen de CE, la lista de Levantes, Facturación e Inventario filtran en SQL.<br>• Los avisos salen después del guardado, solo si hubo transición (D16) | «Guardado, un solo cálculo (Recomendada)» |
+| D3 | **Avisos: se reusa el tipo de hoy.**<br>• `DepositDenationalized` conserva su nombre «Depósito sin nacionalizar». Cambia su evento a «Un depósito vuelve a «Sin nacionalizar»» y sus roles por omisión a CE y Báscula.<br>• Nace `DepositNationalized`, «Depósito nacionalizado», evento «Un depósito pasa a «Nacionalizado»», módulo Comercio Exterior, rol Báscula, sin correo.<br>• Los dos se configuran en Administración › Notificaciones | «Reusar el tipo de hoy (Recomendada)»; RQ-229 |
+| D4 | **Las fechas de ingreso y de levante van en el popup «Filtros»**, con rango, junto a modalidad, importador, agencia y transportadora. Las columnas conservan sus filtros de texto y de lista | «En el popup «Filtros» (Recomendada)»; el diseño aprobado no tiene columna de fecha |
+| D5 | **El nombre de la fórmula se actualiza al renombrar.**<br>• Al renombrar la ubicación del sistema, en la misma transacción, `formula_types.name` pasa a «Descargada o en {nombre}» y el rótulo de `ratePerVehicle` a «Tarifa por vehículo (mercancía en {nombre})».<br>• La plantilla de acuerdos acepta al importar el nombre vigente, el de hoy («Descargada o sobre vehículo», como alias) y el código.<br>• Los textos ya guardados no se reescriben (S9) | «Se actualiza al renombrar (Recomendada)»; M-219; R9 |
+| D6 | **Fases: 4 BE, 4 FE y 2 I**, en el orden de §9 | «4 BE, 4 FE y 2 I (Recomendada)»; R6 |
+
+### 2.2. Estado aduanero (RQ-228)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D7 | **Interruptor en el depósito de importación:**<br>• `ImportWarehouseStorage.NationalizedSwitch` (`bool`, por omisión `false`), auditado (`IAuditable`).<br>• Método `SetNationalizedSwitch(bool)`, que devuelve si cambió.<br>• Se activa en depósitos confirmados o cerrados, no anulados; la regla de `ReleaseStateGuard` para registrar levantes (`RegisterImportReleaseCommandHandler.cs:37`), con su mensaje | RQ-228 (1.º); M-209 |
+| D8 | **Endpoint `PUT foreign-trade/imports/{id}/nationalized`** (C12-F05-04), con `ForeignTradeAccess` (Admin y CE).<br>• Llama `RecordForeignTradeEdit` (f04 D11) y el refresco (D2).<br>• El mismo valor responde 200 sin escribir nada | RQ-228 («lo usan CE y Administración») |
+| D9 | **Estado del depósito con dos valores en todo el API:**<br>• enum nuevo `DepositCustomsStatus { NotNationalized, Nationalized }` para el depósito, con los mismos textos JSON de hoy;<br>• `NationalizationStatus` (tres valores) queda solo para el producto;<br>• el filtro de la lista de Levantes rechaza `Partial` con 400; `ReleaseSummaryDto` pierde `Partial`;<br>• fuera de importación, nulo | RQ-228 (3.º) |
+| D10 | **La etapa Levantes conserva el avance de cada producto** (tres valores, D1).<br>• La etapa sigue pendiente bajo el 100 % aunque el interruptor esté activo (`DepositStageRules.cs:184`).<br>• Las filas de la ficha del QR conservan el estado del producto; su encabezado, el del depósito | RQ-228 (4.º); AF-257 |
+| D11 | **Las salidas no cambian:** `UpsertExitCommand.cs:233-238` y `ExitAvailability.cs` siguen limitadas por los levantes de cada producto, con el interruptor activo o no. Una prueba lo fija | RQ-228 (5.º); AF-243 |
+| D12 | **Banda de la etiqueta:**<br>• sigue el estado guardado: `LabelStatusRules.For(Import, nationalized)` con `Status == Nacionalizado`, en la etiqueta, la tarjeta por vehículo y el PDF v2 del depósito (`LabelGenerationService.cs:85`, `:109`);<br>• «Ampara» no cambia (f04) | RQ-228 (3.º) |
+| D13 | **Ganchos del refresco** (D2), al menos:<br>• registrar, editar y retirar un levante; el interruptor;<br>• `ReleasesImporter.cs:165`;<br>• lo que cambia `ReceivedQuantity`: `RecalculateFromEntries` (`WarehouseStorageProduct.cs:148`, `:168`), `ReceiveQuantity` (`:228`), `CorrectReceivedQuantity` (`:~330-356`, desde `AdjustInventoryCommandHandler.cs:127`, `:132`) y `AdjustStock` (`:302`);<br>• los productos que se agregan o quitan (`DepositProductEditing.RecalculateTotals`, `:29`; `UpdateDepositProductCommandHandler`);<br>• la anulación de la recepción de f01.<br>BE-1 saca la lista completa con grep de los que llaman esos métodos (entre ellos `CreateReceptionWithoutWeighbridgeCommandHandler`, `WeighbridgeEntryVoider`, `EntryCorrectionService` e `InitiateStorageWeighingHandler`), la anota en §14 y pone una prueba por gancho | D2 |
+| D14 | **Transición de datos sin relleno manual:**<br>• un proceso de arranque idempotente, `DepositCustomsStatusStartupSync` (`B/Wms.Api/BackgroundJobs/`), recalcula el estado de los depósitos de importación cuyo valor guardado no coincide con D2;<br>• escribe con `ExecuteUpdate`, sin auditoría, sin avisos y sin tocar el responsable, y deja en el log cuántos cambió;<br>• así los depósitos con levantes parciales pasan a «Sin nacionalizar» al desplegar (M-205), sin consultas en staging (§7 del plan maestro);<br>• en adelante no encuentra nada que cambiar | M-205; §3.3 fila 5 y §7 del plan maestro |
+
+### 2.3. Números de levante (RQ-226, RQ-227)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D15 | **Entidad `ImportReleaseNumber`** (tabla `import_release_numbers`; `IAuditable`):<br>• Id, `ImportWarehouseStorageId` (FK, borrado en cascada), `Number` (100, tal como se digitó) y `NormalizedNumber` (100, `Trim().ToUpperInvariant()`, la regla de `ReleaseDuplicateRules`);<br>• índice único `(import_warehouse_storage_id, normalized_number)` e índice por `normalized_number`;<br>• sin cantidades ni fechas: no cambia saldos ni lleva etiqueta | RQ-226 (1.º y 2.º); AF-240, AF-256 |
+| D16 | **Avisos después del guardado, por transición** (D2, D3):<br>• pasar a «Nacionalizado» envía `DepositNationalized` con «El depósito {n} quedó nacionalizado: reimprima la etiqueta.»;<br>• volver a «Sin nacionalizar» envía `DepositDenationalized`: tras un retiro, con el mensaje de hoy; si no, «El depósito {n} quedó sin nacionalizar: reimprima la etiqueta.»;<br>• un solo servicio, `DepositCustomsStatusNotifier`, con el patrón de hoy (`NotifyAsync` después del commit, dentro de try/catch). El retiro deja de notificar por su cuenta | RQ-229 |
+| D17 | **Agregar y quitar números** (C12-F05-02, C12-F05-03):<br>• `POST foreign-trade/imports/{id}/release-numbers` y `DELETE foreign-trade/imports/{id}/release-numbers/{numberId}`, con `ForeignTradeAccess`, el estado de D7 y `RecordForeignTradeEdit`;<br>• 409 si el número normalizado ya está en el bloque, ya es de un levante del depósito, o está en otro depósito (levante o bloque);<br>• los dos devuelven el detalle del depósito, como los levantes;<br>• el prefijo lo pone el frontend, como hoy | RQ-226 (1.º) |
+| D18 | **Al guardar un levante con un número del bloque, el número sale del bloque** en el mismo guardado, en el registro y en la edición (`RegisterImportReleaseCommandHandler`, `UpdateImportRelease…Handler`).<br>• `ReleaseDuplicateLookup` mira también los bloques de los demás depósitos.<br>• Retirar el levante no devuelve el número al bloque | RQ-226 (4.º) |
+| D19 | **La sugerencia al digitar** sale del bloque que ya trae el detalle (`releaseNumbers`).<br>• En la fila del levante, `AutoComplete` con el patrón de `RegistrationEntrySection.vue:197-215`.<br>• Se sugiere y no se llena solo (PI-34). El número sigue libre | RQ-226 (3.º); PI-34 |
+| D20 | **Etiqueta:**<br>• `LabelNationalizationText` suma los números del bloque después de los levantes, con aceptación y fechas vacías;<br>• con solo números del bloque, el bloque de levantes sale (no es nulo); el número va tal cual, sin marca;<br>• en v2 y en legacy | RQ-227 (1.º); AF-241 |
+| D21 | **Inventario y exportes:** la columna de levantes de cada producto lista los números de sus levantes y, después, los del bloque del depósito, sin marca. El filtro «Levantes» busca en los dos | RQ-227 (2.º); AF-244 |
+
+### 2.4. Inventario (RQ-230, RQ-232)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D22 | **Una página, `/reports/inventory`**, para Admin, CE, Bodega y Facturación.<br>• En el menú, «Inventario» queda en Reportes › «Báscula y Bodega», donde estaba el general (`menu-model.ts:154-159`).<br>• Salen `:95` y `:183`.<br>• Se borran `F/pages/warehouse/inventory/index.vue`, `F/pages/reports/general-inventory.vue` y `F/pages/reports/nationalized-inventory.vue`, sin redirección.<br>• `/reports/inventory` va a PATTERN en `list-pattern-routes.ts`; las tres rutas viejas salen | RQ-230 (menú); §5.4 del plan maestro; P-F04 D42 reemplazada |
+| D23 | **Lo huérfano se borra después de un grep de quién lo importa** (trampa 7):<br>• `NationalizedInventoryReport.vue`, `nationalized-inventory.source.ts` (y su fila en `mock-sources.spec.ts:103`), `general-inventory-excel.ts`, `useGeneralInventory`, `useReportLocations`, `useInventoryMovements`, `fetchAllInventoryMovements` y `useInventoryLocations`.<br>• Sus pruebas y objetos de prueba se borran o se ajustan: `FT/unit/reports/general-inventory-excel.spec.ts`, `FT/unit/reports/mocks.spec.ts`, `FT/unit/warehouse/inventory-mocks.spec.ts` y `FT/fixtures/reports/nationalized-inventory.mock.ts`.<br>• `LocationContentPanel`, `ProductPlacementsDialog` y `NoveltyFormDialog` se reutilizan.<br>• En el backend, `warehouse/inventory/*` sigue | Trampa 7 de `convenciones-tecnicas.md` §10 |
+| D24 | **Filtros en el servidor** (`GET reports/inventory`, C12-F05-08):<br>• en las columnas, Depósito (texto), Producto (texto: nombre o N.º), Levantes (texto), Estado (lista: «Nacionalizado», «Sin nacionalizar») y Ubicación (lista);<br>• en el popup «Filtros», lo de D4;<br>• en la barra, «Solo con saldo» (abre activo) y «Por ubicar»;<br>• en el celular, un solo buscador (`search`: depósito, producto o levante);<br>• orden por omisión: N.º de depósito, del más reciente al más antiguo (PI-35); orden por lista blanca | RQ-230 (filtros); §5.1 del plan maestro; PI-03, PI-35 |
+| D25 | **Fila** (una por producto):<br>• Depósito; Producto con embalaje y «Ingreso {fecha}»; Estado («—» fuera de importación); Levantes (el primero y «+n»); Saldo; Peso de ingreso; Ubicación (la principal, «+n» y «n por ubicar»);<br>• ⋮ con «Ubicaciones» y «Registrar novedad», solo para Bodega y Admin;<br>• fila de totales (PI-14) con Saldo y Peso de ingreso;<br>• en la barra, «n productos · n depósitos»;<br>• «Por ubicar» = saldo − lo ubicado, sin bajar de 0, con la regla de `GetProductPlacements` | RQ-230 (fila); diseño `#artboard-Inventario` |
+| D26 | **Fila abierta** (`GET reports/inventory/products/{id}`, C12-F05-09), con `DepositTableBlock` (PI-13):<br>• cantidades: recibido, saldo, reservado, disponible y por nacionalizar, con el peso de ingreso y el peso por nacionalizar (peso de ingreso − peso levantado, `release-quantity.ts:41`);<br>• «Dónde está», solo para mostrar, con «Por ubicar»;<br>• levantes con número, aceptación, fecha y cantidad, y los números del bloque con «—»;<br>• los tres últimos movimientos (`MovementLimit`) y «Ver todos» a `/reports/warehouse-movements?deposito={número}` | RQ-230 (fila abierta); diseño |
+| D27 | **Barra:**<br>• «Escanear etiqueta» a `/escanear` (`DEC-061`);<br>• «Ubicaciones»: el panel de hoy con Ubicación, Capacidad, «Disponible» (Sí o No) y la etiqueta «Sistema». Usa `GET warehouse/locations`. «Ver contenido», solo para Bodega y Admin (`WarehouseAccess`);<br>• «Exportar» (D28) | RQ-230 (barra); diseño `#artboard-InventarioUbicaciones` |
+| D28 | **Exportes, con los filtros aplicados y para los cuatro roles** (`InventoryReportAccess`, S1):<br>• **General:** PDF del API (`GET reports/inventory/pdf?kind=general`) y Excel del frontend con `GET reports/inventory?all=true`. Lleva la ubicación de cada mercancía.<br>• **Nacionalizado y no nacionalizado:** PDF con firmas del API (`kind=nationalized|not-nationalized`) y Excel del frontend con `GET reports/inventory/customs` (C12-F05-10).<br>• Solo importación y solo productos con saldo; el depósito entra por su estado guardado, así que ninguno sale en los dos. Los demás filtros se aplican.<br>• **Formato aduanero:** por depósito, con encabezado (depósito, CPI, intermediario, importador). Por mercancía: embalaje, fecha de ingreso, manifiesto, ingreso, existencia, lo nacionalizado o lo sin nacionalizar, y la ubicación con sus cantidades. Totales y firmas «Jefe de Bodega» y «Recibí conforme» (las de hoy, `NationalizedInventoryPdfService.cs:24`). Carta horizontal, encabezado y pie del cliente (PI-30).<br>• Títulos: «INFORME DE MERCANCÍAS NACIONALIZADAS EXISTENTES EN DEPÓSITO» (el de hoy), «INFORME DE MERCANCÍAS SIN NACIONALIZAR EXISTENTES EN DEPÓSITO» e «INVENTARIO GENERAL DE MERCANCÍAS».<br>• El PDF nacionalizado deja de listar los levantes debajo de cada mercancía: el formato de RQ-232 no los lleva (R7) | RQ-230 (exportar); RQ-232; S1; AF-259, AF-260 |
+| D29 | **Se retiran** `GET reports/general-inventory`, `GET reports/general-inventory/locations`, `GET reports/nationalized-inventory` y su `/pdf` (404), con sus handlers, DTO y pruebas.<br>• `NationalizedInventoryPdfService` pasa a `CustomsInventoryPdfService` (con `kind`).<br>• La política de los nuevos es `InventoryReportAccess`; `ControllerAuthorizationTests` se ajusta | S1; §5.4 del plan maestro |
+| D30 | **Móvil** (`mobileCards`, PI-33), según `#artboard-InventarioMovil`:<br>• tarjetas con el mismo detalle de la fila abierta;<br>• arriba, «Exportar», «Escanear», «Ubicaciones», el buscador (D24) y «Más filtros» (el mismo popup) | RQ-230 (móvil); `DEC-091` |
+
+### 2.5. Ubicación del sistema (RQ-231, M-219)
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D31 | **Renombrar es solo de la ubicación del sistema:**<br>• `WarehouseLocation.RenameSystem(code, name)` cambia código y nombre;<br>• el `PATCH warehouse/locations/{id}` acepta `code` opcional (C12-F05-14):<br>&nbsp;&nbsp;– en la ubicación del sistema, solo `code` y `name`; capacidad, pasillo, estante o nivel distintos de los de hoy → 409 «La ubicación «{nombre}» es del sistema: solo se cambian su código y su nombre.»;<br>&nbsp;&nbsp;– en otra ubicación, un `code` distinto → 400 «El código de una ubicación no se cambia.»;<br>• código repetido → 409 con el mensaje de la creación; la misma normalización que la creación;<br>• borrar o cambiar «Disponible» del sistema → 409 «La ubicación «{nombre}» es del sistema: no se borra ni se desactiva.»;<br>• política `ConfigurationAccess` (Admin, CE y Facturación), la de hoy | M-219; RQ-231 (4.º) |
+| D32 | **Semilla y migración, una sola vez:**<br>• las constantes de `WarehouseLocation` pasan a valores iniciales `PATIO-V` / `PATIO-V`, usados solo por la semilla;<br>• `SystemLocationPatioV` actualiza la fila sembrada y la de la fórmula;<br>• ninguna migración posterior vuelve a sembrarlas (§3.3, fila 4, del plan maestro). La semilla lleva un comentario que lo dice;<br>• el sistema reconoce la ubicación por `OnVehicleId` | M-219; §3.3 fila 4 |
+| D33 | **Textos con el nombre configurado.**<br>• Clase pura `SystemLocationTexts` (`B/Wms.Application/Warehouse/Common/Services/`):<br>&nbsp;&nbsp;– `FormulaName(n)` = «Descargada o en {n}»;<br>&nbsp;&nbsp;– `RatePerVehicleLabel(n)` = «Tarifa por vehículo (mercancía en {n})»;<br>&nbsp;&nbsp;– `MarkLabel(n)` = «Queda en {n}»;<br>&nbsp;&nbsp;– `TrucksText(k, n)` = «{k} camión(es) en {n}»;<br>&nbsp;&nbsp;– los mensajes de D31.<br>• Un lector, `ISystemLocationReader` (por Id, en la petición), da el nombre a `FormulaExplanation` (por `FormulaContext`, desde `StorageBillingService` y `PreviewFormulaHandler`), a la auditoría y al motivo de la marca, a la hoja de la plantilla (que toma el nombre vigente de la fórmula) y al importador | M-219 |
+| D34 | **Renombrar reescribe la fórmula** (D5) en la misma transacción: `formula_types.name` y el `label` de `ratePerVehicle` en `parameter_schema`, con `SystemLocationTexts`. La semilla usa las mismas funciones con `PATIO-V` | D5 |
+| D35 | **Importadores:**<br>• el de ubicaciones lee el código vigente de la fila del sistema, rechaza esa fila con «el código «{código}» es de la ubicación del sistema «{nombre}»: la fila no se importa.» y saca la fila del sistema de `_byCode`;<br>• la plantilla de acuerdos acepta el nombre vigente, el alias «Descargada o sobre vehículo» y el código | R9; D5 |
+| D36 | **Endpoint `GET warehouse/system-location`** (C12-F05-15), `ActiveUser`: `{ id, code, name }`.<br>• El frontend lo lee con `useSystemLocation()` (`F/features/warehouse/composables/`) y lo invalida al renombrar.<br>• La línea de la recepción suma `warehouseLocationIsSystem` (C12-F05-16, `B/Wms.Application/Warehouse/Common/Mappers/ReceptionProjection.cs`), y `ReceptionDetail.vue:103` deja de comparar el código | M-219; R1 de f03 |
+| D37 | **Frontend, todos los textos con el nombre:**<br>• el helper de f03 pasa a funciones con el nombre: «Queda en {nombre}», «{nombre}», «Activo: la ubicación de todos los productos es «{nombre}».»;<br>• CE › etapa Bodega usa el helper;<br>• Tarifas: «Por camión: a los que se descargan, un porcentaje del valor CPI que llevan; a los que quedan en {nombre}, una tarifa por vehículo…»; `ratePerVehicle` «Tarifa por camión en {nombre}»; el simulador «En {nombre}»; la hoja de ejemplo «… / MCIA EN {nombre}»;<br>• Facturación «Camiones en {nombre}»;<br>• Ubicaciones: el tooltip del sistema «Ubicación del sistema: solo se cambian su código y su nombre.»;<br>• la fila del sistema tiene «Editar» (código y nombre; lo demás deshabilitado) y no tiene «Eliminar» ni el interruptor «Disponible» | M-219; RQ-231 |
+| D38 | **Guardias:**<br>• `B/Wms.Tests/Guards/OnVehicleTextGuardTests.cs`: los literales de `Wms.Application`, `Wms.Domain`, `Wms.Infrastructure` (sin `Migrations`) y `Wms.Api`, con la regex `/sobre\s*(el\s+)?veh[ií]culo/i`. Una sola excepción: el alias de D35;<br>• `FT/unit/guards/source-guards.spec.ts`: la misma regex sobre `app/` sin comentarios | R9 |
+| D39 | **La marca y su cobro no cambian:** `StaysOnVehicle`, la calculadora y el código `UNLOADED_OR_ON_VEHICLE` siguen. Facturación calcula igual que hoy | RQ-231 (3.º); AF-116, AF-120 |
+
+### 2.6. Generales
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D40 | **Permisos:** solo S1. Los reportes nuevos usan `InventoryReportAccess`. Nada se afloja ni se quita a otro rol (`DEC-005`): Bodega conserva «Ubicaciones» y «Registrar novedad» en la fila | S1; `DEC-030` |
+| D41 | **Sin códigos internos ni textos de auditoría** en lo nuevo (PI-21). Números y PDF en es-CO (PI-30) | PI-21, PI-30 |
+| D42 | **Importador del legacy:** `ReleasesImporter` llama el refresco (D13). El bloque de números no se importa: no existe en el legacy | §7 del plan maestro |
+| D43 | **Lo que deja f05 a otros frentes:**<br>• f06 parte del menú con «Inventario» en Reportes y sin «Inventario nacionalizado», y mueve «Póliza» (`:185`);<br>• f07 conserva el filtro de Facturación, que ya lee la columna;<br>• f10 reemplaza las estadísticas, que cuentan la columna con la regla nueva, y arma el menú del Auditor | §2.1 del plan maestro |
+
+### 2.7. Patrones de interfaz por pantalla
+
+| Pantalla | Reglas | Excepciones |
+| --- | --- | --- |
+| Reportes › Inventario (escritorio) | PI-01, PI-02, PI-03, PI-04, PI-05, PI-07, PI-08, PI-13, PI-14, PI-21, PI-30, PI-32, PI-35 | **PI-03:** las fechas van en el popup «Filtros», no en una columna (D4, decisión del usuario). «Modalidad», «Importador», «Agencia» y «Transportadora» también van en el popup, como dibuja el diseño aprobado |
+| Inventario › Exportar y › Ubicaciones | PI-12, PI-20, PI-30 | Ninguna |
+| Inventario (móvil) | PI-33 | Un solo buscador, como dice RQ-230 |
+| CE › depósito › Levantes | PI-16, PI-17, PI-20, PI-26 (interruptor), PI-27, PI-34 (sugerencia) | Ninguna |
+| CE › listas, encabezado, ficha y trazabilidad | PI-07 (un estado, el del depósito) | Ninguna |
+| Administración › Ubicaciones | PI-09, PI-17, PI-20 | Ninguna |
+| Tarifas, Facturación y Bodega (textos) | PI-20, PI-21 | Ninguna |
+
+## 3. Contrato
+
+### 3.1. Índice
+
+| ID | Endpoint | Cambio |
+| --- | --- | --- |
+| C12-F05-01 | `GET foreign-trade/imports/{id}` | Aditivo: `releaseNumbers`, `nationalizedSwitch`, `canEditReleaseNumbers`; `nationalizationStatus` con dos valores; los productos con su avance sobre lo recibido (D1) |
+| C12-F05-02 | `POST foreign-trade/imports/{id}/release-numbers` | Nuevo (D17) |
+| C12-F05-03 | `DELETE foreign-trade/imports/{id}/release-numbers/{numberId}` | Nuevo (D17) |
+| C12-F05-04 | `PUT foreign-trade/imports/{id}/nationalized` | Nuevo (D8) |
+| C12-F05-05 | `POST imports/{id}/releases`, `PATCH imports/{id}/releases/{releaseId}`, `POST imports/{id}/releases/{releaseId}/withdraw` | Comportamiento: refresco, número fuera del bloque, duplicados contra los bloques, avisos (D2, D16, D18) |
+| C12-F05-06 | `GET foreign-trade/deposits`, `GET foreign-trade/releases` y `/summary`, `GET deposit-sheets/{warehouseStorageNumber}`, `GET traceability/trucks/{entryLogId}`, `GET billing/deposits`, `GET reports/statistics` | Estado del depósito con dos valores, leído de la columna; `Partial` fuera del filtro y del resumen (D9) |
+| C12-F05-07 | `GET foreign-trade/imports/{id}/label`, `…/entries/{entryId}/label`, `…/pdf` | Comportamiento: banda por el estado guardado; bloque con los números (D12, D20) |
+| C12-F05-08 | `GET reports/inventory` | Nuevo (D24, D25) |
+| C12-F05-09 | `GET reports/inventory/products/{warehouseStorageProductId}` | Nuevo (D26) |
+| C12-F05-10 | `GET reports/inventory/customs` | Nuevo (D28) |
+| C12-F05-11 | `GET reports/inventory/pdf` | Nuevo (D28) |
+| C12-F05-12 | `GET reports/general-inventory`, `…/locations`, `GET reports/nationalized-inventory`, `…/pdf` | Retirados: 404 (D29) |
+| C12-F05-13 | `GET` y `PUT administration/notification-types` | 35 tipos (con f01); `DepositNationalized` nuevo; roles por omisión de `DepositDenationalized` (D3) |
+| C12-F05-14 | `PATCH` y `DELETE warehouse/locations/{id}` | Comportamiento: renombrar el sistema; mensajes (D31) |
+| C12-F05-15 | `GET warehouse/system-location` | Nuevo (D36) |
+| C12-F05-16 | `GET warehouse/receptions/{id}` | Aditivo: `warehouseLocationIsSystem` en cada línea (D36) |
+| C12-F05-17 | `GET FormulaType`, `GET FormulaType/{code}`, `POST billing/formula-preview` | Comportamiento: nombre, rótulo y explicación con el nombre configurado (D33, D34) |
+
+### 3.2. Fichas
+
+**C12-F05-01 · GET foreign-trade/imports/{id} (modificado)**
+- **Política:** `ForeignTradeAccess` (sin cambio).
+- **Respuesta (lo que cambia):**
+  ```jsonc
+  {
+    // … lo de hoy …
+    "nationalizationStatus": "NotNationalized", // del depósito: "NotNationalized" | "Nationalized" (D9)
+    "nationalizedSwitch": false,                 // D7
+    "canEditReleaseNumbers": true,               // D7: confirmado o cerrado y no anulado; vale para el bloque y el interruptor
+    "releaseNumbers": [                          // D15; en orden de creación
+      { "id": "…", "number": "IMP-20261221-001" }
+    ],
+    "products": [
+      {
+        // … lo de hoy …
+        "receivedQuantity": 300,                // ya existe (DepositStorageProductDto.cs:30); base del avance (D1)
+        "nationalizationStatus": "Partial"      // del producto: tres valores, sobre lo recibido (D1, D10)
+      }
+    ]
+  }
+  ```
+
+**C12-F05-02 · POST foreign-trade/imports/{id}/release-numbers (nuevo)**
+- **Política:** `ForeignTradeAccess`. Llama `RecordForeignTradeEdit`.
+- **Petición:** `{ "number": "IMP-20261221-001" }` (obligatorio, hasta 100 caracteres, sin espacios a los lados).
+- **Respuesta 200:** el detalle de C12-F05-01.
+- **Errores:**
+  - 400 «El número de levante es obligatorio.» o «El número de levante no puede tener más de 100 caracteres.»;
+  - 400 el mensaje de `ReleaseStateGuard` (depósito en Borrador o anulado);
+  - 404 «El depósito de importación no existe.»;
+  - 409 «El número de levante {n} ya está en la lista del depósito.»;
+  - 409 «El número de levante {n} ya está registrado en un levante de este depósito.»;
+  - 409 «El número de levante {n} ya está en el depósito {m}.» (levante o lista de otro depósito).
+
+**C12-F05-03 · DELETE foreign-trade/imports/{id}/release-numbers/{numberId} (nuevo)**
+- **Política:** `ForeignTradeAccess`. Llama `RecordForeignTradeEdit`.
+- **Respuesta 200:** el detalle.
+- **Errores:** 400 por el estado (D7); 404 «El número de levante no existe en este depósito.».
+
+**C12-F05-04 · PUT foreign-trade/imports/{id}/nationalized (nuevo)**
+- **Política:** `ForeignTradeAccess`. Llama `RecordForeignTradeEdit` solo si cambia.
+- **Petición:** `{ "nationalized": true }`.
+- **Respuesta 200:** el detalle, con `nationalizationStatus` recalculado.
+- **Errores:** 400 por el estado (D7); 404.
+- **Efecto:** si el estado cambia, aviso después del guardado (D16).
+
+**C12-F05-05 · Levantes (comportamiento)**
+- Registrar y editar: el número normalizado sale del bloque del depósito en el mismo guardado (D18); el duplicado mira también los bloques de otros depósitos (409 «El número de levante {n} ya está en el depósito {m}.»).
+- Los tres: refresco del estado (D2) y aviso por transición (D16). El retiro conserva su mensaje.
+- Sin cambio de forma ni de política.
+
+**C12-F05-06 · Lecturas del estado (comportamiento)**
+- El estado del depósito sale de la columna (D2) con dos valores; fuera de importación, nulo.
+- `GET foreign-trade/releases?nationalizationStatus=Partial` → 400 (el mensaje de `ListFilters.ParseEnumList`).
+- `GET foreign-trade/releases/summary`:
+  ```jsonc
+  { "total": 12, "notNationalized": 7, "nationalized": 5, "withWeightDifference": 1 } // sale "partial" (D9)
+  ```
+- `GET billing/deposits?customsStatus=…` filtra por la columna en SQL; los valores no cambian.
+
+**C12-F05-07 · Etiqueta y PDF del depósito (comportamiento)**
+- La banda de importación: «MERCANCIA NACIONALIZADA» (legacy) o la de v2 si `Status == Nacionalizado`; si no, «SIN NACIONALIZAR» (`LabelStatus.cs:24-37`).
+- El bloque de levantes suma los números del bloque con aceptación y fechas vacías; sale aunque no haya levantes (D20).
+
+**C12-F05-08 · GET reports/inventory (nuevo)**
+- **Política:** `InventoryReportAccess` (Admin, Bodega, CE, Facturación).
+- **Petición (query):**
+  ```jsonc
+  {
+    "pageIndex": 1, "pageSize": 20, "all": false,
+    "sortField": "warehouseStorageNumber", "sortOrder": "desc", // lista blanca: warehouseStorageNumber, entryDate, productName, currentStock, entryWeightKg
+    "warehouseStorageNumber": "2026IMP", "product": "cebolla", "releaseNumber": "IMP-2026",
+    "customsStatus": "Nationalized,NotNationalized",        // lista
+    "warehouseLocationIds": "…,…",                           // lista; incluye la del sistema
+    "withBalance": true,                                      // «Solo con saldo»; por omisión true
+    "pendingPlacement": false,                                // «Por ubicar»
+    "operationModalityCode": "IMP", "importerId": "…", "customsAgencyId": "…", "transportCompanyId": "…",
+    "entryDateFrom": "2026-12-01", "entryDateTo": "2026-12-21",   // D4
+    "releaseDateFrom": null, "releaseDateTo": null,               // D4: productos con un levante en el rango
+    "search": null                                                // solo el celular (D24)
+  }
+  ```
+- **Respuesta 200:**
+  ```jsonc
+  {
+    "items": [
+      {
+        "warehouseStorageId": "…", "importWarehouseStorageId": "…", // nulo fuera de importación
+        "warehouseStorageNumber": "2026IMP00123", "warehouseStorageProductId": "…",
+        "productNumber": 345, "productName": "Cebolla", "packagingName": "Sacos",
+        "entryDate": "2026-12-10T08:30:00-05:00", "operationModalityCode": "IMP",
+        "customsStatus": "Nationalized",            // nulo fuera de importación («—»)
+        "releaseNumbers": ["IMP-1", "IMP-2"],        // D21: levantes y luego el bloque
+        "currentStock": 300, "entryWeightKg": 15000, // nulo si no se conoce
+        "mainLocation": { "code": "A-03", "quantity": 180 }, // nulo sin ubicación
+        "otherLocationsCount": 1, "pendingPlacementQuantity": 20,
+        "canManage": true                            // Bodega o Admin: muestra el ⋮ (D25)
+      }
+    ],
+    "pageIndex": 1, "totalPages": 4, "totalCount": 71,
+    "totals": { "products": 71, "deposits": 23, "currentStock": 18250, "entryWeightKg": 912400 }
+  }
+  ```
+- **Errores:** 400 por un orden o un filtro de lista no válido.
+
+**C12-F05-09 · GET reports/inventory/products/{warehouseStorageProductId} (nuevo)**
+- **Política:** `InventoryReportAccess`.
+- **Respuesta 200:**
+  ```jsonc
+  {
+    "receivedQuantity": 400, "currentStock": 300, "reservedQuantity": 0, "availableQuantity": 300,
+    "pendingToNationalize": 100,  // nulo fuera de importación
+    "entryWeightKg": 15000, "pendingWeightKg": 3750, // D26; nulos si no se conocen
+    "placements": [ { "code": "A-03", "quantity": 180 }, { "code": "PATIO-V", "quantity": 100 } ],
+    "pendingPlacementQuantity": 20,
+    "releases": [
+      { "number": "IMP-1", "acceptanceNumber": "ACE-1", "releaseDate": "2026-12-12", "quantity": 300 },
+      { "number": "IMP-9", "acceptanceNumber": null, "releaseDate": null, "quantity": null } // del bloque
+    ],
+    "lastMovements": [ { "date": "…", "type": "Salida", "quantity": 100, "reference": "…" } ], // hasta 3
+    "warehouseStorageNumber": "2026IMP00123" // para «Ver todos»
+  }
+  ```
+- **Errores:** 404 «El producto del depósito no existe.».
+
+**C12-F05-10 · GET reports/inventory/customs (nuevo)**
+- **Política:** `InventoryReportAccess`.
+- **Petición:** `kind=nationalized|not-nationalized` (obligatorio) y los filtros de C12-F05-08, salvo paginación y `withBalance` (siempre con saldo).
+- **Respuesta 200:**
+  ```jsonc
+  {
+    "deposits": [
+      {
+        "warehouseStorageNumber": "2026IMP00123", "cargoManifestNumber": "CPI-…",
+        "customsAgencyName": "…", "importerName": "…",
+        "products": [
+          {
+            "productName": "Cebolla", "packagingName": "Sacos", "entryDate": "2026-12-10",
+            "manifestNumber": "…", "receivedQuantity": 400, "currentStock": 300,
+            "customsQuantity": 300, // nacionalizado o sin nacionalizar, según kind
+            "locations": [ { "code": "A-03", "quantity": 180 } ], "pendingPlacementQuantity": 20
+          }
+        ],
+        "totals": { "receivedQuantity": 400, "currentStock": 300, "customsQuantity": 300 }
+      }
+    ],
+    "totals": { "receivedQuantity": 400, "currentStock": 300, "customsQuantity": 300 }
+  }
+  ```
+- **Errores:** 400 «El tipo de exporte no es válido.».
+
+**C12-F05-11 · GET reports/inventory/pdf (nuevo)**
+- **Política:** `InventoryReportAccess`.
+- **Petición:** `kind=general|nationalized|not-nationalized` y los filtros (el general respeta `withBalance`).
+- **Respuesta 200:** `application/pdf`, nombre `inventario-general.pdf`, `inventario-nacionalizado.pdf` o `inventario-sin-nacionalizar.pdf` (D28).
+
+**C12-F05-12 · Retirados**
+- `GET reports/general-inventory`, `GET reports/general-inventory/locations`, `GET reports/nationalized-inventory` y `GET reports/nationalized-inventory/pdf` → 404.
+
+**C12-F05-13 · administration/notification-types**
+- 35 filas (34 de hoy + `DepositNationalized`).
+- `DepositDenationalized`: evento nuevo, roles por omisión CE y Báscula. `DepositNationalized`: rol Báscula, sin correo.
+- El ejecutor recuenta con `develop`: si f03 o f04 sumaron tipos, las cifras se corren.
+
+**C12-F05-14 · PATCH y DELETE warehouse/locations/{id} (comportamiento)**
+- **Política:** `ConfigurationAccess` (sin cambio).
+- **Petición del PATCH:** la de hoy más `"code": "PATIO-V"` (opcional).
+- **Errores nuevos:** los de D31 (400 y 409).
+- **Efecto:** en la ubicación del sistema, renombra la fórmula en la misma transacción (D34).
+
+**C12-F05-15 · GET warehouse/system-location (nuevo)**
+- **Política:** `ActiveUser`.
+- **Respuesta 200:** `{ "id": "f04b0001-5ab0-4e00-9000-000000000001", "code": "PATIO-V", "name": "PATIO-V" }`.
+
+**C12-F05-16 · GET warehouse/receptions/{id} (aditivo)**
+- Cada línea suma `"warehouseLocationIsSystem": true|false` (`WarehouseController.cs:120`).
+
+**C12-F05-17 · Fórmulas (comportamiento)**
+- `name` y el `label` de `ratePerVehicle` salen de la base y siguen el nombre configurado (D34).
+- La explicación de `POST billing/formula-preview` y la de las facturas nuevas dicen «… por {k} camión(es) en {nombre}.» (D33).
+
+### 3.3. Esquemas Zod y tipos
+
+- `F/features/foreign-trade/contracts/release.ts`:
+  - `depositCustomsStatusSchema = z.enum(["NotNationalized", "Nationalized"])` para el depósito;
+  - `nationalizationStatusSchema` (tres) queda para el producto;
+  - el resumen pierde `partial`.
+- `F/features/foreign-trade/contracts/deposit.ts`: `nationalizedSwitch`, `canEditReleaseNumbers`, `releaseNumbers` (`{ id, number }[]`) y el estado del depósito con dos valores (`:82`, `:119`, `:161`, `:171-172`).
+- Deposit sheet (`deposit-sheet.ts:9-10`, `:21`, `:51`) y trazabilidad (`traceability.ts:155`, `:179`): el estado del depósito con dos valores.
+- `F/features/users/contracts/notification.ts:10-25`: suma `DepositNationalized`. `NOTIFICATION_TYPE_COUNT` pasa a 35 (o lo que dé el recuento).
+- `F/features/reports/contracts/inventory.ts` (nuevo): fila, totales, fila abierta y exporte aduanero de C12-F05-08 a 10.
+- `F/features/warehouse/contracts/location.ts`: `code` en la petición de edición; `systemLocationSchema`. La línea de la recepción suma `warehouseLocationIsSystem`.
+
+## 4. Archivos que se tocan
+
+### 4.1. Backend
+
+| Archivo | Qué | Fase |
+| --- | --- | --- |
+| `B/Wms.Application/ForeignTrade/Common/Services/NationalizationRules.cs` | `DepositStatus` nueva (D2); `DepositCustomsStatus` (D9) | BE-1 |
+| `B/Wms.Application/ForeignTrade/Common/Services/DepositCustomsStatusRefresher.cs`, `DepositCustomsStatusNotifier.cs` (nuevos) | D2, D16 | BE-1 |
+| `B/Wms.Domain/Entities/ForeignTrade/ImportWarehouseStorage.cs`; su configuración | `NationalizedSwitch`, `ApplyCustomsStatus`; sale `RecalculateStatus` | BE-1 |
+| `B/Wms.Application/ForeignTrade/Commands/SetDepositNationalized/` (nuevo); `ForeignTradeController.cs` | D8 | BE-1 |
+| Ganchos de D13 (registro, edición y retiro de levantes, `ReleasesImporter`, recepciones, correcciones, ajustes, productos, anulación de la recepción) | Llamar el refresco y el aviso | BE-1 |
+| `DepositOverviewReader.cs`, `ReleaseDepositRules.cs`, `GetReleasesHandler.cs`, `ReleaseDepositRowDto.cs`, `GetBillingDepositsQuery.cs`, `GetImportDepositDetailHandler.cs`, `ImportDepositDetailDto.cs`, `DepositSheetRules.cs`, `TraceabilityDtos.cs`, `DepositStageRules.cs` | D1, D2, D9, D10 | BE-1 |
+| `LabelGenerationService.cs:85`, `:109`; `Pdf/LabelStatus.cs` | D12 | BE-1 |
+| `B/Wms.Api/BackgroundJobs/DepositCustomsStatusStartupSync.cs` (nuevo) y su registro | D14 | BE-1 |
+| `NotificationTypeCode.cs`, `NotificationTypeCatalog.cs` (y su comentario de resumen `:19-27`) | D3 | BE-1 |
+| `B/Wms.Domain/Entities/ForeignTrade/ImportReleaseNumber.cs` (nuevo), su configuración y `AppDbContext` | D15 | BE-2 |
+| `B/Wms.Application/ForeignTrade/Commands/AddReleaseNumber/`, `RemoveReleaseNumber/` (nuevos); `ForeignTradeController.cs` | D17 | BE-2 |
+| `RegisterImportReleaseCommandHandler.cs`, `UpdateImportRelease…Handler`, `ReleaseDuplicateRules.cs`, `ReleaseDuplicateLookup.cs` | D18 | BE-2 |
+| `Pdf/LabelNationalizationText.cs`; `V2LabelRenderer.cs:301-327`; `LegacyImportLabelRenderer.cs:134-150` | D20 | BE-2 |
+| `B/Wms.Api/Controllers/v1/InventoryReportsController.cs`; `B/Wms.Application/Reports/Queries/GetInventory/` (nuevo; parte de `GetGeneralInventory`), `GetInventoryProduct/`, `GetCustomsInventory/` | D24 a D28 | BE-3 |
+| `CustomsInventoryPdfService.cs` (desde `NationalizedInventoryPdfService.cs`); `InventoryPdfService.cs` (general, nuevo); su registro en DI | D28 | BE-3 |
+| Borrar `NationalizedInventoryReportController.cs`, `GetNationalizedInventoryQuery.cs`, `GetGeneralInventory*` y sus DTO | D29 | BE-3 |
+| `WarehouseLocation.cs`, su configuración; `Commands/Location/` (editar y borrar) | D31, D32 | BE-4 |
+| `SystemLocationTexts.cs`, `ISystemLocationReader` (nuevos); `FormulaContext.cs`, `FormulaExplanation.cs:117-127`; `StorageBillingService.cs:131`; `PreviewFormulaHandler.cs:70` | D33 | BE-4 |
+| `SeedDataExtensions.cs:525-531` | D32, D34 | BE-4 |
+| `SetEntryStaysOnVehicleCommandHandler.cs:49`, `:57`; `CreateReceptionCommandHandler.cs:245`; `AgreementTemplateWorkbook.cs:489`; `AgreementTemplateCatalog.cs:67-68`; `LocationsImporter.cs:100-127` | D33, D35 | BE-4 |
+| `WarehouseLocationsController.cs` (`system-location`); `ReceptionProjection.cs` y el DTO de la línea | D36 | BE-4 |
+
+### 4.2. Frontend
+
+| Archivo | Qué | Fase |
+| --- | --- | --- |
+| `F/features/foreign-trade/components/DepositReleasesStage.vue` y un componente nuevo `ReleaseNumbersBlock.vue` | Bloque «Números de levante (n)» con el interruptor, las fichas con ✕ y el campo con prefijo y «Agregar» (`#artboard-LevantesCE`) | FE-1 |
+| `ReleaseEditableRow.vue:236-246` | Sugerencia (D19) | FE-1 |
+| `F/features/foreign-trade/utils/release-quantity.ts` y sus usos | Base de lo recibido (D1) | FE-1 |
+| `deposit-display.ts:67-83`; `DepositDetailHeader.vue:151-155`; `DepositListTable.vue:114-124`, `:174`, `:266-271`; `pages/foreign-trade/releases/index.vue:44-58`, `:82-86`, `:122`, `:153`, `:219-220` | Dos valores; el filtro sin `Partial` | FE-1 |
+| Ficha (`deposit-sheet-display.ts:12-24`, `DepositSheetHeader.vue:36-40`); trazabilidad (`truck-file.ts:298`, `:434-435`) | Dos valores en el depósito | FE-1 |
+| Contratos de §3.3 (`release.ts`, `deposit.ts`, `deposit-sheet.ts`, `traceability.ts`, `notification.ts`, `notification-type.ts`) y sus objetos de prueba (`FT/fixtures/administration/data/notification-type.ts`, `FT/fixtures/users/data/notification.ts`, `FT/unit/administration/notification-type-mocks.spec.ts`) | §3.3 | FE-1 |
+| `F/pages/reports/inventory.vue` (nueva); `F/features/reports/components/Inventory*.vue` (tabla, fila abierta, popup de filtros, panel de ubicaciones); `F/features/reports/contracts/inventory.ts`; servicio y consultas | D22 a D27 | FE-2 |
+| `F/components/layout/menu-model.ts:95`, `:154-159`, `:183`; `FT/unit/guards/list-pattern-routes.ts:39`, `:103`, `:105`; pruebas del menú | D22 | FE-2 |
+| Borrar las tres páginas y lo huérfano de D23 | D23 | FE-2 |
+| `F/features/reports/components/InventoryExportMenu.vue` (nuevo); `F/features/reports/utils/inventory-excel.ts` (nuevo, ExcelJS) | D28 | FE-3 |
+| `F/pages/reports/inventory.vue` (móvil) | D30 | FE-3 |
+| `F/features/warehouse/utils/on-vehicle-text.ts` (de f03); `F/features/warehouse/composables/useSystemLocation.ts` (nuevo) | D36, D37 | FE-4 |
+| `DepositWarehouseStage.vue:77`, `:138-147`; `formula-form.ts:119`, `:151-160`; `formula-guide.ts:92-96`, `:199`; `FormulaSimulator.vue:225`; `line-calculation.ts:127`; `ReceptionDetail.vue:103` | D37 | FE-4 |
+| `F/pages/admin/locations/index.vue:171-175`, `:192-193` | D37 | FE-4 |
+| `FT/unit/guards/source-guards.spec.ts` | D38 | FE-4 |
+
+### 4.3. Docs (fases I)
+
+- Informe `D/planes/sprint-12/f05-inventario-levantes/informe-qa-s12-f05-inventario-levantes-AAAA-MM-DD.md` y `evidencias/`.
+- §14 de este plan.
+- `CHANGELOG.md` `[Unreleased]` de los dos repos, con la QA del usuario.
+
+## 5. Esquema y migraciones
+
+| Migración | Fase | Qué genera `dotnet ef` |
+| --- | --- | --- |
+| `AddDepositNationalizedSwitch` | BE-1 | Columna `nationalized_switch` (`boolean`, no nula, por omisión `false`) en `import_warehouse_storages`; `InsertData` de `DepositNationalized` en `notification_types` y de los roles (`DepositNationalized`, `Scale`) y (`DepositDenationalized`, `Scale`) en `notification_type_roles`; `UpdateData` del evento de `DepositDenationalized` |
+| `AddImportReleaseNumbers` | BE-2 | Tabla `import_release_numbers` con sus índices (D15) |
+| `SystemLocationPatioV` | BE-4 | `UpdateData` de la fila `f04b0001-…` de `warehouse_locations` (código y nombre `PATIO-V`) y de la fila `5b99753a-…` de `formula_types` (`name` y `parameter_schema`) |
+
+- El estado guardado de los depósitos que ya existen lo corrige el arranque (D14), no la migración.
+- Cada fase trae `develop` antes de generar la suya (f04 deja `AddDepositResponsibleAndEntryShippingForm`).
+
+## 6. Pruebas
+
+| Proyecto | Prueba (nueva o ajustada) | Escenario | Fase |
+| --- | --- | --- | --- |
+| `Wms.Tests` | `NationalizationRulesTests` (nuevas) | Interruptor activo → «Nacionalizado»; 100 % sobre lo recibido → «Nacionalizado»; parcial → «Sin nacionalizar»; recibido 0 en todos → «Sin nacionalizar»; tolerancia | BE-1 |
+| `Wms.Tests` | `DepositCustomsStatusRefresherTests` (nuevas) | Transiciones con entidades en seguimiento (levante agregado antes de guardar) | BE-1 |
+| `Wms.Tests` | `NotificationTypeCatalogTests`, `NotificationTypeUsageTests` (ajustadas) | 35 tipos; roles; Comercio Exterior; cada tipo se usa | BE-1 |
+| `Wms.Tests` | Las del resumen, la etapa y Levantes (`DepositStageRulesTests`, `ReleaseDepositRules…`) | Base de lo recibido | BE-1 |
+| `Wms.IntegrationTests` | `DepositNationalizedSwitchTests` (nueva) | `PUT …/nationalized`: 200, mismo valor sin cambios, 400 en Borrador y anulado, 403 para Bodega y Facturación, responsable escrito, aviso a Báscula | BE-1 |
+| `Wms.IntegrationTests` | Una por gancho de D13 | El estado cambia y el aviso sale por transición; ninguno sin transición | BE-1 |
+| `Wms.IntegrationTests` | `ExitAfterSwitchTests` (nueva) | Con el interruptor activo, la salida no pasa de lo levantado (D11) | BE-1 |
+| `Wms.IntegrationTests` | `DepositCustomsStatusStartupSyncTests` (nueva) | Un depósito con levante parcial guardado «Nacionalizado» queda «Sin nacionalizar»; sin avisos ni auditoría; la segunda corrida no cambia nada | BE-1 |
+| `Wms.IntegrationTests` | Lecturas de C12-F05-06 (ajustadas) | Dos valores en las listas, la ficha, la trazabilidad, Facturación y estadísticas; `Partial` → 400 | BE-1 |
+| `Wms.Tests` | `PdfV2LabelTests`, `PdfDataRulesTests` (ajustadas) | Banda por el estado guardado (D12) | BE-1 |
+| `Wms.Tests` | `ReleaseDuplicateRulesTests` (ajustadas), `ReleaseNumberRulesTests` (nueva) | Normalización; los tres 409 de D17 | BE-2 |
+| `Wms.IntegrationTests` | `ReleaseNumbersTests` (nueva) | Agregar y quitar; 409; un levante con un número del bloque lo saca; retirar no lo devuelve; el número de otro bloque choca al registrar | BE-2 |
+| `Wms.Tests` | `LabelNationalizationTextTests` (ajustada) | Números sin datos; bloque solo con números | BE-2 |
+| `Wms.IntegrationTests` | `InventoryReportTests` (nueva; reemplaza `NationalizedInventoryReportTests` y `GeneralInventoryQueryValidatorTests`) | Filtros (cada uno), orden, `withBalance`, `pendingPlacement`, totales, `canManage`, fila abierta, exporte aduanero (ningún depósito en los dos), PDF de los tres tipos, 403 sin rol, 404 en las rutas viejas | BE-3 |
+| `Wms.Tests` | `ClientHeaderFooterPdfTests.cs:204-234`, `ReportTotalsAndColumnsTests`, `ControllerAuthorizationTests.cs:48-51` (ajustadas) | Los PDF nuevos con encabezado y pie; políticas | BE-3 |
+| `Wms.Tests` | `SystemLocationTextsTests`, `WarehouseLocationTests` (nuevas y ajustadas) | Renombrar el sistema; 400 y 409 de D31; textos | BE-4 |
+| `Wms.IntegrationTests` | `SystemLocationRenameTests` (nueva) | Renombrar por Facturación (200) y por Bodega (403); la fórmula cambia en la misma transacción; la explicación nueva; el importador de ubicaciones con el código nuevo; la plantilla acepta el nombre nuevo, el alias y el código | BE-4 |
+| `Wms.Tests` | `OnVehicleTextGuardTests` (nueva) | Ningún literal con la regex salvo el alias | BE-4 |
+| Vitest | `ReleaseNumbersBlock.spec.ts` (nueva), `ReleaseEditableRow.spec.ts`, `DepositDetailHeader.spec.ts`, `deposit-display.spec.ts`, `release-quantity.spec.ts`, specs de la lista de Levantes y de la ficha (ajustadas) | Bloque, interruptor, sugerencia, dos valores, base de lo recibido | FE-1 |
+| Vitest | `FT/components/reports/inventory.spec.ts` (nueva), `app-menu.spec.ts`, `AppMenu.spec.ts`, `AppMenuItem.spec.ts`, `list-pattern.spec.ts` (ajustadas) | Columnas, filtros, popup, fila abierta, ⋮ por rol, panel de ubicaciones, menú | FE-2 |
+| Vitest | `inventory-excel.spec.ts`, `InventoryExportMenu.spec.ts` (nuevas) | Columnas de los tres Excel; los filtros llegan al PDF; tarjetas | FE-3 |
+| Vitest | `on-vehicle-text.spec.ts`, `useSystemLocation.spec.ts`, `admin-locations.spec.ts`, `source-guards.spec.ts` | Textos con el nombre; fila del sistema; guardia | FE-4 |
+
+**Filtros por fase:**
+- BE-1: `dotnet test Wms.Tests --filter "FullyQualifiedName~Nationalization|FullyQualifiedName~NotificationType|FullyQualifiedName~DepositStage|FullyQualifiedName~ReleaseDeposit|FullyQualifiedName~Label"` y `dotnet test Wms.IntegrationTests --filter "FullyQualifiedName~Nationalized|FullyQualifiedName~CustomsStatus|FullyQualifiedName~Release|FullyQualifiedName~Exit|FullyQualifiedName~Billing|FullyQualifiedName~DepositSheet|FullyQualifiedName~Traceability|FullyQualifiedName~Notification"`.
+- BE-2: `--filter "FullyQualifiedName~Release|FullyQualifiedName~Label"` en los dos proyectos.
+- BE-3: `--filter "FullyQualifiedName~Inventory|FullyQualifiedName~Pdf|FullyQualifiedName~ControllerAuthorization|FullyQualifiedName~ReportTotals"`.
+- BE-4: `--filter "FullyQualifiedName~Location|FullyQualifiedName~Formula|FullyQualifiedName~Agreement|FullyQualifiedName~Guard|FullyQualifiedName~StaysOnVehicle|FullyQualifiedName~Reception"`.
+- FE-1: `yarn test test/unit/foreign-trade test/components/foreign-trade test/unit/administration test/unit/warehouse test/unit/traceability test/unit/guards`.
+- FE-2 y FE-3: `yarn test test/components/reports test/unit/reports test/unit/layout test/components/layout test/unit/guards`.
+- FE-4: `yarn test test/unit/warehouse test/components/warehouse test/unit/rates test/components/rates test/unit/billing test/unit/administration test/unit/guards`.
+- Si una ruta no existe, el ejecutor usa la más cercana y la anota.
+
+## 7. Casos QA
+
+Datos inventados: placas `QAF501` a `QAF512`, números de levante `IMP-QA-…`, documentos `CP-F05-…`. Ambiente local (`D/procesos/verificacion-local.md`), con Báscula, Bodega, CE, Facturación y Admin. A 1440 px y, donde se dice, a 375 px.
+
+| ID | Criterio de origen | Precondición | Pasos | Resultado esperado | Verificación |
+| --- | --- | --- | --- | --- | --- |
+| QA12-F05-001 | RQ-226 (1.º) | Depósito de importación confirmado | CE agrega dos números en «Números de levante» y quita uno | El bloque muestra «Números de levante (1)»; el prefijo viene precargado; nada más se pide | Pantalla y API |
+| QA12-F05-002 | RQ-226 (2.º) | El de 001 | Mirar saldos, avance y etiquetas | Los saldos y el avance no cambian; el número no lleva etiqueta ni marca | Pantalla |
+| QA12-F05-003 | RQ-226 (3.º) | Número `IMP-QA-001` en el bloque | En la fila de un levante nuevo, digitar `IMP-QA` | Se sugiere `IMP-QA-001`; no se llena solo | Pantalla |
+| QA12-F05-004 | RQ-226 (4.º) | El de 003 | Guardar el levante con `IMP-QA-001` | El número sale del bloque; retirar el levante no lo devuelve | Pantalla y API |
+| QA12-F05-005 | D17 | Número en el bloque del depósito A | Agregarlo en el depósito B; registrar un levante con él en B | 409 con «ya está en el depósito A» en los dos | API |
+| QA12-F05-006 | RQ-227 (1.º) | Depósito con un levante y dos números en el bloque; otro solo con números | Imprimir la etiqueta (v2 y legacy) | El bloque lista los números con la aceptación y las fechas vacías; en el segundo depósito el bloque sale | PDF |
+| QA12-F05-007 | RQ-227 (2.º) | El de 006 | Abrir Inventario, su fila abierta y sus exportes | La columna «Levantes» muestra los números sin marca; el filtro «Levantes» los encuentra | Pantalla, PDF y Excel |
+| QA12-F05-008 | RQ-228 (1.º) | Depósito confirmado | Entrar como CE, como Admin y como Facturación | CE y Admin ven el interruptor «Nacionalizado» junto al bloque; `PUT …/nationalized` con Facturación o Bodega → 403 | Pantalla y API |
+| QA12-F05-009 | RQ-228 (2.º) | Depósito con levante parcial | Activar el interruptor | El depósito pasa a «Nacionalizado»; al desactivarlo vuelve a «Sin nacionalizar» | Pantalla |
+| QA12-F05-010 | RQ-228 (2.º); D1 | Depósito sin interruptor | Registrar levantes hasta cubrir todo lo recibido | Pasa a «Nacionalizado» al 100 %; con un levante parcial queda «Sin nacionalizar» | Pantalla y API |
+| QA12-F05-011 | RQ-228 (3.º) | Un depósito de cada estado | Revisar la etiqueta, las listas y el encabezado de CE, la ficha del QR, el filtro de Facturación, las estadísticas e Inventario | Dos valores en todos; ningún «Parcial» de depósito; la lista de Levantes no ofrece «Parcial» | Pantalla y PDF |
+| QA12-F05-012 | RQ-228 (4.º) | Depósito con el interruptor activo y un producto al 50 % | Abrir la etapa Levantes | Cada producto conserva su avance; la etapa sigue pendiente | Pantalla |
+| QA12-F05-013 | RQ-228 (5.º); AF-243 | El de 012 | Crear una salida por más de lo levantado | No deja: el tope son los levantes del producto | Pantalla y API |
+| QA12-F05-014 | RQ-229 (1.º) | Usuario de Báscula conectado | Nacionalizar un depósito por el interruptor y otro por el 100 % | Báscula recibe «Depósito nacionalizado» en la app las dos veces, sin correo | Pantalla |
+| QA12-F05-015 | RQ-229 (2.º) | Depósitos de 014 | Desactivar el interruptor; retirar el levante que completaba el 100 % | Báscula (y CE) reciben «Depósito sin nacionalizar» | Pantalla |
+| QA12-F05-016 | RQ-229 (3.º) | Admin | Administración › Notificaciones | Los dos tipos se ven y se configuran (roles y correo); quitar Báscula de uno deja de avisarle | Pantalla |
+| QA12-F05-017 | RQ-230 (menú y roles) | Los cuatro roles y Báscula | Abrir el menú; entrar a las rutas viejas | Una sola entrada «Inventario» en Reportes; sin Bodega › Inventario ni «Inventario nacionalizado»; los cuatro roles ven todos los depósitos; Báscula no la ve; las rutas viejas no existen | Pantalla |
+| QA12-F05-018 | RQ-230 (barra) | Inventario | Pulsar «Escanear etiqueta» y «Ubicaciones» | El lector abre; el panel muestra Ubicación, Capacidad, «Disponible» Sí/No y «Sistema» en `PATIO-V`; «Ver contenido» solo para Bodega y Admin | Pantalla |
+| QA12-F05-019 | RQ-230 (exportar) | Un filtro aplicado (importador) | Cada rol descarga los seis exportes | Los seis respetan el filtro; los cuatro roles pueden | PDF y Excel |
+| QA12-F05-020 | RQ-230 (filtros de columna) | Datos variados | Filtrar por Depósito, Producto, Levantes, Estado y Ubicación | Cada filtro actúa en el servidor; sin búsqueda general | Pantalla y API |
+| QA12-F05-021 | RQ-230 (popup); D4 | — | «Filtros»: modalidad, importador, agencia, transportadora, fecha de ingreso y de levante; «Limpiar filtros» | Se aplican al elegir; «Filtros (n)» cuenta los activos | Pantalla |
+| QA12-F05-022 | RQ-230 («Solo con saldo», «Por ubicar») | Un producto sin saldo y otro por ubicar | Abrir; apagar «Solo con saldo»; activar «Por ubicar» | Abre con saldo; sin él aparece el producto sin saldo; «Por ubicar» deja solo lo que falta ubicar | Pantalla |
+| QA12-F05-023 | RQ-230 (fila) | Producto de importación y otro de exportación | Mirar las filas | Depósito; producto con embalaje e «Ingreso {fecha}»; Estado («—» en exportación); Levantes con «+n»; Saldo; Peso de ingreso; Ubicación con «+n» y «n por ubicar» | Pantalla |
+| QA12-F05-024 | RQ-230 (⋮) | — | Entrar como Bodega, Admin, CE y Facturación | El ⋮ con «Ubicaciones» y «Registrar novedad» solo para Bodega y Admin; los dos funcionan | Pantalla |
+| QA12-F05-025 | RQ-230 (totales) | Filtro con varios depósitos | Mirar el pie y la barra | Totales de Saldo y Peso de ingreso del filtro completo; «n productos · n depósitos» | Pantalla |
+| QA12-F05-026 | RQ-230 (fila abierta) | Producto con ubicaciones, levantes, números y movimientos | Abrir la fila | Cantidades (recibido, saldo, reservado, disponible, por nacionalizar) con los dos pesos; «Dónde está» con «Por ubicar»; levantes y números con «—»; tres movimientos | Pantalla |
+| QA12-F05-027 | RQ-230 («Ver todos») | El de 026 | Pulsar «Ver todos» | Abre Movimientos por depósito con ese depósito | Pantalla |
+| QA12-F05-028 | RQ-230 (móvil) | 375 px | Abrir Inventario, buscar y abrir una tarjeta | Tarjetas con el mismo detalle; un solo buscador; «Más filtros» abre el popup; «Exportar», «Escanear» y «Ubicaciones» | Pantalla |
+| QA12-F05-029 | RQ-230 (diseño) | 1440 px | Comparar con `#artboard-Inventario`, `-Exportar`, `-Ubicaciones` y `-Movil` | Cumple con el diseño aprobado | Capturas |
+| QA12-F05-030 | RQ-231 (1.º) | Base recién migrada | Recorrer pantallas, reportes, exportes, la ficha del QR e intentar borrar la ubicación del sistema | Código y nombre `PATIO-V` en todos; el aviso de que no se borra dice `PATIO-V` | Pantalla, PDF y Excel |
+| QA12-F05-031 | RQ-231 (2.º) | — | Buscar «sobre el vehículo» y «sobre vehículo» en Inventario y sus exportes | No aparece | Pantalla, PDF y Excel |
+| QA12-F05-032 | RQ-231 (3.º); D39 | Depósito con la fórmula «Descargada o en PATIO-V» y un camión con la marca | Facturar el período | Mismo importe que antes de f05; «¿Cómo se calculó?» dice «… en PATIO-V» | Pantalla |
+| QA12-F05-033 | M-219 | Admin | Renombrar la ubicación del sistema a `PATIO-Q`; buscarla en Recepción (el interruptor y el detalle), CE (etapa Bodega), Inventario (columna, panel, exportes), la ficha del QR y Tarifas (nombre de la fórmula, parámetro, guía y simulador), y en «¿Cómo se calculó?» y la plantilla de acuerdos; volver a `PATIO-V` | Todos dicen `PATIO-Q`; en ninguna parte sale «sobre el vehículo»; los textos ya guardados no cambian; al terminar, `PATIO-V` | Pantalla, PDF y Excel |
+| QA12-F05-034 | M-219 (permisos) | Facturación y Bodega | Renombrar el sistema; intentar borrarlo o marcarlo no disponible; cambiar el código de otra ubicación | Facturación puede renombrar (Bodega no ve la página); borrar y desactivar → 409; otra ubicación → 400 | Pantalla y API |
+| QA12-F05-035 | D5, D35 | Plantilla con «Descargada o sobre vehículo» y otra con «Descargada o en PATIO-V» | Importar las dos | Las dos se aceptan | Pantalla |
+| QA12-F05-036 | R9, D35 | Archivo de ubicaciones del legacy con `PATIO-V` y con `SOBRE-VEHICULO` | Importar | La fila `PATIO-V` se rechaza con el mensaje de D35; `SOBRE-VEHICULO` entra como una ubicación más | Pantalla |
+| QA12-F05-037 | RQ-232 (1.º) | Depósitos «Nacionalizado» y «Sin nacionalizar» con saldo | Exportar el nacionalizado | Solo los «Nacionalizado» de importación con saldo | PDF y Excel |
+| QA12-F05-038 | RQ-232 (2.º) | Los de 037 | Exportar el no nacionalizado | Solo los «Sin nacionalizar»; ningún depósito sale en los dos | PDF y Excel |
+| QA12-F05-039 | RQ-232 (formato) | Los de 037 | Revisar los dos | Por depósito con encabezado (depósito, CPI, intermediario, importador); por mercancía embalaje, fecha de ingreso, manifiesto, ingreso, existencia, lo nacionalizado o sin nacionalizar y la ubicación con cantidades; totales; firmas en el PDF | PDF y Excel |
+| QA12-F05-040 | RQ-232 (4.º) | — | Exportar el general | Lleva la ubicación de cada mercancía | PDF y Excel |
+| QA12-F05-041 | S1 | Bodega y Facturación | Descargar el nacionalizado; pedir las rutas viejas | Pueden; las viejas → 404 | API |
+| QA12-F05-042 | M-205; D14 | Base con un depósito de levante parcial guardado «Nacionalizado» antes de f05 | Arrancar el API | Queda «Sin nacionalizar» sin avisos ni auditoría; reiniciar no cambia nada | Pantalla, API y log |
+
+## 8. Transición de datos
+
+- **Esquema y semilla:** las tres migraciones de §5, en el `migrate` del L2.
+- **Estado de los depósitos que ya existen:** el arranque (D14) los recalcula una vez con la regla nueva. Los de levantes parciales pasan a «Sin nacionalizar» (M-205). No se cuentan ni se revisan en staging.
+- **Ubicación del sistema:** pasa a `PATIO-V` con la migración (§3.3, fila 4). Desde ahí la cambia el usuario.
+- **Fórmula:** su nombre y su rótulo pasan a «… en PATIO-V» con la migración y siguen al nombre configurado.
+- **Textos guardados** (auditoría, avisos enviados, explicaciones de facturas ya calculadas): no se reescriben (S9).
+- **Etiquetas ya impresas:** no cambian.
+- **Avisos:** `DepositDenationalized` suma Báscula a sus roles. Si un administrador ya la había agregado, la migración choca (R4).
+
+## 9. Fases
+
+BE y FE avanzan en paralelo, una fase por sesión, cada una en su repo: BE-1 ‖ FE-1, BE-2 ‖ FE-2, BE-3 ‖ FE-3, BE-4 ‖ FE-4. Dentro de cada repo, en orden. Las dos I entran cuando cerraron las ocho, una detrás de la otra.
+
+| Fase | Parte | Contenido | Criterio de salida | Estado |
+| --- | --- | --- | --- | --- |
+| BE-1 | BE | Estado, interruptor y avisos: D1 a D3, D7 a D14, D16; migración `AddDepositNationalizedSwitch`; pruebas de BE-1 de §6. Primero la lista de ganchos de D13, anotada en §14 | §6.1 del plan maestro con los filtros de BE-1; una prueba por gancho; C12-F05-01 (sin `releaseNumbers`), 04, 05, 06, 07 (banda) y 13 con su prueba de integración; `has-pending-model-changes` limpio; commit y push | Pendiente |
+| BE-2 | BE | Números de levante: D15, D17, D18, D20, D21; migración `AddImportReleaseNumbers` | §6.1 con los filtros de BE-2; C12-F05-01 completo, 02, 03, 05 y 07 (bloque) con su prueba; commit y push | Pendiente |
+| BE-3 | BE | Inventario y exportes: D22 (API), D24 a D29, S1 | §6.1 con los filtros de BE-3; C12-F05-08 a 12 con su prueba; commit y push | Pendiente |
+| BE-4 | BE | M-219: D31 a D36, D38 (BE), D39; migración `SystemLocationPatioV` | §6.1 con los filtros de BE-4; guardia en verde; C12-F05-14 a 17 con su prueba; commit y push | Pendiente |
+| FE-1 | FE | CE: D1 (FE), D9, D10, D19; el bloque y el interruptor; dos valores en listas, encabezado, ficha y trazabilidad; el filtro de Levantes; los contratos de §3.3 de CE y avisos | §6.2 del plan maestro; lista de revisión de `patrones-de-interfaz.md` §3 en la etapa Levantes y el encabezado; commit y push | Pendiente |
+| FE-2 | FE | Reportes › Inventario de escritorio: D22 a D27; menú y borrados (D23) | §6.2; lista de revisión en la página; grep de los huérfanos sin resultados; commit y push | Pendiente |
+| FE-3 | FE | Exportar y móvil: D28 (Excel y descarga de PDF) y D30 | §6.2; lista de revisión en el menú «Exportar» y las tarjetas; commit y push | Pendiente |
+| FE-4 | FE | M-219: D36 (FE), D37 y D38 (FE) | §6.2; guardia en verde; ningún texto de la regex en `app/`; commit y push | Pendiente |
+| I-1 | BE, FE, docs | Trae `develop`; conecta CE, avisos y M-219 contra el API real; corre los filtros de BE-1, BE-2, BE-4, FE-1 y FE-4, `yarn typecheck`, `yarn lint` de lo tocado y `yarn build`; QA12-F05-001 a 016, 030 a 036 y 042 | Esos casos en PASA; cifras antes y después; registro en §14; commit y push | Pendiente |
+| I-2 | BE, FE, docs | Conecta Inventario y exportes; QA12-F05-017 a 029 y 037 a 041 a 1440 y 375 px; repite 011 y 033 sobre Inventario; lista de revisión otra vez; informe de QA con evidencias; **se detiene para la QA del usuario**. Con su visto bueno: `CHANGELOG.md` `[Unreleased]` en los dos repos y fusión en `develop` con `--no-ff`, después de f04 y con el L1 en staging como `rc.10` | Los 42 casos en PASA; QA del usuario; fusión | Pendiente |
+
+## 10. Riesgos
+
+| # | Riesgo | Mitigación |
+| --- | --- | --- |
+| R1 | **Choque con f03:** el helper de la marca y los modales de recepción | f05 parte de `develop` con f03; FE-4 cambia el helper, no lo recrea. Si f03 lo nombró distinto o dejó textos fuera de él, FE-4 se detiene y pregunta |
+| R2 | **Choque con f04:** etiqueta, ficha, encabezado, `WarehouseStorage` y el responsable | f05 parte de `develop` con f04. Las fases confirman con grep `LabelGenerationService.cs`, `V2LabelRenderer.cs`, `DepositDetailHeader.vue`, `deposit-sheet-display.ts` y `RecordForeignTradeEdit`; si cambiaron de forma, se detienen y preguntan |
+| R3 | **Migraciones y snapshot** con f04 (y luego f07 a f10) | Cada fase BE trae `develop` antes de generar. Si `develop` trae una migración nueva después de generar la suya, la regenera con `dotnet ef` |
+| R4 | `InsertData` del rol Báscula en `DepositDenationalized` choca si un administrador ya lo agregó | Antes del `migrate` del L2, la sesión que despliega revisa en el respaldo (no en staging) si existe la fila; si existe, avisa al usuario antes de seguir |
+| R5 | Código `PATIO-V` ya usado por otra ubicación en staging | El índice único hace fallar la migración. Misma revisión en el respaldo antes del `migrate`; si existe, el usuario decide el código inicial |
+| R6 | **Un frente posterior vuelve a sembrar la fórmula o la ubicación** (f07 u f08 tocan `SeedDataExtensions.cs`) y regresa el nombre a `PATIO-V` | D32: comentario en la semilla; la prueba `SystemLocationRenameTests` lo cubre; f07 y f08 lo leen en su plan (§2.1 del plan maestro) |
+| R7 | El PDF nacionalizado deja de listar los levantes debajo de cada mercancía | Lo pide el formato de RQ-232; los números siguen en Inventario y en el general (RQ-227) |
+| R8 | El refresco no ve un levante agregado antes de guardar si consulta la base | D2 y D13: trabaja con las entidades en seguimiento; `DepositCustomsStatusRefresherTests` lo fija |
+| R9 | Un gancho que cambia lo recibido sin refrescar deja el estado viejo | D13: lista por grep y una prueba por gancho; el arranque (D14) corrige lo que quede en cada despliegue |
+| R10 | La base del 100 % cambia de lo ingresado a lo recibido (D1): un depósito con lo recibido menor que lo ingresado se ve al 100 % antes que hoy | Decisión del usuario; el tope del levante ya usaba lo recibido |
+| R11 | Los conteos del plan maestro (R9: 33 y 17 archivos) no coinciden | §1.5 tiene la lista real; las guardias deciden |
+| R12 | `formula-guide.ts:95` reproduce la hoja del legacy («MCIA SOBREVEHICULO») | D37: el ejemplo pasa a «MCIA EN {nombre}»; la guardia lo atrapa |
+| R13 | La DIAN no permite dejar mercancía sobre el vehículo (M-215, R15 del plan maestro) | Decisión del cliente; el nombre lo cambia el usuario |
+
+## 11. Fuera de alcance
+
+- La banda de inspección, «Ampara», la ficha con «Inspección física» y el responsable (f04).
+- Los modales de recepción, la firma y el historial de recepciones (f03).
+- «Póliza» y el resto del menú de Reportes (f06); el menú del Auditor y las estadísticas (f10).
+- El filtro y el tipo de Facturación (f07), salvo que lean la columna.
+- Retirar `warehouse/inventory/*` del API y redirigir las rutas viejas.
+- Reescribir textos guardados (S9) o datos de staging (§7 del plan maestro).
+- Igualar los topes de código y nombre de las ubicaciones entre el frontend (30 y 100) y el backend (50 y 200).
+
+## 12. Prompts por parte
+
+- Backend: `planes/sprint-12/f05-inventario-levantes/prompt-s12-f05-inventario-levantes-backend-2026-12-21.md`.
+- Frontend (maquetación): `planes/sprint-12/f05-inventario-levantes/prompt-s12-f05-inventario-levantes-frontend-2026-12-21.md`.
+- Integración: `planes/sprint-12/f05-inventario-levantes/prompt-s12-f05-inventario-levantes-integracion-2026-12-21.md`.
+
+**Cómo lanzarlas:**
+1. Cuando f04 esté en `develop`, una sesión con el prompt de backend («Ejecuta BE-1») y otra con el de frontend («Ejecuta FE-1»), a la vez, cada una en su repo, con Opus 5.5 alto.
+2. Al cerrar cada una, una sesión nueva por fase: BE-2 ‖ FE-2, BE-3 ‖ FE-3, BE-4 ‖ FE-4.
+3. Cuando cierren las ocho, una sesión con el prompt de integración («Ejecuta I-1») y, al cerrarla, otra («Ejecuta I-2»).
+4. La fusión en `develop` espera la QA del usuario, f04 en `develop` y el L1 en staging como `rc.10`.
+
+## 13. Mensajes de commit sugeridos
+
+- BE-1: `feat(comercio-exterior): estado aduanero de dos valores con interruptor «Nacionalizado» y avisos a Báscula (DEC-126, s12-f05, BE-1)`
+- BE-2: `feat(comercio-exterior): números de levante sin datos en el depósito y en la etiqueta (DEC-126, s12-f05, BE-2)`
+- BE-3: `feat(reportes): inventario en una vista con tres exportes (DEC-126, s12-f05, BE-3)`
+- BE-4: `feat(bodega): ubicación del sistema con nombre configurable, PATIO-V al inicio (DEC-126, s12-f05, BE-4)`
+- FE-1: `feat(comercio-exterior): bloque de números de levante, interruptor y estado de dos valores (DEC-126, s12-f05, FE-1)`
+- FE-2: `feat(reportes): Reportes › Inventario en una vista (DEC-126, s12-f05, FE-2)`
+- FE-3: `feat(reportes): exportes del inventario y vista móvil (DEC-126, s12-f05, FE-3)`
+- FE-4: `feat(bodega): textos de la ubicación del sistema con el nombre configurado (DEC-126, s12-f05, FE-4)`
+- I-1 e I-2 (código, si lo hay): `fix(inventario): integración de f05 (DEC-126, s12-f05, I-n)`
+- I-2 (docs): `docs(sprint-12): informe de QA de f05 «Inventario y levantes»`
+- Fusión: `Merge branch 's12/f05-inventario-levantes' into develop`
+
+## 14. Registro de ejecución
+
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| BE-1 | Pendiente | — | — |
+| BE-2 | Pendiente | — | — |
+| BE-3 | Pendiente | — | — |
+| BE-4 | Pendiente | — | — |
+| FE-1 | Pendiente | — | — |
+| FE-2 | Pendiente | — | — |
+| FE-3 | Pendiente | — | — |
+| FE-4 | Pendiente | — | — |
+| I-1 | Pendiente | — | — |
+| I-2 | Pendiente | — | — |
