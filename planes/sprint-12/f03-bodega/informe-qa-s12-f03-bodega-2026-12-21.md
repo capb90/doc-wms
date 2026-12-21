@@ -6,7 +6,7 @@
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md` (`bodega`, `c_exterior`, `vigilancia`, `admin`). Sin contraseñas en este documento.
 > **Datos:** inventados. Placas `QAF301` a `QAF307`, «Conductor Prueba», documentos `9003030n`, posiciones `QF3-01` y `QF3-02`, contenedores `QAU3061` y `QAU3062`. Clientes de prueba de la base local («Cliente QA DC Calculo», «Cliente QA ADF Diez»).
 > **Evidencias:** `planes/sprint-12/f03-bodega/evidencias/` (prefijo `qa12-f03-NNN-`; `lado-a-lado-artboard-*.png` para D19; las capturas de maquetación de FE-2 y FE-3, con su `LEEME.md`, en `fe2-maquetacion/` y `fe3-maquetacion/`).
-> **Estado:** la fase I se **detiene aquí para la QA local del usuario** (§9). **No se fusiona:** el último tag es `v1.0.0-rc.9`; el lote 1 todavía no está en staging como `v1.0.0-rc.10`, condición del prompt para fusionar.
+> **Estado:** **QA local del usuario aprobada el 2026-12-21** («QA aprobada»), sobre FE `07732ed1` y BE `b6ba1e52`. **No se fusiona todavía:** el último tag es `v1.0.0-rc.9`; el lote 1 todavía no está en staging como `v1.0.0-rc.10`, condición del prompt para fusionar.
 
 ## 1. Compuertas
 
@@ -149,8 +149,8 @@ Con el frontend en `http://localhost:3000` y los usuarios de prueba por rol. Par
 
 ## 10. Pendientes
 
-- La QA local del usuario (§9).
-- Para fusionar hace falta el lote 1 en staging como `v1.0.0-rc.10`: hoy el último tag es `v1.0.0-rc.9`. Con el visto bueno del usuario y rc.10 publicado:
+- La QA local del usuario (§9): **aprobada el 2026-12-21**, sobre FE `07732ed1` y BE `b6ba1e52`.
+- Para fusionar hace falta el lote 1 en staging como `v1.0.0-rc.10`: hoy el último tag es `v1.0.0-rc.9`. El visto bueno ya está; con rc.10 publicado:
   - CHANGELOG `[Unreleased]` en los dos repos;
   - `merge --no-ff` de `s12/f03-bodega` en `develop` y push;
   - §14 y la fila I de §9 del plan;
