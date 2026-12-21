@@ -1,5 +1,7 @@
 # Prompt — Frontend de f01 «Anulaciones y cobros dobles» (sprint 12)
 
+> **Ejecutado** el 2026-12-20; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
 > 2. Copia el bloque de abajo y agrega al final la fase: «Ejecuta FE-1», «Ejecuta FE-2» o «Ejecuta FE-3». Una sesión por fase, en ese orden.
