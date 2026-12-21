@@ -1,5 +1,7 @@
 # Prompt — Frontend de f05 «Inventario y levantes» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción. FE-1 a FE-4 cerradas en la rama `s12/f05-inventario-levantes` (FE `a0ce1b1d`, `89226028`, `043b063e` y `23c1d276`); registro en §14 del plan cerrado.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando f04 «Comercio Exterior» esté fusionado en `develop`** (con f03 antes; plan maestro §4).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
