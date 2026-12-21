@@ -191,6 +191,15 @@
 | D49 | Pendiente 1 de §5 de `A/`: cerrado (M-213, la DIAN acepta la recepción anulada conservada). RQ-206 queda como está | M-213 |
 | D50 | **No cambian:** «Refacturar» de una factura de un solo período, la respuesta de 2026-11-30 (las anuladas de otros servicios no entran a Pendientes: solo entran las que piden revisión y no están anuladas), `DEC-083`, `DEC-124` D7 (motivo de 10 a 500), P-F06 D15, «Deshacer grupo» de un grupo no anulado, los permisos (ningún rol gana ni pierde, `DEC-005`) | §4.4 de `A/` |
 
+### 2.8. Precisiones del contrato durante la ejecución
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D51 | **Miembros de un grupo con el origen anulado.** Cada `invoiceGroup.charges[]` de C12-F01-05 suma `originVoided` (bool): `true` si ese miembro tiene abierta la alerta «Origen anulado». Lo llena BE-2; hasta entonces sale `false`. El diálogo «Anular el grupo» (D31) lista a un lado los miembros con `originVoided` («Se anulan con su pago») y al otro los demás («Vuelven a Pendientes como pagados sin N.º SIIGO») | D19, D31; pregunta de FE-1 del 2026-12-20, resuelta por la sesión que orquesta |
+| D52 | **Depósito en Pendientes por una factura ya emitida.** `invoiceToIssue` apunta a la factura que pide revisión y su `action` suma el valor `Review` (C12-F01-07). Con `Review`, el panel no muestra botón principal («Facturar» o «Refacturar» no aplican): «Anular» y «Marcar como revisada» van en el ⋮ (D30) | D28, D30; ídem |
+| D53 | **Operaciones vivas de una unida.** Cada `operations[]` de C12-F01-05 suma `originVoided` (bool): `true` si la operación es el origen de una alerta «Origen anulado» abierta de la factura (para una entrada de depósito, la operación de báscula de esa entrada). Lo llena BE-2. El frontend nombra en el diálogo (D31) las operaciones con `originVoided = false`; no compara textos de `alert.source.reference` | D20, D31; ídem |
+| D54 | **Grupo anulado en la página de la factura.** `InvoiceGroupBlock` oculta «Deshacer grupo» y «Corregir N.º SIIGO» si `invoiceGroup.cancelledAt` tiene valor (D19). En FE-1 las mutaciones de C12-F01-01 a 04 se declaran con su firma (la nota crédito incluida) sin tocar `*.http.ts` ni `*.source.ts`; las conecta la I (M-202) | D19; M-202; ídem |
+
 ---
 
 ## 3. Contrato
@@ -272,13 +281,15 @@ Ampliaciones de §5.1 del plan maestro: `ProblemDetails` en español; motivos de
     "source": { "type": "WeighbridgeCycle", "id": "…", "reference": "2026T00035" }, // type: WeighbridgeCycle | WarehouseStorage | WarehouseStorageEntry | DispatchGuide | ReceptionLog | Customer
     "resolution": null                           // { "kind": "Reviewed"|"Issued"|"Cancelled", "at", "byName", "reason" }
   } ],
-  "invoiceGroup": { "…": "…", "cancelledAt": null, "creditNoteNumber": null }
+  "invoiceGroup": { "…": "…", "cancelledAt": null, "creditNoteNumber": null,
+                    "charges": [ { "…": "…", "originVoided": false } ] },   // D51
+  "operations": [ { "kind": "Weighbridge", "…": "…", "originVoided": true } ] // D53
 }
 ```
 
 **C12-F01-06 · GET billing/pending/other-services (modificado)** — cada fila suma `needsReview` (bool), `alertCount` (int) y `alertSummary` (texto de la primera alerta abierta, nulo sin alertas). Entran las facturas con N.º SIIGO de D28. El orden, los filtros y la paginación no cambian.
 
-**C12-F01-07 · GET billing/pending-deposits y …/{id}/summary (modificado)** — un depósito con una factura que pide revisión sale aunque no sea listable, con el motivo `OriginVoided`; la fila y el resumen suman `needsReview` y `alertCount`. Una factura descartada no cuenta como pendiente.
+**C12-F01-07 · GET billing/pending-deposits y …/{id}/summary (modificado)** — un depósito con una factura que pide revisión sale aunque no sea listable, con el motivo `OriginVoided`; la fila y el resumen suman `needsReview` y `alertCount`. `invoiceToIssue.action` admite `Issue`, `Reissue` y `Review` (D52): `Review` cuando la factura que trae el depósito ya está emitida y pide revisión. Una factura descartada no cuenta como pendiente.
 
 **C12-F01-08 · GET billing/pending/counts (modificado)** — los contadores de cada pestaña cuentan las facturas de D28; `storageDeposits` cuenta el depósito de D28 una vez.
 
@@ -377,7 +388,8 @@ Errores: 404 «El pesaje no existe.»; 409 «El pesaje ya está anulado.».
 | FE-1 | `F/features/billing/components/InvoiceActionHost.vue:126-141`, `:212-221` | D31: nota crédito, grupo, unida |
 | FE-1 | `F/features/billing/utils/invoice-action-rules.ts:85-126`; `StorageDraftsDialog.vue:63-67` | D31 |
 | FE-1 | `F/features/billing/components/InvoiceTimeline.vue`, `InvoicePageHeader.vue:105-113` | D33 |
-| FE-1 | Contratos de facturación de §3.3 | — |
+| FE-1 | `F/features/billing/components/InvoiceGroupBlock.vue` | D54 |
+| FE-1 | Contratos de facturación de §3.3 (con D51 a D53) | — |
 | FE-2 | `F/features/weighbridge/components/WeighbridgeEntryDialogs.vue:117-190` | D46 (vista previa en el diálogo) |
 | FE-2 | `F/components/app/VoidImpactList.vue` (nuevo) | la lista de efectos de la vista previa, compartida |
 | FE-2 | `F/components/app/CorrectionResultDialog.vue` | D47 |
