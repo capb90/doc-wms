@@ -1,5 +1,7 @@
 # Prompt — Backend de f03 «Bodega» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/Backend/wms-api`.
 > 2. Copia el bloque de abajo y agrega al final «Ejecuta BE-1». f03 tiene una sola fase de backend.
