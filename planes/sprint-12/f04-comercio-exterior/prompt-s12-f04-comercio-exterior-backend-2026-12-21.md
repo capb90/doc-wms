@@ -1,5 +1,7 @@
 # Prompt — Backend de f04 «Comercio Exterior» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción. BE-1 `d83af7e5`, BE-2 `a24eee10` y BE-3 `80c0bf3f` en `s12/f04-comercio-exterior`.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando f03 «Bodega» esté fusionado en `develop`** (orden del L2: f03 → f04 → f05 → f06).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Backend/wms-api`.
