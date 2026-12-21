@@ -271,3 +271,15 @@ Todos pasan.
     - «Totales» pasó de la columna Levantes a Producto, para quedar al lado del saldo.
     - Se conserva `firstGroupContinues`, por D48.
     - La tabla no tiene resaltado al pasar el mouse, así que D58 no tuvo nada que limitar.
+
+## 9. Adenda: retiro de las celdas combinadas
+
+El usuario rechazó en su QA el diseño de §8 y eligió volver a la fila de grupo (ajuste §11). FE `fd6857a1` revierte FE-6, y el código queda igual al de §7 (FE `2e97d2ae`).
+
+- **Vuelven a valer** los resultados de §7: QA12-F05-043 a 050, en PASA.
+- **§8 queda como registro.** QA12-F05-051 no aplica, porque sin celdas combinadas no hay nada que alargar.
+- **Pruebas tras la reversión:**
+  - los 3 specs tocados pasan (58 pruebas);
+  - `yarn typecheck` da 0 errores;
+  - el lint de lo tocado queda limpio;
+  - la tabla se revisó en el navegador (`qa12-f05-reversion-fila-de-grupo.jpg`).

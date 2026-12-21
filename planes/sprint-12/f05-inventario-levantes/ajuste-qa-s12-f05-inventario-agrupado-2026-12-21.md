@@ -159,7 +159,7 @@ Con los datos de I-2 y un depósito con cuatro productos, como 2026BA00052. A 14
 
 ## 10. Enmienda 1: celdas combinadas (rowspan) en vez de fila de grupo
 
-> **Estado:** Aprobada por el usuario el 2026-12-21 con P3 = A y P4 = A («Aprobada, P3=A y P4=A»).
+> **Estado:** **Retirada el 2026-12-21** (§11). Se había aprobado con P3 = A y P4 = A («Aprobada, P3=A y P4=A»), y se ejecutó en FE-6 e I-4.
 > **Origen:** en su QA de I-3, el usuario pidió: «Se podria agrupar de esta forma mejor: https://primevue.dev/datatable/#row-group», con una captura del ejemplo «RowSpan». En ese ejemplo, la columna que agrupa ocupa una sola celda alta al lado de las filas del grupo.
 > **Qué cambia:** la tabla de escritorio. Se reemplazan D45, D46 y la técnica de D52. Siguen igual:
 > - D44: con otro orden no hay grupos;
@@ -239,4 +239,28 @@ Boceto a 1440 px (orden por Depósito):
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
 | FE-6 | Hecha (2026-12-21) | FE `a042bd07` | Celdas combinadas por `pt.bodyCell` (alto en `rowSpan`, porque `BodyRow` pasa un `rowspan` nulo que pisa el de `pt`); las celdas repetidas se ocultan; la fila abierta por `pt.rowExpansionCell`; `expanderAfter`. Salen el `Paginator` aparte y la fila de grupo. Se conserva `firstGroupContinues` (D48). Suite 2262 |
-| I-4 | Hecha (2026-12-21); espera la QA del usuario | — | QA12-F05-043 a 051 en PASA (informe §8); sin correcciones |
+| I-4 | Hecha (2026-12-21) | — | QA12-F05-043 a 051 en PASA (informe §8); sin correcciones |
+| Reversión | Hecha (2026-12-21); espera la QA del usuario | FE `fd6857a1` | Deshace FE-6 (§11). El código queda igual a FE `2e97d2ae` |
+
+## 11. Retiro de la enmienda 1: vuelve la fila de grupo
+
+> **Origen:** en su QA de I-4, el usuario rechazó las celdas combinadas: «NO, esta mal, el diseño esta feo. el boton de expand por producto esta mal, replantear o sino dejarlo como estaba agrupado por deposito». Pidió ver opciones en un diseño antes de tocar el código.
+> **Diseño:** el lienzo «Inventario agrupado por depósito», dibujado con los estilos de la app, tenía tres opciones:
+> - A: la fila de grupo de FE-5;
+> - B: las celdas combinadas, con «Ver detalle» junto al ⋮;
+> - C: una fila por depósito que abre sus productos.
+>
+> El usuario eligió la **A** («Opción A»).
+
+- **Qué se hizo:** FE `fd6857a1` revierte FE-6 (`a042bd07`) sin reescribir la historia. El código queda igual a FE `2e97d2ae`: la diferencia es de 0 líneas.
+- **Qué vuelve a regir:**
+  - D45, D46 y D52 de §2;
+  - §10 queda solo como registro, y D53 a D60 no rigen;
+  - el backend no cambia (`249e35f4`).
+- **Pruebas:**
+  - los 3 specs tocados pasan (58 pruebas);
+  - `yarn typecheck` da 0 errores;
+  - el lint de los 6 archivos queda sin problemas;
+  - en el navegador, la fila de grupo por depósito se ve con sus subtotales (`evidencias/qa12-f05-reversion-fila-de-grupo.jpg`);
+  - QA12-F05-043 a 050 son los de I-3 (informe §7), sobre el mismo código.
+- **Diferencia con el lienzo:** la opción A del lienzo dibujó Estado y Levantes antes de Producto. La página conserva el orden de FE-5: Depósito, Producto, Estado, Levantes, Saldo, Peso de ingreso y Ubicación. No se cambió sin preguntar.
