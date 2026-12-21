@@ -70,7 +70,7 @@ Mandan sobre el resto de este plan y sobre los planes cerrados de cada frente (`
 | S10 | La planilla de envío del depósito (`AF-236`, cuarto criterio de `RQ-223`) | Por S9 no se copia a las entradas. La columna del depósito no se borra en f04, para no perder el dato. Confirmado al aprobar el plan (Q1 de §12) | `AF-236`, M-205 a M-207 |
 | S11 | País de los vehículos en Cobros por servicio (`RQ-239`) | Una tabla del nombre del catálogo (`F/utils/countries.ts:7-29`) a su sigla ISO de 3 letras. Un país fuera del catálogo se trata como «Otro»: no lleva sigla. Sin corrección de datos (S9) | `AF-272`, S9 |
 | S12 | Verificaciones de §7.3 de `A/` | H-203 se reproduce en local en la primera fase de f02, antes de corregir; el saldo de la etiqueta de `RQ-222`, en la BE de f04; los reportes con la factura anulada en un paso, en la I de f01 | §7.3 de `A/` |
-| S13 | Lotes y suite completa (M-202 con M-204) | Como cada lote pasa a staging, la suite completa corre en `develop` antes de cada despliegue de lote. La del L4 coincide con el final del sprint | M-202, M-204 |
+| S13 | Lotes y suite completa (M-202 con M-204) | Como cada lote pasa a staging, la suite completa corre antes de cada despliegue de lote: en `develop` en el L1 y, desde el L2, en `s12/lN-cierre` (M-221). La del L4 coincide con el final del sprint | M-202, M-204, M-221 |
 
 
 ### 1.4. Agregadas después de la aprobación
@@ -78,6 +78,7 @@ Mandan sobre el resto de este plan y sobre los planes cerrados de cada frente (`
 | # | Tema | Qué decide | Palabras del usuario |
 | --- | --- | --- | --- |
 | M-220 | Cliente dado de alta desde Facturación sin tarifa ni configuración (`RQ-259`) | Nace de dos preguntas del usuario del 2026-12-20, no de un hallazgo de la visita. Hoy, lo que Facturación configura después del alta rápida (tarifa o configuración de facturación) no llega al borrador ya abierto del depósito. Se agrega a f07 como `RQ-259` (anexo B). Las decisiones funcionales que deja abiertas se le preguntan al usuario en la ronda del plan cerrado de f07, y si se recalcula al crear la tarifa, se reabre la regla de `DEC-043` para los borradores | «Sí, agrégalo a f07» |
+| M-221 | Cierre del lote en su rama (2026-12-21) | Al fusionar en `develop` el último frente de un lote, se corta `s12/lN-cierre` desde `develop` en los dos repos. La compuerta del lote (§6.5), sus correcciones, el `CHANGELOG.md`, la etiqueta y el despliegue (§8) van en esa rama, en worktrees fuera de los checkouts. `develop` queda libre: el lote siguiente se fusiona en cuanto se corta la rama (cambia la última frase de M-203). Rige desde el L2; el L1 se cerró en `develop` | «No quiero que la corrida de integración bloque la implementación de las otras fases, esta que se esta corriendo ya queda asi pero para las siguientes hacerlo diferente, puede ser crear una nueva rama diferente a develop desde donde se despliega y se corre la integracion»; «Sí, desde el L2» |
 
 ---
 
@@ -271,7 +272,7 @@ Las listas de §3.1 y §3.2 se compararon con un script contra los rangos comple
 3. Durante la QA del usuario en local, el checkout de cada repo queda en la rama del frente: ningún agente cambia de rama en ese repo hasta que el usuario termina. Mientras tanto se escribe el plan cerrado siguiente, que solo toca `docs`.
 4. Los planes cerrados se escriben en `docs` mientras corre el frente anterior.
 5. Las correcciones que pida el usuario en su QA van en la misma rama del frente, antes de fusionar.
-6. Un frente del lote siguiente puede trabajar en su rama antes del despliegue, pero no se fusiona en `develop` hasta que el lote anterior esté en staging (M-203).
+6. Un frente del lote siguiente trabaja en su rama cuando quiera y se fusiona en `develop` en cuanto el lote anterior tiene su rama `s12/lN-cierre` (M-221). En el L1 rigió M-203: esperar a staging.
 
 ```mermaid
 flowchart LR
@@ -324,14 +325,16 @@ Cada nodo de frente es la misma secuencia, que no se dibuja para no repetirla: B
 - **f07 → f08 → f09.** f07 usa la anulación de f01 y el estado de f05; f08 rediseña el detalle sobre la nota crédito de f01 y los cobros de f07; f09 saca las acciones visibles cuando Báscula (f01), Salidas (f04) y Facturas (f08) ya tienen sus acciones finales.
 - **f10 al final** (P3): audita lo que dejaron los nueve frentes y reemplaza las estadísticas que f05 tocó.
 
-**Flujo de ramas (M-203):**
+**Flujo de ramas (M-203, M-221):**
 
 ```mermaid
 flowchart LR
   DEV["develop"] -->|"sale cada frente"| FB["s12/fNN-tema en cada repo"]
   FB -->|"I en PASA y QA del usuario, el agente fusiona con --no-ff"| DEV
-  DEV -->|"suite completa, CHANGELOG y etiqueta del lote"| TAG["v1.0.0-rc.N"]
+  DEV -->|"al fusionar el último frente del lote"| CIE["s12/lN-cierre en cada repo"]
+  CIE -->|"suite completa, correcciones, CHANGELOG y etiqueta"| TAG["v1.0.0-rc.N"]
   TAG -->|"con el sí del usuario"| STG["staging"]
+  CIE -->|"tras etiquetar, con --no-ff"| DEV
 ```
 
 ---
@@ -426,11 +429,12 @@ Toda fase informa sus cifras antes y después: pruebas, errores de lint y casos 
 
 ### 6.5. Compuerta del lote (antes de staging)
 
-En `develop`, con los frentes del lote ya fusionados:
+En `s12/lN-cierre` (M-221), cortada de `develop` con los frentes del lote ya fusionados, en worktrees fuera de los checkouts (el L1 se cerró en `develop`):
 
 - `dotnet build Wms.sln`; `dotnet test Wms.Tests`; `dotnet test Wms.IntegrationTests` (Docker).
 - `yarn test` completo, `yarn typecheck` en cero, `yarn lint` sin subir la cifra del lote anterior y `yarn build` con código 0.
-- Si algo falla, se corrige en `s12/lN-correcciones`, que vuelve a `develop` con las mismas compuertas. Si la corrección cambia un comportamiento, el usuario la revisa antes de fusionar.
+- Si algo falla, se corrige en la misma rama de cierre, con las mismas compuertas (en el L1 se usó `s12/l1-correcciones`). Si la corrección cambia un comportamiento, el usuario la revisa antes de seguir.
+- Tras etiquetar, la rama de cierre vuelve a `develop` con `--no-ff`. En el `CHANGELOG.md` se conservan la versión del lote y las líneas nuevas de `[Unreleased]` que hayan entrado mientras tanto.
 - Después, el despliegue de §8.
 
 ---
@@ -458,7 +462,7 @@ Regla del sprint (M-205 a M-207, S9): staging tiene datos de prueba que los oper
 
 ## 8. Despliegue a staging por lote
 
-Cada lote sigue `D/procesos/despliegue-staging.md` y el runbook `B/deploy/staging/README.md`, con el «sí» del usuario para cada acción (P7). Su registro va en `D/planes/sprint-12/despliegues/registro-despliegue-lN-AAAA-MM-DD.md`.
+Cada lote sigue `D/procesos/despliegue-staging.md` y el runbook `B/deploy/staging/README.md`, con el «sí» del usuario para cada acción (P7). Desde el L2 se despliega desde la etiqueta de `s12/lN-cierre` (M-221), con worktrees en `<carpeta>/Backend/wms-api` y `<carpeta>/Frontend/wms` (así `deploy-staging.sh` encuentra el frontend) y enlaces a `.env.deploy` y `.env.staging` del checkout, sin copiarlos ni leerlos. Su registro va en `D/planes/sprint-12/despliegues/registro-despliegue-lN-AAAA-MM-DD.md`.
 
 1. Compuerta del lote en `develop` (§6.5).
 2. El usuario confirma los commits y la ventana; hay operarios usando staging.
