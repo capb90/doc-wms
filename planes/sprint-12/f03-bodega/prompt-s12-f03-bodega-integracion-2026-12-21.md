@@ -1,5 +1,7 @@
 # Prompt — Integración de f03 «Bodega» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. Cuando BE-1, FE-1, FE-2 y FE-3 estén cerradas en §14 del plan cerrado.
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita `docs/`, `Backend/wms-api` y `Frontend/wms`.

@@ -6,7 +6,7 @@
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md` (`bodega`, `c_exterior`, `vigilancia`, `admin`). Sin contraseñas en este documento.
 > **Datos:** inventados. Placas `QAF301` a `QAF307`, «Conductor Prueba», documentos `9003030n`, posiciones `QF3-01` y `QF3-02`, contenedores `QAU3061` y `QAU3062`. Clientes de prueba de la base local («Cliente QA DC Calculo», «Cliente QA ADF Diez»).
 > **Evidencias:** `planes/sprint-12/f03-bodega/evidencias/` (prefijo `qa12-f03-NNN-`; `lado-a-lado-artboard-*.png` para D19; las capturas de maquetación de FE-2 y FE-3, con su `LEEME.md`, en `fe2-maquetacion/` y `fe3-maquetacion/`).
-> **Estado:** **QA local del usuario aprobada el 2026-12-21** («QA aprobada»), sobre FE `07732ed1` y BE `b6ba1e52`. **No se fusiona todavía:** el último tag es `v1.0.0-rc.9`; el lote 1 todavía no está en staging como `v1.0.0-rc.10`, condición del prompt para fusionar.
+> **Estado:** **QA local del usuario aprobada el 2026-12-21** («QA aprobada»), sobre FE `07732ed1` y BE `b6ba1e52`. **Fusionada en `develop` el 2026-12-21** con la autorización del usuario y el L1 ya como `v1.0.0-rc.10`: BE `8c16768b`, FE `aa015fca` (§10).
 
 ## 1. Compuertas
 
@@ -147,11 +147,11 @@ Con el frontend en `http://localhost:3000` y los usuarios de prueba por rol. Par
    - En su detalle, en CE › Bodega y en la ficha QR del depósito, la marca sigue igual.
 6. **Celular (020).** Lo mismo a 375 px: una columna, el pie en dos filas y sin desplazamiento horizontal.
 
-## 10. Pendientes
+## 10. Cierre
 
 - La QA local del usuario (§9): **aprobada el 2026-12-21**, sobre FE `07732ed1` y BE `b6ba1e52`.
-- Para fusionar hace falta el lote 1 en staging como `v1.0.0-rc.10`: hoy el último tag es `v1.0.0-rc.9`. El visto bueno ya está; con rc.10 publicado:
-  - CHANGELOG `[Unreleased]` en los dos repos;
-  - `merge --no-ff` de `s12/f03-bodega` en `develop` y push;
-  - §14 y la fila I de §9 del plan;
-  - el prompt marcado como ejecutado.
+- El 2026-12-21 el usuario autorizó la fusión («Listo, fusiona en develop»). El L1 ya estaba etiquetado `v1.0.0-rc.10` (BE `a7222c08`, FE `1e1b2aae`, igual a `origin/develop`).
+- `origin/develop` se trajo a `s12/f03-bodega` sin conflictos (BE `91a8cede`, FE `6f0f9b34`). Solo traía el CHANGELOG de rc.10 y ajustes de pruebas de facturación y reportes.
+- Compuertas sobre el resultado: `dotnet build` 0 errores; `Wms.Tests` con el filtro de BE-1 31 / 31 y `Wms.IntegrationTests` 80 / 80; filtros FE-1 34 / 289, FE-2 35 / 206 y FE-3 25 / 215; `yarn typecheck` 0; `yarn build` código 0.
+- CHANGELOG `[Unreleased]` en los dos repos: BE `8c7b834f`, FE `271d53ad`.
+- `merge --no-ff` de `s12/f03-bodega` en `develop`, con push: BE `8c16768b`, FE `aa015fca`. Sin etiqueta ni despliegue.
