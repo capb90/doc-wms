@@ -156,3 +156,80 @@ Con los datos de I-2 y un depósito con cuatro productos, como 2026BA00052. A 14
 | BE-5 | Hecha (2026-12-21) | BE `c48642e5` | Detalle en §14 del plan cerrado |
 | FE-5 | Hecha (2026-12-21) | FE `c333f193` | Técnica de la fila de grupo en §14 del plan cerrado |
 | I-3 | Hecha (2026-12-21); espera la QA del usuario | BE `249e35f4`, FE `2e97d2ae` | Informe de QA §7; dos correcciones (orden por peso y tarjetas) |
+
+## 10. Enmienda 1: celdas combinadas (rowspan) en vez de fila de grupo
+
+> **Estado:** Propuesta (2026-12-21); espera la aprobación del usuario.
+> **Origen:** en su QA de I-3, el usuario pidió: «Se podria agrupar de esta forma mejor: https://primevue.dev/datatable/#row-group», con una captura del ejemplo «RowSpan». En ese ejemplo, la columna que agrupa ocupa una sola celda alta al lado de las filas del grupo.
+> **Qué cambia:** la tabla de escritorio. Se reemplazan D45, D46 y la técnica de D52. Siguen igual:
+> - D44: con otro orden no hay grupos;
+> - D47 (regla de los levantes del depósito) y D48 (paginación por producto);
+> - D49: `data.groups`, con el API de BE-5 sin cambios;
+> - D50 (celular) y D51.
+
+### 10.1. Lo que se revisó en PrimeVue 4.5.5
+
+Se puede, pero `rowGroupMode="rowspan"` no sirve tal cual (`node_modules/primevue/datatable/index.mjs`):
+1. **Compara columna por columna con la fila anterior.**
+   - `shouldRenderBodyCell` une las celdas de dos filas seguidas si una columna agrupada tiene el mismo valor, aunque las filas sean de depósitos distintos.
+   - Si agrupara también Estado, dos depósitos seguidos «Sin nacionalizar» quedarían en una sola celda.
+2. **Solo cuenta la fila abierta si es la primera del grupo.**
+   - `calculateRowGroupSize` suma una fila solo cuando la primera fila del grupo está abierta (`d_rowExpanded`).
+   - Si se abre la segunda o la tercera, la celda combinada queda corta y la tabla se desalinea.
+3. **La fila abierta ocupa todas las columnas** (`colspan = columnsLength`). Con celdas combinadas a su izquierda, se saldría de la tabla.
+   - El `colspan` sí se puede cambiar por `pt.rowExpansionCell`, porque `mergeProps` deja ganar a `pt`.
+
+Por eso, `AppDataTable` calcula la combinación por su cuenta (D60). No cambia nada fuera del Inventario.
+
+Boceto a 1440 px (orden por Depósito):
+
+```
+ Depósito ↓           Estado              Levantes           │   │ Producto          Saldo   Peso de ingreso   Ubicación          ⋮
+ ─────────────────────────────────────────────────────────────┼───┼──────────────────────────────────────────────────────────────────
+ 2026BA00052          [Sin nacionalizar]  37202400000123     │ › │ Arroz                 5   —                 5 por ubicar       ⋮
+ Ingreso 21/12/2026                                          │ › │ FRIJOL EN GRANO      15   —                 15 por ubicar      ⋮
+ 4 productos ·                                               │   │ Sacos
+ Saldo 1.590                                                 │ ⌄ │ Papa                320   —                 320 por ubicar     ⋮
+                                                             │   │ ┌ fila abierta de Papa: cantidades, dónde está, levantes ─┐
+                                                             │   │ └─────────────────────────────────────────────────────────┘
+                                                             │ › │ Cebolla           1.250   —                 1.250 por ubicar   ⋮
+ ─────────────────────────────────────────────────────────────┼───┼──────────────────────────────────────────────────────────────────
+ 2026BA00051          [Nacionalizado]     —                  │ › │ …
+```
+
+### 10.2. Decisiones
+
+| # | Decisión | Reemplaza |
+| --- | --- | --- |
+| D53 | **Celdas combinadas por depósito.** Con el orden por Depósito (D44), las celdas Depósito, Estado y Levantes de los productos de un mismo depósito se unen en una sola celda alta, del alto de sus filas. No hay fila de grupo. Un depósito de un solo producto ocupa una fila, como hoy | D45 |
+| D54 | **Orden de columnas, el mismo con y sin grupos:** Depósito, Estado, Levantes, la flecha de abrir, Producto, Saldo, Peso de ingreso, Ubicación y ⋮. La flecha pasa de la primera columna a la cuarta para quedar junto al producto, que es lo que se abre | — |
+| D55 | **Celda Depósito combinada:**<br>• el número en mono y negrita y, debajo, «Ingreso {fecha}» y «n productos · Saldo {n}», tomados de `groups` (D49);<br>• «(continúa)» junto al número si el depósito viene de la página anterior (D48).<br>Si el grupo tiene un solo producto, la celda lleva solo el número y el ingreso.<br>La celda Estado lleva el `Tag` del depósito. La celda Levantes lleva los del depósito (D47), con el primero y «+n».<br>El peso y «por ubicar» siguen en cada fila: no hay subtotal de esas dos columnas | D45 |
+| D56 | **Fila del producto:** Producto (con el embalaje debajo), Saldo, Peso de ingreso, Ubicación y ⋮, como en D25. Los levantes propios de un producto, si son distintos de los del depósito, se ven en su fila abierta (bloque «Levantes»), no en la tabla | D46; la celda de producto de D47 |
+| D57 | **Fila abierta:** se abre debajo de su producto y ocupa solo las columnas desde la flecha hasta ⋮. Las celdas combinadas del depósito siguen a la izquierda y se alargan. Funciona con cualquier fila del grupo y con varias abiertas a la vez | — |
+| D58 | **Con grupos no hay rayado.** Cada depósito se separa con una línea más marcada y los productos, con la línea normal. El resaltado al pasar el mouse cubre solo las columnas del producto | — |
+| D59 | **Sin grupos** (otro orden): una fila por producto, como en D25, con el orden de columnas de D54 | — |
+| D60 | **Técnica en `AppDataTable`**, de forma aditiva:<br>• `groupBy` (el campo que identifica el grupo, aquí `warehouseStorageId`) y `groupColumns` (las columnas que se combinan; deben ir primero);<br>• la primera fila del grupo lleva cada celda combinada con `rowspan` = sus filas en la página más las filas abiertas del grupo; las demás filas no pintan esas celdas;<br>• la fila abierta lleva `colspan` = columnas − columnas combinadas (`pt.rowExpansionCell`);<br>• `expanderAfter`, para ubicar la flecha (D54);<br>• sin filas intercaladas, así que vuelve el paginador de siempre y sale el `Paginator` aparte de FE-5;<br>• los slots `#group-header` y `firstGroupContinues` se reemplazan por `#group-cell="{ row, field, continued }"`.<br>Accesibilidad: la celda Depósito combinada lleva `role="rowheader"` y `aria-rowspan`.<br>No se usa `rowGroupMode="rowspan"` de PrimeVue (§10.1) | D52 (técnica) |
+
+### 10.3. Fases
+
+| Fase | Contenido | Criterio de salida |
+| --- | --- | --- |
+| FE-6 | D53 a D60 sobre FE `2e97d2ae`. Reemplaza la fila de grupo de FE-5 y conserva D44, D47, D48, D50 y el contrato. Specs de `AppDataTable` (combinación, filas abiertas en medio del grupo, tabla sin `groupBy` sin cambios) y del Inventario | §6.2 del plan maestro; `yarn typecheck`, lint de lo tocado y `yarn build`; lista de revisión de `patrones-de-interfaz.md` §3 en claro y oscuro; commit y push |
+| I-4 | Contra el API real, sin cambios de backend: repite QA12-F05-043 a 050, ajustados a la enmienda, más 051. Adenda del informe; registro. **Se detiene para la QA del usuario** | Todo en PASA; QA del usuario |
+
+**QA12-F05-051 (D57):** en 2026BA00052, abrir la segunda y la cuarta fila a la vez. Las celdas del depósito se alargan hasta el final del grupo, la tabla no se desalinea y cada fila abierta queda a la derecha de esas celdas.
+
+**Ajustes a los casos de §6:**
+- **043:** celdas combinadas en vez de fila de grupo.
+- **044:** los levantes propios se ven en la fila abierta.
+- **046:** «(continúa)» va en la celda combinada.
+- **048:** la fila abierta ocupa solo las columnas del producto.
+
+### 10.4. Preguntas
+
+- **P3 — Levantes propios de un producto** (cuando no son los del depósito, como el Arroz de 2026BA00003):
+  - **A (recomendada):** solo en su fila abierta (D56). La tabla queda limpia y el caso es raro.
+  - **B:** además, una segunda línea en la celda Producto: «Levantes: {n}» o «Sin levantes».
+- **P4 — Subtotales en la celda Depósito:**
+  - **A (recomendada):** «n productos · Saldo {n}» (D55).
+  - **B:** ninguno, solo el número y el ingreso. Los totales quedan solo al pie.
