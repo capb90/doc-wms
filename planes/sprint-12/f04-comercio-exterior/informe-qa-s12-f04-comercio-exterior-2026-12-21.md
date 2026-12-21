@@ -14,7 +14,7 @@
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md`: `bascula`, `bodega`, `facturacion`, `c_exterior`, `multirol` (Comercio Exterior, otro usuario) y `admin`. Sin contraseñas en este documento.
 > **Datos:** inventados. Placas `QAF401` a `QAF412`, planillas `PL-F04-1` a `PL-F04-4`, documentos `QAF4nn-DOC`, levante `LEV-F04-002`, ciudad «CIUDAD QA F04», conductores «Conductor Prueba F04».
 > **Evidencias:** `planes/sprint-12/f04-comercio-exterior/evidencias/` (prefijo `qa12-f04-NNN-`).
-> **Estado:** **espera la QA local del usuario** (§9). Sin CHANGELOG, sin fusión en `develop`, sin etiqueta y sin despliegue.
+> **Estado:** **QA del usuario aprobada y fusionada en `develop`** el 2026-12-21 (BE `82b70eb5`, FE `3e625799`; §10). Sin etiqueta y sin despliegue.
 
 ## 1. Compuertas
 
@@ -154,12 +154,14 @@ Con el frontend en `http://localhost:3000` y los usuarios de prueba por rol.
 
 ## 10. Cierre
 
-Pendiente del visto bueno del usuario. Con él:
+QA del usuario aprobada el 2026-12-21 («QA aprobada, fusiona»), con O-1 y O-2 corregidas a su pedido.
 
-- confirmar que el L1 está en staging como `v1.0.0-rc.10` y f03 en `develop`;
-- actualizar el CHANGELOG `[Unreleased]` de los dos repos;
-- fusionar `s12/f04-comercio-exterior` en `develop` con `--no-ff` y push;
-- actualizar §14 y la fila I de §9 del plan cerrado;
-- marcar el prompt de la fase como ejecutado.
+- **L1:** etiquetado `v1.0.0-rc.10`, pero su registro de despliegue lo da pendiente. El usuario decidió fusionar sin esperarlo, como con f03 («Fusiona ya, como f03»). f03 ya estaba en `develop`.
+- **`develop`:** no traía nada nuevo; la rama ya lo contenía.
+- **CHANGELOG `[Unreleased]`:** BE `cf52a5e4`, FE `8743ea29`, con O-1, O-2 y la nota de que O-2 toca `AppRowActions.vue`, compartido.
+- **Fusión con `--no-ff` y push:** BE `82b70eb5`, FE `3e625799`.
+- **Humo en `develop`:** `dotnet build` sin errores; `Wms.Tests` 4.241 / 4.241; integración de f04 43 / 43; FE 40 archivos / 285 pruebas y `yarn typecheck` 0.
+- §14 y la fila I de §9 del plan cerrado, actualizadas; el prompt de integración, marcado como ejecutado.
+- API (5281) y frontend (3000) de la QA, detenidos.
 
 Sin etiqueta y sin despliegue.
