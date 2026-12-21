@@ -1,5 +1,7 @@
 # Prompt — Planificación de f04 «Comercio Exterior» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/` (main), `Backend/wms-api` y `Frontend/wms`, los dos en `develop`.
 > 2. Copia el bloque de abajo.
