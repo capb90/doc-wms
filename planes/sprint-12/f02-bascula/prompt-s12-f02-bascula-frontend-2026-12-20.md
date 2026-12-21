@@ -1,5 +1,7 @@
 # Prompt — Frontend de f02 «Báscula» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando f01 «Anulaciones» esté fusionado en `develop`** (M-203).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
