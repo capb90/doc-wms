@@ -1,5 +1,7 @@
 # Prompt — Planificación de f02 «Báscula» (sprint 12)
 
+> **Ejecutado** el 2026-12-20; ya no es una instrucción. Resultado: `plan-cerrado-s12-f02-bascula-2026-12-20.md` (aprobado) y sus tres prompts de ejecución, en esta carpeta.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/` (main), `Backend/wms-api` y `Frontend/wms`, los dos en `develop`.
 > 2. Copia el bloque de abajo.
