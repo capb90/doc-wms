@@ -1,6 +1,6 @@
 # Ajuste de la QA de f05 — Inventario agrupado por depósito
 
-> **Fecha:** 21 de diciembre de 2026. **Estado:** Propuesto; espera la aprobación del usuario.
+> **Fecha:** 21 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-21 con P1 = A y P2 = A («Aprobado, P1=A y P2=A»).
 > **Origen:** observación del usuario en su QA local de f05 (2026-12-21), sobre Reportes › Inventario: «para este deposito 2026BA00052 por ejemplo que tiene varios productos, cada producto sale en una fila difrente es decir no se agrupa por deposito». De las tres opciones que se le presentaron, eligió la 2: «Agrupar por depósito dentro de la misma tabla».
 > **Enmienda:** D25 y D30 del plan cerrado (`plan-cerrado-s12-f05-inventario-levantes-2026-12-21.md`) y, con ellas, la «Fila» y el «Móvil» de RQ-230. Lo demás del plan sigue.
 > **Base:** rama `s12/f05-inventario-levantes` después de I-2: BE `e9331959` · FE `f210b648` · docs `3b3e69f`. Se trabaja en la misma rama; f05 no se fusiona hasta cerrar este ajuste.
@@ -146,3 +146,13 @@ Con los datos de I-2 y un depósito con cuatro productos, como 2026BA00052. A 14
 - **P2 — ¿Maqueta antes de ejecutar?**
   - **A (recomendada):** no. El boceto de §1 basta, y las capturas de I-3 quedan como referencia del lienzo.
   - **B:** sí. Primero se actualiza `#artboard-Inventario` y `#artboard-InventarioMovil` en el lienzo con los estilos de la app, y se ejecuta después de que la apruebes.
+
+**Respuestas del usuario (2026-12-21):** P1 = A (subtotales del API, D49) y P2 = A (sin maqueta; las capturas de I-3 quedan como referencia del lienzo).
+
+## 9. Registro de ejecución
+
+| Fase | Estado | Commit | Notas |
+| --- | --- | --- | --- |
+| BE-5 | Pendiente | — | — |
+| FE-5 | Pendiente | — | — |
+| I-3 | Pendiente | — | — |

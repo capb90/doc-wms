@@ -6,6 +6,7 @@
 > - RQ-226 a RQ-232 y AF-240 a AF-252 y AF-254 a AF-260 (`levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md` §2.5).
 > - Diseños aprobados del lienzo «Sprint 12 · Rediseños de la fase 2», página «2.5 Inventario», versión `1797721068-d003` (`#artboard-Inventario`, `#artboard-InventarioExportar`, `#artboard-InventarioUbicaciones`, `#artboard-InventarioMovil`, `#artboard-LevantesCE`).
 > - Respuestas del usuario a este plan (2026-12-21, D1 a D6).
+> - **Ajuste de la QA del usuario** (2026-12-21, aprobado): `ajuste-qa-s12-f05-inventario-agrupado-2026-12-21.md`, inventario agrupado por depósito; enmienda D25 y D30 (D44 a D52, fases BE-5, FE-5 e I-3).
 >
 > **Base:** BE `develop` `d1aa6413` · FE `develop` `1c9ef2b5` (con f01 y f02) · docs `main` `5095b3d`. Rama: `s12/f05-inventario-levantes` en los dos repos.
 > **Partes:** BE · FE · I. **Migraciones:** `AddDepositNationalizedSwitch` (BE-1), `AddImportReleaseNumbers` (BE-2) y `SystemLocationPatioV` (BE-4).
