@@ -10,6 +10,8 @@
 > **Modelo recomendado:** Opus 5.5 con esfuerzo **Alto**.
 >
 > Al terminar BE-4, el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.4).
+>
+> **Ejecutado** el 2026-12-21; ya no es una instrucción (BE-1 `26600b55`, BE-2 `fa8c5d8f`, BE-3 `dbfdefe2`, BE-4 `e9331959`).
 
 ---
 
