@@ -159,4 +159,4 @@ Pantallas: Pendientes (pestañas y detalle), diálogo de anular factura y grupo,
 
 - **QA local del usuario:** pendiente. La fusión en `develop` se hizo sin ella, por la autorización transmitida por la sesión que orquesta.
 - `F08.InvoicePaymentsTests.M7` (BE) y las 2 de `mocks.spec.ts` (FE, `m7`) siguen fallando por la fecha de los datos sembrados, antes y después de f01.
-- Las observaciones de §3 quedan como candidatas para otra ronda; ninguna bloquea f01. Las tres primeras se corrigieron el 2026-12-21 a pedido del usuario (`wms-api` `a537f601`, `wms-web` `bf0be0b8`, en la rama `s12/f01-anulaciones`).
+- Las observaciones de §3 quedan como candidatas para otra ronda; ninguna bloquea f01. Las tres primeras se corrigieron el 2026-12-21 a pedido del usuario (`wms-api` `a537f601`, `wms-web` `bf0be0b8`) y se fusionaron en `develop` el mismo día (`wms-api` `a5199d02`, `wms-web` `6d612ff1`).
