@@ -387,7 +387,7 @@ BE-1 y FE-1 empiezan en paralelo cuando f03 esté en `develop`. BE-2 sigue a BE-
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | BE | **Primero D19:** la prueba de la etiqueta de inspección sobre el código de `develop`, sin corregir, y su resultado en §14. Si no sale como dice D19, el agente se detiene y pregunta. Después, D18 (banda) con sus pruebas | Verificación anotada; §6.1 con los filtros de BE-1; commit y push | Pendiente |
+| BE-1 | BE | **Primero D19:** la prueba de la etiqueta de inspección sobre el código de `develop`, sin corregir, y su resultado en §14. Si no sale como dice D19, el agente se detiene y pregunta. Después, D18 (banda) con sus pruebas | Verificación anotada; §6.1 con los filtros de BE-1; commit y push | Completada el 2026-12-21 (BE `d83af7e5`) |
 | BE-2 | BE | D1, D6 a D17 y la migración: responsable (columna, método, creación, comandos de D7, PDF) y planilla por entrada (C12-F04-01 a 06), con las pruebas de BE-2 | §6.1 con los filtros de BE-2; migración generada y aplicada en local; `has-pending-model-changes` limpio; cada endpoint de §3 con su prueba de integración; commit y push | Pendiente |
 | BE-3 | BE | D23 y D24: C12-F04-10 y C12-F04-11, con sus pruebas | §6.1 con los filtros de BE-3; commit y push | Pendiente |
 | FE-1 | FE | CE › detalle (D3, D13, D14), ficha del QR (D18), Diario de ingresos (D16) y el tipo de Báscula (D15), con los contratos de §3.3 que tocan y sus specs. Sin datos simulados; la llamada HTTP de la planilla, declarada | §6.2; lista de revisión de `patrones-de-interfaz.md` §3 en el encabezado, Entradas, el diálogo, la ficha y el Diario; commit y push | Pendiente |
@@ -441,7 +441,7 @@ BE-1 y FE-1 empiezan en paralelo cuando f03 esté en `develop`. BE-2 sigue a BE-
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | Completada el 2026-12-21 | BE `d83af7e5` (rama `s12/f04-comercio-exterior`, desde `develop` `8c16768b`, con f03) | **D19 (S12), sobre el código sin corregir:** `InspectionLabelAmparaTests.ProductsAddedAfterReception_LabelShowsThemAndStock` pasa sin cambios. Inspección registrada sin productos (con primer peso, que la recepción exige), recibida por Bodega sin líneas; CE agrega Granos 12 y Enlatados 7 por «Editar ingreso»: cada línea queda con declarado = recibido = stock (12/12/12 y 7/7/7); la tabla de la etiqueta da «Ampara» 12 y 7 y «Saldo» 12 y 7, sin doble conteo; sin productos, «N/A» con 0. Etiqueta y tarjeta por vehículo de inspección en LEGACY y V2: 200 y PDF. La tabla se arma con las piezas públicas del servicio (`LabelAmparaTable.From` con el Ampara sin levantes) sobre la base, porque el texto del PDF va en glifos. **RQ-222 no lleva cambio de código**; la prueba queda como regresión y `LabelGenerationService.cs` no se tocó. **D18:** `LabelStatus.cs:29` «INSPECCION FISICA», `V2LabelRenderer.cs:94` «INSPECCIÓN FÍSICA», comentario de `DepositPdfRules.cs:37` y las tres pruebas de `Wms.Tests`. Citas de §4.1 de BE-1 confirmadas con grep en `develop` `8c16768b`, sin movimientos. **Cifras** (filtros de §6): `Wms.Tests` 87/87 antes y después; `Wms.IntegrationTests` 13/13 antes de D18 (12 existentes y la nueva) y 13/13 después. `dotnet build Wms.sln` 0 errores; `has-pending-model-changes` limpio; sin migración. |
 | BE-2 | Pendiente | — | — |
 | BE-3 | Pendiente | — | — |
 | FE-1 | Pendiente | — | — |
