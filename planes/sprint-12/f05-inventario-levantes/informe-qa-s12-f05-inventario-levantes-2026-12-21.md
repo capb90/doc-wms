@@ -234,3 +234,40 @@ Todos pasan.
 6. **Depósitos de un solo producto.** También llevan fila de grupo (R3 del ajuste). La lectura queda pareja, pero la tabla se alarga: 74 depósitos y 89 productos son 163 filas en total.
 7. **Orden descendente por «Peso de ingreso».** Abre con los productos sin peso (§7.3, punto 1). Si se prefiere que vayan al final, es un cambio pequeño en el API.
 8. **Tarjetas: «Los del depósito»** (§7.3, punto 2). Es un texto que el ajuste no fijaba; conviene que lo valide el usuario.
+
+## 8. Adenda: enmienda 1, celdas combinadas por depósito (I-4)
+
+> **Origen:** el usuario pidió agrupar como el ejemplo «RowSpan» de PrimeVue. La enmienda es la §10 del ajuste, aprobada con P3 = A y P4 = A. **Código final:** FE `a042bd07` (FE-6); BE sin cambios (`249e35f4`). API en 5281 y frontend en 3000, como Admin, a 1440 px y a 375 px.
+
+### 8.1. Casos
+
+| ID | Resultado | Evidencia |
+| --- | --- | --- |
+| QA12-F05-043 | **PASA.** En 2026BA00052, las celdas Depósito («Ingreso 21/12/2026» y «4 productos · Saldo 1.590»), Estado y Levantes van unidas al lado de los cuatro productos. La flecha está junto al producto y no hay fila de grupo | `qa12-f05-i4-043-celdas-combinadas.jpg` |
+| QA12-F05-044 | **PASA.** En 2026BA00003, la tabla muestra solo los levantes del depósito (482026052). La fila abierta del Arroz dice «Levantes 0 · Sin levantes» (P3 = A) | `qa12-f05-i4-044-levantes-en-fila-abierta.jpg` |
+| QA12-F05-045 | **PASA.** Por Saldo no hay combinación: una fila por producto, rayada, con el mismo orden de columnas y «embalaje · Ingreso» bajo el producto (D59) | `qa12-f05-i4-045-orden-saldo.jpg` |
+| QA12-F05-046 | **PASA.** Con 10 por página, la página 5 abre con «2026BA00051 (continúa)» y «4 productos · Saldo 70», que son los del depósito completo. Hay una línea marcada entre depósitos (D58) | `qa12-f05-i4-046-continua.jpg` |
+| QA12-F05-047 | **PASA.** 2026BA00052 con Producto = «Papa»: «1 producto · 1 depósito». La celda lleva solo el número y el ingreso, sin subtotal, porque el grupo tiene un producto (D55) | Texto de la página |
+| QA12-F05-048 | **PASA.** La fila abierta ocupa solo las columnas del producto, a la derecha de las celdas del depósito, que se alargan. El ⋮ sigue en cada producto y no está en las celdas combinadas. «Mostrando 1 a 4 de 4 registros» y la fila de totales cuentan productos | `qa12-f05-i4-048-fila-abierta.jpg` |
+| QA12-F05-049 | **PASA.** A 375 px no cambia: los divisores por depósito y las tarjetas de I-3 | `qa12-f05-i4-049-375.jpg` |
+| QA12-F05-050 | **PASA.** El API no cambió desde I-3. Administración › Productos se ve igual. FE-6 revisó además Báscula › Entradas, que es otra tabla expandible | — |
+| QA12-F05-051 | **PASA.** En 2026BA00052, con la 2.ª (FRIJOL EN GRANO) y la 4.ª (Cebolla) fila abiertas a la vez, las celdas del depósito se alargan hasta el final del grupo, la tabla no se desalinea y cada fila abierta queda a la derecha | `qa12-f05-i4-051-dos-abiertas.jpg` |
+
+### 8.2. Compuertas (FE-6, sobre `a042bd07`)
+
+| Compuerta | Resultado |
+| --- | --- |
+| `yarn test` completo | 307 archivos y 2262 pruebas, antes y después |
+| `yarn typecheck` | 0 errores |
+| Lint de los 6 archivos tocados | 0 problemas |
+| `yarn build` | Termina bien |
+
+### 8.3. Observaciones
+
+9. **Los anchos de columna cambian un poco al abrir una fila.** La tabla reparte el ancho según el contenido; con la fila abierta, Levantes se angosta y la flecha se corre. No desalinea nada.
+10. **Capa gris al cargar durante esta QA.** Se quedaba encima de la tabla porque el panel del navegador estaba oculto: la pestaña corre en segundo plano y la transición de salida de la capa no termina. Pasó igual en Productos, que FE-6 no toca, y el API respondió una sola vez. No es de f05, pero conviene que lo mires en tu QA con el navegador al frente.
+11. **«0 kg» en la fila de totales** cuando ningún producto tiene peso de ingreso, en vez de «—». Viene de FE-2 (FE-6 lo señaló) y no se tocó.
+12. **De FE-6:**
+    - «Totales» pasó de la columna Levantes a Producto, para quedar al lado del saldo.
+    - Se conserva `firstGroupContinues`, por D48.
+    - La tabla no tiene resaltado al pasar el mouse, así que D58 no tuvo nada que limitar.

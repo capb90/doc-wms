@@ -238,5 +238,5 @@ Boceto a 1440 px (orden por Depósito):
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| FE-6 | Pendiente | — | — |
-| I-4 | Pendiente | — | — |
+| FE-6 | Hecha (2026-12-21) | FE `a042bd07` | Celdas combinadas por `pt.bodyCell` (alto en `rowSpan`, porque `BodyRow` pasa un `rowspan` nulo que pisa el de `pt`); las celdas repetidas se ocultan; la fila abierta por `pt.rowExpansionCell`; `expanderAfter`. Salen el `Paginator` aparte y la fila de grupo. Se conserva `firstGroupContinues` (D48). Suite 2262 |
+| I-4 | Hecha (2026-12-21); espera la QA del usuario | — | QA12-F05-043 a 051 en PASA (informe §8); sin correcciones |
