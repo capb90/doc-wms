@@ -3,7 +3,7 @@
 > **Fecha de corte:** 2026-12-21. **Plan:** `planes/sprint-12/f04-comercio-exterior/plan-cerrado-s12-f04-comercio-exterior-2026-12-21.md` (fase I). **Decisión:** `DEC-126`.
 > **Código probado:** rama `s12/f04-comercio-exterior` de los dos repos.
 > - BE: `80c0bf3f` (BE-3). La fase I no cambia el backend.
-> - FE: `8e15b7e6` (fase I) y `137496b3` (O-1, a pedido del usuario), sobre FE-2 `97c43a62`.
+> - FE: `8e15b7e6` (fase I), `137496b3` (O-1) y `b593d37e` (O-2), las dos últimas a pedido del usuario, sobre FE-2 `97c43a62`.
 > - La rama ya contenía `develop` (BE `8c16768b`, FE `aa015fca`, con f03): no hubo nada que fusionar.
 >
 > **Ambiente:** local, según `procesos/verificacion-local.md`. Nunca staging.
@@ -53,6 +53,12 @@
 - Compuertas: `DepositEntriesStage.spec.ts`, `test/unit/reports` y `test/unit/guards` 16 archivos / 85 en verde; `yarn typecheck` 0; `eslint` de los 3 archivos 0.
 - En el navegador, «PL-F04-1» a «PL-F04-4» quedan en una línea (alto 14,5 px) a 1440 px y a 375 px. A 375 px la página no se desborda (`scrollWidth` 375) y la tabla se desplaza dentro de su tarjeta: Entradas 1022 sobre 282 px, Diario 807 sobre 291 px.
 - Evidencias: `qa12-f04-o1-entradas-1440.jpg`, `qa12-f04-o1-entradas-375.jpg`, `qa12-f04-o1-diario-1440.jpg` y `qa12-f04-o1-diario-375.jpg`.
+
+**O-2, corregida a pedido del usuario** (FE `b593d37e`, «corrige O-2»). La causa estaba en el componente compartido `AppRowActions.vue`: con más de tres acciones posibles pintaba el botón del menú aunque la fila no tuviera ninguna visible. Ahora no lo muestra. El cambio vale para todas las tablas que usan ese menú (PI-09), y una fila con alguna acción visible sigue igual.
+- Pruebas nuevas: una en `AppRowActions.spec.ts` (sin acciones visibles no hay botón, en línea ni apilado) y otra en `DepositEntriesStage.spec.ts` (la entrada anulada sin pesaje no tiene ⋮; las demás filas sí). Las dos fallan sin el cambio y pasan con él.
+- Compuertas: como el componente es compartido, se corrió la suite completa del frontend: 301 archivos / 2194 pruebas en verde. `yarn typecheck` 0 y `eslint` de los 3 archivos 0.
+- En el navegador, con `c_exterior`, en 2026BA00001: ABC121 (anulada) ya no tiene ⋮ y ABC122 conserva el suyo, a 1440 px y a 375 px. A 375 px la página no se desborda (`scrollWidth` 375) y la tabla se desplaza dentro de su tarjeta (1068 sobre 282 px).
+- Evidencias: `qa12-f04-o2-entradas-1440.jpg` y `qa12-f04-o2-entradas-375.jpg`.
 
 ## 3. Resultado de D19
 
@@ -110,7 +116,7 @@ Ninguno cambia lo que el caso prueba.
 ## 7. Observaciones (no son defectos bloqueantes de f04)
 
 - **O-1. La planilla se partía en el guion.** En Entradas y en el Diario, a 1440 px, «PL-F04-1» se veía en dos líneas («PL-F04-» / «1»), porque las columnas de anchos automáticos reparten el espacio. **Corregida** a pedido del usuario en `137496b3` (§2). Las cabeceras y el nombre del conductor se siguen partiendo a ese ancho, como antes de f04.
-- **O-2. El ⋮ de una entrada anulada abre un menú vacío** (ABC121 en 2026BA00001). Ya pasaba antes de f04: la entrada anulada no tiene acciones, pero el botón sigue a la vista. Va contra PI-09; queda como pendiente fuera de f04.
+- **O-2. El ⋮ de una entrada anulada abría un menú vacío** (ABC121 en 2026BA00001). Ya pasaba antes de f04: la entrada anulada no tiene acciones, pero el botón seguía a la vista, contra PI-09. **Corregida** a pedido del usuario en `b593d37e` (§2).
 - **O-3. No hay forma de crear en la app un ingreso sin conductor.** RQ-220 (3.º) cubre tiquetes sin conductor, que solo pueden venir de datos migrados del legacy. El caso se probó con el dato preparado en la base (§5). También lo cubre la spec de FE-2 (`test/unit/exits/exit-form.spec.ts:122`).
 
 ## 8. Ambiente y datos que deja la fase
