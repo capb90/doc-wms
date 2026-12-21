@@ -269,7 +269,7 @@ BE-1 y FE-1 empiezan en paralelo. FE-2 sigue a FE-1 y FE-3 a FE-2 (el mismo repo
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | BE | D1, D2, D4, D17 y las pruebas de §6 | §6.1 del plan maestro con los filtros de BE-1; cada endpoint de §3 con su prueba de integración; `has-pending-model-changes` limpio; commit y push | Pendiente |
+| BE-1 | BE | D1, D2, D4, D17 y las pruebas de §6 | §6.1 del plan maestro con los filtros de BE-1; cada endpoint de §3 con su prueba de integración; `has-pending-model-changes` limpio; commit y push | Hecha (2026-12-21, BE `b6ba1e52`) |
 | FE-1 | FE | §3.3; D5 a D9 y D16: el helper, la firma opcional en los tres formularios, el historial, los dos detalles, la trazabilidad y la recepción directa | §6.2; lista de revisión de `patrones-de-interfaz.md` §3 en el historial, los detalles, la directa y la trazabilidad; ningún texto de la marca fuera del helper en `F/features/warehouse` y `F/pages/warehouse` (grep); commit y push | Pendiente |
 | FE-2 | FE | Recepción física con y sin unidades: D10 a D14 y D18 | §6.2; lista de revisión en el modal; captura a 1440 y 375 px en el registro; commit y push | Pendiente |
 | FE-3 | FE | Ejecutar salida: D10, D11, D15 y D18 | §6.2; lista de revisión en el modal; captura a 1440 y 375 px en el registro; commit y push | Pendiente |
@@ -320,7 +320,7 @@ BE-1 y FE-1 empiezan en paralelo. FE-2 sigue a FE-1 y FE-3 a FE-2 (el mismo repo
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | Hecha (2026-12-21) | BE `b6ba1e52` (`s12/f03-bodega`, desde `develop` `d1aa6413`) | D1, D2, D4 y D17 con el contrato de §3. Citas de §4.1 confirmadas con grep, sin desfases de línea. Compuertas: `dotnet build Wms.sln` sin errores; `Wms.Tests` con el filtro de BE-1, 31/31 antes y después; `Wms.IntegrationTests` con el filtro de BE-1, 74/74 antes y 80/80 después (seis nuevas: `GoodsExitFlowTests.Loading_WithoutSignature_StoresNull`, `ExitDetailReadsTests.ProductNumber_FromTheProduct_NullWithoutNumber`, `ReceptionPerEntryTests.Receive_WithoutSignature_Returns201_DetailWithoutSignature` y `.Pending_ProductNumber_FromTheProduct_NullWithoutNumber`, `DirectReceptionTests.CreateWithoutWeighbridge_WithoutSignature_Returns201_DetailWithoutSignature`, `CargoUnitReceptionTests.CargoUnits_ProductNumber_FromTheProduct`); `has-pending-model-changes` limpio (D3). Ajustadas: `AuthorFromTokenTests.ExitLoading_IgnoresCompletedByInBody` (404) y `GoodsExitFlowTests.Loading_LessThanGuide_FlagsAndNotifies_AndErrors` (sin la aserción del 400). `GoodsExit.RegisterLoading` normaliza también la firma en blanco a nula. Las pruebas de N.º crean un producto propio (no tocan «Granos»); la de unidades de carga compara con el N.º guardado del producto. Sin fallas conocidas en el filtro |
 | FE-1 | Pendiente | — | — |
 | FE-2 | Pendiente | — | — |
 | FE-3 | Pendiente | — | — |
