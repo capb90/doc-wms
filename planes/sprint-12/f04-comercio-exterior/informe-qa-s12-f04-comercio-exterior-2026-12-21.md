@@ -3,7 +3,7 @@
 > **Fecha de corte:** 2026-12-21. **Plan:** `planes/sprint-12/f04-comercio-exterior/plan-cerrado-s12-f04-comercio-exterior-2026-12-21.md` (fase I). **Decisión:** `DEC-126`.
 > **Código probado:** rama `s12/f04-comercio-exterior` de los dos repos.
 > - BE: `80c0bf3f` (BE-3). La fase I no cambia el backend.
-> - FE: `8e15b7e6` (fase I), sobre FE-2 `97c43a62`.
+> - FE: `8e15b7e6` (fase I) y `137496b3` (O-1, a pedido del usuario), sobre FE-2 `97c43a62`.
 > - La rama ya contenía `develop` (BE `8c16768b`, FE `aa015fca`, con f03): no hubo nada que fusionar.
 >
 > **Ambiente:** local, según `procesos/verificacion-local.md`. Nunca staging.
@@ -46,7 +46,13 @@
 
 `app/shared/http/pending-integration.ts` se borró con `rm`; `grep` no da usos. En la app no queda nada simulado.
 
-**Defectos de f04:** no se encontró ninguno bloqueante. No hubo correcciones de código en la fase I.
+**Defectos de f04:** no se encontró ninguno bloqueante.
+
+**O-1, corregida a pedido del usuario** (FE `137496b3`, «Corrige O-1 primero»). La celda «Planilla» de Entradas (`DepositEntriesStage.vue`) y la de la tabla de camiones del Diario (`pages/reports/daily-incoming-goods.vue`) llevan `whitespace-nowrap`; nada más cambia.
+- La prueba de la columna en `DepositEntriesStage.spec.ts` exige la clase en cada celda. Falla sin el cambio y pasa con él. La página del Diario no tiene spec propio.
+- Compuertas: `DepositEntriesStage.spec.ts`, `test/unit/reports` y `test/unit/guards` 16 archivos / 85 en verde; `yarn typecheck` 0; `eslint` de los 3 archivos 0.
+- En el navegador, «PL-F04-1» a «PL-F04-4» quedan en una línea (alto 14,5 px) a 1440 px y a 375 px. A 375 px la página no se desborda (`scrollWidth` 375) y la tabla se desplaza dentro de su tarjeta: Entradas 1022 sobre 282 px, Diario 807 sobre 291 px.
+- Evidencias: `qa12-f04-o1-entradas-1440.jpg`, `qa12-f04-o1-entradas-375.jpg`, `qa12-f04-o1-diario-1440.jpg` y `qa12-f04-o1-diario-375.jpg`.
 
 ## 3. Resultado de D19
 
@@ -94,16 +100,16 @@ Ninguno cambia lo que el caso prueba.
 | Pantalla | Cumple | No aplica | No cumple |
 | --- | --- | --- | --- |
 | CE › detalle › encabezado | 8 (PI-09: sin la acción de la planilla), 17 (PI-20), 22, 24 | lo demás | — |
-| CE › detalle › Entradas | 3 (PI-04: «Planilla» después de «Tiquete», «—» sin dato), 5, 7 (PI-08), 9 (PI-10: «Planilla de envío» en el ⋮ de la fila), 17 (PI-20 y PI-21: diálogo de una línea con la placa en el encabezado), 22, 24 | lo demás | — (observación O-1) |
+| CE › detalle › Entradas | 3 (PI-04: «Planilla» después de «Tiquete», «—» sin dato, en una línea), 5, 7 (PI-08), 9 (PI-10: «Planilla de envío» en el ⋮ de la fila), 17 (PI-20 y PI-21: diálogo de una línea con la placa en el encabezado), 22, 24 | lo demás | — |
 | Ficha del QR | 17 (PI-21: «Inspección física», sin códigos) | lo demás | — |
-| Reportes › Diario de ingresos | 3 (PI-04: la planilla en la fila del camión), 22 (PI-30: PDF con el encabezado y el pie del cliente; números es-CO), 24 | lo demás | — (observación O-1) |
+| Reportes › Diario de ingresos | 3 (PI-04: la planilla en la fila del camión, en una línea), 22 (PI-30: PDF con el encabezado y el pie del cliente; números es-CO), 24 | lo demás | — |
 | CE › Salidas (lista) | 1 (PI-01 y PI-02: pestañas a la izquierda; «Exportar» y «Nueva salida» a la derecha), 2 (PI-03: filtros en la columna, fecha con rango, pestañas con contador), 3 (PI-04: sin «Estado»; el detalle en `AppAlertIcon`), 5 (PI-06), 6 bis (PI-35: «Fecha» descendente con la flecha), 7 (PI-08), 22, 24 | 25 (Comercio Exterior no trabaja en el celular; a 375 px se ve bien, QA12-F04-022) y lo demás | — |
 | CE › Salidas › formulario | 17 bis (PI-34, con la precisión de `DEC-126`: conductor y empresa se precargan del primer tiquete), 18 (PI-22: alta rápida de ciudad en modal), 19 y 23 (PI-32: los mismos campos que Ciudades), 22, 24 | lo demás | — |
 | Modal «Nueva ciudad» | 14, 16, 17, 18 | lo demás | — |
 
 ## 7. Observaciones (no son defectos bloqueantes de f04)
 
-- **O-1. La planilla se parte en el guion.** En Entradas y en el Diario, a 1440 px, «PL-F04-1» se ve en dos líneas («PL-F04-» / «1»), porque las columnas de anchos automáticos reparten el espacio. Se arregla con `whitespace-nowrap` en la celda de la planilla. Las cabeceras y el nombre del conductor también se parten a ese ancho. No se tocó: es estética y queda a decisión del usuario.
+- **O-1. La planilla se partía en el guion.** En Entradas y en el Diario, a 1440 px, «PL-F04-1» se veía en dos líneas («PL-F04-» / «1»), porque las columnas de anchos automáticos reparten el espacio. **Corregida** a pedido del usuario en `137496b3` (§2). Las cabeceras y el nombre del conductor se siguen partiendo a ese ancho, como antes de f04.
 - **O-2. El ⋮ de una entrada anulada abre un menú vacío** (ABC121 en 2026BA00001). Ya pasaba antes de f04: la entrada anulada no tiene acciones, pero el botón sigue a la vista. Va contra PI-09; queda como pendiente fuera de f04.
 - **O-3. No hay forma de crear en la app un ingreso sin conductor.** RQ-220 (3.º) cubre tiquetes sin conductor, que solo pueden venir de datos migrados del legacy. El caso se probó con el dato preparado en la base (§5). También lo cubre la spec de FE-2 (`test/unit/exits/exit-form.spec.ts:122`).
 
