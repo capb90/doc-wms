@@ -671,7 +671,7 @@ BE y FE avanzan en paralelo, una fase por sesión, cada una en su repo: BE-1 ‖
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | BE | Estado, interruptor y avisos: D1 a D3, D7 a D14, D16; migración `AddDepositNationalizedSwitch`; pruebas de BE-1 de §6. Primero la lista de ganchos de D13, anotada en §14 | §6.1 del plan maestro con los filtros de BE-1; una prueba por gancho; C12-F05-01 (sin `releaseNumbers`), 04, 05, 06, 07 (banda) y 13 con su prueba de integración; `has-pending-model-changes` limpio; commit y push | Pendiente |
+| BE-1 | BE | Estado, interruptor y avisos: D1 a D3, D7 a D14, D16; migración `AddDepositNationalizedSwitch`; pruebas de BE-1 de §6. Primero la lista de ganchos de D13, anotada en §14 | §6.1 del plan maestro con los filtros de BE-1; una prueba por gancho; C12-F05-01 (sin `releaseNumbers`), 04, 05, 06, 07 (banda) y 13 con su prueba de integración; `has-pending-model-changes` limpio; commit y push | Hecha (BE `26600b55`) |
 | BE-2 | BE | Números de levante: D15, D17, D18, D20, D21; migración `AddImportReleaseNumbers` | §6.1 con los filtros de BE-2; C12-F05-01 completo, 02, 03, 05 y 07 (bloque) con su prueba; commit y push | Pendiente |
 | BE-3 | BE | Inventario y exportes: D22 (API), D24 a D29, S1 | §6.1 con los filtros de BE-3; C12-F05-08 a 12 con su prueba; commit y push | Pendiente |
 | BE-4 | BE | M-219: D31 a D36, D38 (BE), D39; migración `SystemLocationPatioV` | §6.1 con los filtros de BE-4; guardia en verde; C12-F05-14 a 17 con su prueba; commit y push | Pendiente |
@@ -740,7 +740,7 @@ BE y FE avanzan en paralelo, una fase por sesión, cada una en su repo: BE-1 ‖
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | Hecha (2026-12-21) | BE `26600b55` | Rama `s12/f05-inventario-levantes` desde BE `develop` `82b70eb5`. **Hecho:** `NationalizedSwitch` y estado guardado con la regla de D2 (`NationalizationRules.DepositStatus`, `DepositCustomsStatus` de dos valores); `DepositCustomsStatusRefresher` (entidades en seguimiento, R8) y `DepositCustomsStatusNotifier` (después del commit, en try/catch) en los 12 ganchos de abajo; C12-F05-04 `PUT imports/{id}/nationalized` (`SetDepositNationalizedCommand`, `ForeignTradeAccess`, `RecordForeignTradeEdit` solo si cambia); C12-F05-01 con `nationalizedSwitch`, `canEditReleaseNumbers` y el estado de dos valores (sin `releaseNumbers`, que es de BE-2); lecturas de C12-F05-06 desde la columna (Levantes con `Partial` → 400 y resumen sin `partial`, filtro en SQL; lista de depósitos, ficha, trazabilidad, Facturación y estadísticas); base de lo recibido en el estado del producto, la diferencia de peso y el avance de la etapa (D1, D10); banda por el estado guardado en la etiqueta y la tarjeta por vehículo (`LabelStatusRules.ForImport`, D12); `DepositNationalized` (35 tipos) y roles de `DepositDenationalized` (Báscula y CE, D3); el retiro deja de avisar por su cuenta y conserva su mensaje (D16); `DepositCustomsStatusStartupSync` (D14, `ExecuteUpdate`, sin auditoría ni avisos); migración `AddDepositNationalizedSwitch` (columna, tipo nuevo, roles y evento; coincide con §5). **Pruebas nuevas:** `DepositNationalizedSwitchTests` (11), `DepositCustomsStatusHookTests` (12: una por gancho; G4 lo cubren las del interruptor), `DepositCustomsStatusRefresherTests` (3), `DepositCustomsStatusStartupSyncTests`, `ExitAfterSwitchTests` (D11: 409 «nacionalizado disponible»), `NationalizedLabelBandTests`, `NationalizedReadsTests`; ajustadas `ReleaseDepositsEndpointTests`, `BillingDepositsTests` (el depósito nacionalizado ahora con el interruptor), `DepositSheetTests`, `DepositDetailStagesTests`, `NotificationTypesEndpointTests` y en `Wms.Tests` las de reglas, catálogo, banda y `ReleaseStateGuardTests`. **Cifras:** filtro BE-1 de `Wms.Tests` antes 246, después 249; `Wms.Tests` completo antes 4241, después 4257; filtro BE-1 de `Wms.IntegrationTests` antes 653, después 683; `Wms.IntegrationTests` completo antes 1466, después 1496 (antes en `develop` `82b70eb5`); todo en verde, `dotnet build` sin errores, `has-pending-model-changes` limpio. Una corrida del filtro de integración tuvo una falla intermitente en `ReleaseDepositsEndpointTests.QA2_F05_031_Summary…` que no se repitió (pasó sola dos veces, en la suite completa y en la corrida siguiente del filtro, 683/683); sin causa identificada. `InvoicePaymentsTests.M7` y `ExitCustomerRequiredTests` no fallaron esta vez. **DEC-002:** D7 pide confirmados o cerrados, pero `EnsureCanRegister` rechaza Cerrado: `ReleaseStateGuard.EnsureCanEditCustomsData` admite Confirmado y Cerrado y usa los mensajes del registro en Borrador y anulado. **Desvíos de §6:** `DepositCustomsStatusRefresherTests` va en `Wms.IntegrationTests` (depende de EF; `Wms.Tests` no tiene proveedor). G7 sale de la lista (abajo). **Observación para FE/I:** en Levantes (vista 2) solo el estado y la diferencia de peso pasan a lo recibido; `enteredQuantity`, el % y el saldo de la fila siguen sobre lo ingresado, como cita el plan. **Citas movidas** (solo de línea): las de G1 a G3 anotadas abajo. |
 | BE-2 | Pendiente | — | — |
 | BE-3 | Pendiente | — | — |
 | BE-4 | Pendiente | — | — |
@@ -750,3 +750,31 @@ BE y FE avanzan en paralelo, una fase por sesión, cada una en su repo: BE-1 ‖
 | FE-4 | Pendiente | — | — |
 | I-1 | Pendiente | — | — |
 | I-2 | Pendiente | — | — |
+
+### BE-1 · Ganchos del refresco (D13), por grep del 2026-12-21
+
+Base: BE `develop` `82b70eb5` (con f03 y f04). Grep de `RecalculateTotals(`, `RecalculateFromEntries(`, `ReceiveQuantity(`, `CorrectReceivedQuantity(`, `AdjustStock(`, `AddProduct(`, `RemoveProduct(`, `DepositProductEditing.RecalculateTotals` y de quién usa `WeighbridgeEntryVoider`, `ReceptionVoider` y `EntryCorrectionService`. Cada gancho llama `DepositCustomsStatusRefresher` antes del último `SaveChanges` y `DepositCustomsStatusNotifier` después del commit.
+
+| # | Gancho (comando) | Qué cambia | Dónde se llama hoy |
+| --- | --- | --- | --- |
+| G1 | `RegisterImportReleaseCommandHandler` | Levante nuevo | `RecalculateTotals` `:88` (el plan decía `:85`) |
+| G2 | `UpdateImportReleaseCommandHandler` | Cantidad del levante | `RecalculateTotals` `:120` (decía `:117`) |
+| G3 | `WithdrawImportReleaseCommandHandler` | Levante borrado; deja de notificar por su cuenta (D16) | `RecalculateTotals` `:101` (decía `:97-98`) |
+| G4 | `SetDepositNationalizedCommandHandler` (nuevo) | Interruptor (D8) | — |
+| G5 | `ReleasesImporter` | Levantes del legacy; sin avisos ni responsable (importador) | `RecalculateTotals` `:165` |
+| G6 | `AdjustInventoryCommandHandler` | Lo recibido (CE-7) | `CorrectReceivedQuantity` `:127`, `:132` |
+| G8 | `InitiateStorageWeighingHandler` (y `RegisterStorageEntryHandler`, que lo envía) | Producto nuevo y lo recibido (entrada adicional en un depósito existente) | `AddProduct` `:389`, `ReceiveQuantity` `:667` |
+| G9 | `AddDepositProductCommandHandler` y `AssociatePackingListItemsCommandHandler` | Producto nuevo y lo recibido | `DepositProductEditing.AddToEntryAsync` → `RecalculateTotals` `:306` |
+| G10 | `UpdateDepositProductCommandHandler` | Lo recibido | `DepositProductEditing.RecalculateTotals` `:54` |
+| G11 | `RemoveDepositProductCommandHandler` | Producto quitado | `storage.RemoveProduct` `:68` |
+| G12 | `EntryCorrectionService.CorrectAsync` (`CorrectEntryByScaleHandler`, `CorrectEntryByForeignTradeHandler`) | Lo recibido, productos agregados o quitados y el traslado de la entrada a otro depósito (los dos depósitos) | `RecalculateTotals` `:753`, `RecalculateFromEntries` `:892-893`, `AddProduct` `:865` |
+| G13 | `WeighbridgeEntryVoider.VoidEntryAsync` (`VoidEntryCommandHandler`, `VoidWeighingCommandHandler`), con la anulación de la recepción de f01 (`ReceptionVoider`) | Lo recibido baja con el camión anulado | `RecalculateTotals` `:139`; `ReceptionVoider` `:127` |
+
+**Sin gancho, comprobado:**
+- `WarehouseStorageProduct.AdjustStock` (`:302`): no tiene llamadores y no cambia `ReceivedQuantity`.
+- `VoidStock` (anulación del depósito, `WarehouseStorageCancellationService.cs:170`): no cambia lo recibido ni los levantes.
+- `ChangeDepositLineProductCommandHandler` y `SetCargoUnitBreakdownCommandHandler`: no cambian lo recibido ni el conjunto de productos.
+- `UpdateServiceRecordCommandHandler`: no toca productos del depósito.
+- G7 (retirado al revisar el código): `CreateReceptionWithoutWeighbridgeCommandHandler` (`AddProduct` `:151`, `ReceiveQuantity` `:204`) siempre crea un depósito de inspección nuevo, sin depósito de importación: no hay estado aduanero que refrescar.
+- `DepositsImporter` (`CreateMigrated`): crea los depósitos del legacy antes de los levantes; los corrige G5 y el arranque (D14).
+
