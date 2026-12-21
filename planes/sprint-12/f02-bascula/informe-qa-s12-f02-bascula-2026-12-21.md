@@ -146,3 +146,23 @@ En http://localhost:3000, con los usuarios de prueba del README del frontend.
 - §14 y la fila I de §9 cerradas.
 - Marcar el prompt de integración ejecutado.
 - Sin etiquetar ni desplegar.
+
+## 10. Cierre (2026-12-21)
+
+- QA del usuario aprobada. El API (5281) y el frontend (3000) quedaron detenidos.
+- `origin/develop` (correcciones de f01: BE `a5199d02`, FE `6d612ff1`, sin migraciones) se fusionó en `s12/f02-bascula` sin conflictos.
+- Verificación sobre la rama con `develop`:
+
+  | Compuerta | Resultado |
+  | --- | --- |
+  | `dotnet build Wms.sln` | Sin errores |
+  | Filtros de BE-1 y BE-2, más `ExplicitDepositChoice`: `Wms.Tests` | 123 / 123 |
+  | Ídem, `Wms.IntegrationTests` | 127 / 127 |
+  | Filtros de FE-1 y FE-2 con `product-number.spec.ts` | 52 archivos / 342 (341 + 1 de f01), en verde |
+  | `yarn typecheck` | 0 errores |
+  | `yarn build` | Código 0 |
+
+- CHANGELOG `[Unreleased]`: BE `5038fd42`, FE `d125bb87`.
+- Fusión en `develop` con `--no-ff`, con push: BE `d1aa6413`, FE `1c9ef2b5`. Los dos checkouts quedan en `develop`.
+- PI-06 queda pendiente de aprobación del usuario; `patrones-de-interfaz.md` sin tocar.
+- Sin etiqueta ni despliegue.
