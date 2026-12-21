@@ -240,7 +240,7 @@ Boceto a 1440 px (orden por Depósito):
 | --- | --- | --- | --- |
 | FE-6 | Hecha (2026-12-21) | FE `a042bd07` | Celdas combinadas por `pt.bodyCell` (alto en `rowSpan`, porque `BodyRow` pasa un `rowspan` nulo que pisa el de `pt`); las celdas repetidas se ocultan; la fila abierta por `pt.rowExpansionCell`; `expanderAfter`. Salen el `Paginator` aparte y la fila de grupo. Se conserva `firstGroupContinues` (D48). Suite 2262 |
 | I-4 | Hecha (2026-12-21) | — | QA12-F05-043 a 051 en PASA (informe §8); sin correcciones |
-| Reversión | Hecha (2026-12-21); espera la QA del usuario | FE `fd6857a1` | Deshace FE-6 (§11). El código queda igual a FE `2e97d2ae` |
+| Reversión | Hecha (2026-12-21); QA del usuario aprobada el 2026-12-21 (con el ajuste de color, FE `74bda297`) | FE `fd6857a1` | Deshace FE-6 (§11). El código queda igual a FE `2e97d2ae` |
 
 ## 11. Retiro de la enmienda 1: vuelve la fila de grupo
 
