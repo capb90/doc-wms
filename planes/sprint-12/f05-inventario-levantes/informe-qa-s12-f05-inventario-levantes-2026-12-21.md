@@ -181,3 +181,56 @@ En la corrida de I-2, ninguna de las tres falló: los ocho filtros de BE saliero
   - 30 movidos de A-01 a A-03 y 10 liberados de A-01; queda A-01 60, A-03 30 y 10 por ubicar.
 - **Ubicación del sistema:** `PATIO-V`/`PATIO-V`, con la fórmula «Descargada o en PATIO-V».
 - Sin staging.
+
+## 7. Adenda: ajuste de la QA, inventario agrupado por depósito (I-3)
+
+> **Origen:** la observación del usuario en su QA local y el ajuste aprobado `ajuste-qa-s12-f05-inventario-agrupado-2026-12-21.md` (P1 = A y P2 = A). **Código final:** BE `249e35f4` (BE-5 `c48642e5` y una corrección de I-3) · FE `2e97d2ae` (FE-5 `c333f193` y una corrección de I-3). API en 5281 reiniciado con BE-5; frontend en 3000, como Admin.
+
+### 7.1. Casos del ajuste
+
+| ID | Resultado | Evidencia |
+| --- | --- | --- |
+| QA12-F05-043 | **PASA.** 2026BA00052: una fila de grupo con «4 productos», «Ingreso 21/12/2026», «Sin nacionalizar», 37202400000123, saldo 1.590, «—» de peso y «1.590 por ubicar»; debajo, Arroz, FRIJOL EN GRANO, Papa y Cebolla, sin depósito ni estado. Cuadra con el boceto. El API trae un solo grupo con `products` 4 y `currentStock` 1.590 | `qa12-f05-043-grupo-1440.jpg` |
+| QA12-F05-044 | **PASA.** En 2026BA00003, «Lenteja QA I05» tiene los levantes del depósito y su celda queda vacía. «Arroz» no tiene ninguno, así que su conjunto es distinto y muestra «—». Se usaron datos existentes en vez de registrar un levante nuevo | `qa12-f05-044-levantes-propios.jpg` |
+| QA12-F05-045 | **PASA.** Por Saldo y por Peso de ingreso no hay filas de grupo, y la fila es la de D25. El orden por peso daba 500 (defecto de BE-3); se corrigió en I-3 (§7.3) | `qa12-f05-045-orden-saldo.jpg`, `qa12-f05-045-orden-peso.jpg` |
+| QA12-F05-046 | **PASA.** Con 10 por página, los depósitos 2026BA00051 (página 5) y 2026BA00017 (página 8) quedan partidos. La página 5 abre con «2026BA00051 (continúa)», «4 productos» y saldo 70, que son los del depósito completo (la página muestra 2 de sus 4 productos) | `qa12-f05-046-continua.jpg` |
+| QA12-F05-047 | **PASA.** 2026BA00052 con Producto = «Papa»: «1 producto» y 320. Con «Por ubicar», el API devuelve el mismo grupo (1 producto, 320) | `qa12-f05-047-filtro-producto.jpg` |
+| QA12-F05-048 | **PASA.** La fila de Papa se abre con cantidades, «Dónde está», levantes y movimientos. Su ⋮ trae «Ubicaciones» y «Registrar novedad». La fila de grupo no tiene flecha ni ⋮. «Mostrando 1 a 1 de 1 registros» y la fila de totales cuentan productos | `qa12-f05-048-fila-abierta-menu.jpg` |
+| QA12-F05-049 | **PASA**, después de la corrección de I-3 (§7.3). A 375 px, cada depósito lleva un divisor con su número, su estado, «n productos · Ingreso · Saldo» y sus levantes, y debajo van sus tarjetas. Ordenado por Saldo (se ordena en el escritorio y se pasa a 375 px, porque las tarjetas no tienen «Ordenar por» desde FE-3), las tarjetas quedan como antes, sin divisores | `qa12-f05-049-divisor-375.jpg`, `qa12-f05-049-saldo-375.jpg` |
+| QA12-F05-050 | **PASA.** <br>• `all=true`: 74 grupos para 74 depósitos y 89 productos. Con `withBalance=false`, en los 78 depósitos los subtotales (`products`, `currentStock`, `entryWeightKg` y `pendingPlacementQuantity`) son iguales a la suma de sus filas, sin diferencias. Una página vacía trae `groups: []`.<br>• Los tres PDF responden 200 (`application/pdf`), el exporte aduanero también, y las rutas viejas siguen en 404.<br>• Administración › Productos, otra tabla con `AppDataTable`, no cambia | `qa12-f05-050-otra-tabla.jpg` |
+
+**Regresión (017 a 021, 025 y 037):**
+- **017 (menú y roles):** el ajuste no toca el menú ni los roles; su spec está en verde.
+- **018:** «Ubicaciones» abre el panel con PATIO-V y su etiqueta «Sistema».
+- **019 y 037:** los PDF general, nacionalizado y no nacionalizado responden 200 con el filtro. El Excel se arma con `all=true`, que solo suma `groups`; su spec está en verde.
+- **020:** los filtros Depósito, Producto y «Por ubicar» actúan en el servidor (043, 044 y 047).
+- **021:** el popup «Filtros» no cambió; su spec está en verde.
+- **025:** la fila de totales y «n productos · n depósitos» quedan igual (043 y 048).
+
+Todos pasan.
+
+### 7.2. Compuertas sobre el código final
+
+| Compuerta | Resultado |
+| --- | --- |
+| `dotnet build Wms.sln` | 0 errores. El aviso CS8604 de `InventoryReportReader.cs` desaparece con la corrección |
+| `dotnet test Wms.Tests` | 4346 en verde (BE-5: 273 → 276 en el filtro de BE-3) |
+| Integración de Reports/Inventory | 26 en verde (BE-5: 79 → 83 en el filtro de BE-3; I-3 suma `List_SortByEntryWeight_Works_BothWays`) |
+| `yarn test` completo | 307 archivos y 2262 pruebas en verde (FE-5 informó 2261) |
+| `yarn typecheck` | 0 errores |
+| `yarn lint` de lo tocado en I-3 | 0 problemas |
+| `yarn build` | Termina bien |
+
+### 7.3. Correcciones de I-3
+
+1. **BE `249e35f4`, orden por «Peso de ingreso»:** daba 500. BE-5 lo encontró y es un defecto de BE-3: el campo estático `Sorting` se inicializaba antes que `EntryWeightKg` y la columna quedaba con una expresión nula. Se pasó `EntryWeightKg` arriba y se agregó una prueba de integración del orden en los dos sentidos. Como no hay peso en muchos productos, en orden descendente los que no tienen peso salen primero (los nulos de Postgres van primero en `DESC`).
+2. **FE `2e97d2ae`, tarjetas agrupadas (D50):**
+   - La fecha de ingreso salía en el divisor y otra vez en cada tarjeta; ahora la tarjeta lleva solo el embalaje.
+   - Cuando un producto tenía los levantes del depósito, el rótulo «Levantes» quedaba sin valor. Ahora dice «Los del depósito», o «—» si el depósito no tiene levantes.
+   - En el escritorio la celda sigue vacía, como dice D47.
+
+### 7.4. Observaciones para el usuario
+
+6. **Depósitos de un solo producto.** También llevan fila de grupo (R3 del ajuste). La lectura queda pareja, pero la tabla se alarga: 74 depósitos y 89 productos son 163 filas en total.
+7. **Orden descendente por «Peso de ingreso».** Abre con los productos sin peso (§7.3, punto 1). Si se prefiere que vayan al final, es un cambio pequeño en el API.
+8. **Tarjetas: «Los del depósito»** (§7.3, punto 2). Es un texto que el ajuste no fijaba; conviene que lo valide el usuario.

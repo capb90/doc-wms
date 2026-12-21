@@ -153,6 +153,6 @@ Con los datos de I-2 y un depósito con cuatro productos, como 2026BA00052. A 14
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-5 | Pendiente | — | — |
-| FE-5 | Pendiente | — | — |
-| I-3 | Pendiente | — | — |
+| BE-5 | Hecha (2026-12-21) | BE `c48642e5` | Detalle en §14 del plan cerrado |
+| FE-5 | Hecha (2026-12-21) | FE `c333f193` | Técnica de la fila de grupo en §14 del plan cerrado |
+| I-3 | Hecha (2026-12-21); espera la QA del usuario | BE `249e35f4`, FE `2e97d2ae` | Informe de QA §7; dos correcciones (orden por peso y tarjetas) |
