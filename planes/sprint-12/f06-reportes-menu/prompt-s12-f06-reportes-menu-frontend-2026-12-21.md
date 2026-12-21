@@ -1,5 +1,7 @@
 # Prompt — Frontend (maquetación) de f06 «Reportes, menú y configuración» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción. FE-1 cerrada en la rama `s12/f06-reportes-menu` (FE `50181e01`); registro en §14 del plan cerrado.
+>
 > **Cómo usarlo:**
 > 1. **Solo cuando f05 «Inventario y levantes» esté fusionado en `develop`** (f03 → f04 → f05 → f06; M-203).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
