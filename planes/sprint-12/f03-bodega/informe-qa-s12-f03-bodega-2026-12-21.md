@@ -1,7 +1,7 @@
 # Informe de la fase I — f03 Bodega (integración y QA en el navegador)
 
 > **Fecha de corte:** 2026-12-21. **Plan:** `planes/sprint-12/f03-bodega/plan-cerrado-s12-f03-bodega-2026-12-21.md` (fase I). **Decisión:** `DEC-126`.
-> **Código probado:** rama `s12/f03-bodega` de los dos repos. BE: `b6ba1e52` (BE-1; la fase I no cambia el backend). FE: `13f58a4c` (sobre FE-3 `f07b5385`). La rama ya contenía `develop` (BE `d1aa6413`, FE `1c9ef2b5`): no hubo nada que fusionar.
+> **Código probado:** rama `s12/f03-bodega` de los dos repos. BE: `b6ba1e52` (BE-1; la fase I no cambia el backend). FE: `13f58a4c` y `07732ed1` (O-2, a pedido del usuario), sobre FE-3 `f07b5385`. La rama ya contenía `develop` (BE `d1aa6413`, FE `1c9ef2b5`): no hubo nada que fusionar.
 > **Ambiente:** local, según `procesos/verificacion-local.md`. Base `wmsdb` (Docker, puerto 5433) con todas las migraciones de `develop` aplicadas (f03 no trae migraciones; `has-pending-model-changes` limpio). API de la rama en `http://localhost:5281` y frontend `yarn dev` en `http://localhost:3000`, los dos arrancados por esta sesión desde `.claude/launch.json`. Navegador de la app de escritorio a 1440 × 900 y a 375 × 812. Nunca staging.
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md` (`bodega`, `c_exterior`, `vigilancia`, `admin`). Sin contraseñas en este documento.
 > **Datos:** inventados. Placas `QAF301` a `QAF307`, «Conductor Prueba», documentos `9003030n`, posiciones `QF3-01` y `QF3-02`, contenedores `QAU3061` y `QAU3062`. Clientes de prueba de la base local («Cliente QA DC Calculo», «Cliente QA ADF Diez»).
@@ -17,7 +17,7 @@
 | `Wms.Tests` con el filtro de BE-1 | 31 / 31 | **31 / 31** | Verde |
 | `Wms.IntegrationTests` con el filtro de BE-1 | 80 / 80 | **80 / 80** | Verde |
 | Filtro de FE-1 (§6.2) | 34 archivos / 279 (FE-1) | **34 / 288** | Verde |
-| Filtro de FE-2 (`test/unit/warehouse test/components/warehouse test/unit/guards`) | 35 / 204 (FE-2) | **35 / 205** | Verde |
+| Filtro de FE-2 (`test/unit/warehouse test/components/warehouse test/unit/guards`) | 35 / 204 (FE-2) | **35 / 205**; con O-2, **35 / 206** | Verde |
 | Filtro de FE-3 (`test/unit/exits test/components/exits test/unit/guards`) | 25 / 214 (FE-3) | **25 / 215** | Verde |
 | `yarn test` (completa) | 298 archivos, 2.165 / 2.167 (inicio de la I) | **298 archivos, 2.167 / 2.169** | Verde salvo las 2 conocidas |
 | `yarn typecheck` | 0 | **0** `error TS` | Verde |
@@ -42,6 +42,8 @@
 
 Archivos del commit FE: los 3 contratos, los 4 fixtures, `ReceptionDialog.vue`, `ReceptionProductCard.vue`, `ExitLoadingDialog.vue`, `direct/[entryLogId].vue` y 4 specs (`ReceptionDialog`, `ReceptionProductCard`, `ExitLoadingDialog`, `DirectReceptionPage`).
 
+**O-2, corregida a pedido del usuario** (commit FE `07732ed1`). El detalle de la recepción pasa la URL de las fotos por `resolvePhotoUrl`, como `ExitDetail.vue`. La prueba nueva de `ReceptionDetail.spec.ts` falla sin el cambio (recibe `/uploads/…`) y pasa con él (5 / 5). Con el cambio, el filtro de FE-2 da 35 / 206, el `eslint` de los dos archivos 0 y `yarn typecheck` 0. En el navegador, las dos fotos de QAF301 cargan desde `localhost:5281` (`qa12-f03-004-o2-despues-fotos-cargan.jpg`).
+
 ## 3. QA en el navegador (QA12-F03-001 a 020)
 
 Con el API real, a 1440 px salvo QA12-F03-020.
@@ -51,7 +53,7 @@ Con el API real, a 1440 px salvo QA12-F03-020.
 | 001 | **PASA** | QAF301 (2026EXP00014): recepción física completa sin firma, con 2 fotos, en QF3-02. El formulario no pide la firma. En la base, `signature_driver` queda nulo y hay 2 fotos | `qa12-f03-001-*` |
 | 002 | **PASA** (con I-2) | QAF302, «Solo bodega»: la directa sin firma se guardó como 2026INSP00011. Dice «Firma del conductor (opcional)», con la etiqueta gris «Sin firma» dentro de la tarjeta. En la base, firma nula | `qa12-f03-002-*` (antes y después de I-2) |
 | 003 | **PASA** | QAF303, salida 2026SM00034, guía 2026S00022 vigente: «Todo», «Despachar 10 cajas» y se ejecutó sin firma. No aparece «La firma del conductor es obligatoria.». Por API, `loading.signatureDriver` es `null` | `qa12-f03-003-*` |
-| 004 | **PASA** | El detalle de la recepción de QAF301 dice «Firma y fotos: Sin firma» y lista las 2 fotos. Las imágenes no cargan con el frontend de desarrollo, un defecto anterior a f03 (O-2) | `qa12-f03-004-*` |
+| 004 | **PASA** | El detalle de la recepción de QAF301 dice «Firma y fotos: Sin firma» y lista las 2 fotos. Antes de O-2 las imágenes no cargaban; con O-2 cargan | `qa12-f03-004-*` |
 | 005 | **PASA** | 2026SM00034 dice «Firma: Sin firma». 2026SM00035 (cargue con firma registrado por API) muestra la imagen | `qa12-f03-005-*` |
 | 006 | **PASA** | Trazabilidad. Recepción de QAF305: «Fotos y firma: Sin fotos · sin firma». Cargue de QAF303 (2026SM00037): «Sin fotos · sin firma». Cargue de QAF307 (2026SM00036, firma dibujada en la pantalla): «Sin fotos · firmado». Con el cargue pendiente, «—» | `qa12-f03-006-*` |
 | 007 | **PASA** | El historial no muestra «Sobre vehículo» en la fila de QAF304: «Recibida», como las demás. A 375 px, la página no tiene el texto | `qa12-f03-007-*` |
@@ -97,7 +99,7 @@ Los artboards de «2.3 Bodega» (`project/Main.dc.html`, `RecepcionUnidades.dc.h
 ## 7. Observaciones (no son defectos de f03)
 
 - **O-1. Placa en texto, sin `VehiclePlateTag`,** en el detalle de la recepción y en la barra de la recepción directa. Es anterior a f03 y no se corrige aquí.
-- **O-2. Fotos rotas en el detalle de la recepción.** `ReceptionDetail.vue:148-149` usa `photo.url` tal como llega (`/uploads/...`, relativa) y no pasa por `resolvePhotoUrl`, como sí lo hace `ExitDetail.vue:163`. Con el frontend de desarrollo, la URL apunta a `localhost:3000` y devuelve HTML (el API sí sirve la imagen en `:5281`). En staging el API tiene su propio host (`deploy/staging/Caddyfile`), así que es probable que también falle allí. Viene de F04 (`57221228`), antes de f03. Se propone como arreglo aparte.
+- **O-2. Fotos rotas en el detalle de la recepción.** `ReceptionDetail.vue:148-149` usa `photo.url` tal como llega (`/uploads/...`, relativa) y no pasa por `resolvePhotoUrl`, como sí lo hace `ExitDetail.vue:163`. Con el frontend de desarrollo, la URL apunta a `localhost:3000` y devuelve HTML (el API sí sirve la imagen en `:5281`). En staging el API tiene su propio host (`deploy/staging/Caddyfile`), así que es probable que también falle allí. Viene de F04 (`57221228`), antes de f03. **Corregida** a pedido del usuario en `07732ed1` (§2).
 - **O-3. Textos «Revise» del pie de la salida.** «Revise: observaciones (máx. 250 caracteres)» sigue sin alcanzarse: el `maxlength` lo impide. «Revise: cantidad de {producto}» ahora sí se ve, por I-3, mientras se escribe una cantidad mayor que la de la guía; el botón dice entretanto lo escrito («Despachar 99 estibas» con «de 10»). Al salir del campo, también al pulsar «Despachar», el `InputNumber` la topa (`:max`) y el texto desaparece. Es la regla de D10 y no hace falta cambiarla (`evidencias/obs-o3-revise-cantidad-mientras-se-escribe.jpg`).
 - **O-4. «Sin guía vigente» no se alcanza con datos reales.** `exitGuideGate` da `missing` solo si la guía está anulada, y anular la guía (reabrir la salida) la devuelve a Borrador, que Bodega no lista. El estado se cubre con la spec y la captura de FE-3.
 - **O-5. Capacidad del alta rápida.** Con la herramienta del navegador que inserta el texto de una vez, «20000» se guardó como 20. Tecleado de verdad se guarda 20.000 kg. No es un defecto; la posición `QF3-01` quedó con capacidad 20 como dato de prueba. `LocationQuickDialog.vue` no lo tocó f03.
@@ -153,4 +155,3 @@ Con el frontend en `http://localhost:3000` y los usuarios de prueba por rol. Par
   - `merge --no-ff` de `s12/f03-bodega` en `develop` y push;
   - §14 y la fila I de §9 del plan;
   - el prompt marcado como ejecutado.
-- Propuesto aparte: O-2 (fotos del detalle de la recepción).
