@@ -1,5 +1,7 @@
 # Prompt — Frontend de f04 «Comercio Exterior» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción (FE-1 `a00f83e0`, FE-2 `97c43a62`).
+
 > **Cómo usarlo:**
 > 1. **Solo cuando f03 «Bodega» esté fusionado en `develop`** (orden del L2: f03 → f04 → f05 → f06).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
