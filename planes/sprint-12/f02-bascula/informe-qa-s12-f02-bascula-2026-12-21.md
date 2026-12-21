@@ -164,5 +164,5 @@ En http://localhost:3000, con los usuarios de prueba del README del frontend.
 
 - CHANGELOG `[Unreleased]`: BE `5038fd42`, FE `d125bb87`.
 - Fusión en `develop` con `--no-ff`, con push: BE `d1aa6413`, FE `1c9ef2b5`. Los dos checkouts quedan en `develop`.
-- PI-06 queda pendiente de aprobación del usuario; `patrones-de-interfaz.md` sin tocar.
+- PI-06: aprobado por el usuario el 2026-12-21 y aplicado en `contexto/patrones-de-interfaz.md`.
 - Sin etiqueta ni despliegue.
