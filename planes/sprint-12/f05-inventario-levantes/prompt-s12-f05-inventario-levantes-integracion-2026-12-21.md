@@ -1,5 +1,7 @@
 # Prompt — Integración de f05 «Inventario y levantes» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. Cuando BE-1 a BE-4 y FE-1 a FE-4 estén cerradas en §14 del plan cerrado, y f03 y f04 estén en `develop`.
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita `docs/`, `Backend/wms-api` y `Frontend/wms`.
