@@ -264,3 +264,12 @@ Boceto a 1440 px (orden por Depósito):
   - en el navegador, la fila de grupo por depósito se ve con sus subtotales (`evidencias/qa12-f05-reversion-fila-de-grupo.jpg`);
   - QA12-F05-043 a 050 son los de I-3 (informe §7), sobre el mismo código.
 - **Diferencia con el lienzo:** la opción A del lienzo dibujó Estado y Levantes antes de Producto. La página conserva el orden de FE-5: Depósito, Producto, Estado, Levantes, Saldo, Peso de ingreso y Ubicación. No se cambió sin preguntar.
+
+**Ajuste de color (2026-12-21).** El usuario pidió: «dejar el color diferente en cada fila del deposito los demas blanco para hacer el contraste». FE `74bda297`:
+- **Con grupos, la tabla no lleva rayado.** Se apagan `striped-rows` de PrimeVue y la raya propia de la app (`_wms-datatable.scss` y la de la tabla expandible). Así los productos van en blanco y solo la fila del depósito lleva color: slate-100 en claro, y un tono intermedio entre surface-700 y surface-800 en oscuro.
+- **Sin grupos**, con otro orden, el rayado sigue como antes.
+- **Pruebas:**
+  - 2 specs, 51 pruebas, con aserciones nuevas sobre el rayado con y sin grupos;
+  - `yarn typecheck` sin errores;
+  - lint limpio;
+  - en el navegador, claro y oscuro (`evidencias/qa12-f05-grupo-sin-rayado.jpg`).
