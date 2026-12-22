@@ -31,7 +31,7 @@
 - **Autor de una operación:** sale del token con `ClaimsPrincipalExtensions.GetRequiredUserId()`. Nunca del cuerpo de la petición.
 - **Fechas de negocio:** con `ColombiaTime` (`Wms.Common/Time/ColombiaTime.cs`, America/Bogota). `DateTimeOffset.UtcNow` solo en `CreatedAt` y `UpdatedAt`. Los PDF y reportes imprimen hora de Colombia.
 - **Paginación:** `QueryParametersBase` recorta `pageSize` en silencio a 50. Para traer todo (selects, catálogos) se envía `all=true`; con eso `PageSize` vale `int.MaxValue`, así que no lo uses para reservar memoria ni para aritmética.
-- **Auditoría genérica:** toda entidad `IAuditable` registra altas, cambios y bajas en `audit_logs`, con usuario, IP y valores anterior y nuevo; el motivo va por `IAuditContext`. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.
+- **Auditoría genérica:** toda entidad `IAuditable` registra altas, cambios y bajas en `audit_logs`, con usuario, IP y valores anterior y nuevo; el motivo va por `IAuditContext`. Cada fila lleva su operación, el rol del momento, sus expedientes y los nombres legibles (s12-f10). Una entidad `IAuditable` nueva se agrega a `AuditEntityCatalog`, y un comando nuevo que guarda, a `AuditEventCatalog`: dos guardias lo exigen. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.
 - **Cálculo de tarifas:** existe una sola vez (`BillingResolver` y `FormulaPricing.Price`). No lo dupliques en otro servicio.
 - **PDF:** QuestPDF. Para comprobar el texto de un PDF en pruebas: `pdftotext -layout`.
 
@@ -146,6 +146,7 @@
 - Lecturas y catálogos que usan los flujos operativos → `ActiveUser`.
 - Escrituras operativas → `OperationalAccess` o la política específica.
 - Configuración de tarifas y de facturación → restringida.
+- Un endpoint nuevo queda cerrado para el Auditor por omisión (`DefaultPolicy` y `ActiveUser`). Si es suyo, lleva `AuditAccess` y se declara en `AuditorAccessTests`.
 
 Los `[Authorize]` de ASP.NET se suman (AND): para aflojar una acción de un controlador restringido hay que moverla a otro controlador. Así nacieron, entre otros:
 

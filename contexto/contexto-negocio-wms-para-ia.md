@@ -103,7 +103,8 @@ La mercancía típica son perecederos (p. ej. cebolla), líquidos en tanqueros y
 | `Warehouse` | Operario bodega | Bodega · `/warehouse` | Recepción informativa, ubicación por cantidades, montacargas, novedades, verificación y ejecución de órdenes de cargue, inventario. |
 | `ForeignTrade` | Comercio exterior | `/foreign-trade` | Dueño del depósito: completa datos, confirma, ajusta cantidades (CE-7), etiquetas, levantes, prórroga y abandono, listas de empaque, órdenes de cargue y guías, cierra el ingreso de camiones. |
 | `Billing` | Facturación | `/billing` | Facturas, N.º SIIGO, aprobación, pagos, TRM manual, configuración de facturación por cliente, depósitos pendientes por facturar, reportes de facturación. |
-| `Admin` | Administrador | `/admin` | Todo, más los catálogos: terceros, productos, servicios y tarifas, usuarios, ubicaciones, embalajes, unidades de medida, tipos de unidad de carga, ciudades, cuadrillas, conductores, vehículos, motivos de ingreso, tarifas de montacargas, parámetros y auditoría. Respaldos e importación legacy, solo por API. |
+| `Admin` | Administrador | `/admin` | Todo, más los catálogos: terceros, productos, servicios y tarifas, usuarios, ubicaciones, embalajes, unidades de medida, tipos de unidad de carga, ciudades, cuadrillas, conductores, vehículos, motivos de ingreso, tarifas de montacargas y parámetros. Respaldos e importación legacy, solo por API. |
+| `Auditor` | Auditor | `/auditor/indicators` | Solo los Indicadores del negocio y la Auditoría. Cuenta única, sembrada desde el servidor y oculta para los demás |
 
 - Un usuario puede tener varios roles.
 - Reportes en `/reports`; notificaciones en `/notifications`; trazabilidad por placa en `/` (Admin y Comercio Exterior).
@@ -442,7 +443,7 @@ Ver `contexto/convenciones-tecnicas.md` §6: vencimientos y mora, conciliación 
 | Bodega | Órdenes canceladas o modificadas, depósito anulado |
 | Admin | Cambios de peso o fecha en báscula, ingreso manual, respaldo fallido |
 
-**Auditoría genérica:** `IAuditable` → `audit_logs`, con usuario, IP y valores anterior y nuevo; el motivo de una corrección va por `IAuditContext`. No crees tablas de auditoría.
+**Auditoría genérica:** `IAuditable` → `audit_logs`, con usuario, IP y valores anterior y nuevo; el motivo de una corrección va por `IAuditContext`. No crees tablas de auditoría. La consulta es solo del Auditor, por expediente; ninguna pantalla de la operación la nombra (`AF-319`).
 
 **Trazabilidad por placa:** tablero que sigue cada camión por etapas.
 

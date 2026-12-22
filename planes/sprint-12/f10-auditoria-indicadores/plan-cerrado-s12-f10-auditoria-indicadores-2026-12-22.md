@@ -1,7 +1,7 @@
 # Plan cerrado — f10 «Auditoría e indicadores» (sprint 12)
 
 > **Fecha:** 2026-12-22
-> **Estado:** Aprobado por el usuario el 2026-12-22 («Aprobar el plan») y con sus diez fases ejecutadas ese día (§14). Faltan la QA del usuario de las dos entregas, su «sí» a los textos de §11.1 y la fusión en `develop`.
+> **Estado:** Aprobado por el usuario el 2026-12-22 («Aprobar el plan») y con sus diez fases ejecutadas ese día (§14). Los textos de §11.1 están aplicados. Faltan la QA del usuario de las dos entregas y la fusión en `develop`.
 > **Origen:** `RQ-254` a `RQ-258` y `AF-299` a `AF-319` del análisis funcional (§2.9), aprobados con `DEC-126`; M-202 a M-204, M-212, M-218, M-221 y S2 a S9 del plan maestro (`DEC-127`).
 > **Base:** backend `develop` `74165d73`, frontend `develop` `424306e1`, docs `main` `25b3772`.
 > **Rama:** `s12/f10-auditoria-indicadores`, en los dos repos.
@@ -574,15 +574,15 @@ flowchart LR
 
 ### 11.1. Cambios que este frente le pide al hub
 
-La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar DEC-129»). Los demás se aplican con su «sí», al cerrar I-2:
+La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar DEC-129»). Los demás se aplicaron ese mismo día, también con su «sí», junto con una corrección que no estaba en la tabla: la fila de `Admin` ya no menciona la auditoría.
 
 | Documento | Hoy | Propuesta |
 | --- | --- | --- |
 | `D/contexto/decisiones.md` **(aplicado)** | — | «**DEC-129 — Auditoría por expediente e Indicadores: precisiones** (2026-12-22). Respuestas del usuario al plan cerrado de f10. **Expedientes:** cada fila de la auditoría lleva la lista de los suyos; precisa M-212. **Qué se audita:** lo de administración se sigue auditando y se ve en el expediente del usuario, con su área. **Antes del despliegue:** se muestran los datos al inicio y un aviso. **Personal:** cada guardado cuenta una vez, como operación, corrección o anulación. **Período en curso:** se compara con los mismos días del anterior; los saldos, con su cierre. **Entregas:** dos, con una sola fusión.» |
-| `D/contexto/convenciones-tecnicas.md:34` | «el motivo va por `IAuditContext`. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.» | «el motivo va por `IAuditContext`. Cada fila lleva su operación, el rol del momento, sus expedientes y los nombres legibles (s12-f10). Una entidad `IAuditable` nueva se agrega a `AuditEntityCatalog`, y un comando nuevo que guarda, a `AuditEventCatalog`: dos guardias lo exigen. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.» |
-| Ídem, permisos | — | «Un endpoint nuevo queda cerrado para el Auditor por omisión (`DefaultPolicy` y `ActiveUser`). Si es suyo, lleva `AuditAccess` y se declara en `AuditorAccessTests`.» |
-| `D/contexto/contexto-negocio-wms-para-ia.md`, tabla de roles (`:106`) | Seis roles | Una fila más: «`Auditor` \| Auditor \| `/auditor/indicators` \| Solo los Indicadores del negocio y la Auditoría. Cuenta única, sembrada desde el servidor y oculta para los demás» |
-| Ídem, `:445` | «No crees tablas de auditoría.» | «No crees tablas de auditoría. La consulta es solo del Auditor, por expediente; ninguna pantalla de la operación la nombra (`AF-319`).» |
+| `D/contexto/convenciones-tecnicas.md:34` **(aplicado)** | «el motivo va por `IAuditContext`. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.» | «el motivo va por `IAuditContext`. Cada fila lleva su operación, el rol del momento, sus expedientes y los nombres legibles (s12-f10). Una entidad `IAuditable` nueva se agrega a `AuditEntityCatalog`, y un comando nuevo que guarda, a `AuditEventCatalog`: dos guardias lo exigen. Un criterio «queda auditado» se cumple con esto: no crees tablas de auditoría.» |
+| Ídem, permisos **(aplicado)** | — | «Un endpoint nuevo queda cerrado para el Auditor por omisión (`DefaultPolicy` y `ActiveUser`). Si es suyo, lleva `AuditAccess` y se declara en `AuditorAccessTests`.» |
+| `D/contexto/contexto-negocio-wms-para-ia.md`, tabla de roles (`:106`) **(aplicado)** | Seis roles | Una fila más: «`Auditor` \| Auditor \| `/auditor/indicators` \| Solo los Indicadores del negocio y la Auditoría. Cuenta única, sembrada desde el servidor y oculta para los demás» |
+| Ídem, `:445` **(aplicado)** | «No crees tablas de auditoría.» | «No crees tablas de auditoría. La consulta es solo del Auditor, por expediente; ninguna pantalla de la operación la nombra (`AF-319`).» |
 
 ## 12. Prompts por parte
 
