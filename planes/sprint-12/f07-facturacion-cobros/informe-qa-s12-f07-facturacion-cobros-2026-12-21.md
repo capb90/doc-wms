@@ -118,11 +118,12 @@ El resultado es el mismo que dejaron FE-1 y FE-2. Los puntos que no están no ap
 
 ## 6. Observaciones
 
-**Pregunta para el usuario:**
+**Pregunta para el usuario, respondida el 2026-12-22: A («Sí, reconócelas»):**
 
 - **O-1. En staging, casi ningún vehículo mostraría la sigla del país en Cobros por servicio.** f07 convierte el nombre del país en su sigla («Colombia» da COL), y lo que no está en el catálogo sale vacío (D25, S11). Pero los vehículos migrados del legacy ya guardan la sigla: en `wms_ensayo_df`, la base local igual a staging, 7.020 dicen «COL», 3.247 «ECU» y 81 «PER», y uno solo dice «Ecuador». Se dejó como dice el plan.
   - **A (recomendada):** reconocer también las siglas que ya están en la base. Es un cambio pequeño en `VehicleCountryCodes`, sin tocar datos.
   - **B:** dejarlo así: solo llevan sigla los vehículos con el nombre del país.
+  - **Resultado:** hecho en BE `4d303e39`, rama `s12/f07-siglas-pais` (desde `develop` `0bea3989`), **sin fusionar todavía**. `VehicleCountryCodes` reconoce el nombre y la sigla de los 20 países del catálogo; «Otro», «CO» y lo que no está en el catálogo siguen sin sigla. No toca datos ni el frontend. `Wms.Tests` completa, 4.546 / 4.546; `ServiceChargesReportTests`, 5 / 5; `dotnet build`, 0 errores. La suite completa de integración no se corrió: queda para el cierre del lote.
 
 **Ya conocidas; no contradicen el plan ni una Dn y no se corrigen aquí:**
 
@@ -158,7 +159,7 @@ Con `wmsdb`, los dos repos en `develop` y los usuarios de prueba por rol.
 5. **Guía por depósito (011 a 016), como `bodega` o `admin`.** Cree una salida con dos depósitos de clientes distintos y confírmela con «Uno por cada depósito». En Pendientes › Guía de salida sale una fila por depósito: facture una sola. Anule la guía.
 6. **Toneladas enteras (018 a 021).** En Pendientes, un depósito de «Cliente QA F07 Toneladas» › «Facturar» › «¿Cómo se calculó?»: el peso en kg y las toneladas cobradas.
 7. **Pesos de báscula (025, 026).** Pendientes › Báscula, 2026T00113: bruto con valor y «Falta 2.º pesaje».
-8. **Cobros por servicio (023, 024).** Reportes › Facturación › Cobros por servicio, 21/12/2026, los tres servicios: «N.º» y país, también en PDF y Excel. Responda la pregunta O-1.
+8. **Cobros por servicio (023, 024).** Reportes › Facturación › Cobros por servicio, 21/12/2026, los tres servicios: «N.º» y país, también en PDF y Excel. Con el ajuste de O-1 (§6) en `develop`, un vehículo que guarda «COL» también muestra la sigla.
 9. **Datos principales (001, 002), como `c_exterior`.** En 2026BA00084 no está el tipo de mercancía; guarde otro dato y el tipo sigue igual.
 10. **Celular (036).** La guía, el cliente nuevo y «Clientes y acuerdos» a 375 px.
 
@@ -170,5 +171,5 @@ La sesión que orquesta revisó la fase I y pidió la fusión el 2026-12-21, sin
 - **CHANGELOG `[Unreleased]`:** en los commits de la fase I, BE `ccb995ac` y FE `70b8dc80`.
 - **Fusión con `--no-ff` y push:** BE `4aa4e3a3`, FE `ada69b6d`. El código de `develop` es idéntico al de la rama probada.
 - **Comprobado en `develop`:** `dotnet build` 0 errores; `Wms.Tests` completa, 4.467 / 4.467; `yarn typecheck` 0 errores. No se repitieron las demás suites: el código no cambió desde §1.
-- **Queda abierta** la pregunta O-1 (§6), que la sesión que orquesta le hace al usuario.
+- **O-1 (§6):** el usuario la respondió el 2026-12-22 (opción A). El ajuste está en la rama `s12/f07-siglas-pais` (BE `4d303e39`), pendiente de fusionar en `develop`.
 - La rama `s12/f07-facturacion-cobros` se conserva en los dos repos.
