@@ -28,7 +28,7 @@
 | Escritura | `SaveChangesAsync` recorre las entidades `IAuditable` y deja una fila por entidad cambiada. Sin usuario en la petición no escribe: por eso los jobs no se auditan | `B/Wms.Infrastructure/Persistence/AppDbContext.cs:141-154`, `:194-262` |
 | Fila | Usuario, acción, clase, Id, valores anterior y nuevo en JSON, IP, fecha y descripción libre. No guarda el rol, el motivo aparte ni a qué expediente pertenece | `B/Wms.Domain/Entities/Administration/AuditLog.cs` |
 | Motivo | Va dentro de la descripción, con textos distintos según el comando («… Motivo: …», «…: …»). Unos 66 usos de `Describe` | `B/Wms.Domain/Contracts/IAuditContext.cs` |
-| Entidades | 73 clases con `IAuditable` | Anexo A |
+| Entidades | 71 clases con `IAuditable` | Anexo A |
 | Huecos | Ocho clases que cuentan la historia no se auditan: líneas y tiquetes de la salida, vínculos del ingreso con sus terceros, camiones y documentos, roles del tercero, líneas de la guía y uso del montacargas. Tampoco el destinatario sin registrar de una factura, que es un tipo propio (*owned*) | Anexo A |
 | Ruido | Se auditan movimientos de inventario, impresiones y la carga del legacy. Recalcular el almacenamiento borra y crea períodos abiertos: cada recálculo deja muchas filas | `B/Wms.Application/Administration/LegacyImport/Commands/ImportLegacyFile/ImportLegacyFileCommandHandler.cs:49`; `B/Wms.Application/Billing/Common/Services/StorageBillingService.cs:721-723` |
 | Lectura | Una tabla técnica paginada, con nombres de clase e Ids, solo para el Admin | `B/Wms.Api/Controllers/v1/AdministrationController.cs:108-112`; `F/pages/admin/audit/index.vue` |
@@ -111,6 +111,14 @@ Coinciden con §2.9 de `A/`. Solo difieren en los datos de ejemplo, y ahí manda
 | D5 | Con qué se compara el período en curso | «Los mismos días (Recomendada)»: del 1 al 10 de enero contra del 1 al 10 de diciembre; en «Año», contra las mismas fechas del año anterior. La barra lo dice. Los saldos se comparan con el cierre del período anterior |
 | D6 | Entregas | «Dos entregas (Recomendada)». **A:** Auditor y Auditoría. **B:** Indicadores. Cada una con su integración y su informe, en la misma rama. Una sola fusión en `develop`, al final |
 
+**Durante BE-2** el usuario respondió tres dudas más («Sí, las tres», 2026-12-22):
+
+| # | Tema | Respuesta |
+| --- | --- | --- |
+| D67 | Respaldos | `BackupRun` se audita, como piden A.2 y B: una fila de quien pide el respaldo. Su resultado, que se guarda en segundo plano, no deja fila |
+| D68 | Contraseña con enlace | `ResetPasswordWithToken` sigue sin dejar fila, porque se hace sin sesión |
+| D69 | Lo guardado antes de que exista el expediente | En solo báscula el tiquete nace con el cobro, y una salida puede no tener productos todavía. BE-3 reúne esas filas al leer; no se reescribe auditoría guardada |
+
 ### 2.2. Rol, cuenta y acceso (`RQ-254`)
 
 | # | Decisión | Fuente |
@@ -136,7 +144,7 @@ Coinciden con §2.9 de `A/`. Solo difieren en los datos de ejemplo, y ahí manda
 
 | # | Decisión | Fuente |
 | --- | --- | --- |
-| D23 | **Lista cerrada: Anexo A.** De las 73, 70 se siguen auditando y tres dejan de hacerlo: `InventoryMovement`, `DispatchGuidePrintLog` y `WarehouseStorageLabelPrint`. Se suman ocho que hoy no se auditan. La carga del legacy se suspende con un ámbito `IAuditContext.Suppress()` en sus tres comandos, sin tocar las entidades | `AF-300`; S2, S3 |
+| D23 | **Lista cerrada: Anexo A.** De las 71, 68 se siguen auditando y tres dejan de hacerlo: `InventoryMovement`, `DispatchGuidePrintLog` y `WarehouseStorageLabelPrint`. Se suman nueve que hoy no se auditan, con `BackupRun` (D67). La carga del legacy se suspende con un ámbito `IAuditContext.Suppress()` en sus tres comandos, sin tocar las entidades | `AF-300`; S2, S3 |
 | D24 | **Un guardado es una operación.** Un comportamiento de MediatR abre la operación con un Id y el nombre del comando más externo. Todas las filas que se guarden dentro llevan los dos, aunque el comando guarde varias veces o llame a otros comandos. Un guardado fuera de MediatR recibe un Id propio y queda sin nombre | Punto 4 del encargo |
 | D25 | **Columnas nuevas en `audit_logs`** (§5): operación y su nombre, rol del momento, motivo, expedientes, marca «Dinero y DIAN» y nombres legibles. Todas admiten vacío: las filas viejas no se tocan ni se rellenan | M-212, S9 |
 | D26 | **Expedientes: regla pura por entidad** (Anexo A), con tres clases de clave: `deposit:{id}`, `ticket:{id}` y `stakeholder:{id}`. Los padres se buscan primero en lo que se está guardando y después en la base, en una consulta por clase, no por fila. Una factura va a los depósitos de sus líneas y al «Facturado a» | D1 |
@@ -513,7 +521,7 @@ Datos inventados, creados en local. Los correos se leen en un sumidero SMTP loca
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
 | BE-1 | Backend, A | D7 a D17; migración de §5 | Compuertas §6.1 del plan maestro; el recorrido de D11 en verde; migración como §5 | Hecha el 2026-12-22 |
-| BE-2 | Backend, A | D23 a D34; Anexo A, salvo A.4 | §6.1; suite de integración completa; una lista de los comandos que ahora mandan motivo | Pendiente |
+| BE-2 | Backend, A | D23 a D34; Anexo A, salvo A.4 | §6.1; suite de integración completa; una lista de los comandos que ahora mandan motivo | Hecha el 2026-12-22 |
 | BE-3 | Backend, A | D35 a D46; Anexos A.4 y B; contratos 01 a 04; retiro de `audit-logs` | §6.1; una prueba por endpoint y error | Pendiente |
 | FE-1 | Frontend, A | D18 a D22 | Compuertas §6.2 del plan maestro; `yarn build` | Hecha el 2026-12-22 |
 | FE-2 | Frontend, A | Pantalla de Auditoría, según los cinco tableros | §6.2; lista de revisión de patrones | Hecha el 2026-12-22 |
@@ -603,7 +611,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
 | BE-1 | Hecha el 2026-12-22 | BE `e15039ef` | Compilación sin errores; filtro de §6: `Wms.Tests`, de 223 a 235 pruebas, e integración, de 344 a 367; modelo sin cambios pendientes. Migración `20261222195133_AddAuditorRoleAndAuditDossiers`, igual a §5 y aplicada solo en la base local. Bastó con las políticas: ningún otro controlador cambió. **Precisiones de D16:** sin nombre de usuario tampoco se crea la cuenta, porque uno por omisión la delataría; si el correo configurado ya es de otro usuario, tampoco. Cambiar el correo conserva la contraseña y cierra las sesiones abiertas del Auditor. El 404 al restablecer la contraseña conserva su mensaje de hoy, «Usuario no encontrado». `ReadActions_KeepActiveUser` no se aflojó: se agregaron casos propios. Citas movidas: `deploy-staging.sh:239` a `:240`. **Para BE-3 a BE-5:** cada endpoint nuevo se agrega a `AuditorAccessTests.AuditorEndpoints`. **Para el despliegue:** entre `migrate` y el API nuevo, el API anterior no conoce el rol y puede fallar en `administration/system-roles` (R10). **Aparte del frente:** `POST auth/logout` con el cuerpo vacío responde 500 |
-| BE-2 | Pendiente | — | — |
+| BE-2 | Hecha el 2026-12-22 | BE `8ae8e476` | Compilación sin errores; integración **completa**, de 1.672 a 1.691 pruebas; `Wms.Tests` completa, de 4.568 a 4.833 (filtro de §6, de 868 a 1.133); sin migraciones y modelo sin cambios pendientes. Ninguna prueba que lee `audit_logs` cambió. **R1:** unir 50 facturas pasó de 135 a 190 ms de mediana (+55, límite 150) y agruparlas, de 74 a 89. Aplica D67 a D69. Quedan 77 clases auditadas. Ahora mandan motivo 35 comandos; `ModifyFirstWeight`, `ModifySecondWeight`, `ModifyWeighingDate` y `UpdateDepartureAuthorization` lo hacen sin descripción, como antes. **Precisiones:** si un guardado posterior del mismo comando liga la factura al tiquete, sus filas se completan (D24, D26); el cálculo va en un punto de guardado, para no dañar la transacción (D34); al cambiar el «Facturado a», la fila sale en los dos terceros. **Para BE-3:** los estados van como número en los valores guardados y la cuenta bancaria se guarda completa: se muestran los cuatro últimos. **Para I-1:** la suite no ejecuta 20 comandos del Anexo B, como los de cuentas bancarias, roles de terceros y ubicaciones: mirarlos en pantalla |
 | BE-3 | Pendiente | — | — |
 | FE-1 | Hecha el 2026-12-22 | FE `e1bb03bd` | Typecheck 0; filtro de §6, de 241 a 260 pruebas; lint, 5 avisos antes y después; `yarn build` con código 0. Lista de revisión de patrones: cumple en 8, 17, 22, 23 y 24; lo demás no aplica, porque la fase no crea pantallas. `AppRightMenu.vue` no cambió: ya filtra por rol. La conexión en tiempo real se abre ahora después de leer `user/me`, para todos los roles. El cambio de contraseña pendiente va antes que «Acceso Denegado» (`DEC-002`). Citas movidas: `menu-model.ts:267` a `:273` y `auth.global.ts:64` a `:70`. **Para I-1:** probar con el API el ingreso y la conexión del Auditor, abrir los tres diálogos de §3.4 (QA12-F10-012) y vaciar `PENDING_REMOVAL` y `PENDING_REMOVAL_ROUTE` de `audit-mentions.spec.ts` al borrar la auditoría vieja. **Para I-2:** el inicio del Auditor se cambia en `ROLE_DEFAULT_ROUTES`, con sus pruebas |
 | FE-2 | Hecha el 2026-12-22 | FE `0ddc8be2`, `a78a07e9` | Typecheck 0; filtro de §6, de 56 a 102 pruebas (46 nuevas); lint sin errores ni avisos. Revisada en el navegador sin API, a 1440 y 375 px, en claro y oscuro, aunque no todas las combinaciones. Lista de revisión de patrones: ningún punto incumplido; a 375 px los botones no llegan a 44 px, porque el Auditor no trabaja en el celular (punto 25, no aplica). **Dudas resueltas con el plan:** `/auditor/audit` entra en `OUTSIDE` al enlazarla en el menú, en I-1, y `/auditor/indicators`, en I-2, porque la guardia `list-pattern` exige las dos cosas juntas; en «Usuario», cada evento lleva el rol de ese momento (D29); el color de «Estado» lo pone la pantalla, a partir del texto. **Buscador:** usa `AutoComplete` y no `AppSearchSelect`, que busca también con el campo vacío. Suma `utils/dossier-display.ts`, `components/DossierMatch.vue` y `shared/http/pending-integration.ts`; este último lo borra la integración que deje de usarlo. **Para I-1:** conectar las cuatro firmas de `dossier.queries.ts`, mandar `pageSize` 50 y repetir la revisión con datos reales |
@@ -686,7 +694,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 
 Siguen sin auditarse, porque son cálculo o copia de otra fila: `WarehouseReserve`, `StorageBillingPeriodProduct`, `sent_notification_emails`, notificaciones, fotos y tokens.
 
-**Cuentas:** 73 de hoy − 3 = 70, más 8 que se suman = 78 clases auditadas.
+**Cuentas:** 71 de hoy − 3 = 68, más 9 que se suman (con `BackupRun`, D67) = 77 clases auditadas. El plan contaba 73 porque `BackupRun` y `LegacyImportBatch` nombran `IAuditable` solo en un comentario.
 
 ### A.4. Registro inicial y franja
 
@@ -728,7 +736,7 @@ Peso → «Corrigió el peso». Fecha del pesaje → «Corrigió la fecha del pe
 | Comercio Exterior | `UpdateDepositMainData` → Cambió los datos del depósito · `UpdateDepositProduct`, `ChangeDepositLineProduct` → Corrigió el producto · `RemoveDepositProduct` → Quitó un producto · `UpdateCoveredQuantities` → Corrigió la cantidad amparada · `UpdateImportRelease` → Corrigió el levante · `WithdrawImportRelease`, `RemoveReleaseNumber` → Quitó el levante · `SetDepositNationalized` → Cambió «Nacionalizado» · `CorrectDepositEntryDate` → Corrigió la fecha de ingreso · `UpdateEntryShippingFormNumber` → Cambió la planilla · `SetEntryStaysOnVehicle` → Cambió «Queda sobre el vehículo» · `CorrectCargoUnit`, `SetCargoUnitBreakdown` → Corrigió la unidad de carga · `DeletePackingList` → Quitó la lista de empaque · `UpsertExit` al editar → Corrigió la salida |
 | Facturación | `UpdateInvoice`, `UpdateInvoiceRecipient` → Corrigió la factura · `BackfillWeighbridgeInvoiceLines` → Completó las líneas de las facturas de báscula · `RemoveManualInvoiceLine` → Quitó una línea de la factura · `CorrectInvoiceGroupNumber` → Corrigió el N.º SIIGO · `ClassifyDeposit` con tipo previo → Cambió el tipo de mercancía |
 | Terceros y tarifas | `UpdateStakeholder` → Cambió los datos del tercero · `RemoveBusinessRole` → Quitó un rol · `SetExitBlock` → Bloqueó las salidas o Quitó el bloqueo de salidas · `ReplaceStakeholderWithholdings` → Cambió las retenciones · `UpsertBillingConfiguration` → Cambió la configuración de facturación · `RemoveCustomerImporter` → Quitó un importador · `UpdateBankAccount`, `DeleteBankAccount` → Cambió o Quitó una cuenta bancaria · `UpdateAgreementTariff` → Cambió una tarifa · `RetireAgreementTariff` → Retiró una tarifa · `ApplyBulkTariff`, `ApplyBulkTariffAdjustment`, `ApplyTariffAdjustment` → Ajustó las tarifas · `UpdateExchangeRate`, `SetExchangeRateAutoFetch` → Cambió la tasa de la semana |
-| Catálogos y usuarios | `Update…`, `Upsert…`, `SetServicePrice` → Cambió {registro} «{nombre}» · `Delete…`, `Deactivate…` → Quitó o Desactivó {registro} «{nombre}» · `UpdateUser` → Cambió los datos del usuario {nombre} · `AssignRolesToUser`, `RemoveRolesToUser` → Cambió los roles de {nombre} · `ManageUserActivation` → Activó o Desactivó al usuario {nombre} · `ResetUserPassword` → Restableció la contraseña de {nombre} · `ChangePassword`, `ResetPasswordWithToken` → Cambió su contraseña |
+| Catálogos y usuarios | `Update…`, `Upsert…`, `SetServicePrice` → Cambió {registro} «{nombre}» · `Delete…`, `Deactivate…` → Quitó o Desactivó {registro} «{nombre}» · `UpdateUser` → Cambió los datos del usuario {nombre} · `AssignRolesToUser`, `RemoveRolesToUser` → Cambió los roles de {nombre} · `ManageUserActivation` → Activó o Desactivó al usuario {nombre} · `ResetUserPassword` → Restableció la contraseña de {nombre} · `ChangePassword` → Cambió su contraseña |
 
 ### B.4. Anulación: anular, cancelar o reabrir
 
@@ -736,4 +744,4 @@ Peso → «Corrigió el peso». Fecha del pesaje → «Corrigió la fecha del pe
 
 ### B.5. No dejan evento
 
-Vistas previas (`Preview…`), inicio y cierre de sesión, refresco y pedido de contraseña, lectura de avisos, `GetBankAccounts`, `ReconcileDeposits`, `TestBackupDestination` y los tres comandos de la carga del legacy.
+Vistas previas (`Preview…`), inicio y cierre de sesión, refresco y pedido de contraseña, `ResetPasswordWithToken` (D68), lectura de avisos, `GetBankAccounts`, `ReconcileDeposits`, `TestBackupDestination` y los tres comandos de la carga del legacy.
