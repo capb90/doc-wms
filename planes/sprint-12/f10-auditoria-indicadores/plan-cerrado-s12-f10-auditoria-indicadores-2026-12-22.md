@@ -516,7 +516,7 @@ Datos inventados, creados en local. Los correos se leen en un sumidero SMTP loca
 | BE-2 | Backend, A | D23 a D34; Anexo A, salvo A.4 | §6.1; suite de integración completa; una lista de los comandos que ahora mandan motivo | Pendiente |
 | BE-3 | Backend, A | D35 a D46; Anexos A.4 y B; contratos 01 a 04; retiro de `audit-logs` | §6.1; una prueba por endpoint y error | Pendiente |
 | FE-1 | Frontend, A | D18 a D22 | Compuertas §6.2 del plan maestro; `yarn build` | Hecha el 2026-12-22 |
-| FE-2 | Frontend, A | Pantalla de Auditoría, según los cinco tableros | §6.2; lista de revisión de patrones | Pendiente |
+| FE-2 | Frontend, A | Pantalla de Auditoría, según los cinco tableros | §6.2; lista de revisión de patrones | Hecha el 2026-12-22 |
 | I-1 | Integración, A | Conecta 01 a 04; menú; borra la columna A de §4.3; QA 001 a 032; informe A | §6.3 del plan maestro; suites completas | Pendiente |
 | BE-4 | Backend, B | D47 a D56 y D61; contratos 05 y 06 | §6.1; cuadre con Facturación anual y con los saldos | Pendiente |
 | BE-5 | Backend, B | D57 a D60 y D64; contratos 07 y 08; retiro de `statistics` | §6.1; medición con cifras | Pendiente |
@@ -606,7 +606,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 | BE-2 | Pendiente | — | — |
 | BE-3 | Pendiente | — | — |
 | FE-1 | Hecha el 2026-12-22 | FE `e1bb03bd` | Typecheck 0; filtro de §6, de 241 a 260 pruebas; lint, 5 avisos antes y después; `yarn build` con código 0. Lista de revisión de patrones: cumple en 8, 17, 22, 23 y 24; lo demás no aplica, porque la fase no crea pantallas. `AppRightMenu.vue` no cambió: ya filtra por rol. La conexión en tiempo real se abre ahora después de leer `user/me`, para todos los roles. El cambio de contraseña pendiente va antes que «Acceso Denegado» (`DEC-002`). Citas movidas: `menu-model.ts:267` a `:273` y `auth.global.ts:64` a `:70`. **Para I-1:** probar con el API el ingreso y la conexión del Auditor, abrir los tres diálogos de §3.4 (QA12-F10-012) y vaciar `PENDING_REMOVAL` y `PENDING_REMOVAL_ROUTE` de `audit-mentions.spec.ts` al borrar la auditoría vieja. **Para I-2:** el inicio del Auditor se cambia en `ROLE_DEFAULT_ROUTES`, con sus pruebas |
-| FE-2 | Pendiente | — | — |
+| FE-2 | Hecha el 2026-12-22 | FE `0ddc8be2`, `a78a07e9` | Typecheck 0; filtro de §6, de 56 a 102 pruebas (46 nuevas); lint sin errores ni avisos. Revisada en el navegador sin API, a 1440 y 375 px, en claro y oscuro, aunque no todas las combinaciones. Lista de revisión de patrones: ningún punto incumplido; a 375 px los botones no llegan a 44 px, porque el Auditor no trabaja en el celular (punto 25, no aplica). **Dudas resueltas con el plan:** `/auditor/audit` entra en `OUTSIDE` al enlazarla en el menú, en I-1, y `/auditor/indicators`, en I-2, porque la guardia `list-pattern` exige las dos cosas juntas; en «Usuario», cada evento lleva el rol de ese momento (D29); el color de «Estado» lo pone la pantalla, a partir del texto. **Buscador:** usa `AutoComplete` y no `AppSearchSelect`, que busca también con el campo vacío. Suma `utils/dossier-display.ts`, `components/DossierMatch.vue` y `shared/http/pending-integration.ts`; este último lo borra la integración que deje de usarlo. **Para I-1:** conectar las cuatro firmas de `dossier.queries.ts`, mandar `pageSize` 50 y repetir la revisión con datos reales |
 | I-1 | Pendiente | — | — |
 | BE-4 | Pendiente | — | — |
 | BE-5 | Pendiente | — | — |
