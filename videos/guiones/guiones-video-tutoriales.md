@@ -308,3 +308,155 @@ Registro, cobro, tiquete y repesaje de los camiones.
 | 6 | Pulsa «Exportar Excel». | “Y con Exportar Excel, los mismos datos en una hoja de cálculo. Los dos respetan los filtros que tengas puestos.” |
 
 **Cierre:** Ya sabes sacar el reporte. Con esto terminas la serie de Báscula.
+
+## Serie 6 · Bodega
+
+Recepción, montacargas, despachos, inventario y novedades de la mercancía.
+
+### 6.1 · Recepción de mercancía
+**Duración:** 1:09 · **Rol:** Operario bodega
+
+**OBJETIVO** · Recibir la mercancía de un camión pesado: contarla, decir dónde queda y dejar las evidencias.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID101 y VID105 pesados en Báscula y sin recibir; VID101, con 600 sacos declarados y más tiempo de espera.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Bodega › Recepción`. **Verás:** los camiones pesados que faltan por recibir. | “Aquí están los camiones que Báscula ya pesó y que faltan por recibir. El que más tiempo lleva está de primero. Si se demora mucho, el tiempo cambia a amarillo y después a rojo.” |
+| 2 | En «Acciones» de VID101, elige «Completar recepción». | “Cuando termines de descargar, abre Acciones y elige Completar recepción.” |
+| 3 | Cambia la «Cantidad recibida» a 590. **Verás:** «Faltan 10 frente a lo declarado». | “La cantidad viene con lo que se declaró. Escribe lo que contaste de verdad. Si faltó mercancía, el sistema te lo muestra y le avisa a Comercio Exterior.” |
+| 4 | Elige la «Ubicación en bodega». | “Elige dónde quedó la mercancía. Si se queda sobre el camión, usa el interruptor del patio, y no te pide ubicación.” |
+| 5 | Toma la «Firma del conductor» y agrega dos fotos. | “La firma del conductor y las fotos son opcionales. Te sirven de respaldo cuando algo llega incompleto o dañado.” |
+| 6 | Agrega la «Cuadrilla de descargue». | “También puedes agregar una observación y la cuadrilla que descargó.” |
+| 7 | Pulsa «Completar recepción». **Verás:** el aviso de recepción completada. | “Revisa el total y presiona Completar recepción. El camión sale de la lista y la mercancía queda ubicada en el inventario.” |
+
+**Cierre:** La mercancía quedó recibida. En el siguiente video vas a recibir contenedores completos.
+
+### 6.2 · Recibir unidades de carga
+**Duración:** 0:58 · **Rol:** Operario bodega
+
+**OBJETIVO** · Recibir un camión cuya mercancía viene en contenedores, sin contar producto por producto.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID105 pesado, con dos contenedores que Comercio Exterior ya registró en la entrada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Bodega › Recepción`, señala VID105. | “Hay camiones que traen la mercancía en contenedores, tanqueros o remolques. Comercio Exterior los registra en la entrada, y tú los recibes completos.” |
+| 2 | En «Acciones», elige «Completar recepción». **Verás:** una tarjeta por contenedor, con lo que trae. | “Abre la recepción. En lugar de cantidades, ves una tarjeta por cada contenedor, con su número y lo que trae.” |
+| 3 | Compara el número y activa «Recibida completa» en el primero. **Verás:** «Falta: 1 unidad por confirmar». | “Compara el número con el del contenedor. Si es el mismo, activa Recibida completa. Abajo, el sistema te dice cuántas unidades faltan.” |
+| 4 | Activa «Recibida completa» en el segundo. | “Haz lo mismo con los demás. Tienes que confirmarlos todos para poder terminar.” |
+| 5 | Pulsa «Completar recepción». | “Agrega la firma o las fotos si las necesitas, y presiona Completar recepción. Si un número no coincide, no la completes: avísale primero a Comercio Exterior.” |
+
+**Cierre:** Los contenedores quedaron recibidos. En el siguiente video vas a recibir un camión que no pasó por báscula.
+
+### 6.3 · Recepción directa
+**Duración:** 1:04 · **Rol:** Operario bodega
+
+**OBJETIVO** · Recibir mercancía para inspección de un camión que no pasa por báscula.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID109 en planta con el motivo «Solo bodega»; su conductor y su transportadora, en el catálogo.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Bodega › Recepción`, pulsa «Nueva recepción directa». | “La recepción directa es para los camiones que entran con el motivo Solo bodega y no pasan por báscula. Es una excepción: úsala solo en esos casos.” |
+| 2 | En la fila de VID109, pulsa «Recibir». | “Aquí aparecen los camiones que puedes recibir así. Busca la placa y presiona Recibir.” |
+| 3 | Elige la transportadora y el conductor. | “Primero, la transportadora y el conductor. Los dos son obligatorios.” |
+| 4 | Escribe la «Descripción de la inspección». | “La modalidad siempre es inspección. Escribe qué se va a inspeccionar. El documento es opcional.” |
+| 5 | Pulsa «Agregar producto», elige el producto y escribe la cantidad declarada. | “Si trae mercancía, agrega el producto y la cantidad declarada.” |
+| 6 | Escribe la cantidad descargada y elige la ubicación. | “Después dices cuánto se descargó y dónde quedó. El botón Copiar trae la cantidad declarada.” |
+| 7 | Pulsa «Guardar». **Verás:** «Recepción directa registrada». | “Presiona Guardar. El sistema crea un depósito de inspección en borrador, y Comercio Exterior lo completa.” |
+
+**Cierre:** El camión quedó recibido sin pasar por báscula. En el siguiente video vas a registrar el montacargas.
+
+### 6.4 · Montacargas
+**Duración:** 1:12 · **Rol:** Operario bodega
+
+**OBJETIVO** · Registrar el uso del montacargas, finalizarlo y cobrarlo.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID101 en planta y pesado; tarifas del montacargas creadas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Bodega › Montacargas`. **Verás:** las pestañas «En curso» y «Finalizados». | “En Montacargas llevas los usos en curso y los finalizados. También lo puedes iniciar desde la fila del camión, en Recepción.” |
+| 2 | Pulsa «Registrar uso», escribe la placa y pulsa «Buscar». | “Presiona Registrar uso y busca la placa. El camión tiene que estar en planta y ya pesado. El sistema te muestra su depósito.” |
+| 3 | Escribe el «Horómetro inicial (horas)», revisa el tipo de vehículo y pulsa «Iniciar uso». | “Escribe el horómetro inicial, revisa el tipo de vehículo y presiona Iniciar uso.” |
+| 4 | Al terminar, en «Acciones», elige «Finalizar» y escribe el horómetro final. | “Cuando termine el trabajo, abre Acciones y elige Finalizar. Escribe el horómetro final: el sistema calcula las horas.” |
+| 5 | Señala «Valor del servicio (sin IVA)» y activa «Requiere factura». | “El valor llega con la tarifa del tipo de vehículo. Si el cliente necesita factura, activa Requiere factura: se suma el IVA y queda pendiente para Facturación. Si no, el pago se recibe ahí mismo.” |
+| 6 | Busca el tercero y pulsa «Finalizar y cobrar». | “Elige a quién se le cobra. Si es un cliente registrado, búscalo por nombre o por NIT. Después presiona Finalizar y cobrar.” |
+| 7 | Abre la pestaña «Finalizados». | “El uso pasa a Finalizados, con sus horas y su cobro.” |
+
+**Cierre:** El montacargas quedó registrado y cobrado. En el siguiente video vas a despachar mercancía.
+
+### 6.5 · Ejecutar una salida
+**Duración:** 1:11 · **Rol:** Operario bodega
+
+**OBJETIVO** · Cargar un camión según su guía y registrar una salida de patio.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · Dos salidas confirmadas por Comercio Exterior, con guía: una por número de depósito para VID108 y otra por tiquete de entrada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Bodega › Órdenes de salida`. **Verás:** las salidas confirmadas que faltan por despachar. | “En Órdenes de salida están los despachos que Comercio Exterior ya confirmó. Cada uno tiene su camión, la mercancía y el número de la guía.” |
+| 2 | En la salida de VID108, pulsa «Ejecutar salida». **Verás:** la guía verificada. | “Busca el camión y presiona Ejecutar salida. Arriba el sistema confirma que la guía está vigente. Puedes descargarla para compararla con la del conductor.” |
+| 3 | Señala «de 300» y pulsa «Todo». | “Escribe la cantidad que cargaste. Si es la misma de la guía, presiona Todo. No puedes cargar más. Si cargas menos, el sistema le avisa a Comercio Exterior.” |
+| 4 | Agrega la «Cuadrilla que cargó». | “Puedes agregar la firma, las fotos y la cuadrilla que cargó.” |
+| 5 | Pulsa «Despachar». **Verás:** el aviso de salida ejecutada. | “Presiona Despachar. La mercancía sale de su ubicación, y el camión pasa a pesarse en Báscula.” |
+| 6 | En la otra salida, pulsa «Registrar salida de patio». | “Cuando la mercancía nunca se bajó del camión, la acción se llama Registrar salida de patio. Revisa la placa, la guía y el tiquete.” |
+| 7 | Pulsa «Registrar salida de patio». | “Confírmala, y la salida queda completa. Esta no vuelve a pasar por báscula.” |
+
+**Cierre:** Los dos camiones quedaron despachados. En el siguiente video vas a consultar el inventario.
+
+### 6.6 · Inventario y ubicaciones
+**Duración:** 0:59 · **Rol:** Operario bodega
+
+**OBJETIVO** · Encontrar mercancía en el inventario y ubicarla, moverla o liberarla.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID101 recibido con 600 sacos en A01-R01-N01; VID105 recibido con 80 llantas y parte de ellas sin ubicar.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre `Reportes › Inventario`. **Verás:** la mercancía agrupada por depósito. | “El inventario está en el menú Reportes. Muestra la mercancía de cada depósito: cuánta hay y dónde está.” |
+| 2 | Abre la flecha de la fila de cebolla. **Verás:** las cantidades, dónde está y los últimos movimientos. | “La flecha de la fila abre el detalle: las cantidades, las ubicaciones y los últimos movimientos.” |
+| 3 | Activa «Por ubicar» y elige «Ubicaciones» en «Acciones» de las llantas. | “Con Por ubicar ves solo la mercancía que no tiene sitio. En Acciones, elige Ubicaciones.” |
+| 4 | Pulsa «Ubicar», elige la ubicación y confirma. | “Presiona Ubicar, elige la ubicación y la cantidad, y confirma.” |
+| 5 | En «Acciones» de la ubicación, elige «Mover», indica el destino y la cantidad. | “Si cambias la mercancía de sitio, usa Mover: dices hacia dónde va y cuánta. Liberar es distinto: la saca de la ubicación, y vuelve a quedar por ubicar.” |
+| 6 | Cierra la ventana y pulsa «Ubicaciones» en la barra. **Verás:** las ubicaciones con su capacidad y el ojo («Ver contenido»). | “Y el botón Ubicaciones, arriba, te muestra todos los sitios de la bodega. Con el ojo ves qué hay en cada uno.” |
+
+**Cierre:** Ya sabes encontrar y ubicar la mercancía. En el siguiente video vas a registrar una novedad.
+
+### 6.7 · Novedades de mercancía
+**Duración:** 1:09 · **Rol:** Operario bodega
+
+**OBJETIVO** · Registrar una novedad de la mercancía, imprimir su reporte y anularla si fue un error.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · VID101 recibido con 600 sacos en inventario.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Bodega › Novedades` y pulsa «Nueva novedad». | “Una novedad deja constancia de lo que le pasa a la mercancía: algo dañado, un faltante o una inspección. Presiona Nueva novedad.” |
+| 2 | Elige el depósito y el producto, y pulsa «Continuar». | “Elige el depósito y el producto, y continúa.” |
+| 3 | Escribe la «Descripción». | “Revisa la fecha y el tipo de novedad. En la descripción cuenta qué pasó, con detalle.” |
+| 4 | Escribe 15 en «Dañada». **Verás:** la cantidad buena, ajustada. | “Después, las cantidades. Escribe cuánta está dañada o cuánta falta, y el sistema calcula la buena.” |
+| 5 | Pulsa «Registrar novedad». **Verás:** el aviso de novedad registrada. | “Presiona Registrar novedad. Comercio Exterior recibe un aviso. La novedad no cambia las cantidades del inventario.” |
+| 6 | En «Acciones», elige «Imprimir». **Verás:** el reporte. | “En Acciones, Imprimir genera el reporte para el cliente.” |
+| 7 | En «Acciones», elige «Anular» y escribe el motivo. | “Si te equivocaste, puedes editarla o anularla con un motivo. Para verla otra vez, marca Incluir anuladas.” |
+
+**Cierre:** Ya sabes registrar novedades. En el siguiente video vas a consultar los historiales de Bodega.
+
+### 6.8 · Historiales de Bodega
+**Duración:** 0:55 · **Rol:** Operario bodega
+
+**OBJETIVO** · Consultar lo que Bodega ya recibió y ya despachó.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · Cuatro recepciones: una con diferencia, una completa, una directa y una anulada; y una salida despachada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre `Bodega › Historial`, en Entradas. **Verás:** las recepciones terminadas. | “Bodega tiene dos historiales. El de Entradas guarda todas las recepciones, las de báscula y las directas.” |
+| 2 | Señala el icono de la fila de VID101. **Verás:** lo contado difiere de lo declarado. | “Este icono señala que lo contado fue distinto de lo declarado.” |
+| 3 | En esa fila, pulsa el ojo («Ver detalle»). | “El botón del ojo abre el detalle: quién recibió, la cuadrilla, las cantidades y las evidencias.” |
+| 4 | Señala la fila anulada. | “Las recepciones anuladas salen en rojo. Se anulan cuando Báscula anula el pesaje del camión. Pasa el cursor sobre el estado para ver el motivo.” |
+| 5 | Abre `Bodega › Historial`, en Salidas. | “El historial de Salidas guarda los despachos, con lo que cargaste y la cuadrilla.” |
+| 6 | Señala el estado y pulsa el ojo («Ver»). | “El estado te dice si la salida ya terminó o si le falta el pesaje en Báscula. Y con el ojo abres todos sus datos.” |
+
+**Cierre:** Ya sabes consultar lo recibido y lo despachado. Con esto terminas la serie de Bodega.

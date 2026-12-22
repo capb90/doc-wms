@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 154 fichas** · CRITICAL 16 · MAJOR 53 · MINOR 77 · TRIVIAL 7 · Duplicado 1 (126 de la campaña + 28 de la fase 11)
+**Total: 178 fichas** · CRITICAL 17 · MAJOR 60 · MINOR 89 · TRIVIAL 11 · Duplicado 1 (126 de la campaña + 52 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
@@ -31,6 +31,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-16 en la fase I de los ajustes del operario de báscula (local `wmsdb`, BE `c139446a` / FE `915d555`): se agregan DEF-F11-046 (MINOR, dos specs de mocks sin «N.º» del producto), DEF-F11-047 (MINOR, la fila expandida de los historiales de Báscula se corta a 1440 px), DEF-F11-048 (TRIVIAL, «Cantidad» alineada a la izquierda en la fila expandida) y DEF-F11-049 (MAJOR, el filtro «Mercancía» de Báscula › Salidas no filtraba), corregidos y verificados. Informe: `../../../planes/sprint-11/informe-qa-ajustes-operario-bascula-2026-12-16.md`.
 > Actualizado el 2026-12-22 en el ensayo de los videos de Vigilancia (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-050 (severidad por definir, Vigilancia deja salir un camión pesado y sin cobrar), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Báscula (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-051 (TRIVIAL, la nota del repesaje menciona un motivo que ya no se pide), estado «Nuevo».
+> Actualizado el 2026-12-22 en el ensayo de los videos de Bodega (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-052 (TRIVIAL, una recepción anulada muestra una diferencia que no hubo), estado «Nuevo».
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -211,3 +212,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-049](DEF-F11-049.md) | MAJOR | Verificado | Báscula / Historiales | El filtro «Mercancía» de Báscula › Salidas no filtra |
 | [DEF-F11-050](DEF-F11-050.md) | Por definir | Nuevo | Vigilancia / Salida | Vigilancia deja salir un camión con el pesaje registrado y sin cobrar |
 | [DEF-F11-051](DEF-F11-051.md) | TRIVIAL | Nuevo | Báscula / Repesaje | El paso «Repesaje» dice que la corrección pide motivo, y ya no lo pide |
+| [DEF-F11-052](DEF-F11-052.md) | TRIVIAL | Nuevo | Bodega / Entradas › Historial | Una recepción anulada muestra «Lo contado difiere de lo declarado» aunque no hubo diferencia |
