@@ -1,5 +1,7 @@
 # Prompt — Backend de f10 «Auditoría e indicadores» (sprint 12)
 
+> **Ejecutado** el 2026-12-22 (BE-1 a BE-5); ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. **Solo con el plan cerrado aprobado.**
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Backend/wms-api`, una por fase.
