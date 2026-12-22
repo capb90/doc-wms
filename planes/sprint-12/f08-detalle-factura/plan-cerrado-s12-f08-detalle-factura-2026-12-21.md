@@ -114,6 +114,13 @@ Lienzo del levantamiento, página «2.6 Factura»: `FacturaCredito.dc.html`, `Fa
 
 Si la ejecución de f07 cambia alguna de estas filas, este plan se revisa antes de lanzar la suya.
 
+**Contrastado con f07 ya fusionado** (BE `4aa4e3a3`, FE `ada69b6d`, 2026-12-21): todas las filas se cumplen y ninguna Dn cambia. Lo que f07 agregó y f08 debe tener en cuenta:
+
+- `InvoiceCancellationFacts.IsConsolidated` es ahora la única regla de «consolidada» (la usan el cambio de cliente y el de «Facturar a»). Cuenta operaciones: una línea a mano no la cambia (D13).
+- `AgreementTariffsChangedHandler` recalcula borradores al guardar una tarifa y pasa por `Invoice.ReplaceStorageLines`, que hoy pone las líneas que quedan **antes** de las nuevas: D14 lo invierte solo para las líneas a mano.
+- Lecturas nuevas o movidas que BE-2 suma a su grep (R2): `InvoiceServiceFilters`, `InvoiceMergeLinks`, `TruckInvoiceRules` (Trazabilidad) e `InvoiceWeighingWeights`.
+- `ChangeDispatchGuidePaymentMode` y `DispatchGuideInvoicedRule` siguen como los cita §4.1. `EndForkliftUseCommandHandler`, `ForkliftUse` y el alta de cobro de báscula tienen un «cambio de modo de pago» propio, que no es el de la guía: D40 no los toca. `F/pages/dev/components.vue` también menciona estos componentes: la I lo revisa antes de borrar.
+
 ---
 
 ## 2. Decisiones
@@ -626,6 +633,8 @@ Datos inventados. Cada caso se revisa a 1440 px; los de pantalla, también a 375
 - Fusión: `Merge branch 's12/f08-detalle-factura' into develop`
 
 ## 14. Registro de ejecución
+
+**Instrucción del usuario para esta ejecución (2026-12-21, en la sesión que orquesta):** «necesito dejar el computador encendido esta noche y que los agentes avancen solos esta mientras duermo, el plan esta escrito y las desiciones estan tomadas, solo quiero que se detengan en caso que haya una decisión a nivel de negocio». Por eso las fases van una tras otra sin esperar al usuario, y la I fusiona en `develop` con todas las compuertas en verde, incluida la suite completa de los dos repos, sin su QA previa. El usuario hace la QA después, sobre `develop`.
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
