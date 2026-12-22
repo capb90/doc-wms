@@ -1,5 +1,7 @@
 # Prompt — Frontend (maquetación) de f07 «Facturación: cliente, tipo y cobros» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+>
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`. f07 puede empezar ya: f01 a f06 están en `develop`.
 > 2. Copia el bloque de abajo y agrega al final la fase: «FE-1» o «FE-2», en ese orden y una sesión por fase.
