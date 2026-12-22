@@ -1,5 +1,7 @@
 # Prompt — Planificación de f10 «Auditoría e indicadores» (sprint 12)
 
+> **Ejecutado** el 2026-12-22; ya no es una instrucción. Plan cerrado aprobado: `planes/sprint-12/f10-auditoria-indicadores/plan-cerrado-s12-f10-auditoria-indicadores-2026-12-22.md`.
+>
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/` (main), `Backend/wms-api` y `Frontend/wms`, los dos en `develop`.
 > 2. Copia el bloque de abajo.
