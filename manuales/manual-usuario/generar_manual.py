@@ -10,6 +10,7 @@ Requiere markdown y weasyprint (venv ~/.venvs/guiones-wms; ver docs/videos/guion
 Formato de un capítulo (NN-nombre.md): «# N · Título», una introducción y una tarea por cada «## N.M · Título».
 Cada tarea lleva «<!-- video: S.V -->», las partes «**Para qué sirve.**», «**Antes de empezar.**», «**Pasos**»,
 «**Qué debe ver.**» y «**Si algo falla**», y sus capturas (img/<video>-<nombre>.jpg).
+Una captura pequeña se reduce con «{ancho=50}» (porcentaje del ancho de la hoja) después de la imagen.
 """
 from __future__ import annotations
 
@@ -40,7 +41,7 @@ body { margin: 0; }
 .capitulo { break-before: page; }
 h1.cap { string-set: capitulo content(); font-size: 24pt; line-height: 1.15; color: #11284f; margin: 0 0 3mm; }
 .entrada { font-size: 11.5pt; color: #475569; margin-bottom: 7mm; }
-.tarea + .tarea { margin-top: 10mm; }
+.tarea + .tarea { break-before: page; }
 .titulo { border-bottom: 1.5pt solid #1e3a6e; padding-bottom: 1.5mm; margin-bottom: 3.5mm; display: flex; align-items: baseline; break-after: avoid; }
 h2 { font-size: 16pt; color: #11284f; margin: 0; flex: 1; }
 .video { font-size: 9pt; font-weight: 600; color: #1e3a6e; }
@@ -66,8 +67,11 @@ def leer_portada() -> dict[str, str]:
 
 def a_html(texto: str) -> str:
     h = markdown.markdown(texto, extensions=["tables", "sane_lists"])
-    h = re.sub(r'<p><img alt="([^"]*)" src="([^"]*)" ?/?></p>',
-               r'<figure><img src="\2" alt="\1"><figcaption>\1</figcaption></figure>', h)
+    def figura(m: re.Match) -> str:
+        estilo = f' style="width: {m.group(3)}%"' if m.group(3) else ""
+        return f'<figure><img src="{m.group(2)}" alt="{m.group(1)}"{estilo}><figcaption>{m.group(1)}</figcaption></figure>'
+
+    h = re.sub(r'<p><img alt="([^"]*)" src="([^"]*)" ?/?>(?:\{ancho=(\d+)\})?</p>', figura, h)
     # «Pasos» y «Si algo falla» no se separan de su lista o su tabla.
     return re.sub(r"<p>(<strong>[^<]*[^.<]</strong>)</p>", r'<p class="sigue">\1</p>', h)
 

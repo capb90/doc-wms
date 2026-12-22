@@ -272,8 +272,8 @@ Cada fase entrega los guiones, los videos y el capítulo de su módulo. El usuar
 
 | Fase | Contenido | Sale cuando | Estado |
 | --- | --- | --- | --- |
-| V0 | Copias de trabajo, build de la rc.13, base de datos, preparación común, captura y comprobador. **Muestra:** el video 4.1 y su sección del manual en PDF | El usuario aprueba el aspecto de la muestra | Muestra lista el 2026-12-22; falta la revisión del usuario |
-| V1 | Vigilancia (2 más) y capítulo 2 | §7 y revisión del usuario | Pendiente |
+| V0 | Copias de trabajo, build de la rc.13, base de datos, preparación común, captura y comprobador. **Muestra:** el video 4.1 y su sección del manual en PDF | El usuario aprueba el aspecto de la muestra | Cerrada: el usuario aprobó la muestra el 2026-12-22 |
+| V1 | Vigilancia (2 más) y capítulo 2 | §7 y revisión del usuario | Lista el 2026-12-22; falta la revisión del usuario |
 | V2 | Báscula (12) y capítulo 3 | Ídem | Pendiente |
 | V3 | Bodega (8) y capítulo 4 | Ídem | Pendiente |
 | V4 | Comercio Exterior (14) y capítulo 5 | Ídem | Pendiente |
@@ -335,3 +335,4 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 | Fase | Fecha | Commits | Notas |
 | --- | --- | --- | --- |
 | V0 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Video 4.1 (1:15, con voz) y su sección del manual (`T/salida/entregables/` y `T/salida/muestra-manual-vigilancia.pdf`). Herramientas adaptadas a la rc.13, con la siembra común nueva, las capturas del manual y el comprobador de textos. Los guiones pasan a la versión 3.0; la 2.0 queda en `D/archivo/videos/`. `Manual_Usuario_WMS.pdf` y el PDF de guiones no se reemplazan todavía |
+| V1 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 4.2 y 4.3, y capítulo 2 completo (`T/salida/manual-capitulo-2-vigilancia.pdf`). La sección 2.1 corrige un dato de la muestra: en el Historial se corrige con el lápiz, no con un menú «Acciones». Hallazgo: `DEF-F11-050` (Vigilancia deja salir un camión pesado y sin cobrar), sin corregir en este frente |

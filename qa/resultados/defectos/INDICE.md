@@ -29,6 +29,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-15 en la fase I de «¿Cómo se calculó?» (local `wmsdb`, BE `cdd8a948` / FE `c8746a6`): se agrega DEF-F11-043 (MINOR, el drawer no muestra el ajuste de una línea refacturada de un período cerrado), corregido y verificado. Informe: `../../../planes/sprint-11/informe-qa-detalle-calculo-almacenamiento-2026-12-15.md`.
 > Actualizado el 2026-12-15 en la QA del usuario de los ajustes de Báscula, CE y Trazabilidad (local `wmsdb`, BE `75aae034` / FE `e6b1629`): se agrega DEF-F11-045 (MAJOR, «Editar ingreso» de CE perdía el peso de mercancía que conservó el repesaje), corregido y verificado. Informe: `../../../planes/sprint-11/informe-qa-ajustes-bascula-ce-trazabilidad-2026-12-15.md`.
 > Actualizado el 2026-12-16 en la fase I de los ajustes del operario de báscula (local `wmsdb`, BE `c139446a` / FE `915d555`): se agregan DEF-F11-046 (MINOR, dos specs de mocks sin «N.º» del producto), DEF-F11-047 (MINOR, la fila expandida de los historiales de Báscula se corta a 1440 px), DEF-F11-048 (TRIVIAL, «Cantidad» alineada a la izquierda en la fila expandida) y DEF-F11-049 (MAJOR, el filtro «Mercancía» de Báscula › Salidas no filtraba), corregidos y verificados. Informe: `../../../planes/sprint-11/informe-qa-ajustes-operario-bascula-2026-12-16.md`.
+> Actualizado el 2026-12-22 en el ensayo de los videos de Vigilancia (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-050 (severidad por definir, Vigilancia deja salir un camión pesado y sin cobrar), estado «Nuevo».
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -207,3 +208,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-047](DEF-F11-047.md) | MINOR | Verificado | Báscula / Historiales | La fila expandida de los historiales de Báscula se corta a la derecha a 1440 px |
 | [DEF-F11-048](DEF-F11-048.md) | TRIVIAL | Verificado | Báscula / Historiales | «Cantidad» del bloque «Mercancía» alineada a la izquierda bajo un encabezado a la derecha |
 | [DEF-F11-049](DEF-F11-049.md) | MAJOR | Verificado | Báscula / Historiales | El filtro «Mercancía» de Báscula › Salidas no filtra |
+| [DEF-F11-050](DEF-F11-050.md) | Por definir | Nuevo | Vigilancia / Salida | Vigilancia deja salir un camión con el pesaje registrado y sin cobrar |
