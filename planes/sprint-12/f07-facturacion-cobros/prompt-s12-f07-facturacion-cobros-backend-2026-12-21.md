@@ -1,5 +1,7 @@
 # Prompt — Backend de f07 «Facturación: cliente, tipo y cobros» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+>
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/Backend/wms-api`. f07 puede empezar ya: f01 a f06 están en `develop`.
 > 2. Copia el bloque de abajo y agrega al final la fase: «BE-1», «BE-2» o «BE-3», en ese orden y una sesión por fase.
