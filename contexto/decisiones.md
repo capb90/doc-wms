@@ -984,3 +984,12 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **Importador o exportador:** en el PDF y en el detalle; con los dos tipos, una línea por tipo.
 - **Guía:** su modo de pago se elige al emitirla y no se cambia después. Para corregirlo se anula la guía y se emite de nuevo, con la salida en «Confirmada».
 - **Fuente:** el usuario, el 2026-12-21.
+
+**DEC-129 — Auditoría por expediente e Indicadores: precisiones** (2026-12-22). Respuestas del usuario al plan cerrado de f10 (`planes/sprint-12/f10-auditoria-indicadores/plan-cerrado-s12-f10-auditoria-indicadores-2026-12-22.md`, D1 a D6).
+- **Expedientes:** cada fila de la auditoría lleva la lista de los suyos; precisa M-212.
+- **Qué se audita:** lo de administración se sigue auditando y se ve en el expediente del usuario, con su área.
+- **Antes del despliegue:** se muestran los datos al inicio y un aviso.
+- **Personal:** cada guardado cuenta una vez, como operación, corrección o anulación.
+- **Período en curso:** se compara con los mismos días del anterior; los saldos, con su cierre.
+- **Entregas:** dos, con una sola fusión.
+- **Fuente:** el usuario, el 2026-12-22.
