@@ -1,5 +1,7 @@
 # Prompt — Planificación de f08 «La factura» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción. Plan aprobado: `plan-cerrado-s12-f08-detalle-factura-2026-12-21.md`.
+
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/` (main), `Backend/wms-api` y `Frontend/wms`, los dos en `develop`.
 > 2. Copia el bloque de abajo.
