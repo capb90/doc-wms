@@ -512,7 +512,7 @@ Datos inventados, creados en local. Los correos se leen en un sumidero SMTP loca
 
 | Fase | Parte | Contenido | Criterio de salida | Estado |
 | --- | --- | --- | --- | --- |
-| BE-1 | Backend, A | D7 a D17; migración de §5 | Compuertas §6.1 del plan maestro; el recorrido de D11 en verde; migración como §5 | Pendiente |
+| BE-1 | Backend, A | D7 a D17; migración de §5 | Compuertas §6.1 del plan maestro; el recorrido de D11 en verde; migración como §5 | Hecha el 2026-12-22 |
 | BE-2 | Backend, A | D23 a D34; Anexo A, salvo A.4 | §6.1; suite de integración completa; una lista de los comandos que ahora mandan motivo | Pendiente |
 | BE-3 | Backend, A | D35 a D46; Anexos A.4 y B; contratos 01 a 04; retiro de `audit-logs` | §6.1; una prueba por endpoint y error | Pendiente |
 | FE-1 | Frontend, A | D18 a D22 | Compuertas §6.2 del plan maestro; `yarn build` | Hecha el 2026-12-22 |
@@ -602,7 +602,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE-1 | Pendiente | — | — |
+| BE-1 | Hecha el 2026-12-22 | BE `e15039ef` | Compilación sin errores; filtro de §6: `Wms.Tests`, de 223 a 235 pruebas, e integración, de 344 a 367; modelo sin cambios pendientes. Migración `20261222195133_AddAuditorRoleAndAuditDossiers`, igual a §5 y aplicada solo en la base local. Bastó con las políticas: ningún otro controlador cambió. **Precisiones de D16:** sin nombre de usuario tampoco se crea la cuenta, porque uno por omisión la delataría; si el correo configurado ya es de otro usuario, tampoco. Cambiar el correo conserva la contraseña y cierra las sesiones abiertas del Auditor. El 404 al restablecer la contraseña conserva su mensaje de hoy, «Usuario no encontrado». `ReadActions_KeepActiveUser` no se aflojó: se agregaron casos propios. Citas movidas: `deploy-staging.sh:239` a `:240`. **Para BE-3 a BE-5:** cada endpoint nuevo se agrega a `AuditorAccessTests.AuditorEndpoints`. **Para el despliegue:** entre `migrate` y el API nuevo, el API anterior no conoce el rol y puede fallar en `administration/system-roles` (R10). **Aparte del frente:** `POST auth/logout` con el cuerpo vacío responde 500 |
 | BE-2 | Pendiente | — | — |
 | BE-3 | Pendiente | — | — |
 | FE-1 | Hecha el 2026-12-22 | FE `e1bb03bd` | Typecheck 0; filtro de §6, de 241 a 260 pruebas; lint, 5 avisos antes y después; `yarn build` con código 0. Lista de revisión de patrones: cumple en 8, 17, 22, 23 y 24; lo demás no aplica, porque la fase no crea pantallas. `AppRightMenu.vue` no cambió: ya filtra por rol. La conexión en tiempo real se abre ahora después de leer `user/me`, para todos los roles. El cambio de contraseña pendiente va antes que «Acceso Denegado» (`DEC-002`). Citas movidas: `menu-model.ts:267` a `:273` y `auth.global.ts:64` a `:70`. **Para I-1:** probar con el API el ingreso y la conexión del Auditor, abrir los tres diálogos de §3.4 (QA12-F10-012) y vaciar `PENDING_REMOVAL` y `PENDING_REMOVAL_ROUTE` de `audit-mentions.spec.ts` al borrar la auditoría vieja. **Para I-2:** el inicio del Auditor se cambia en `ROLE_DEFAULT_ROUTES`, con sus pruebas |
