@@ -33,7 +33,7 @@
 ### 1.2. Cliente y tipo desde Pendientes (RQ-234, RQ-235)
 
 - El endpoint ya existe: `PATCH billing/deposits/{warehouseStorageId}/classification` con `{ customerId, merchandiseTypeId }`, para `BillingAccess` (`B/Wms.Api/Controllers/v1/BillingDepositsController.cs:18`, `:47`). Hoy solo lo abre el diálogo de «depósitos sin asignar» (`F/features/billing/components/PendingAssignmentsDialog.vue:164`), con `DepositClassificationDialog.vue`.
-- `BA/Billing/Common/Services/DepositCustomerBillingChange.cs` (`ApplyAsync`) mueve al cliente nuevo los períodos sin factura, los de facturas anuladas sin refacturar y el abierto. Con una factura emitida responde 409: «La factura de almacenamiento {n} del depósito {d} está {estado}: Facturación debe anularla antes de cambiar el cliente.». **El borrador de un período ya cerrado se queda con el cliente viejo.**
+- `BA/Billing/Common/Services/DepositCustomerBillingChange.cs` (`ApplyAsync`) mueve al cliente nuevo los períodos sin factura, los de facturas anuladas sin refacturar y el abierto. Con la factura del período abierto emitida (una emitida de un período anterior no lo impide) responde 409: «La factura de almacenamiento {n} del depósito {d} está {estado}: Facturación debe anularla antes de cambiar el cliente.». **El borrador de un período ya cerrado se queda con el cliente viejo.**
 - El panel dice el cliente y «Facturar a» en una línea gris de letra pequeña y no dice el tipo (`F/features/billing/components/PendingDepositPanel.vue:112-134`). La fila `PendingDepositDto` (`BA/Billing/Queries/GetPendingDeposits/GetPendingDepositsQuery.cs:72-101`) no trae el tipo, el importador ni el estado del depósito; el resumen trae el nombre del tipo, sin id (`DepositSummary.cs:38`).
 - La cola lista depósitos Confirmados y Cerrados con algo pendiente, y los que piden revisión (`GetPendingDepositsHandler.cs:79-82`).
 
@@ -92,7 +92,7 @@
 | D9 | **CE deja de recibir el tipo:** `merchandiseTypeId` sale de la petición de `main-data`, de su handler y de la pantalla. Si un cliente viejo lo manda, se ignora. Los detalles de CE lo siguen devolviendo (lo leen otras pantallas), sin mostrarlo en «Datos principales» | AF-262; RQ-233 |
 | D10 | **«Cambiar» abre el mismo diálogo** de los depósitos sin asignar, con el título «Cambiar cliente y tipo» y los valores actuales. Sale solo si el depósito está en Borrador o Confirmado; en uno Cerrado, la franja no trae «Cambiar» | AF-263; RQ-234 |
 | D11 | **La franja reemplaza la línea gris** del encabezado del panel: Cliente, Facturar a y Tipo de mercancía, cada uno con rótulo y texto normal, con el NIT debajo en pequeño, y «Cambiar» a la derecha. Vacío: «Sin asignar» en naranja (`--p-orange-*` por tema, no un color fijo). En 375 px, los tres datos uno debajo de otro | AF-264; RQ-235; PI-05 |
-| D12 | **Período cerrado (D7):** solo entran las facturas en Borrador, de período y no consolidadas. Cambian el cliente del período, el del depósito en la factura y el destinatario (`BillToLookup.RecipientForDepositAsync`). Una emitida de cualquier período sigue rechazando el cambio con el mensaje de hoy, antes de tocar nada | D7; `DEC-056` |
+| D12 | **Período cerrado (D7):** solo entran las facturas en Borrador, de período y no consolidadas. Cambian el cliente del período, el del depósito en la factura y el destinatario (`BillToLookup.RecipientForDepositAsync`). **El rechazo queda como hoy** (corregida en BE-2: el texto decía por error que hoy rechaza una emitida de cualquier período): solo lo impide la factura del período abierto, si ya está emitida o es consolidada, con el mensaje de hoy y antes de tocar nada. Una emitida de un período anterior se queda con el cliente anterior. **«Consolidada»**, aquí y en D31, es la de f01 (D10, `InvoiceCancellationPolicy`): en un grupo, con más de una operación o la vieja (`IsConsolidated`); la regla del período abierto no cambia | D7; `DEC-056`; «Dejarlo como hoy (Recomendada)» (2026-12-21) |
 
 ### 2.3. Un cobro por depósito de la guía
 
@@ -227,17 +227,17 @@ Ningún endpoint nuevo ni retirado, y ninguna política cambia.
 - **Qué cambia:** cada fila suma:
   ```jsonc
   {
-    "status": "Confirmed",                                          // "Draft" | "Confirmed" | "Closed"
+    "status": "Confirmed",                                          // "Draft" | "Confirmed" | "Closed" | "Cancelled"
     "importer": { "id": "…", "name": "…", "idNumber": "…" },        // o el exportador; null sin dato
     "merchandiseType": { "id": "…", "name": "…", "isPerishable": false } // null sin tipo
   }
   ```
-  Filtros, orden y paginación no cambian.
+  Filtros, orden y paginación no cambian. `"Cancelled"` sale en un depósito anulado cuya factura pide revisión (f01 D28); como en uno Cerrado, la franja no trae «Cambiar» (D10).
 
 **C12-F07-05 · PATCH billing/deposits/{warehouseStorageId}/classification (modificado)**
 - **Política:** `BillingAccess`. Petición y respuesta, las de hoy.
 - **Qué cambia:** al cambiar el cliente, los borradores de períodos cerrados pasan al cliente nuevo y a su «Facturar a», sin recalcular (D7, D12). El abierto sigue como hoy: pasa y se recalcula.
-- **Errores:** los de hoy, con el 409 de la factura emitida.
+- **Errores:** los de hoy, con el 409 de la factura emitida del período abierto (D12). Una emitida de un período anterior no impide el cambio y conserva su cliente.
 
 **C12-F07-06 · GET rates/customers (modificado)**
 - **Política:** `BillingAccess`.
@@ -304,7 +304,7 @@ export const perDepositBillingSchema = z.object({
 // F/features/billing/contracts/pending.ts → otherServicePendingRowSchema
 //   chargedDeposit: z.string().nullable()
 // F/features/billing/contracts/pending-deposit.ts → pendingDepositSchema
-//   status: z.enum(["Draft", "Confirmed", "Closed"]), importer: stakeholderRefSchema.nullable(),
+//   status: z.enum(["Draft", "Confirmed", "Closed", "Cancelled"]), importer: stakeholderRefSchema.nullable(),
 //   merchandiseType: merchandiseTypeRefSchema.nullable()
 // F/features/billing/contracts/invoice.ts → weighbridgeInvoiceRowSchema y la operación «Weighbridge»
 //   awaitingSecondWeighing: z.boolean()
@@ -392,7 +392,7 @@ Una migración, `AddGuideChargePerDeposit`, en BE-1. La última hoy es `20261221
 | `Wms.IntegrationTests` | La misma, lecturas | Cada factura muestra solo su depósito en Pendientes, en la pestaña de Guías (también al filtrar y buscar por depósito, documento y mercancía), en el detalle, en Cobros por servicio y al unir; Trazabilidad trae las tres | BE-1 |
 | `Wms.IntegrationTests` | La misma, efectos | Anular la guía: se anulan los borradores y la facturada pasa a revisión; dos cobros de la guía unidos en una factura cuentan como una operación; refacturar y separar conservan el depósito de la línea | BE-1 |
 | `Wms.IntegrationTests` | `Exits/ExitGuideChargeTests`, `GoodsExitFlowTests`, `ExitGuideSignerTests`; `ForeignTrade/{GuidePaymentModeChange,SingleRecipientGuide}Tests` (existentes) | Siguen verdes sin cambiar lo que comprueban | BE-1 |
-| `Wms.IntegrationTests` | `Billing/DepositClassificationTests` (ajustada) | Borrador de un período cerrado: pasa al cliente nuevo y a su «Facturar a» con el mismo total; con una emitida en otro período, 409 y nada cambia; consolidada, igual a hoy | BE-2 |
+| `Wms.IntegrationTests` | `Billing/DepositClassificationTests` (ajustada) | Borrador de un período cerrado: pasa al cliente nuevo y a su «Facturar a» con el mismo total; con una emitida de un período anterior, el cambio se permite y ella conserva su cliente; con la del período abierto emitida, 409 y nada cambia; consolidada, igual a hoy | BE-2 |
 | `Wms.IntegrationTests` | `Billing/F08/PendingDepositsTests` (ajustada) | La fila trae estado, importador y tipo; nulos cuando faltan | BE-2 |
 | `Wms.Tests` | `Agreements/TariffRecalculationRulesTests` (nueva) | Inicio del período en la vigencia nueva, en la anterior, antes y después; otro servicio; otro tipo, perecedero o modalidad; tarifa retirada hoy; tarifa programada borrada; servicio complementario | BE-2 |
 | `Wms.IntegrationTests` | `Billing/TariffChangeRecalculationTests` (nueva) | Cliente de alta rápida con borrador en tarifa base: al crear la tarifa desde el inicio del período, el borrador la toma y su detalle dice «acuerdo»; con «hoy», no cambia. Editar, reajuste anual, varios e importar: igual. Emitida: no cambia. Valor ajustado a mano: se descarta y se avisa; con una tarifa que no lo toca, se conserva. Fallo del recálculo: la tarifa queda guardada | BE-2 |
@@ -436,7 +436,7 @@ Datos inventados en local: clientes «Cliente QA F07 Uno» (con acuerdo de guía
 | QA12-F07-003 | RQ-234 (1.º); D10 | Un depósito en Borrador y uno Confirmado en Pendientes › Almacenamiento | «Cambiar» en cada panel, cambiar cliente y tipo y guardar | El diálogo «Cambiar cliente y tipo» abre con los valores actuales; la franja muestra los nuevos | Pantalla |
 | QA12-F07-004 | RQ-234 (2.º) | Período abierto con factura en borrador | Cambiar el cliente | La factura pasa al cliente nuevo y a su «Facturar a», y se recalcula con su tarifa | Pantalla y API |
 | QA12-F07-005 | RQ-234; D7 | Además, un período cerrado sin facturar | Lo mismo de 004 | El borrador del período cerrado pasa al cliente nuevo con el mismo valor | Pantalla y API |
-| QA12-F07-006 | RQ-234 (3.º) | Depósito con una factura emitida | Cambiar el cliente | Mensaje de hoy («… Facturación debe anularla antes de cambiar el cliente.»); nada cambia | Pantalla |
+| QA12-F07-006 | RQ-234 (3.º) | Depósito con la factura del período en curso emitida; otro con una emitida de un período anterior y un borrador del período en curso | Cambiar el cliente en los dos | En el primero, el mensaje de hoy («… Facturación debe anularla antes de cambiar el cliente.») y nada cambia. En el segundo, el borrador pasa al cliente nuevo y la emitida conserva el anterior (D12) | Pantalla |
 | QA12-F07-007 | RQ-234 (4.º) | Sesiones de Facturación, Admin y CE | Los dos primeros cambian; con CE, `PATCH` del endpoint | Los dos pueden; CE recibe 403 | Pantalla y API |
 | QA12-F07-008 | RQ-235 (1.º, 3.º) | Depósito con los tres datos | Abrir el panel a 1440 y a 375 px | Empieza con Cliente, Facturar a y Tipo de mercancía, con rótulo y texto normal, y «Cambiar»; a 375 px sin desbordes | Pantalla |
 | QA12-F07-009 | RQ-235 (2.º) | Depósito sin tipo | Abrir el panel, en tema claro y oscuro | «Sin asignar» en naranja en el tipo | Pantalla |
