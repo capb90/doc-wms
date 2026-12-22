@@ -9,7 +9,7 @@
 > **Plan:** `docs/planes/sprint-12/f08-detalle-factura/plan-cerrado-s12-f08-detalle-factura-2026-12-21.md`.
 > **Modelo recomendado:** Opus 5.6 con esfuerzo **Alto**.
 >
-> Al terminar la I (con la fusión), el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.4).
+> **Ejecutado** el 2026-12-22; ya no es una instrucción.
 
 ---
 

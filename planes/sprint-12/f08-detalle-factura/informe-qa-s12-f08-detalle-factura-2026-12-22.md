@@ -13,7 +13,7 @@
 >
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md`: `facturacion`, `c_exterior` y `bascula` en pantalla; los demás, para sembrar por API. Sin contraseñas en este documento.
 > **Datos:** inventados (§7). **Evidencias:** `planes/sprint-12/f08-detalle-factura/evidencias/` (prefijo `qa12-f08-NNN-`).
-> **Estado:** los 41 casos en PASA, dos con observación (036 y 041). **Fusión en `develop`: por completar** (§9), sin la QA previa del usuario. Sin etiqueta y sin despliegue.
+> **Estado:** los 41 casos en PASA, dos con observación (036 y 041). **Fusionada en `develop`** el 2026-12-22 (BE `14f65da1`, FE `50b169c0`; §9), sin la QA previa del usuario. Sin etiqueta y sin despliegue.
 >
 > **f08 se fusiona sin la QA previa del usuario, por instrucción suya.** La dio el 2026-12-21 en la sesión que orquesta: «necesito dejar el computador encendido esta noche y que los agentes avancen solos esta mientras duermo, el plan esta escrito y las desiciones estan tomadas, solo quiero que se detengan en caso que haya una decisión a nivel de negocio […] las fases se ejecutan en secuencia, ahorita esta la fase f07 cuando termine y se fusione a develop sigue f08 y posterior f09». El usuario hace su QA después, sobre `develop` (§8).
 
@@ -174,10 +174,15 @@ Con `wmsdb`, los dos repos en `develop` y los usuarios de prueba por rol. Salvo 
 
 ## 9. Cierre
 
-**Por completar por la sesión que orquesta, después de la fusión:**
+**Fusionada en `develop` el 2026-12-22,** con `--no-ff` y push, sin la QA previa del usuario (encabezado):
 
-- commits de la fusión con `--no-ff` en `develop`: BE «por completar», FE «por completar»;
-- lo comprobado en `develop` después de fusionar;
-- los textos de §15 del plan aplicados en `docs`, y el prompt de la I marcado «Ejecutado».
+| Repo | Fusión | Rama |
+| --- | --- | --- |
+| Backend | `14f65da1` | `04a2b38e` |
+| Frontend | `50b169c0` | `08a2fc63` |
 
-La QA del usuario (§8) queda pendiente, sobre `develop`. La rama `s12/f08-detalle-factura` se conserva en los dos repos.
+- **Antes de fusionar,** la sesión que orquesta f08 repitió las suites completas sobre la rama: `Wms.Tests` 4.526, `Wms.IntegrationTests` 1.630, `yarn test` 2.382 y `yarn typecheck` en 0.
+- **`develop` después de fusionar:** el árbol de cada repo es idéntico al de la rama probada, porque `develop` no traía nada nuevo. Por eso no se repitieron las suites ni la QA.
+- **Documentos:** los textos de §15 del plan quedaron aplicados en `contexto/decisiones.md` (`DEC-128`) y en `contexto/contexto-negocio-wms-para-ia.md`. El prompt de la I quedó marcado «Ejecutado».
+
+**Pendiente:** la QA del usuario (§8), sobre `develop`. La rama `s12/f08-detalle-factura` se conserva en los dos repos. Sin etiqueta ni despliegue: los hace el cierre del L3.

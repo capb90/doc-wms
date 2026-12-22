@@ -178,7 +178,7 @@ No propongas diseños que hagan esperar a Comercio Exterior por Bodega, ni que c
    - Con el mismo pesaje se pueden sacar **órdenes adicionales**, sin cobro adicional.
    - También existe la salida con el tiquete de ingreso.
 4. **Bodega** verifica la orden y carga. El stock se descuenta por producto y quedan movimientos de inventario. Una unidad de carga pasa a `PartiallyDispatched` o `Dispatched`.
-5. **Comercio Exterior** emite la **guía de salida** (servicio `GUIA_SALIDA`, que se cobra; su modo de pago se puede cambiar) y la entrega al conductor.
+5. **Comercio Exterior** emite la **guía de salida** (servicio `GUIA_SALIDA`, que se cobra; su modo de pago se elige al emitirla y no se cambia después) y la entrega al conductor.
    - Las líneas de la guía congelan la entrada, el saldo anterior, lo despachado y el nuevo saldo. Saldo anterior = cantidad del depósito − lo despachado en guías emitidas antes.
    - Si queda saldo, reimprime la etiqueta.
 6. **Repesaje** del camión cargado: responde 409 mientras alguna orden del camión no esté cargada. Después, salida por Vigilancia.
@@ -417,7 +417,7 @@ Un cliente `Blocked` no puede (`BillingService.ValidateFinancialStatusAsync`):
 - cerrar un uso de montacargas;
 - recibir mercancía sin báscula;
 - crear o reservar órdenes de cargue;
-- crear guías ni cambiar su modo de pago.
+- crear guías.
 
 ### 7.10 Impuestos
 
