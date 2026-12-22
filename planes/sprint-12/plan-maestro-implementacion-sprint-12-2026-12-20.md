@@ -37,7 +37,7 @@ Mandan sobre el resto de este plan y sobre los planes cerrados de cada frente (`
 | M-201 | Frentes | Diez frentes, numerados en el orden de ejecución (§2). Facturación va en dos (f07 cobros, f08 la factura) y los reportes en uno propio | «10 frentes (Recomendada)» |
 | M-202 | Partes de cada frente | Cada frente tiene una parte de backend (BE) y una de frontend (FE) que corren en paralelo, cada una en su repo, y una integración (I). La parte FE es **solo maquetación**: pantallas, componentes y lo que se pueda del contrato (tipos y esquemas Zod), **sin datos simulados** ni capa `mocks/`. La I conecta los servicios reales. La I corre solo las pruebas de lo implementado; la suite completa corre una vez por lote, antes de pasar a staging (§6) | «BE y FE (Maquetacion) corren en paralelo, cada uno en su repo Pero FE solo maquetación no es necesario crear datos simulados, solo maquetación y si lo que se pueda implementar de contratos, posteriormete en la integración ya se integra los servicios. Las fases de I en el anterior Spint estaba tardando demasiado tiempo, posiblemente por correr la suite completa, evaluar si es necesario correar la suite completa o mejor correr solo la suite de lo que se implemento, y al final de todo el desarrollo del sprint antes de pasar a staging se hace una corrida de la suite completa» |
 | M-203 | Ramas y QA | Cada frente trabaja en `s12/fNN-<tema>`, que sale de `develop`, en los repos que toca. Tras su I, el usuario hace la QA en local; con su visto bueno, el agente fusiona en `develop` con `--no-ff` y hace push. Los frentes entran a `develop` en el orden de los lotes: ninguno del lote siguiente se fusiona antes de desplegar el lote anterior | «s12/fNN a develop (Recomendada)» |
-| M-204 | Lotes de staging | Cuatro lotes: L1 (`v1.0.0-rc.10`) f01 y f02; L2 (`rc.11`) f03 a f06; L3 (`rc.12`) f07 a f09; L4 (`rc.13`) f10 | «Cuatro lotes (Recomendada)» |
+| M-204 | Lotes de staging | Cuatro lotes: L1 (`v1.0.0-rc.10`) f01 y f02; L2 (`rc.11`) f03 a f06; L3 (`rc.12`) f07 a f09; L4 (`rc.14`) f10. *El L4 tenía reservada `rc.13`; el 2026-12-22 esa etiqueta salió a staging con los ajustes posteriores al L3 (`planes/sprint-12/despliegues/registro-despliegue-rc13-2026-12-22.md`)* | «Cuatro lotes (Recomendada)» |
 | M-205 | Depósitos con levantes parciales | No se revisan ni se corrigen en staging: pasan a «Sin nacionalizar» con la regla nueva, sin lista previa ni comando | «No importa, eso es staging, incluso esos datos se pueden borrar solo eran de prueba» |
 | M-206 | Borradores de almacenamiento y el redondeo de toneladas | No se cuentan ni se recalculan: cada borrador toma el redondeo en su próximo recálculo | «No importa, esos son datos de prueb, se pueden incluso eliminar, no gastar tiempo arreglando datos de staging que son de prueba» |
 | M-207 | Lo que ya quedó mal por las anulaciones | No se cuentan ni se corrigen las facturas pagadas con origen anulado, las recepciones activas sobre entradas anuladas ni los cobros de báscula de depósitos anulados | «Igual que las anteriores respuestas, son datos de staging de solo prueba, no gastar tiempo en eso, los operario no los van a revisar, cuando se hace el despliegue ellos hacen nuevas pruebas» |
@@ -291,7 +291,7 @@ flowchart LR
     F08["f08 · La factura"]
     F09["f09 · Alertas y acciones visibles"]
   end
-  subgraph L4["Lote 4 · v1.0.0-rc.13"]
+  subgraph L4["Lote 4 · v1.0.0-rc.14"]
     F10["f10 · Auditoría e indicadores"]
   end
   Q["Seis preguntas de §5 al usuario"]
@@ -480,7 +480,7 @@ Cada lote sigue `D/procesos/despliegue-staging.md` y el runbook `B/deploy/stagin
 | L1 | `v1.0.0-rc.10` | f01, f02 | — | Báscula: anular una entrada muestra las facturas que se anulan y las que quedan para revisión; la fila anulada no tiene ⋮. Facturación: el detalle de Pendientes con la alerta |
 | L2 | `v1.0.0-rc.11` | f03 a f06 | — | Bodega: los dos modales nuevos. CE: el bloque de números de levante y el interruptor. Reportes › Inventario con sus tres exportes. Diario de ingresos sin pesos. Admin renombra la ubicación del sistema en Ubicaciones y el nombre nuevo sale en Recepción, CE, Inventario, la ficha y Tarifas, sin «sobre el vehículo» (el agente la deja en `PATIO-V` al terminar) |
 | L3 | `v1.0.0-rc.12` | f07 a f09 | — | Facturación: la franja del panel, el detalle de la factura y «Agregar línea». Las dos acciones visibles en Facturas |
-| L4 | `v1.0.0-rc.13` | f10 | El usuario pone los datos del Auditor en `deploy/staging/.env.staging` y se sube con `config` | El usuario entra como Auditor (el agente no escribe contraseñas): solo ve sus dos vistas. Administración ya no ve la auditoría |
+| L4 | `v1.0.0-rc.14` | f10 | El usuario pone los datos del Auditor en `deploy/staging/.env.staging` y se sube con `config` | El usuario entra como Auditor (el agente no escribe contraseñas): solo ve sus dos vistas. Administración ya no ve la auditoría |
 
 ---
 
