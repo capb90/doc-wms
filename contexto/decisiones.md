@@ -961,6 +961,7 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
   - reglas de planes cerrados del sprint 11: P-F03UI D6, P-F04 D4, D19, D35, D36 y D42, P-F05 D39, P-F05QA D21, P-F06 D10 y D18, P-PDFCL D15 y P-PREQA D24;
   - los cambios CHG-08, CHG-22 y CHG-51;
   - los patrones PI-08 y PI-35.
+- **Enmienda del 2026-12-22 (ajustes de la QA del lote 3 del sprint 12):** las dos acciones a la vista de AF-290 a AF-293 pasan a un solo botón «Acciones» en toda la aplicación (PI-08). En Facturas, «Pagar» sigue aparte, por pedido del usuario; Archivadas y los historiales de Báscula llevan solo «Acciones».
 - **Fuente:** el usuario, sección por sección (AF-216, AF-220, AF-232, AF-239, AF-261, AF-284, AF-289, AF-298 y AF-319) y al cierre (AF-321).
 
 *Precisada por `DEC-127` (2026-12-20): M-219 del plan maestro de implementación del sprint 12 precisa AF-251 y AF-252. El código y el nombre de la ubicación del sistema los cambia el usuario; `PATIO-V` es el valor inicial y «sobre el vehículo» no sale en ninguna parte de la app.*
