@@ -2,6 +2,7 @@
 
 > **Fecha:** 22 de diciembre de 2026. **Estado:** Propuesto; falta la aprobación del usuario.
 > **Origen:** el usuario, 2026-12-22: «Necesito actualizar los video tutoriales y el manual de uso» y «Prepara el plan», sobre la propuesta de hacer primero lo de los operarios con la rc.13 y el resto después de la rc.14.
+> **Cambio pedido:** 2026-12-22, el usuario pide una sección del manual que compare el sistema anterior con el nuevo (D24 a D27, §4.1).
 > **Base:** `v1.0.0-rc.13` (BE `ede1f193`, FE `beb49472`). La entrega B usa la `v1.0.0-rc.14`, cuando exista.
 > **Reemplaza,** al ejecutarse, a `videos/videos-desactualizados-fase-2-2026-12-09.md` y a las dos listas anteriores.
 > **Rutas:** relativas a `code_workspace/`. Prefijos: `D/` = `docs/`; `V/` = `Frontend/wms/tools/video-tutoriales/`; `T/` = `video-tutoriales-trabajo/` (fuera de git).
@@ -54,6 +55,15 @@
 | D16 | **Cada tarea lleva lo mismo:** para qué sirve, antes de empezar, pasos numerados, captura, qué debe ver, qué hacer si algo falla y el número del video | Formato único |
 | D17 | Lenguaje de operario: trato de usted, frases cortas y los textos exactos de la pantalla entre «». Sin códigos internos (`DEC-`, `CE-7`), que la app tampoco muestra | rc.4 en el `CHANGELOG.md` |
 | D18 | Los manuales de báscula y de facturación pasan a `D/archivo/manuales/` al cerrar su capítulo. Los demás documentos de `D/manuales/` no se tocan | Regla del hub: se cambia de carpeta cuando cambia el estado |
+
+**Comparación con el sistema anterior (capítulo 13):**
+
+| # | Decisión | Fuente |
+| --- | --- | --- |
+| D24 | **El manual cierra con el capítulo «Del sistema anterior al nuevo»:** qué fallaba, cómo se resolvió y qué gana la empresa. Va al final, empieza en página nueva y se entiende sin leer el resto, para poder entregarlo solo a la gerencia | El usuario, 2026-12-22 |
+| D25 | **Solo entra lo comprobado** en el código del sistema anterior, en los cotejos o en una decisión, y con su contraparte en la versión que se documenta. Un riesgo del código se escribe como «podía pasar», no como algo que pasó. Lo que el anterior ya hacía bien no se presenta como mejora | Los análisis revisan sobre todo código, no incidentes |
+| D26 | **Sin promesas de ahorro en pesos ni en horas:** no hay mediciones. Las cifras que se usan son las del cotejo, con su explicación. Si más adelante se miden tiempos en operación, se agregan | `D/analisis/cotejo-facturacion-legacy-v2-2026-12-03.md` |
+| D27 | Lenguaje de negocio y tono respetuoso. **Los puntos débiles de seguridad se nombran en general,** sin decir cómo se aprovechan, porque el manual lo abre cualquier usuario desde `/ayuda`. Sin clientes ni datos reales | `DEC-007` |
 
 ### 2.4. Herramientas, ramas y publicación
 
@@ -204,10 +214,41 @@
 | 10 | Corregir y anular: qué se puede corregir, quién lo hace y qué arrastra cada anulación | B |
 | 11 | Qué hacer si…: mensajes frecuentes y su solución | B |
 | 12 | Estados y glosario | B |
+| 13 | Del sistema anterior al nuevo: qué fallaba, cómo se resolvió y qué se gana (§4.1) | B |
 
 - Cada capítulo de rol sigue el orden de su serie de videos y empieza en página nueva, para poder imprimirlo solo.
 - Para el capítulo 6 se aprovecha `capacitacion/guia-facturacion-wms.html`, contrastada con la rc.13.
-- Los capítulos 9 a 12 se van armando durante la entrega A y se cierran en la B.
+- Los capítulos 9 a 13 se van armando durante la entrega A y se cierran en la B.
+
+### 4.1. Capítulo 13 · Del sistema anterior al nuevo
+
+**Partes:** resumen de una página; tabla «Antes / Ahora / Qué se gana» por área; capacidades nuevas; lo que cambió de forma; y cómo se comprobó.
+
+**Defectos comprobados que entran en la tabla.** `L/` = `bodegas-legacy/`.
+
+| Área | Antes | Ahora | Qué se gana | Respaldo del «antes» |
+| --- | --- | --- | --- | --- |
+| Facturación | El valor de cada factura se escribía a mano | Se calcula con la tarifa del cliente; si se cambia, queda registrado | Cobros iguales a lo pactado | `L/modulos/mod_facturacion/facturarciigo.php:291` |
+| Facturación | Abrir la lista de depósitos por facturar borraba y volvía a crear los períodos sin facturar | Un proceso diario abre los períodos; consultar no cambia nada | Períodos estables | `…/listardepositosfacturar.php:326` |
+| Facturación | Anular vaciaba el número, la fecha y el detalle, sin pedir motivo | La factura anulada se conserva, con su motivo, y se puede refacturar | Historia completa | `…/eliminarfactura.php:57` |
+| Tarifas | Convenios en texto libre | 12 fórmulas con vigencia, simulador y reajuste anual | Una sola fuente para cobrar | `capacitacion/guia-facturacion-wms.html` |
+| Datos | Una operación guardaba en varias tablas por separado; un corte podía dejarla a medias | Se guarda todo o no se guarda nada | Información completa | Ninguna transacción en el código propio de `L/`; RISK-004 |
+| Numeración | El número de salida era «el último más uno»; dos personas a la vez podían recibir el mismo | El sistema reserva cada número | Sin números repetidos | `L/modulos/mod_salidas/registrarsalida.php:409-414` |
+| Inventario | Varios límites de cantidad se revisaban solo en la pantalla | El servidor valida saldo y cantidad nacionalizada | No sale más de lo disponible | RISK-005; RN-034 y RN-036 |
+| Control | No quedaba el valor anterior de cada cambio | Quedan el valor anterior, el nuevo, quién y cuándo | Se puede aclarar una diferencia | RISK-024; guía de Facturación |
+| Accesos | No todas las páginas revisaban el permiso | Cada rol ve y hace solo lo suyo, y el servidor lo comprueba | Menos riesgo | RISK-001 a RISK-003 (en general, D27) |
+| Portería | Bitácora manual | Ingreso y salida en pantalla, con la etapa de cada camión | Se sabe qué hay en planta | `D/contexto/contexto-negocio-wms-para-ia.md` |
+| Uso | Los errores salían como mensajes técnicos y detenían la página; no se adaptaba al celular | Mensajes claros; Vigilancia y Bodega se usan en el celular | Menos llamadas a soporte | `die()` con el error de la base en 412 archivos de `L/`; ninguna página define `viewport` |
+
+**La cifra del cotejo.** De 2.486 facturas de almacenamiento, 1.080 se pudieron comparar con el convenio escrito, y 433 (40 %) se apartaban más de un 5 %. En 142 de esas, el valor era una cifra digitada que se repetía. El manual aclara que **no equivale a dinero perdido**: también influyen mínimos de convenios anteriores y acuerdos que la hoja no recogía. En la prueba completa del sistema nuevo, las 12 facturas de cuatro depósitos dieron el valor esperado.
+
+**Capacidades nuevas:** trazabilidad del camión por etapas, etiquetas con QR, guía verificable con QR, avisos por rol, alertas de demora en Bodega, montacargas con cobro, pagos y retenciones, bloqueo de salidas por mora, consolidación de facturas y tasa semanal automática.
+
+**Lo que cambió de forma,** para que nadie lo busque: Colmotores no se migró y no hay portal para las agencias de aduanas; esa consulta la hace Comercio Exterior en «Ingresos por agencia».
+
+**No se presentan como mejora,** porque el anterior también los tenía: control de abandono y prórrogas, levantes sin número repetido, listas de empaque, motivo al eliminar una salida y los ciclos de facturación.
+
+**Al redactar:** cada fila se vuelve a comprobar contra la rc.14. La guía de Facturación no se copia tal cual: por ejemplo, dice que la mora bloquea báscula y montacargas, y desde `DEC-109` solo bloquea salidas.
 
 ## 5. Archivos
 
@@ -239,7 +280,7 @@ Cada fase entrega los guiones, los videos y el capítulo de su módulo. El usuar
 | V5 | Facturación (14) y capítulo 6; cierre de la entrega A | Ídem, y fusión autorizada | Pendiente |
 | V6 | Con la rc.14 lista: ensayo de los 51 y regrabación de lo que cambió | Los 51 pasan sobre la rc.14 | Espera la rc.14 |
 | V7 | Tarifas (8), Configuración y administración (8), y capítulos 7 y 8 | Ídem V1 | Espera la rc.14 |
-| V8 | Introducción (6), capítulos 1 y 9 a 12, PDF completo y cambio en `/ayuda`; cierre de la entrega B | Ídem, y fusión autorizada | Espera V7 |
+| V8 | Introducción (6), capítulos 1 y 9 a 13, PDF completo y cambio en `/ayuda`; cierre de la entrega B | Ídem, y fusión autorizada | Espera V7 |
 | V9 | Publicación: bucket (usuario), subida, despliegue y prueba de `/ayuda` | Un video y el manual abren desde staging | Espera V8 y el «sí» del usuario |
 
 V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anterior.
@@ -258,6 +299,8 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 
 **Si aparece un defecto de la app:** se registra como `DEF-*`, se informa y no se corrige en este frente. El video muestra el comportamiento real o espera la corrección, según decida el usuario.
 
+**Capítulo 13:** cada «antes» tiene su respaldo, cada «ahora» se ve en la versión documentada, y el usuario lo aprueba antes de entregarlo al cliente.
+
 ## 8. Riesgos
 
 | # | Riesgo | Qué se hace |
@@ -268,6 +311,7 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 | R4 | Cambio de año en medio de la grabación | D9: la narración no dice números ni fechas |
 | R5 | La clave de Azure está configurada, pero no se ha probado desde octubre | Se prueba en V0. Si falla, el usuario la renueva; los guiones, los ensayos y el manual siguen |
 | R6 | Las capturas hacen pesado el repo de documentos | JPEG de calidad 85 y a lo sumo 15 MB en total |
+| R7 | El cliente lee la comparación como una acusación o como dinero perdido | D25 a D27, y revisión del usuario antes de entregarla |
 
 ## 9. Fuera de alcance
 
