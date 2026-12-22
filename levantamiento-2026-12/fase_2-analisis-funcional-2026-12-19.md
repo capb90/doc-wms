@@ -1349,6 +1349,9 @@ H-249 (acciones de la tabla de facturas) va en 2.8.
 - En el panel de cualquier depósito en Borrador o Confirmado de Pendientes › Almacenamiento, «Cambiar cliente y tipo» abre el diálogo con los valores actuales y guarda los nuevos.
 - Si el depósito tiene una factura en borrador, esa factura pasa al cliente nuevo.
 - Si tiene una factura emitida, el cambio de cliente se rechaza con el mensaje de hoy.
+- *Precisado el 2026-12-21 por el plan cerrado de f07 (D7 y D12):*
+  - *solo impide el cambio la factura del período abierto, si ya está emitida o es consolidada; una emitida de un período anterior no lo impide y conserva su cliente;*
+  - *el borrador de un período cerrado también pasa al cliente nuevo y a su «Facturar a», con los valores que ya tenía, sin recalcular.*
 - Lo pueden hacer Facturación y Administración.
 
 **RQ-235 — Franja de cliente, «Facturar a» y tipo en Pendientes** (H-243; `AF-264`)
@@ -1404,6 +1407,7 @@ H-249 (acciones de la tabla de facturas) va en 2.8.
 **RQ-242 — Pesos en Pendientes › Báscula** (H-247; `AF-273`)
 - La fila tiene Bruto, Tara y Neto.
 - Antes del segundo pesaje, el peso que falta dice «—», y la fila lleva «Falta 2.º pesaje».
+- *Cambiado el 2026-12-21 por el plan cerrado de f07 (D8 y D27): la lista no suma columnas. Bruto, Tara y Neto dejan de salir con «—» cuando el peso existe, y «Falta 2.º pesaje» va en el panel, junto a los pesos.*
 
 **RQ-243 — Detalle de la factura rediseñado** (H-250; `AF-275`, `AF-276`, `AF-278` a `AF-280`)
 - En el escritorio, la página tiene la franja de datos arriba, el contenido a la izquierda y el resumen en una columna a la derecha, fija al desplazar.
@@ -2092,7 +2096,7 @@ Todas son del 2026-12-19. «Respuesta del usuario» lleva la opción elegida y, 
 | AF-270 | 2026-12-19 | 2.6 · H-246: qué pide la línea nueva | «Servicios y datos libres (Recomendada)» + pregunta del usuario: «Pero entonces va en contra de quitar el boton de agregar mas servicios, ¿Que pasarian con los flujos si se agregan otro servicios?» (se responde y precisa en AF-274) | H-246 |
 | AF-271 | 2026-12-19 | 2.6 · H-246: quitar una línea | Respuesta libre: «Solo permitir eliminar las lineas agregadas manualmente, las que provienen de un servicio no (Como ahora)» | H-246 |
 | AF-272 | 2026-12-19 | 2.6 · H-240: país bajo la placa en el reporte por servicio | «Siglas ISO de 3 letras (Recomendada)»: COL, ECU, PER, VEN…; «Otro» y sin país, nada; solo en este reporte | H-240 |
-| AF-273 | 2026-12-19 | 2.6 · H-247: pesos en Pendientes › Báscula | «Bruto, tara y neto (Recomendada)»: tres columnas; sin 2.º pesaje, «—» y etiqueta «Falta 2.º pesaje» | H-247 |
+| AF-273 | 2026-12-19 | 2.6 · H-247: pesos en Pendientes › Báscula | «Bruto, tara y neto (Recomendada)»: tres columnas; sin 2.º pesaje, «—» y etiqueta «Falta 2.º pesaje». *Cambiada el 2026-12-21 por el plan cerrado de f07 (D8): sin columnas nuevas; se corrige el «—» de los pesos que sí existen* | H-247 |
 | AF-274 | 2026-12-19 | 2.6 · H-246: servicio de la línea a mano (caso del usuario: «Hay veces que un cliente solicita agregar a la factura un servicio que normalmente no se maneja, por ejemplo el uso de cuadrillas, entonces el operario de facturacion como agrega ese servicio a una factura?») | «"Otros servicios" sembrado (Recomendada)»: servicio nuevo sembrado con IVA 19 % por omisión; la línea a mano usa ese o uno de los servicios de la factura; descripción, cantidad, valor e IVA libres; la factura no cambia de pestaña; no sale en Cobros por servicio; compatible con H-255 | H-246, H-255 |
 | AF-275 | 2026-12-19 | 2.6 · H-250: distribución del detalle de la factura | «Franja de datos y una columna (Recomendada)»: franja con N.º SIIGO, fecha, vencimiento, cliente, Facturar a e importador; luego operaciones, líneas con totales al pie (líneas a mano marcadas), retenciones, pagos, detalle y observaciones, historial; sale la columna derecha | H-250 |
 | AF-276 | 2026-12-19 | 2.6 · H-250: historial | «Plegado al final (Recomendada)» | H-250 |
