@@ -68,7 +68,7 @@ def leer_portada() -> dict[str, str]:
 def a_html(texto: str) -> str:
     h = markdown.markdown(texto, extensions=["tables", "sane_lists"])
     def figura(m: re.Match) -> str:
-        estilo = f' style="width: {m.group(3)}%"' if m.group(3) else ""
+        estilo = f' style="width: {m.group(3)}%; max-height: none"' if m.group(3) else ""
         return f'<figure><img src="{m.group(2)}" alt="{m.group(1)}"{estilo}><figcaption>{m.group(1)}</figcaption></figure>'
 
     h = re.sub(r'<p><img alt="([^"]*)" src="([^"]*)" ?/?>(?:\{ancho=(\d+)\})?</p>', figura, h)
@@ -76,7 +76,7 @@ def a_html(texto: str) -> str:
     return re.sub(r"<p>(<strong>[^<]*[^.<]</strong>)</p>", r'<p class="sigue">\1</p>', h)
 
 
-PARTES = ("**Para qué sirve.**", "**Antes de empezar.**", "**Pasos**", "**Qué debe ver.**", "**Si algo falla**")
+PARTES = ("**Para qué sirve.**", "**Antes de empezar.**", "**Pasos", "**Qué debe ver.**", "**Si algo falla**")
 
 
 def capitulo(ruta: Path) -> str:

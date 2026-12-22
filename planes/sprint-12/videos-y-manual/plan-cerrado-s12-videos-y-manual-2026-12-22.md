@@ -98,7 +98,7 @@
 | 5.3 | Entrada de importación | Camión, conductor, carta porte, manifiesto, mercancía y primer peso | 5.3 |
 | 5.4 | El cobro | A quién se cobra, pago inmediato o pendiente por facturar, y método de pago | 5.4 |
 | 5.5 | Tiquete y repesaje | Imprimir por secciones, repesar y ver el neto | 5.5 |
-| 5.6 | Exportación, inspección y unidades de carga | Qué cambia en el registro según la modalidad | 5.6 |
+| 5.6 | Exportación e inspección física | Qué cambia en el registro según la modalidad. Sin unidades de carga: el registro de Báscula no las tiene en la rc.13 | 5.6 |
 | 5.7 | Varios camiones con el mismo documento | Elegir el depósito abierto o «Es otro documento» | 5.7 |
 | 5.8 | Duplicar una entrada | Otra entrada para el mismo camión, después de guardar la primera | 5.8 |
 | 5.9 | Salida de mercancía | Peso vacío, cobro, espera del cargue y repesaje | 5.9 |
@@ -273,8 +273,8 @@ Cada fase entrega los guiones, los videos y el capítulo de su módulo. El usuar
 | Fase | Contenido | Sale cuando | Estado |
 | --- | --- | --- | --- |
 | V0 | Copias de trabajo, build de la rc.13, base de datos, preparación común, captura y comprobador. **Muestra:** el video 4.1 y su sección del manual en PDF | El usuario aprueba el aspecto de la muestra | Cerrada: el usuario aprobó la muestra el 2026-12-22 |
-| V1 | Vigilancia (2 más) y capítulo 2 | §7 y revisión del usuario | Lista el 2026-12-22; falta la revisión del usuario |
-| V2 | Báscula (12) y capítulo 3 | Ídem | Pendiente |
+| V1 | Vigilancia (2 más) y capítulo 2 | §7 y revisión del usuario | Cerrada: aprobada por el usuario el 2026-12-22 |
+| V2 | Báscula (12) y capítulo 3 | Ídem | Lista el 2026-12-22; falta la revisión del usuario |
 | V3 | Bodega (8) y capítulo 4 | Ídem | Pendiente |
 | V4 | Comercio Exterior (14) y capítulo 5 | Ídem | Pendiente |
 | V5 | Facturación (14) y capítulo 6; cierre de la entrega A | Ídem, y fusión autorizada | Pendiente |
@@ -336,3 +336,4 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 | --- | --- | --- | --- |
 | V0 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Video 4.1 (1:15, con voz) y su sección del manual (`T/salida/entregables/` y `T/salida/muestra-manual-vigilancia.pdf`). Herramientas adaptadas a la rc.13, con la siembra común nueva, las capturas del manual y el comprobador de textos. Los guiones pasan a la versión 3.0; la 2.0 queda en `D/archivo/videos/`. `Manual_Usuario_WMS.pdf` y el PDF de guiones no se reemplazan todavía |
 | V1 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 4.2 y 4.3, y capítulo 2 completo (`T/salida/manual-capitulo-2-vigilancia.pdf`). La sección 2.1 corrige un dato de la muestra: en el Historial se corrige con el lápiz, no con un menú «Acciones». Hallazgo: `DEF-F11-050` (Vigilancia deja salir un camión pesado y sin cobrar), sin corregir en este frente |
+| V2 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 5.1 a 5.12 y capítulo 3 completo (`T/salida/manual-capitulo-3-bascula.pdf`). El 5.6 va sin unidades de carga: en la rc.13 no se registran en Báscula. El manual viejo de báscula pasó a `D/archivo/manuales/` (D18). Hallazgo: `DEF-F11-051` (la nota del repesaje menciona un motivo que ya no se pide), sin corregir en este frente |

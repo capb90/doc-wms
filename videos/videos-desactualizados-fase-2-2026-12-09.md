@@ -26,7 +26,7 @@ Esta lista reemplaza, para la fase 2, a `videos-desactualizados-dec-029.md` y `v
 
 | Documento | Estado | Qué hacer |
 | --- | --- | --- |
-| `manuales/MANUAL_OPERACION_INGRESOS_Y_BASCULA.md` | Desactualizado (ya tenía aviso desde el 2026-10-23) | Reescribir con la báscula de la fase 2 |
+| `manuales/MANUAL_OPERACION_INGRESOS_Y_BASCULA.md` | Desactualizado (ya tenía aviso desde el 2026-10-23) | Reemplazado el 2026-12-22 por el capítulo 3 del manual de usuario; el viejo está en `archivo/manuales/` |
 | `manuales/manual-modulo-facturacion.md` | Desactualizado (ya tenía aviso) | Reescribir con Pendientes por servicio y «Facturar» |
 | `manuales/Manual_Usuario_WMS.pdf` | Desactualizado | Regenerar después de los manuales |
 | `manuales/nota-operarios-hallazgos-2026-10-26.md` | Histórico | La reemplaza `manuales/nota-operarios-fase-2-2026-12-09.md` |
