@@ -528,7 +528,7 @@ Datos inventados, creados en local. Los correos se leen en un sumidero SMTP loca
 | I-1 | Integración, A | Conecta 01 a 04; menú; borra la columna A de §4.3; QA 001 a 032; informe A | §6.3 del plan maestro; suites completas | Hecha el 2026-12-22 |
 | BE-4 | Backend, B | D47 a D56 y D61; contratos 05 y 06 | §6.1; cuadre con Facturación anual y con los saldos | Pendiente |
 | BE-5 | Backend, B | D57 a D60 y D64; contratos 07 y 08; retiro de `statistics` | §6.1; medición con cifras | Pendiente |
-| FE-3 | Frontend, B | Pantalla de Indicadores, según los dos tableros; D62 y D63 | §6.2; lista de revisión de patrones | Pendiente |
+| FE-3 | Frontend, B | Pantalla de Indicadores, según los dos tableros; D62 y D63 | §6.2; lista de revisión de patrones | Hecha el 2026-12-22 |
 | I-2 | Integración, B | Conecta 05 a 08; inicio del Auditor; borra la columna B de §4.3; QA 033 a 051; informe B | §6.3 del plan maestro | Pendiente |
 
 ```mermaid
@@ -618,7 +618,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 | I-1 | Hecha el 2026-12-22 | BE `49af00ff`, FE `2acc885a` | **QA12-F10-001 a 032 en PASA**; informe en `informe-qa-s12-f10-auditoria-indicadores-entrega-a-2026-12-22.md`. Suites completas: `Wms.Tests` 4.895, integración 1.719, `yarn test` 2.501 en 327 archivos; typecheck 0, lint sin nuevos, `yarn build` con código 0 y sin cambios de modelo pendientes. Sin migraciones. **R10:** con 500.000 filas de auditoría, la migración tarda de 2,2 a 2,6 s en local y un guardado simultáneo espera como máximo 133 ms. **Defectos corregidos:** la quinta sugerencia del buscador salía cortada; un Id interno en las observaciones de los cobros de solo báscula y de montacargas; «Porcentaje» sin decir de qué retención; el título de un evento solo al pie del PDF. La auditoría vieja del frontend se borró (§4.3, columna A). **Pregunta para la QA del usuario:** la llegada del camión sale en el tiquete de solo báscula, pero no en el depósito (informe, §5). **Para FE-3 e I-2:** `shared/http/pending-integration.ts` se conserva; lo borra I-2 |
 | BE-4 | Pendiente | — | — |
 | BE-5 | Pendiente | — | — |
-| FE-3 | Pendiente | — | — |
+| FE-3 | Hecha el 2026-12-22 | FE `024c550c` | Filtro de §6: de 106 a 157 pruebas (51 nuevas); typecheck 0 y ESLint de lo tocado sin avisos. `yarn build` no se corrió. Página `/auditor/indicators` con los cuatro bloques, «Mes» y «Año», cada uno con su propia carga, su error y su «Reintentar». **Gráficas propias** en SVG y HTML, sin `chart.js`, con resumen en texto y tabla para el lector de pantalla. **El período va en la dirección** (`?mode=month&period=2026-11`), para que «atrás» desde un expediente vuelva al mismo. **`DEC-002`:** el tablero pinta «Al día» en gris; D62 lo juzga, así que va en verde o rojo. «Lo que el legacy no cobraba» se pinta con C12-F10-06. **Revisión en el navegador** con datos ficticios, sin API: 1440 y 375 px, claro y oscuro. No se miraron los anchos de 768 a 1199 px. El lienzo servía la versión `1797853010-452c` y el plan aprobó `1797731154-3957`: se siguió la servida, sin comparar las dos. **Para I-2:** conectar cuatro firmas, enlazar el menú y `OUTSIDE` a la vez, borrar `pending-integration.ts` y `reports/statistics.vue`, y revisar si `chart.js` queda sin uso |
 | I-2 | Pendiente | — | — |
 
 ---
