@@ -1,5 +1,7 @@
 # Prompt — Backend de f09 «Alertas y acciones visibles» (sprint 12)
 
+> **Ejecutado** el 2026-12-22; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando f08 «Detalle de la factura» esté fusionado en `develop`** (f07 → f08 → f09; M-203).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Backend/wms-api`.
