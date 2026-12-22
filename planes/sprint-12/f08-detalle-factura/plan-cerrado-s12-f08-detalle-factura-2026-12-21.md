@@ -119,7 +119,7 @@ Si la ejecución de f07 cambia alguna de estas filas, este plan se revisa antes 
 - `InvoiceCancellationFacts.IsConsolidated` es ahora la única regla de «consolidada» (la usan el cambio de cliente y el de «Facturar a»). Cuenta operaciones: una línea a mano no la cambia (D13).
 - `AgreementTariffsChangedHandler` recalcula borradores al guardar una tarifa y pasa por `Invoice.ReplaceStorageLines`, que hoy pone las líneas que quedan **antes** de las nuevas: D14 lo invierte solo para las líneas a mano.
 - Lecturas nuevas o movidas que BE-2 suma a su grep (R2): `InvoiceServiceFilters`, `InvoiceMergeLinks`, `TruckInvoiceRules` (Trazabilidad) e `InvoiceWeighingWeights`.
-- `ChangeDispatchGuidePaymentMode` y `DispatchGuideInvoicedRule` siguen como los cita §4.1. `EndForkliftUseCommandHandler`, `ForkliftUse` y el alta de cobro de báscula tienen un «cambio de modo de pago» propio, que no es el de la guía: D40 no los toca. `F/pages/dev/components.vue` también menciona estos componentes: la I lo revisa antes de borrar.
+- `ChangeDispatchGuidePaymentMode` y `DispatchGuideInvoicedRule` siguen como los cita §4.1. `EndForkliftUseCommandHandler` y `ForkliftUse.ChangePaymentMode` son del montacargas, no de la guía: D40 no los toca.
 
 ---
 
