@@ -1,5 +1,7 @@
 # Prompt — Frontend (maquetación) de f08 «La factura» (sprint 12)
 
+> **Ejecutado** el 2026-12-22; ya no es una instrucción.
+
 > **Cómo usarlo:**
 > 1. **Solo cuando el plan esté aprobado y f07 «Facturación: cliente, tipo y cobros» esté fusionado en `develop`** (f07 → f08 → f09; M-203).
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/Frontend/wms`.
