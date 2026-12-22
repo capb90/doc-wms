@@ -1,6 +1,6 @@
 # Plan cerrado — Video tutoriales y manual de uso (sprint 12)
 
-> **Fecha:** 22 de diciembre de 2026. **Estado:** Propuesto; falta la aprobación del usuario.
+> **Fecha:** 22 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-22 («Apruebo el plan»); en ejecución.
 > **Origen:** el usuario, 2026-12-22: «Necesito actualizar los video tutoriales y el manual de uso» y «Prepara el plan», sobre la propuesta de hacer primero lo de los operarios con la rc.13 y el resto después de la rc.14.
 > **Cambio pedido:** 2026-12-22, el usuario pide una sección del manual que compare el sistema anterior con el nuevo (D24 a D27, §4.1).
 > **Base:** `v1.0.0-rc.13` (BE `ede1f193`, FE `beb49472`). La entrega B usa la `v1.0.0-rc.14`, cuando exista.
