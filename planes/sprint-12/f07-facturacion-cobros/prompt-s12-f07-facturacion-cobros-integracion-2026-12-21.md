@@ -1,5 +1,7 @@
 # Prompt — Integración de f07 «Facturación: cliente, tipo y cobros» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción.
+>
 > **Cómo usarlo:**
 > 1. **Solo cuando BE-1, BE-2, BE-3, FE-1 y FE-2 de f07 estén cerradas** en `s12/f07-facturacion-cobros`.
 > 2. Abre una sesión nueva de Claude Code en `code_workspace/` (la I toca los dos repos y `docs`).

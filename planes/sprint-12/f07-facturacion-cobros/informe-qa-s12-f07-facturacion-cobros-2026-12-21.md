@@ -13,7 +13,7 @@
 >
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md`: `admin`, `facturacion` y `c_exterior` en pantalla; `bascula`, `bodega` y `vigilancia` para sembrar por API. Sin contraseñas en este documento.
 > **Datos:** inventados (§7). **Evidencias:** `planes/sprint-12/f07-facturacion-cobros/evidencias/` (prefijo `qa12-f07-NNN-`).
-> **Estado:** los 36 casos en PASA. **Falta la fusión en `develop`.**
+> **Estado:** los 36 casos en PASA. **Fusionada en `develop`** el 2026-12-21 (BE `4aa4e3a3`, FE `ada69b6d`; §9), sin la QA previa del usuario. Sin etiqueta y sin despliegue.
 >
 > **f07 se fusiona sin la QA previa del usuario, por instrucción suya.** La dio el 2026-12-21 en la sesión que orquesta: «necesito dejar el computador encendido esta noche y que los agentes avancen solos esta mientras duermo, el plan esta escrito y las desiciones estan tomadas, solo quiero que se detengan en caso que haya una decisión a nivel de negocio […] las fases se ejecutan en secuencia, ahorita esta la fase f07 cuando termine y se fusione a develop sigue f08 y posterior f09». El usuario hace su QA después, sobre `develop` (§8).
 
@@ -164,4 +164,11 @@ Con `wmsdb`, los dos repos en `develop` y los usuarios de prueba por rol.
 
 ## 9. Cierre
 
-Pendiente: la fusión con `--no-ff` en `develop` de los dos repos, cuando la sesión que orquesta revise este informe.
+La sesión que orquesta revisó la fase I y pidió la fusión el 2026-12-21, sin la QA previa del usuario, por la instrucción suya que cita el encabezado. **La QA del usuario (§8) queda pendiente, sobre `develop`.**
+
+- **`develop`:** no traía nada nuevo (BE `410dcf2c`, FE `5ec4a07a`); la rama ya lo contenía.
+- **CHANGELOG `[Unreleased]`:** en los commits de la fase I, BE `ccb995ac` y FE `70b8dc80`.
+- **Fusión con `--no-ff` y push:** BE `4aa4e3a3`, FE `ada69b6d`. El código de `develop` es idéntico al de la rama probada.
+- **Comprobado en `develop`:** `dotnet build` 0 errores; `Wms.Tests` completa, 4.467 / 4.467; `yarn typecheck` 0 errores. No se repitieron las demás suites: el código no cambió desde §1.
+- **Queda abierta** la pregunta O-1 (§6), que la sesión que orquesta le hace al usuario.
+- La rama `s12/f07-facturacion-cobros` se conserva en los dos repos.
