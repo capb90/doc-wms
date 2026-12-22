@@ -14,7 +14,7 @@
 >
 > **Usuarios:** los de prueba por rol de `Frontend/wms/README.md`. Sin contraseñas en este documento.
 > **Datos:** inventados (§7). **Evidencias:** `planes/sprint-12/f09-alertas-acciones/evidencias/` (prefijo `qa12-f09-NNN-`).
-> **Estado:** QA del agente terminada: 22 casos en PASA. 007 y 009 van por prueba de integración, como pide el plan, y una parte de 017 se vio con una respuesta simulada. **Pendiente la fusión.**
+> **Estado:** QA del agente terminada: 22 casos en PASA. 007 y 009 van por prueba de integración, como pide el plan, y una parte de 017 se vio con una respuesta simulada. **Fusionada en `develop`** el 2026-12-22 (BE `0bea3989`, FE `eb2b2e18`; §9), sin la QA previa del usuario. Sin etiqueta y sin despliegue.
 >
 > **f09 se fusiona sin la QA previa del usuario, por instrucción suya del 2026-12-21:** «que los agentes avancen solos … solo quiero que se detengan en caso que haya una decisión a nivel de negocio». El usuario hace su QA en la mañana, sobre `develop` (§8).
 
@@ -169,6 +169,15 @@ Con `wmsdb`, los dos repos en `develop` y los usuarios de prueba por rol.
 
 ## 9. Cierre
 
-- **QA del agente en PASA; pendiente la fusión** en `develop`, que hace la sesión que orquesta. Esta fase no tocó `develop`, el CHANGELOG ni staging.
+- **QA del agente en PASA y f09 en `develop`** desde el 2026-12-22, con `--no-ff` y push:
+
+  | Repo | Fusión | Rama |
+  | --- | --- | --- |
+  | Backend | `0bea3989` | `5c8e1d66` (`f2e9107c` y las líneas del `CHANGELOG.md`) |
+  | Frontend | `eb2b2e18` | `f494cb28` (`2b127441` y las líneas del `CHANGELOG.md`) |
+
+- **`develop` después de fusionar:** el árbol de cada repo es idéntico al de su rama, porque `develop` no traía nada nuevo. Lo único que cambió desde las suites de §1 es el `CHANGELOG.md`; por eso no se repitieron.
+- **Antes de fusionar,** la sesión que orquesta f09 revisó los cambios de BE-1 y FE-1 contra el plan y las evidencias.
+- **Sin tocar:** staging, etiquetas y `s12/l3-cierre`.
 - **Los cinco cambios al hub de §11.1 del plan no se aplicaron:** esperan el «sí» del usuario.
 - **Pendiente del usuario:** su QA (§8), O-1 a O-3 y los cambios de §11.1.

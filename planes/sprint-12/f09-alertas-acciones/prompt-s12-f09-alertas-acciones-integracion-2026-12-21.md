@@ -9,7 +9,7 @@
 > **Plan:** `docs/planes/sprint-12/f09-alertas-acciones/plan-cerrado-s12-f09-alertas-acciones-2026-12-21.md`.
 > **Esfuerzo recomendado:** Alto.
 >
-> Al terminar la I (con la fusión), el agente agrega aquí «**Ejecutado** el AAAA-MM-DD; ya no es una instrucción» (plan maestro §5.4).
+> **Ejecutado** el 2026-12-22; ya no es una instrucción. Fusionado sin la QA previa del usuario, por instrucción suya del 2026-12-21; los cambios al hub de §11.1 no se aplicaron, porque aún no los aprueba.
 
 ---
 
