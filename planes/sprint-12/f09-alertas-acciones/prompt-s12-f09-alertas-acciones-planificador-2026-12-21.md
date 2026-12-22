@@ -1,5 +1,7 @@
 # Prompt — Planificación de f09 «Alertas y acciones visibles» (sprint 12)
 
+> **Ejecutado** el 2026-12-21; ya no es una instrucción. Plan cerrado aprobado: `planes/sprint-12/f09-alertas-acciones/plan-cerrado-s12-f09-alertas-acciones-2026-12-21.md`.
+>
 > **Cómo usarlo:**
 > 1. Abre una sesión nueva de Claude Code en `code_workspace/`. Necesita leer `docs/` (main), `Backend/wms-api` y `Frontend/wms`, los dos en `develop`.
 > 2. Copia el bloque de abajo.
