@@ -515,7 +515,7 @@ Datos inventados, creados en local. Los correos se leen en un sumidero SMTP loca
 | BE-1 | Backend, A | D7 a D17; migración de §5 | Compuertas §6.1 del plan maestro; el recorrido de D11 en verde; migración como §5 | Pendiente |
 | BE-2 | Backend, A | D23 a D34; Anexo A, salvo A.4 | §6.1; suite de integración completa; una lista de los comandos que ahora mandan motivo | Pendiente |
 | BE-3 | Backend, A | D35 a D46; Anexos A.4 y B; contratos 01 a 04; retiro de `audit-logs` | §6.1; una prueba por endpoint y error | Pendiente |
-| FE-1 | Frontend, A | D18 a D22 | Compuertas §6.2 del plan maestro; `yarn build` | Pendiente |
+| FE-1 | Frontend, A | D18 a D22 | Compuertas §6.2 del plan maestro; `yarn build` | Hecha el 2026-12-22 |
 | FE-2 | Frontend, A | Pantalla de Auditoría, según los cinco tableros | §6.2; lista de revisión de patrones | Pendiente |
 | I-1 | Integración, A | Conecta 01 a 04; menú; borra la columna A de §4.3; QA 001 a 032; informe A | §6.3 del plan maestro; suites completas | Pendiente |
 | BE-4 | Backend, B | D47 a D56 y D61; contratos 05 y 06 | §6.1; cuadre con Facturación anual y con los saldos | Pendiente |
@@ -605,7 +605,7 @@ La decisión se registró el 2026-12-22, con el «sí» del usuario («Registrar
 | BE-1 | Pendiente | — | — |
 | BE-2 | Pendiente | — | — |
 | BE-3 | Pendiente | — | — |
-| FE-1 | Pendiente | — | — |
+| FE-1 | Hecha el 2026-12-22 | FE `e1bb03bd` | Typecheck 0; filtro de §6, de 241 a 260 pruebas; lint, 5 avisos antes y después; `yarn build` con código 0. Lista de revisión de patrones: cumple en 8, 17, 22, 23 y 24; lo demás no aplica, porque la fase no crea pantallas. `AppRightMenu.vue` no cambió: ya filtra por rol. La conexión en tiempo real se abre ahora después de leer `user/me`, para todos los roles. El cambio de contraseña pendiente va antes que «Acceso Denegado» (`DEC-002`). Citas movidas: `menu-model.ts:267` a `:273` y `auth.global.ts:64` a `:70`. **Para I-1:** probar con el API el ingreso y la conexión del Auditor, abrir los tres diálogos de §3.4 (QA12-F10-012) y vaciar `PENDING_REMOVAL` y `PENDING_REMOVAL_ROUTE` de `audit-mentions.spec.ts` al borrar la auditoría vieja. **Para I-2:** el inicio del Auditor se cambia en `ROLE_DEFAULT_ROUTES`, con sus pruebas |
 | FE-2 | Pendiente | — | — |
 | I-1 | Pendiente | — | — |
 | BE-4 | Pendiente | — | — |
