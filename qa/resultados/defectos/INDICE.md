@@ -32,7 +32,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-22 en el ensayo de los videos de Vigilancia (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-050 (severidad por definir, Vigilancia deja salir un camión pesado y sin cobrar), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Báscula (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-051 (TRIVIAL, la nota del repesaje menciona un motivo que ya no se pide), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Bodega (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-052 (TRIVIAL, una recepción anulada muestra una diferencia que no hubo), estado «Nuevo».
-> Actualizado el 2026-12-22 en el ensayo de los videos de Comercio Exterior (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-053 (MAJOR, «Ingresos por producto» nunca trae resultados), DEF-F11-054 (MAJOR, «Ajustar cantidad» guarda pero dice que falló) y DEF-F11-055 (MINOR, «Contado» muestra lo declarado). Corregidos el mismo día en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`); falta la QA del usuario y la fusión en `develop`.
+> Actualizado el 2026-12-22 en el ensayo de los videos de Comercio Exterior (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-053 (MAJOR, «Ingresos por producto» nunca trae resultados), DEF-F11-054 (MAJOR, «Ajustar cantidad» guarda pero dice que falló) y DEF-F11-055 (MINOR, «Contado» muestra lo declarado). Corregidos el mismo día en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`) y fusionados en `develop` (FE `c15e5346`, BE `6f96aebe`); falta desplegarlos a staging.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
