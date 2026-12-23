@@ -4,6 +4,7 @@
 Uso:
     python generar_manual.py                              # ../Manual_Usuario_WMS.pdf con todos los capítulos
     python generar_manual.py --capitulos 02 --salida x.pdf   # solo esos capítulos
+    python generar_manual.py --publico                       # el de la Ayuda, sin el capítulo 13
 
 Requiere markdown y weasyprint (venv ~/.venvs/guiones-wms; ver docs/videos/guiones/generar-pdf.md).
 
@@ -23,6 +24,10 @@ import markdown
 
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parent / "Manual_Usuario_WMS.pdf"
+# La Ayuda (/ayuda) se abre sin iniciar sesión: su manual no lleva el capítulo escrito para la gerencia.
+# Queda fuera de git; lo toma `npm run catalogo` de Frontend/wms/tools/video-tutoriales.
+SALIDA_PUBLICA = AQUI.parents[2] / "video-tutoriales-trabajo/salida/Manual_Usuario_WMS_publico.pdf"
+NO_PUBLICOS = {"13"}
 FUENTE_LETRA = '"Helvetica Neue", Helvetica, Arial, sans-serif'
 
 CSS = """
@@ -128,10 +133,16 @@ def capitulo(ruta: Path) -> str:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--capitulos", nargs="*", help="Prefijos de los capítulos (p. ej. 02 03); sin esto, todos")
-    p.add_argument("--salida", type=Path, default=SALIDA)
+    p.add_argument("--salida", type=Path)
+    p.add_argument("--publico", action="store_true", help="La versión de la Ayuda, sin los capítulos internos")
     args = p.parse_args()
+    args.salida = args.salida or (SALIDA_PUBLICA if args.publico else SALIDA)
     meta = leer_portada()
     rutas = [r for r in sorted(AQUI.glob("[0-9][0-9]-*.md")) if r.name != "00-portada.md"]
+    if args.publico:
+        rutas = [r for r in rutas if r.name[:2] not in NO_PUBLICOS]
+        if args.salida.resolve() == SALIDA:
+            p.error("--publico no puede escribir el PDF oficial, que lleva todos los capítulos")
     if args.capitulos:
         rutas = [r for r in rutas if r.name[:2] in args.capitulos]
         if args.salida == SALIDA:
