@@ -1,7 +1,7 @@
 # Plan cerrado — Ajuste de f10: lista de expedientes por período en Auditoría (sprint 12)
 
 > **Fecha:** 2026-12-22
-> **Estado:** Propuesto. Espera el «sí» del usuario y su respuesta a P1 (§2.2).
+> **Estado:** Aprobado por el usuario el 2026-12-22 («Sí, los cuatro»: P1 = A). Ejecutado ese día; falta unirlo a la rama de f10 y la QA del usuario.
 > **Origen:** QA del usuario sobre f10, textual: «Al ingresar lo primero que veo es la tabla vacia, y para hacer una busqueda debo saber el numero completo del deposito. propongo que se liste los depositos por día, semana, mes, al menos del ultimo mes para facilitar la busqueda.»
 > **Base:** rama `s12/f10-auditoria-indicadores`, backend `190293bb`, frontend `afcf3de2`.
 > **Rama:** `s12/f10-listado-auditoria`, en los dos repos. La une a la de f10 la sesión que lanzó este ajuste.
@@ -38,6 +38,8 @@
 Sin «Exportar»: nadie lo pidió. Boceto, con datos inventados: `evidencias/boceto-listado-auditoria.png`.
 
 ### 2.2. Pregunta para el usuario
+
+**Respuesta (2026-12-22): A, los cuatro con lista.**
 
 **P1. ¿Qué se ve al entrar a los otros tres tipos?** Hoy pasa lo mismo: salen vacíos.
 
@@ -128,4 +130,15 @@ En el navegador, contra el API real, a 1440 y 375 px, en claro y oscuro.
 
 **Fuera de alcance:** exportar la lista, cambiar la historia del expediente y los dos commits de `develop` que f10 todavía no trae.
 
-**Registro de ejecución:** pendiente.
+**Registro de ejecución (2026-12-22):**
+
+| Fase | Commit | Resultado |
+| --- | --- | --- |
+| BE | `f86c2b6e` | C12-F10-16 y sus pruebas. Medición de D11: la peor mediana fue de 52 ms, así que no hace falta índice |
+| FE | `5722ee9d` | Lista, período, dirección, textos del buscador y guardia |
+| I | — | QA12-F10-052 a 060 en PASA. Informe: `informe-qa-s12-f10-ajuste-listado-auditoria-2026-12-22.md` |
+
+Diferencias con el plan:
+
+- También cambió `WeighbridgeHistoryRules.StateFilter`: recibe el nombre del parámetro, para que el error diga `status` y no `state`. El historial de Báscula no cambia.
+- En el celular, la barra del período va en su propia tarjeta. Sobre el fondo gris de la página, los botones no se distinguían.
