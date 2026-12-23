@@ -82,7 +82,7 @@ Log en `f5/restauracion-log.txt`.
 | --- | --- |
 | Guía de pruebas para la fase 2 (cuentas sin contraseñas, avisos, PRF-002 con un camión que registra el propio operario de báscula) | `planes/sprints-anteriores/migracion-staging/resultados/guia-pruebas-operarios.md` |
 | Nota para los operarios, con el depósito «Por vehículo» y el mínimo de $ 257.600 | `manuales/nota-operarios-fase-2-2026-12-09.md` |
-| Videos y manuales desactualizados (D25) | `videos/videos-desactualizados-fase-2-2026-12-09.md` |
+| Videos y manuales desactualizados (D25) | `archivo/videos/videos-desactualizados-fase-2-2026-12-09.md` |
 | Dudas y preguntas para los operarios, por rol y aparte las de Facturación (D27) | `planes/sprints-anteriores/migracion-staging/resultados/preguntas-operarios-fase-2-2026-12-09.md` |
 
 ## 6. Hallazgos

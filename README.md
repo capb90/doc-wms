@@ -42,7 +42,7 @@ Si el código contradice una decisión, no «corrijas» ninguno de los dos sin p
 | `levantamiento-2026-12/` | Visita de diciembre de 2026 (cierre de la capacitación con los operarios): hallazgos, consolidación y análisis funcional del sprint 12 (índice en su `README.md`) |
 | `qa/` | Campaña QA: plan, casos, plan de corrección, informes, fichas de defecto y evidencias (índice en `qa/README.md`) |
 | `videos/` | Guiones y plan de producción de los video tutoriales |
-| `manuales/` | Manuales de usuario (revisa su aviso de vigencia) |
+| `manuales/` | Manual de usuario (`Manual_Usuario_WMS.pdf`; se genera de los capítulos de `manual-usuario/`) y hojas de apoyo |
 | `cliente/` | Formatos impresos y diagramas originales del cliente |
 | `plantillas/` | Plantillas de prompt para agentes |
 | `archivo/` | Prompts ejecutados y documentos superados. Solo como historia |

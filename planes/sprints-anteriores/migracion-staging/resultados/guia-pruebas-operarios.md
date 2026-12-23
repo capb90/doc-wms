@@ -36,7 +36,7 @@ Todos ven además **Notificaciones**, **Trazabilidad**, el lector de etiquetas (
 4. **106 depósitos migrados no tienen cliente o tipo de mercancía.** No empiezan período de almacenamiento hasta que Comercio Exterior o Facturación se los asignen. Facturación ve el aviso arriba de **Pendientes**, con el botón **«Ver depósitos»**.
 5. **Un depósito migrado con tarifa «Por vehículo» factura el mínimo** de Importación, $ 257.600 con IVA, y la línea trae una **advertencia**. Ver §9.
 6. **La tasa de la semana, los prefijos y los umbrales de alertas** los fijó el administrador en pantalla. La tasa de la semana del 08 al 14/12/2026 es $ 3.487,30. La consulta automática de la TRM está **apagada** en staging.
-7. **El Centro de ayuda (`/ayuda`) no tiene videos.** Los videos eran de la versión anterior y se retiraron. La lista de lo desactualizado está en `videos/videos-desactualizados-fase-2-2026-12-09.md`.
+7. **El Centro de ayuda (`/ayuda`) no tiene videos.** Los videos eran de la versión anterior y se retiraron. La lista de lo desactualizado está en `archivo/videos/videos-desactualizados-fase-2-2026-12-09.md`.
 8. **Cuando invente un documento** (carta porte, manifiesto, número de levante, N.º SIIGO, referencia de pago), **use el prefijo `PRAC-`**. Ejemplo: `PRAC-CP-0001`.
 9. **Si olvida su contraseña,** pídale al administrador que se la restablezca.
 

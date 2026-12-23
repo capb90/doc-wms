@@ -559,7 +559,7 @@ Fase 13 de `planes/sprints-anteriores/plan-cerrado-brechas-paridad-p1-2026-10-23
 - **Quedan fuera:**
   - PRF-002 (`DEC-042`);
   - FA-MIG-013 y el corte real (`DEC-040`);
-  - regrabar los videos (`videos/videos-desactualizados-dec-029.md` y `videos/videos-desactualizados-dec-057.md`);
+  - regrabar los videos (`archivo/videos/videos-desactualizados-dec-029.md` y `archivo/videos/videos-desactualizados-dec-057.md`);
   - las tareas de Facturación de `DEC-029`;
   - los casos de `DEC-057` y `DEC-058` del §16.4: no ejecutados, porque el alcance de la fase lo fijó el usuario con el prompt.
 - **Avisos que da el usuario después del reinicio**, cuando los operarios entren:

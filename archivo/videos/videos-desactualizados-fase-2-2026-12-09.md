@@ -1,5 +1,7 @@
 # Videos y manuales que la fase 2 deja desactualizados
 
+> **Archivado el 2026-12-23.** Los videos y los manuales de esta lista se rehicieron en el sprint 12: `planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md`.
+
 > **Fecha:** 09/12/2026. **Origen:** plan cerrado del despliegue final, F5, paso 3 (`planes/sprint-11/despliegue-final/plan-cerrado-despliegue-final-fase-2-2026-12-03.md`, `DEC-106`, D25).
 > **Código de referencia:** el desplegado en staging, Backend `develop` `f1b9f98e` · Frontend `develop` `2c007c1`.
 > **Cómo se hizo:** comparando los títulos de `videos/guiones/guiones-video-tutoriales.md` y los manuales de `manuales/` con las pantallas que se recorrieron en staging el 09/12/2026 (QA-DF-04 a 07). No se volvieron a ver los videos ni se revisó cada subtítulo: la tarea de regrabación hace ese detalle.

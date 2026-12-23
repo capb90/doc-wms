@@ -4,7 +4,7 @@
 > **Origen:** el usuario, 2026-12-22: «Necesito actualizar los video tutoriales y el manual de uso» y «Prepara el plan», sobre la propuesta de hacer primero lo de los operarios con la rc.13 y el resto después de la rc.14.
 > **Cambio pedido:** 2026-12-22, el usuario pide una sección del manual que compare el sistema anterior con el nuevo (D24 a D27, §4.1).
 > **Base:** `v1.0.0-rc.13` (BE `ede1f193`, FE `beb49472`). La entrega B y el repaso de la A usan la `v1.0.0-rc.15` (BE `4fab773c`, FE `e1cc8641`), que incluye la rc.14.
-> **Reemplaza,** al ejecutarse, a `videos/videos-desactualizados-fase-2-2026-12-09.md` y a las dos listas anteriores.
+> **Reemplaza,** al ejecutarse, a `archivo/videos/videos-desactualizados-fase-2-2026-12-09.md` y a las dos listas anteriores.
 > **Rutas:** relativas a `code_workspace/`. Prefijos: `D/` = `docs/`; `V/` = `Frontend/wms/tools/video-tutoriales/`; `T/` = `video-tutoriales-trabajo/` (fuera de git).
 
 ---
@@ -13,7 +13,7 @@
 
 | Pieza | Hoy | Fuente |
 | --- | --- | --- |
-| Videos | 81, grabados en octubre. La lista del 2026-12-09 da 80 por desactualizados, del todo o en parte, y el 0.3 por revisar. No incluye lo que cambió de la rc.1 a la rc.13 | `D/videos/videos-desactualizados-fase-2-2026-12-09.md`; `Frontend/wms/CHANGELOG.md` |
+| Videos | 81, grabados en octubre. La lista del 2026-12-09 da 80 por desactualizados, del todo o en parte, y el 0.3 por revisar. No incluye lo que cambió de la rc.1 a la rc.13 | `D/archivo/videos/videos-desactualizados-fase-2-2026-12-09.md`; `Frontend/wms/CHANGELOG.md` |
 | Guiones | 81 guiones de la versión 2.0 (octubre) | `D/videos/guiones/guiones-video-tutoriales.md` |
 | Herramientas | Graban, ponen la voz y los subtítulos, montan y publican. Sirven; sus scripts por video apuntan a pantallas anteriores | `V/README.md` |
 | Preparación de datos | Hay que rehacerla en gran parte: la rc.13 ya no tiene varias rutas que usa, como las órdenes de cargue, los acuerdos, los impuestos, la llegada a Bodega, y aprobar o enviar facturas | `V/siembra/datos.mjs` contra los controladores de la rc.13 |
@@ -279,8 +279,8 @@ Cada fase entrega los guiones, los videos y el capítulo de su módulo. El usuar
 | V4 | Comercio Exterior (14) y capítulo 5 | Ídem | Hecha y aprobada por el usuario el 2026-12-22 |
 | V5 | Facturación (14) y capítulo 6; cierre de la entrega A | Ídem, y fusión autorizada | Hecha y aprobada por el usuario el 2026-12-22; entrega A fusionada en `develop` ese día (FE `521a1747`) |
 | V6 | Con la rc.15 lista: ensayo de los 51 y regrabación de lo que cambió | Los 51 pasan sobre la rc.15 | Hecha el 2026-12-23 |
-| V7 | Tarifas (8), Configuración y administración (8), y capítulos 7 y 8 | Ídem V1 | Hecha el 2026-12-23; en revisión del usuario |
-| V8 | Introducción (6), capítulos 1 y 9 a 13, PDF completo y cambio en `/ayuda`; cierre de la entrega B | Ídem, y fusión autorizada | En ejecución |
+| V7 | Tarifas (8), Configuración y administración (8), y capítulos 7 y 8 | Ídem V1 | Hecha y aprobada por el usuario el 2026-12-23 |
+| V8 | Introducción (6), capítulos 1 y 9 a 13, PDF completo y cambio en `/ayuda`; cierre de la entrega B | Ídem, y fusión autorizada | Hecha el 2026-12-23; en revisión del usuario. Falta su autorización para fusionar la entrega B |
 | V9 | Publicación: bucket (usuario), subida, despliegue y prueba de `/ayuda` | Un video y el manual abren desde staging | Espera V8 y el «sí» del usuario |
 
 V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anterior.
@@ -342,3 +342,4 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 | V5 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 3.1 a 3.14 y capítulo 6 completo (`T/salida/manual-capitulo-6-facturacion.pdf`). Con ellos están los 51 videos de la entrega A. El manual viejo de Facturación pasó a `D/archivo/manuales/` (D18). El 3.1 y la sección 6.1 explican los períodos y las fórmulas según el código, no según los avisos de pantalla. Hallazgos: `DEF-F11-056` (el aviso de depósitos sin tipo dice que no inician período, y sí lo inician) y `DEF-F11-057` («días en bodega» cuenta los días del período abierto), triviales y sin corregir en este frente. El aviso del 056 se ve en el 3.5, pero la narración no lo repite: si se corrige, hay que regrabar ese video. Con la aprobación del usuario, la entrega A (`s12/videos-manual`) quedó fusionada en `develop` el mismo día (FE `521a1747`), sin publicar videos |
 | V6 | 2026-12-23 | FE `s12/videos-manual`; docs, este commit | Los 51 videos de la entrega A pasan el ensayo sobre la `v1.0.0-rc.15`. Cambió el contenido de 12 y se regrabaron: 3.1, 3.2, 3.4, 3.5, 3.6, 3.7, 3.11 y 3.12 (la lista de Almacenamiento dice «Período: N días»), 5.5 y 5.9 (la nota del repesaje), 5.10 y 6.8 (una recepción anulada ya no muestra diferencia). Se cambiaron sus capturas y los textos de las secciones 6.2 y 6.5. También se corrigió la 6.13: el bloqueo por cartera es automático, pero hay otro que se pone a mano (sección 8.3). El usuario pidió encadenar V7 y V8 sin esperar («cuando termines V6, sigue con V7»; «cuando termines V7, sigue con V8») |
 | V7 | 2026-12-23 | FE `s12/videos-manual`; docs, este commit | Videos 2.1 a 2.8 y 1.1 a 1.8, sobre la `v1.0.0-rc.15`, con los capítulos 7 (`T/salida/manual-capitulo-7-tarifas.pdf`) y 8 (`T/salida/manual-capitulo-8-configuracion-administracion.pdf`). Las plantillas de Excel de los videos 1.3 y 2.8 se descargan del sistema y se llenan con datos de ejemplo. Hallazgo: `DEF-F11-059` («Bloqueado hasta» no reactiva la cuenta cuando pasa la fecha), sin corregir en este frente; la sección 8.2 explica qué hacer |
+| V8 | 2026-12-23 | FE `s12/videos-manual` (`eaf5359d`); docs, este commit | Videos 0.1 a 0.6 y capítulos 1 y 9 a 13. Con ellos están los 73 videos (77 min, 385 MB) y el manual completo: `D/manuales/Manual_Usuario_WMS.pdf`, 197 páginas, que reemplaza el de julio. PDF de guiones regenerado. D22 hecho y probado en local con el catálogo completo: 73 videos disponibles, búsqueda, reproducción, enlace «Manual de uso (PDF)» y vista de celular. Las tres listas de videos desactualizados pasan a `D/archivo/videos/`. El capítulo 13 espera la revisión del usuario antes de entregarse al cliente (§7) |

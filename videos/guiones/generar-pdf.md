@@ -34,10 +34,10 @@ DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib ~/.venvs/guiones-wms/bin/python gen
 
 ## Qué produce
 
-- Tamaño carta, con portada, «Registro de cambios», «Índice de videos» (con números de página), la sección A y las series en orden de grabación por bloques (1, 2, 4, 5, 6, 7, 3 y 0).
+- Tamaño carta, con portada, «Registro de cambios», «Índice de videos» (con números de página) y las series en orden (0 a 7).
 - Encabezado: «Bodegas Asociadas · Centro de Ayuda» y «Versión … · …».
 - Pie: «Guiones de Video Tutoriales · Centro de Ayuda — Sistema WMS» y «Página N de M».
-- **Cada guion se mantiene entero en una página** (`break-inside: avoid`). Las tablas largas de la sección A repiten su encabezado y no cortan filas.
+- **Cada guion se mantiene entero en una página** (`break-inside: avoid`).
 
 ## Reglas del Markdown que el script exige
 

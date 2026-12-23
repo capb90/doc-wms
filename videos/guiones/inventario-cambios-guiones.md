@@ -235,7 +235,7 @@
 
 ## 8. Terminología de `DEC-029` en los guiones (2026-10-25)
 
-> **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md` (D1–D5, D8), fase 3. Código de referencia: Backend `dafd573` / Frontend `d838535`. Los videos publicados que quedan desactualizados están en `videos/videos-desactualizados-dec-029.md`; se regraban en una tarea aparte.
+> **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md` (D1–D5, D8), fase 3. Código de referencia: Backend `dafd573` / Frontend `d838535`. Los videos publicados que quedan desactualizados están en `archivo/videos/videos-desactualizados-dec-029.md`; se regraban en una tarea aparte.
 
 | Guiones | Qué cambió en el guion | Plan DEC-029 |
 |---|---|---|

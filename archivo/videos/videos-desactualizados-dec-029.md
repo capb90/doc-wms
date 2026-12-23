@@ -1,5 +1,7 @@
 # Videos publicados que `DEC-029` deja desactualizados
 
+> **Archivado el 2026-12-23.** Los videos y los manuales de esta lista se rehicieron en el sprint 12: `planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md`.
+
 > **Fecha:** 25 de octubre de 2026. **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-029-fob-cif-2026-10-25.md`, D8 y §4.
 > **Código de referencia:** Backend `develop` `dafd573` · Frontend `develop` `d838535`.
 > **Publicación revisada:** `video-tutoriales-trabajo/salida/publicacion/` (81 subtítulos `.vtt`, sin `.srt`). Solo lectura: no se editan los `.vtt` ni los videos publicados.

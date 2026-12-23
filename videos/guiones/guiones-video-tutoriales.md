@@ -20,7 +20,7 @@ Fuente editable de los guiones. Convenciones del archivo:
 
 ## Registro de cambios
 
-**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los guiones se agregan aquí serie por serie, a medida que se producen.
+**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los 73 se grabaron sobre la v1.0.0-rc.13 y la v1.0.0-rc.15.
 
 ## Serie 0 · Introducción
 
@@ -65,7 +65,7 @@ Para todas las personas que usan el sistema. Se ve primero, antes de los videos 
 **Duración:** 0:50 · **Rol:** Todos
 
 **OBJETIVO** · Usar los botones que están siempre arriba.
-**GRABA CON** · `video.admin` (C1).
+**GRABA CON** · `video.comext` (C5).
 **REQUISITOS** · Un aviso, por lo menos.
 
 | # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |

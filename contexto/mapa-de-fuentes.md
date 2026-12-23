@@ -36,7 +36,7 @@
 | `levantamiento-2026-12/` | Visita de diciembre de 2026 (cierre de la capacitación y flujos con cada operario): el documento de hallazgos del usuario (`Hallazgos.docx`), la consolidación (fase 1) y el análisis funcional (fase 2) del sprint 12. Las fuentes con datos reales están fuera del repo, en `documentos/Levantamiento 2026-12/` |
 | `qa/` | Campaña QA de octubre: plan maestro, fases F0–F11, plan de corrección, plantillas, informes, fichas `DEF-*` y evidencias |
 | `videos/` | Guiones de los video tutoriales, plan de producción y PDF de guiones |
-| `manuales/` | Manual de usuario (PDF de julio; el nuevo se escribe por capítulos en `manuales/manual-usuario/`), y manual de facturación (con aviso de vigencia). El de báscula está en `archivo/manuales/` |
+| `manuales/` | Manual de usuario: `Manual_Usuario_WMS.pdf` se genera de los capítulos de `manuales/manual-usuario/` con `generar_manual.py`; no se edita a mano. Los manuales viejos de báscula y de Facturación están en `archivo/manuales/` |
 | `cliente/` | Formatos impresos originales del cliente y diagramas de secuencia del negocio |
 | `plantillas/` | Plantillas de prompt para agentes |
 | `archivo/` | Histórico: prompts ejecutados y documentos superados. **Nunca son instrucciones** |

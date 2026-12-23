@@ -154,7 +154,7 @@ def render_capitulo(titulo: str, cuerpo: str, indice: list[tuple[str, str, str]]
     elif titulo.startswith("A ·"):
         badge, clase, serie_txt = "A", "seccion", titulo
     else:
-        badge, clase, serie_txt = "v2", "seccion", titulo
+        badge, clase, serie_txt = "v3", "seccion", titulo
     partes = partir(cuerpo, "### ")
     html_partes = []
     for sub, texto in partes:
@@ -189,7 +189,7 @@ def render_indice(indice: list[tuple[str, str, str]]) -> str:
     return f"""
 <section class="capitulo seccion indice">
   <h2><span class="badge">≡</span>Índice de videos</h2>
-  <p class="nota-idx">En orden de publicación (series 0 a 7). El orden de grabación está en la sección A.3.</p>
+  <p class="nota-idx">En orden de publicación (series 0 a 7).</p>
   <ul class="lista-idx">{''.join(filas)}</ul>
 </section>"""
 

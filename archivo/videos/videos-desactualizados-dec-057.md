@@ -1,5 +1,7 @@
 # Videos publicados que `DEC-057` y `DEC-058` dejan desactualizados
 
+> **Archivado el 2026-12-23.** Los videos y los manuales de esta lista se rehicieron en el sprint 12: `planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md`.
+
 > **Fecha:** 26 de octubre de 2026. **Origen:** `planes/sprints-anteriores/plan-cerrado-dec-057-hallazgos-operarios-2026-10-26.md`, §7.
 > **Código de referencia:** Backend `develop` `a8d06dd` · Frontend `develop` `18f79f1`. El §5 (`DEC-058`, agregado el 2026-10-26 por `planes/sprints-anteriores/plan-cerrado-correccion-dec-057-2026-10-26.md` §6) se revisó contra Backend `911399c` · Frontend `e1e871a`.
 > **Publicación revisada:** `video-tutoriales-trabajo/salida/publicacion/` (subtítulos `.vtt` de las series 3, 5 y 7). Solo lectura: no se editan los `.vtt` ni los videos publicados.

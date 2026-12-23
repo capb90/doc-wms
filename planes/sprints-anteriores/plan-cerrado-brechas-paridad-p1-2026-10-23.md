@@ -1378,7 +1378,7 @@ Sus cambios van en este despliegue. Lo que esto suma a §16.1–§16.3:
 - **Fuera de esta fase:**
   - PRF-002 (`DEC-042`);
   - FA-MIG-013 y el corte real (`DEC-040`);
-  - regrabar los videos (`videos/videos-desactualizados-dec-029.md` y `videos/videos-desactualizados-dec-057.md`, que incluye `DEC-058` en su §5);
+  - regrabar los videos (`archivo/videos/videos-desactualizados-dec-029.md` y `archivo/videos/videos-desactualizados-dec-057.md`, que incluye `DEC-058` en su §5);
   - las tareas de Facturación de `DEC-029`.
 - **Registro al terminar:**
   - la sección de staging en el informe;
