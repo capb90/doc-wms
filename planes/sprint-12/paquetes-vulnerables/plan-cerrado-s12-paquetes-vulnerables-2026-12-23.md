@@ -1,7 +1,7 @@
 # Plan cerrado — Paquetes y runtime con vulnerabilidades conocidas (sprint 12)
 
 > **Fecha:** 2026-12-23
-> **Estado:** En ejecución. Aprobado por el usuario el 2026-12-23. Fase 1 cerrada (BE `adc276c7`); faltan las fases 2 y 3 (§6).
+> **Estado:** En ejecución. Aprobado por el usuario el 2026-12-23. Fases 1 y 2 cerradas (BE `adc276c7`); faltan la QA del usuario y la fase 3 (§6).
 > **Origen:** avisos NU1902 y NU1903 al compilar la `v1.0.0-rc.16`, anotados antes como «fuera de alcance».
 > **Base:** `develop`, backend `d09d78b1` (`v1.0.0-rc.16`). El frontend no cambia.
 > **Rama:** `s12/paquetes-vulnerables`, solo en el backend.
@@ -127,3 +127,23 @@ En una copia del repo fuera del proyecto, con D2 a D7 aplicadas:
 
 - **Contenedor de prueba:** la imagen `linux/amd64`, contra una base desechable con todas las migraciones, arranca y responde: versión 200, clave equivocada 400, inicio de sesión correcto, `user/me` 200 con token y 401 sin él, facturas 200, negociación de las notificaciones 200 y Swagger 404.
 - **Sin comprobar:** no se construyó la imagen de `Wms.Api/Dockerfile` (`sdk:10.0.405`), que staging no usa. Las suites corrieron sobre el runtime 10.0.2 del Mac.
+
+**Fase 2, cerrada el 2026-12-23.** Sin cambios de código. La imagen de la fase 1 (`linux/amd64`, 10.0.16) corrió contra una base desechable y un correo local: en Production para la sesión y la app, y en Development para Swagger. El frontend fue el de `develop`.
+
+| Caso | Resultado |
+| --- | --- |
+| Entrar, con clave equivocada y con un usuario que no existe | PASA: 200; 400 «Credenciales inválidas» en los dos |
+| Renovar la sesión y salir | PASA: al salir, el token y la renovación anteriores dan 401 |
+| Cambiar la contraseña | PASA: la débil da 400 con sus motivos; con la nueva, el token y la clave anteriores dejan de servir |
+| Recuperar la contraseña por correo | PASA: el correo llega y su enlace restablece la clave |
+| Sesión abierta con la rc.16 | PASA: sigue sirviendo y se renueva en la imagen nueva |
+| Enlace de recuperación enviado por la rc.16 | PASA: sirve en la imagen nueva, con las mismas llaves de DataProtection |
+| Notificaciones en vivo | PASA: por WebSocket; en la app, la campana pasó de 1 a 2 con su aviso, sin recargar |
+| Subir archivos | PASA: vista previa de terceros (Excel) e importación de ciudades en modo de prueba (CSV); sin sesión, 401 |
+| Bajar Excel y PDF | PASA: dos plantillas de Excel y dos reportes en PDF |
+| Respaldo con `pg_dump` 18.7 | PASA |
+| `GET billing/invoices` con varios `Statuses` | PASA |
+| Swagger en Development | PASA: carga «WMS API v1», «Authorize» acepta el token y `GET user/me` responde 200 |
+| Swagger en Production | PASA: 404 |
+
+- **Sin comprobar:** los PDF se verificaron por tipo y tamaño, no a la vista. La base no tenía operación (depósitos, pesajes ni facturas).
