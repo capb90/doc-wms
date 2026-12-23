@@ -1,7 +1,7 @@
 # Plan cerrado — Ajustes de defectos para la `v1.0.0-rc.15` (sprint 12)
 
 > **Fecha:** 2026-12-23
-> **Estado:** Aprobado por el usuario el 2026-12-23, con P1 = A (`DEC-130`).
+> **Estado:** Ejecutado. Aprobado por el usuario el 2026-12-23, con P1 = A (`DEC-130`); QA aprobada y en `develop` con la etiqueta `v1.0.0-rc.15` ese mismo día. Sin desplegar.
 > **Origen:** los ocho defectos «Nuevo» de `qa/resultados/defectos/INDICE.md`. El usuario pidió el plan el 2026-12-23, antes de desplegar la `v1.0.0-rc.14`.
 > **Base:** `develop`, backend `df3256c2` y frontend `54d99c83` (mismo contenido que la `v1.0.0-rc.14`).
 > **Rama:** `s12/ajustes-defectos-rc15`, en los dos repos.
@@ -137,4 +137,5 @@ El backend y el frontend pueden ir a la vez: no tocan los mismos archivos.
 | BE | Hecha el 2026-12-23 | `49bf79b4` | 12 archivos; una prueba ajustada porque contradecía D1 |
 | FE | Hecha el 2026-12-23 | `468b2f01` | 11 archivos |
 | I | Hecha el 2026-12-23 | — | Los diez casos pasan: `informe-qa-ajustes-defectos-rc15-2026-12-23.md`. Defecto nuevo, fuera del plan: `DEF-F11-058` |
-| QA del usuario | Pendiente | — | Con su visto bueno: `CHANGELOG.md`, fusión en `develop` y `v1.0.0-rc.15` |
+| QA del usuario | Aprobada el 2026-12-23 | — | — |
+| Fusión y etiqueta | Hecha el 2026-12-23 | BE `4fab773c`, FE `e1cc8641` | `v1.0.0-rc.15` en los dos repos. Fusiones: BE `905f9985`, FE `f7241364`. Suites completas sobre `develop`: 4975, 1764 y 2597, todas pasan |

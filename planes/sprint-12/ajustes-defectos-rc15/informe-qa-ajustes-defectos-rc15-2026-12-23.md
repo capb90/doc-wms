@@ -3,7 +3,7 @@
 > **Fecha:** 2026-12-23
 > **Plan:** `plan-cerrado-s12-ajustes-defectos-rc15-2026-12-23.md`, aprobado con P1 = A (`DEC-130`).
 > **Rama:** `s12/ajustes-defectos-rc15`. Backend `49bf79b4`, frontend `468b2f01`.
-> **Resultado:** los diez casos pasan en local. Falta la QA del usuario. Sin fusión, sin etiqueta y sin staging.
+> **Resultado:** los diez casos pasan en local. QA del usuario aprobada el 2026-12-23. En `develop` y en la etiqueta `v1.0.0-rc.15` (BE `4fab773c`, FE `e1cc8641`), sin desplegar.
 
 ## 1. Pruebas automáticas
 
@@ -16,6 +16,8 @@
 | `has-pending-model-changes` | — | Sin cambios de modelo |
 
 Después de ajustar la prueba de integración se repitieron su clase y la de la guarda (18 pasan), no la suite completa: el código de la aplicación no cambió.
+
+**Sobre `develop`, antes de la etiqueta:** suites completas otra vez, sin ninguna falla: 4975 unitarias, 1764 de integración y 2597 del frontend.
 
 ## 2. Casos QA
 
