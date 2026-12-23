@@ -20,7 +20,7 @@ La `v1.0.0-rc.15` incluye la `v1.0.0-rc.14`, que no se desplegó aparte.
 
 1. **Respaldo previo:** `fb092e61` (`Manual`, `Succeeded`), a las 09:08, todavía con la `v1.0.0-rc.13`.
 2. **Pasos:** `backend` → `config` → `migrate` → `up` (solo se recreó `wms-api`) → `frontend` → `smoke` (OK; `GET /version` = `1.0.0-rc.15`, commit `4fab773c32ae`).
-3. **Cuenta del Auditor:** en el primer arranque no se creó, porque el correo configurado era el de la cuenta `admin`. El usuario lo cambió, se repitieron `config` y `up`, y la API la creó. Debe cambiar la contraseña en su primer ingreso. **Falta que alguien entre con ella.**
+3. **Cuenta del Auditor:** en el primer arranque no se creó, porque el correo configurado era el de la cuenta `admin`. El usuario lo cambió, se repitieron `config` y `up`, y la API la creó. Debe cambiar la contraseña en su primer ingreso. ~~Falta que alguien entre con ella.~~ **Hecho,** según confirmó el usuario el 2026-12-23.
 
 ## 3. Limpieza
 
@@ -51,5 +51,5 @@ Se borró en el sitio en lugar de recrear la base. Así se conserva lo que los u
 
 ## 5. Antes de probar
 
-- **Tasa semanal:** la última cargada termina el 2026-12-22 y la consulta automática está apagada. Hay que registrar la de esta semana para los cobros sobre el valor en dólares.
+- **Tasa semanal:** la última cargada termina el 2026-12-22 y la consulta automática está apagada. ~~Hay que registrar la de esta semana para los cobros sobre el valor en dólares.~~ **Hecho,** según confirmó el usuario el 2026-12-23.
 - **Catálogos con datos de prueba:** quedaron los creados en pantalla desde el 2026-12-08 (2 terceros, 1 acuerdo, 1 producto, 2 tipos de mercancía y 11 placas).
