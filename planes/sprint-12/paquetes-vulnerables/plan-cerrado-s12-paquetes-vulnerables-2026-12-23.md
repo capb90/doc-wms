@@ -140,10 +140,10 @@ En una copia del repo fuera del proyecto, con D2 a D7 aplicadas:
 | Enlace de recuperación enviado por la rc.16 | PASA: sirve en la imagen nueva, con las mismas llaves de DataProtection |
 | Notificaciones en vivo | PASA: por WebSocket; en la app, la campana pasó de 1 a 2 con su aviso, sin recargar |
 | Subir archivos | PASA: vista previa de terceros (Excel) e importación de ciudades en modo de prueba (CSV); sin sesión, 401 |
-| Bajar Excel y PDF | PASA: dos plantillas de Excel y dos reportes en PDF |
+| Bajar Excel y PDF | PASA: dos plantillas de Excel y dos reportes en PDF, con su logotipo, letra y pie |
 | Respaldo con `pg_dump` 18.7 | PASA |
 | `GET billing/invoices` con varios `Statuses` | PASA |
 | Swagger en Development | PASA: carga «WMS API v1», «Authorize» acepta el token y `GET user/me` responde 200 |
 | Swagger en Production | PASA: 404 |
 
-- **Sin comprobar:** los PDF se verificaron por tipo y tamaño, no a la vista. La base no tenía operación (depósitos, pesajes ni facturas).
+- **Sin comprobar:** la base no tenía operación (depósitos, pesajes ni facturas), así que los reportes salieron vacíos. Esos flujos los cubren las 1766 pruebas de integración de la fase 1.
