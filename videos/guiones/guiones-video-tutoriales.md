@@ -460,3 +460,270 @@ Recepción, montacargas, despachos, inventario y novedades de la mercancía.
 | 6 | Señala el estado y pulsa el ojo («Ver»). | “El estado te dice si la salida ya terminó o si le falta el pesaje en Báscula. Y con el ojo abres todos sus datos.” |
 
 **Cierre:** Ya sabes consultar lo recibido y lo despachado. Con esto terminas la serie de Bodega.
+
+## Serie 7 · Comercio Exterior
+
+Depósitos, levantes, salidas y guías, listas de empaque, abandono y reportes.
+
+### 7.1 · Los depósitos y sus etapas
+**Duración:** 1:14 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Encontrar un depósito y saber en qué etapa va y qué le falta.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Dos depósitos de importación (uno en Borrador y otro Confirmado), uno de exportación y uno de inspección.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Depósitos › Importación`. **Verás:** las pestañas «Borrador», «Confirmado», «Cerrado» y «Anulado». | “Cada carga que llega a la bodega vive en un depósito. Se crea solo, cuando Báscula registra el camión. Aquí están los de importación, separados por estado.” |
+| 2 | Señala el icono de la fila en Borrador. **Verás:** las etapas pendientes. | “Un depósito nuevo queda en Borrador. Pasa el cursor sobre este icono y te dice qué etapas le faltan.” |
+| 3 | Pulsa la pestaña «Confirmado» y abre la flecha de la fila. **Verás:** los pesajes y la mercancía. | “En Confirmado están los que ya tienen todo en regla. La flecha de la fila muestra sus camiones, los pesos y la mercancía.” |
+| 4 | En la fila, pulsa el ojo («Ver depósito»). | “Para trabajar en un depósito, ábrelo con el botón del ojo.” |
+| 5 | Recorre las seis etapas de la barra. **Verás:** cada una con su estado. | “Arriba están las seis etapas: Entradas, Datos principales, Bodega, Amparados, Levantes y Salidas. Cada una te dice si está al día o qué le falta. Haz clic en una para abrirla.” |
+| 6 | Señala el resumen. **Verás:** el cliente, la mercancía y los saldos. | “El resumen se queda siempre a la vista: placas, cliente, documentos, y si las cantidades cuadran.” |
+| 7 | Abre `Comercio Exterior › Depósitos › Exportación` y luego `Comercio Exterior › Depósitos › Inspección`. | “Los depósitos de exportación y de inspección tienen su propia lista y se manejan igual. Solo cambia que no llevan levantes.” |
+
+**Cierre:** Ya sabes encontrar un depósito y leer sus etapas. En el siguiente video vas a completarlo y confirmarlo.
+
+### 7.2 · Completar y confirmar un depósito
+**Duración:** 1:09 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Llenar los datos que faltan y confirmar el depósito.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Depósito de VID101 en Borrador, con la mercancía recibida y sin datos principales.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre el depósito y pulsa «Confirmar». **Verás:** la lista de lo que falta. | “Un depósito se confirma cuando tiene todos sus datos. Presiona Confirmar, y el sistema te dice exactamente qué falta.” |
+| 2 | Pulsa «Ir a Datos principales». | “Cada requisito tiene un botón que te lleva a completarlo. Vamos a los datos principales.” |
+| 3 | Escribe la «Fecha del documento» y el «N.º de manifiesto DIAN». | “El documento ya viene de Báscula. Escribe su fecha y el número del manifiesto de la DIAN.” |
+| 4 | Elige el cliente, el importador y la agencia de aduanas. | “Elige el cliente, el importador y la agencia de aduanas. Escribe unas letras y selecciona de la lista.” |
+| 5 | Escribe el «Valor CPI», elige la «Moneda» y pulsa «Guardar». **Verás:** el aviso de datos guardados. | “Escribe el valor de la mercancía, elige la moneda y guarda.” |
+| 6 | En «Amparados», escribe 600 y pulsa «Guardar». **Verás:** el saldo en cero. | “Ahora, la etapa Amparados. Escribe la cantidad que ampara el documento. Debe ser igual a la que entró, para que el saldo quede en cero. Guarda.” |
+| 7 | Pulsa «Confirmar» y «Confirmar depósito». **Verás:** el depósito en Confirmado. | “Presiona Confirmar otra vez. Ya cumple los requisitos. Confirma el depósito, y queda listo para sus levantes y sus salidas.” |
+
+**Cierre:** El depósito quedó confirmado. En el siguiente video vas a revisar las entradas de sus camiones.
+
+### 7.3 · Entradas y tickets de ingreso
+**Duración:** 1:03 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Corregir los datos de un ingreso, anotar la planilla de envío y reimprimir el tiquete.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Un depósito con dos camiones, VID101 y VID105.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Tickets de ingreso`. **Verás:** un renglón por camión. | “En Tickets de ingreso hay un renglón por cada camión que entró, con su tiquete, sus pesos y su depósito.” |
+| 2 | En la fila de VID105, pulsa «Editar». **Verás:** los datos del ingreso por secciones. | “Si un dato quedó mal, presiona Editar. Se abre todo lo que registró Báscula, por secciones.” |
+| 3 | Corrige el «N.º de manifiesto» y el «P. manifiesto (kg)». | “Corrige lo que haga falta. Aquí cambiamos el número y el peso del manifiesto. La tara no se escribe: el sistema la calcula.” |
+| 4 | Pulsa «Guardar». **Verás:** el aviso «Ingreso corregido». | “Presiona Guardar. El depósito toma los datos nuevos.” |
+| 5 | Abre el depósito, en Entradas. En «Acciones» de VID105, elige «Planilla de envío». | “En la etapa Entradas del depósito están todos sus camiones. En Acciones, Planilla de envío guarda el número que trae cada camión.” |
+| 6 | Escribe el número y pulsa «Guardar». **Verás:** la planilla en la fila. | “Escribe el número y guarda. Sale en la columna Planilla y en el diario de ingresos.” |
+| 7 | En «Acciones», elige «Tiquete» y pulsa «Imprimir». **Verás:** el tiquete de báscula. | “Desde aquí también puedes volver a imprimir el tiquete de báscula, sin pedírselo al operario.” |
+
+**Cierre:** Ya sabes corregir un ingreso. En el siguiente video vas a corregir la mercancía del depósito.
+
+### 7.4 · Corregir la mercancía
+**Duración:** 1:06 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Ajustar la cantidad recibida y corregir los productos del depósito.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Depósito de VID101 en Borrador: 600 sacos declarados y 590 recibidos en Bodega.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Notificaciones`, abre el aviso de la diferencia. **Verás:** 600 declarados y 590 contados. | “Bodega contó diez sacos menos de los declarados, y te llega este aviso. El inventario no cambia solo: lo corriges tú.” |
+| 2 | Abre el depósito, en «Bodega». **Verás:** 590 en «Contado». Pulsa «Ajustar cantidad» y elige el producto. | “Abre el depósito y ve a la etapa Bodega. Ahí ves lo contado. Presiona Ajustar cantidad y elige el producto.” |
+| 3 | Escribe 590 y la observación. | “Escribe la cantidad que de verdad se recibió y explica por qué. Esa explicación queda en el historial de la mercancía.” |
+| 4 | Pulsa «Ajustar». **Verás:** el aviso «Cantidad ajustada» y el inventario en 590. | “Presiona Ajustar. El inventario pasa de seiscientos a quinientos noventa.” |
+| 5 | Abre «Amparados» y pulsa «Agregar producto». | “Si llegó un producto que nadie registró, ve a Amparados y presiona Agregar producto.” |
+| 6 | Elige el producto, el camión y la cantidad, y pulsa «Agregar». **Verás:** el aviso «Producto agregado». | “Elige el producto, el camión en el que llegó y la cantidad. Presiona Agregar.” |
+| 7 | Señala las acciones de una fila. | “En cada fila puedes corregir el producto o quitarlo con un motivo. Todo esto se puede mientras la mercancía no tenga levantes ni salidas.” |
+
+**Cierre:** La mercancía del depósito quedó corregida. En el siguiente video vas a imprimir sus documentos.
+
+### 7.5 · Etiquetas y documentos
+**Duración:** 1:00 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Imprimir la etiqueta, la tarjeta de cada camión y el PDF del depósito.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Un depósito confirmado con dos camiones, VID101 y VID105.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En la lista de importación, pulsa la impresora («Imprimir etiqueta o PDF»). **Verás:** los tres documentos. | “Un depósito tiene tres documentos. Los encuentras juntos con el botón de la impresora, en la fila del depósito.” |
+| 2 | Imprime la etiqueta del depósito. **Verás:** los datos y el código QR. | “La etiqueta identifica la mercancía en la bodega. Trae el número del depósito, sus datos y un código QR.” |
+| 3 | Señala el QR. | “Al escanear ese código con el celular, cualquier usuario abre la ficha del depósito.” |
+| 4 | Imprime la tarjeta de VID105. **Verás:** los datos de ese camión. | “La tarjeta por vehículo muestra solo lo que trajo ese camión. Se imprime una por cada uno.” |
+| 5 | Descarga el PDF del depósito. | “El PDF del depósito es el resumen completo: documentos, terceros, camiones y mercancía. Sirve para el cliente o para el archivo.” |
+| 6 | Abre el depósito y su menú «Acciones». **Verás:** los mismos documentos. | “Dentro del depósito, el botón Acciones tiene los mismos tres documentos.” |
+
+**Cierre:** Ya sabes imprimir los documentos de un depósito. En el siguiente video vas a registrar levantes.
+
+### 7.6 · Levantes
+**Duración:** 1:14 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Registrar los levantes de un depósito y marcarlo como nacionalizado.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Un depósito confirmado con 600 sacos de cebolla, sin levantes.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre el depósito, en «Levantes». **Verás:** los números de levante y una tabla por mercancía. | “El levante es el permiso de la DIAN para retirar la mercancía. Sin él, una importación no puede salir. Se registra en la etapa Levantes.” |
+| 2 | Escribe el número y pulsa «Agregar». | “Primero agrega el número del levante. Si hay varios, agrégalos todos: después los eliges de la lista.” |
+| 3 | En la tabla de la cebolla, completa el levante, la aceptación y el valor en aduanas. | “Cada mercancía tiene su tabla. En la fila nueva escribe el levante, la aceptación y el valor en aduanas. La tasa ya viene puesta.” |
+| 4 | Cambia el peso a 14.000. **Verás:** la cantidad en 300. | “La cantidad y el peso vienen con todo el saldo. Si el levante es parcial, escribe el peso, y el sistema calcula la cantidad.” |
+| 5 | Guarda y registra el segundo levante con lo que falta. **Verás:** el saldo en cero. | “Guarda con este botón o con la tecla Enter. Lo que falta queda propuesto en la fila siguiente, para el otro levante.” |
+| 6 | Activa «Nacionalizado». **Verás:** el estado del depósito. | “Si todo el depósito ya está nacionalizado, activa este interruptor. El estado del depósito cambia de inmediato.” |
+| 7 | Entra a `Comercio Exterior › Levantes`. | “Y en Levantes, en el menú, ves todos los depósitos de importación con lo que ya se nacionalizó y lo que falta.” |
+
+**Cierre:** Ya sabes registrar levantes. En el siguiente video vas a crear una salida.
+
+### 7.7 · Nueva salida por número de depósito
+**Duración:** 1:13 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Crear la salida de una mercancía y emitir su guía.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Depósito de VID101 confirmado y nacionalizado, con 600 sacos. El vehículo VID108, su conductor y la ciudad de destino, ya creados.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Salidas`, pulsa «Nueva salida» y elige «Por número de depósito». | “Para despachar mercancía de la bodega, entra a Salidas y presiona Nueva salida. Elige Por número de depósito.” |
+| 2 | Busca el depósito y agrégalo. | “Busca el depósito por su número, su documento o su cliente. Solo salen los confirmados con mercancía disponible. Puedes agregar varios.” |
+| 3 | En «Mercancía», escribe 300. **Verás:** el nuevo saldo. | “Escribe cuánto sale de cada producto. El sistema calcula el nuevo saldo. Si sale toda, presiona Sacar todo.” |
+| 4 | Elige el vehículo, el conductor y la empresa de transporte. | “Elige el vehículo, el conductor y la empresa de transporte.” |
+| 5 | Elige la ciudad de destino. **Verás:** los días de vigencia de la guía. | “Elige la ciudad de destino. De ella depende hasta cuándo es válida la guía.” |
+| 6 | Pulsa «Confirmar y emitir guía». Elige quién firma. | “Cuando el resumen esté completo, presiona Confirmar y emitir guía. Revisa los datos y di quién firma: el importador o el conductor.” |
+| 7 | Elige «Pendiente por facturar» y emite la guía. **Verás:** el aviso con el número de la guía. | “Escoge si la guía se paga ahora o se factura después, y emítela. La mercancía queda descontada, y Bodega ya puede cargar el camión.” |
+
+**Cierre:** La guía quedó emitida. En el siguiente video vas a sacar la mercancía de camiones que no descargaron.
+
+### 7.8 · Salida por tiquete y salida global
+**Duración:** 1:11 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Despachar mercancía que nunca se bajó del camión.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Un depósito confirmado y nacionalizado con tres camiones que no descargaron: VID101, VID103 y VID105.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Nueva salida», señala los tres tipos. | “A veces el camión entra, hace sus trámites y sale con la misma mercancía, sin descargar. Para eso hay dos tipos de salida.” |
+| 2 | Elige «Por tiquete de entrada» y el depósito. **Verás:** los tiquetes del depósito. | “Por tiquete de entrada sirve para un solo camión. Elige el depósito, y aparecen los tiquetes con que entraron los camiones.” |
+| 3 | Marca el tiquete de VID101. **Verás:** la mercancía de ese camión. | “Marca el tiquete del camión que se va. El sistema trae su mercancía con la cantidad, el vehículo y el conductor con los que entró.” |
+| 4 | Elige la ciudad y pulsa «Guardar borrador». **Verás:** el aviso de salida guardada. | “Elige la ciudad y guarda. Queda en Borrador, y la puedes confirmar después.” |
+| 5 | Crea otra salida, de tipo «Global», del mismo depósito. **Verás:** el tiquete de VID101, ya ocupado. | “La salida Global junta varios camiones del mismo depósito en una sola guía. El tiquete que ya está en otra salida no se puede marcar.” |
+| 6 | Marca los otros dos tiquetes. **Verás:** la mercancía sumada. | “Marca dos o más tiquetes. La mercancía de todos se suma sola.” |
+| 7 | Señala «Confirmar y emitir guía». | “Lo demás es igual: destino, confirmar y emitir la guía. Estos camiones no vuelven a pasar por báscula. Bodega solo registra la salida de patio.” |
+
+**Cierre:** Ya conoces los tres tipos de salida. En el siguiente video vas a ver cómo se cobra la guía.
+
+### 7.9 · El cobro de la guía
+**Duración:** 1:04 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Decidir si la guía se cobra una vez o por cada depósito, y a quién.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Una salida en Borrador con dos depósitos de clientes distintos.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Acciones» de la salida, elige «Completar» y pulsa «Confirmar y emitir guía». | “Esta salida lleva mercancía de dos depósitos, con clientes distintos. Al confirmarla, decides cómo se cobra la guía.” |
+| 2 | Elige quién firma y señala «Una vez por la guía». | “Una vez por la guía hace un solo cobro, a un solo destinatario.” |
+| 3 | Elige «Uno por cada depósito». **Verás:** un renglón por depósito. | “Uno por cada depósito hace un cobro por cada uno. Cada cobro va al cliente de su depósito.” |
+| 4 | En el segundo depósito, pulsa «Cambiar destinatario». | “Si un cobro va a nombre de otra persona, presiona Cambiar destinatario.” |
+| 5 | Elige otro tercero y pulsa «Aplicar». **Verás:** el renglón marcado como «Cambiado». | “Elige a quién se le factura: un tercero, el conductor, una persona no registrada o el consumidor final. Aplica. El valor no cambia.” |
+| 6 | Elige «Pendiente por facturar» y emite la guía. | “Escoge la forma de pago, que es la misma para todos, y emite la guía.” |
+| 7 | Cierra la ficha de la salida y, en «Confirmada», abre su fila. **Verás:** su guía y, en «Acciones», «PDF por depósito (ZIP)». | “Sigue siendo una sola guía. En sus acciones, con PDF por depósito descargas una copia para cada cliente.” |
+
+**Cierre:** Ya sabes repartir el cobro de una guía. En el siguiente video vas a seguir y corregir las salidas.
+
+### 7.10 · Seguir y corregir salidas
+**Duración:** 1:09 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Saber en qué va cada salida y corregirla o cancelarla.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Una salida en Borrador para VID110, una confirmada con guía para VID108 y una de inspección confirmada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Salidas`. **Verás:** las pestañas por estado. | “Las salidas están separadas por estado: en Borrador, las que faltan por confirmar. En Confirmada, las que esperan a Bodega o a Báscula.” |
+| 2 | En «Confirmada», señala el icono de VID108. | “Este icono te dice qué le falta a cada una: el cargue, el pesaje o la salida de patio.” |
+| 3 | En «Acciones» de VID108, elige «Anular guía». **Verás:** lo que se revierte. | “Si la guía salió con un error, se anula. En Acciones, elige Anular guía. Antes de aceptar, el sistema muestra qué se devuelve y qué cobro se anula.” |
+| 4 | Escribe el motivo y pulsa «Anular guía». **Verás:** la salida de nuevo en Borrador. | “Escribe el motivo y confirma. La salida vuelve a Borrador y la mercancía regresa al depósito.” |
+| 5 | En la salida de inspección, señala «Reabrir salida». | “Las salidas de inspección no llevan guía. Para corregirlas, la acción se llama Reabrir salida, y funciona igual.” |
+| 6 | En «Borrador», abre «Acciones» de VID108 y señala «Completar». | “En Borrador, la acción Completar abre la salida para corregirla y emitir otra guía.” |
+| 7 | En VID110, elige «Cancelar salida» y escribe el motivo. | “Y si la salida ya no se va a hacer, cancélala con un motivo. Eso libera la mercancía, y no se puede deshacer.” |
+
+**Cierre:** Ya sabes seguir y corregir una salida. En el siguiente video vas a cargar una lista de empaque.
+
+### 7.11 · Listas de empaque
+**Duración:** 1:08 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Cargar la lista de empaque del proveedor y pasar sus artículos a un camión.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Depósito de VID101 en Borrador, con su importador. El archivo de la lista de empaque, con tres artículos.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Listas de empaque` y pulsa «Cargar lista de empaque». | “Cuando el proveedor envía la lista de empaque en un archivo, no tienes que escribir los productos uno por uno. Presiona Cargar lista de empaque.” |
+| 2 | Elige el proveedor y el importador. | “Elige el proveedor y el importador. Si el proveedor es nuevo, lo creas aquí mismo.” |
+| 3 | Selecciona el archivo y pulsa «Simular». **Verás:** las filas válidas y los productos nuevos. | “Selecciona el archivo y presiona Simular. Todavía no se guarda nada: el sistema revisa las filas y te dice cuáles tienen errores y qué productos se van a crear.” |
+| 4 | Pulsa «Importar». **Verás:** el aviso con el número de artículos. | “Si todo está bien, presiona Importar.” |
+| 5 | Abre el depósito, en «Entradas», y elige «Agregar de la lista de empaque». | “Ahora ve al depósito. En la fila del camión, abre Acciones y elige Agregar de la lista de empaque.” |
+| 6 | Marca dos artículos, escribe el motivo y pulsa «Agregar 2». | “Marca los artículos que trajo ese camión, escribe el motivo y agrégalos.” |
+| 7 | Abre «Amparados». **Verás:** los productos agregados. | “Los productos quedan en el depósito con sus cantidades. En la lista de empaque salen como asociados, y no se pueden usar dos veces.” |
+
+**Cierre:** Ya sabes usar una lista de empaque. En el siguiente video vas a controlar el abandono.
+
+### 7.12 · Abandono y prórrogas
+**Duración:** 0:58 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Saber cuántos días le quedan a un depósito y registrar su prórroga.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Tres depósitos con mercancía sin nacionalizar: uno de 5 días, uno de 24 y uno de 34.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Comercio Exterior › Abandono y prórrogas`. **Verás:** los depósitos en alerta. | “La mercancía importada tiene un plazo para nacionalizarse. Si se vence, queda en abandono. Aquí ves primero los que están en alerta.” |
+| 2 | Señala «Días / plazo» y «Faltan». | “Cada depósito muestra los días que lleva y los que faltan. Cuando faltan diez o menos, el número sale en rojo.” |
+| 3 | Pulsa «Limpiar filtros» y señala el depósito vencido. **Verás:** cuántos días hace que venció. | “Con Limpiar filtros aparecen todos. Si el plazo ya pasó, dice hace cuántos días venció.” |
+| 4 | En el depósito de 24 días, pulsa «Prórroga». | “Cuando la DIAN autoriza una prórroga, regístrala. Busca el depósito y presiona Prórroga.” |
+| 5 | Escribe la nota. | “Escribe una nota con el número de la autorización. Ten cuidado: esta acción no se puede deshacer.” |
+| 6 | Pulsa «Registrar prórroga». **Verás:** el nuevo plazo. | “Confirma. El plazo pasa de treinta a sesenta días, y los días que faltan se vuelven a contar.” |
+
+**Cierre:** Ya sabes vigilar el abandono. En el siguiente video vas a anular un depósito.
+
+### 7.13 · Anular un depósito
+**Duración:** 0:59 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Anular un depósito creado por error y entender cuándo no se puede.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · El depósito de VID101 con una salida confirmada, y el de VID103 confirmado y sin salidas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre el depósito de VID101 y, en «Acciones», elige «Anular». **Verás:** el bloqueo. | “Anular un depósito deshace todo lo que se hizo con él. Por eso, el sistema primero revisa si se puede.” |
+| 2 | Señala el mensaje de bloqueo. | “Este depósito ya tiene una salida confirmada. El sistema explica por qué no se puede anular y qué hay que hacer primero, y no deja continuar.” |
+| 3 | Cierra y abre el depósito de VID103. En «Acciones», elige «Anular». **Verás:** la vista previa. | “Este otro sí se puede. Antes de aceptar, lee la lista: los camiones que salen del depósito, la recepción, el inventario y los cobros que se anulan.” |
+| 4 | Escribe el motivo. | “Escribe el motivo con claridad. Queda guardado con tu usuario.” |
+| 5 | Pulsa «Anular depósito». **Verás:** el resultado. | “Presiona Anular depósito. El sistema te muestra lo que hizo, y si quedó alguna factura para revisión de Facturación.” |
+| 6 | Vuelve a la lista, en la pestaña «Anulado». | “El depósito no desaparece: queda en la pestaña Anulado, solo para consulta.” |
+
+**Cierre:** Ya sabes anular un depósito. En el siguiente video vas a conocer los reportes.
+
+### 7.14 · Reportes de Comercio Exterior
+**Duración:** 1:12 · **Rol:** Comercio Exterior
+
+**OBJETIVO** · Saber qué reporte usar para cada pregunta.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Ingresos, levantes con valor en aduanas y una salida despachada, de hoy; un depósito con más de 30 días.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre `Reportes › Ingresos y salidas › Diario de ingresos` y genera el informe. | “El Diario de ingresos muestra los camiones que entraron, agrupados por depósito. Elige las fechas y presiona Generar informe. Es el que se firma con la DIAN.” |
+| 2 | Abre `Reportes › Ingresos y salidas › Diario de salidas` y genera el informe. | “El Diario de salidas hace lo mismo con la mercancía despachada, con su guía y su levante. Los dos se descargan en PDF o en Excel.” |
+| 3 | Abre `Reportes › Ingresos y salidas › Ingresos por producto` y consulta. | “Ingresos por producto suma lo que trajo un importador entre dos fechas.” |
+| 4 | Abre `Reportes › Ingresos y salidas › Ingresos por agencia` y consulta. | “Ingresos por agencia muestra los depósitos de una agencia de aduanas.” |
+| 5 | Abre `Reportes › Ingresos y salidas › Movimientos por depósito`. | “Movimientos por depósito cuenta la historia completa de uno solo: entradas, levantes, despachos y saldos.” |
+| 6 | Abre `Reportes › Aduana › Mercancía en abandono`. | “En Aduana está la mercancía que ya pasó el plazo, y la que salió hacia un destino de abandono.” |
+| 7 | Abre `Reportes › Póliza` y consulta. | “Y Póliza suma el valor en aduanas de cada mes, para reportarlo a la aseguradora. Haz clic en un mes para ver el detalle.” |
+
+**Cierre:** Ya sabes dónde buscar cada dato. Con esto terminas la serie de Comercio Exterior.
