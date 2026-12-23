@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 184 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Duplicado 0 · Por definir 2 (126 de la campaña + 58 de la fase 11)
+**Total: 184 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Por definir 2 (126 de la campaña + 58 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
