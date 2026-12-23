@@ -61,7 +61,7 @@ También puede hacerlo con el teclado: escriba la placa, presione Enter para ped
 
 | Qué pasa | Qué hacer |
 | --- | --- |
-| «Error al registrar salida»: el camión tiene un pesaje de báscula sin terminar | Avise a Báscula. Deben terminar el pesaje o anularlo; después registre la salida. |
+| «Error al registrar salida»: el camión tiene un pesaje de báscula sin terminar | El aviso dice qué falta: por pesar, por cobrar o por repesar. Avise a Báscula para que lo termine o lo anule; después registre la salida. |
 | «Error al registrar salida»: la salida es de importación y no tiene guía de salida vigente | Avise a Comercio Exterior. Deben confirmar la salida para que tenga su guía. |
 | La placa «no tiene un ingreso abierto» | Revise que esté bien escrita. Si el camión apenas llega, registre su ingreso (sección 2.1). |
 | Presionó «Registrar salida» en el camión equivocado | Presione «Cancelar». Nada queda registrado hasta que confirme. |

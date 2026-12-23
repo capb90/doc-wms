@@ -2,7 +2,7 @@
 titulo: Guiones de Video Tutoriales
 subtitulo: Guía de producción para grabar el centro de ayuda del sistema WMS — qué mostrar en pantalla y qué narrar, video por video.
 alcance: 8 series · 73 videos cortos
-orden: primero los roles operativos sobre la v1.0.0-rc.13; después, administración, tarifas e introducción
+orden: por rol, sobre la v1.0.0-rc.15
 incluye: objetivo, rol, requisitos, guion (acción + narración) y cierre de cada video
 version: 3.0
 fecha: Diciembre de 2026
@@ -21,6 +21,400 @@ Fuente editable de los guiones. Convenciones del archivo:
 ## Registro de cambios
 
 **Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los guiones se agregan aquí serie por serie, a medida que se producen.
+
+## Serie 0 · Introducción
+
+Para todas las personas que usan el sistema. Se ve primero, antes de los videos de cada rol.
+
+### 0.1 · Visión general
+**Duración:** 1:00 · **Rol:** Todos
+
+**OBJETIVO** · Conocer el recorrido de la mercancía y qué hace cada rol.
+**GRABA CON** · `video.admin` (C1) y `video.bodega` (C4).
+**REQUISITOS** · Camiones en distintas etapas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Diapositiva con el recorrido: Vigilancia, Báscula, Bodega, Comercio Exterior y Facturación. | “Bienvenido al sistema de Bodegas Asociadas. Aquí se registra todo lo que pasa con la mercancía, desde que llega el camión hasta que sale.” |
+| 2 | Se destacan Vigilancia, Báscula y Bodega. | “Vigilancia registra la entrada. Báscula pesa el camión y cobra el servicio. Bodega recibe la mercancía y la ubica.” |
+| 3 | Se destacan Comercio Exterior, Facturación y, otra vez, Vigilancia. | “Comercio Exterior completa los documentos y hace la guía de salida. Facturación cobra. Y al final, Vigilancia registra que el camión salió.” |
+| 4 | Se ve el menú del Administrador. | “Cada quien entra con su propia cuenta y ve su menú. Este es el del administrador, que tiene todo.” |
+| 5 | Se ve el menú de Bodega. | “Y este es el de Bodega: solo lo que necesita para su trabajo.” |
+| 6 | Señala «Centro de ayuda», en la barra de arriba. | “En el Centro de ayuda están los videos de tu área. Son cortos: míralos en orden.” |
+
+**Cierre:** Ya conoces el recorrido. En el siguiente video vas a entrar al sistema.
+
+### 0.2 · Entrar y manejar la contraseña
+**Duración:** 0:55 · **Rol:** Todos
+
+**OBJETIVO** · Entrar por primera vez, cambiar la contraseña y saber qué hacer si se olvida.
+**GRABA CON** · Una cuenta nueva (C7), con la contraseña temporal.
+**REQUISITOS** · Ninguno.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Escribe el usuario y la contraseña temporal. Señala el botón para verla. | “Escribe el usuario y la contraseña que te dio el administrador. Con este botón puedes ver lo que escribes.” |
+| 2 | Pulsa «Iniciar sesión». **Verás:** «Es necesario cambiar su contraseña antes de continuar». | “Presiona Iniciar sesión. La primera vez, el sistema te pide que cambies la contraseña.” |
+| 3 | Escribe la contraseña nueva dos veces y pulsa «Cambiar contraseña». | “Escribe una que solo tú conozcas, de ocho caracteres o más, con mayúsculas, minúsculas, números y un símbolo. Confírmala y guarda el cambio.” |
+| 4 | Se ve el sistema, con el menú del rol. | “Listo, ya estás adentro. No compartas tu cuenta: todo lo que registras queda con tu nombre.” |
+| 5 | Pulsa «Cerrar sesión», confirma y señala «Recuperar contraseña». | “Al terminar tu turno, cierra la sesión. Y si olvidas la contraseña, pídele al administrador que te la cambie. El botón Recuperar contraseña es solo para administradores.” |
+
+**Cierre:** Ya sabes entrar y salir. En el siguiente video vas a conocer la barra superior.
+
+### 0.3 · La barra superior
+**Duración:** 0:50 · **Rol:** Todos
+
+**OBJETIVO** · Usar los botones que están siempre arriba.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Un aviso, por lo menos.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Señala los botones de la barra de arriba. | “Estos botones están siempre arriba, en todas las pantallas.” |
+| 2 | Pulsa la campana y señala «Ver todas las notificaciones». | “La campana muestra tus avisos. El número dice cuántos no has leído. Presiona uno para ir a lo que pasó.” |
+| 3 | Señala «Escanear etiqueta» y «Centro de ayuda». | “Con el lector escaneas la etiqueta de un depósito. Y en el Centro de ayuda están estos videos.” |
+| 4 | Pulsa el botón del tema dos veces. | “Si trabajas de noche, cambia a la pantalla oscura. Cansa menos la vista.” |
+| 5 | Pulsa «Mi cuenta» y señala «Tipo de menú» y «Cerrar sesión». | “En tu nombre ves tu cuenta y tus roles. También puedes cambiar dónde va el menú y cerrar la sesión.” |
+
+**Cierre:** Ya conoces la barra superior. En el siguiente video vas a usar las tablas.
+
+### 0.4 · Tablas, filtros y «Acciones»
+**Duración:** 1:00 · **Rol:** Todos
+
+**OBJETIVO** · Buscar, ordenar y trabajar con cualquier tabla del sistema.
+**GRABA CON** · `video.bascula` (C3).
+**REQUISITOS** · Tres camiones pesados.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En una tabla, pulsa el título «Vehículo» y luego «Fecha y hora». | “Todas las tablas funcionan igual. Para ordenar, presiona el título de una columna. Si lo presionas otra vez, cambia el orden.” |
+| 2 | Escribe una placa en el filtro de «Vehículo». | “Para buscar, escribe debajo del título. Puedes escribir solo una parte, y usar varios filtros a la vez.” |
+| 3 | Pulsa «Limpiar filtros». | “Si no encuentras algo, revisa que no haya un filtro puesto. Con Limpiar filtros vuelves a ver todo.” |
+| 4 | Pulsa la flecha al comienzo de una fila. | “La flecha del comienzo abre la fila y muestra más datos.” |
+| 5 | Pulsa «Acciones» en una fila. | “Y en Acciones está lo que puedes hacer con ese registro: ver, imprimir, corregir o anular. Cambia según tu rol y el estado.” |
+| 6 | Señala el total de registros y «Exportar». | “Abajo ves cuántos registros hay y pasas de página. Con Exportar, los descargas en Excel.” |
+
+**Cierre:** Ya sabes usar cualquier tabla. En el siguiente video vas a escanear una etiqueta.
+
+### 0.5 · Escanear una etiqueta
+**Duración:** 0:50 · **Rol:** Todos
+
+**OBJETIVO** · Ver el estado de un depósito con la cámara, sin buscarlo.
+**GRABA CON** · `video.bodega` (C4).
+**REQUISITOS** · Un depósito con su etiqueta impresa.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Pulsa «Escanear etiqueta». | “Presiona el lector y dale permiso a la cámara. En el celular funciona mejor.” |
+| 2 | Apunta la cámara a la etiqueta. **Verás:** la ficha del depósito. | “Apunta al código cuadrado de la etiqueta. El sistema lo reconoce solo y abre la ficha del depósito.” |
+| 3 | Señala los productos, las salidas y las ubicaciones. | “Aquí ves qué mercancía es, cuánta queda, qué ha salido y dónde está. No tienes que buscar nada.” |
+| 4 | Pulsa «Escanear otra», escribe el número y pulsa «Consultar». | “Para seguir, presiona Escanear otra. Y si la etiqueta está dañada, escribe el número del depósito.” |
+
+**Cierre:** Ya sabes consultar un depósito con su etiqueta. En el siguiente video vas a seguir un camión.
+
+### 0.6 · Trazabilidad
+**Duración:** 0:55 · **Rol:** Administrador y Comercio Exterior
+
+**OBJETIVO** · Saber en qué va un camión y qué le falta.
+**GRABA CON** · `video.comext` (C5).
+**REQUISITOS** · Camiones en distintas etapas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Trazabilidad` y señala el rango y el tipo de operación. | “En Trazabilidad están todos los camiones, con lo que está haciendo cada uno. Puedes ver los de hoy o los del último mes, y elegir el tipo de operación.” |
+| 2 | Escribe una placa y elige el camión. | “Busca por placa, depósito, tiquete o guía, y elige el camión.” |
+| 3 | Señala el recorrido. | “Arriba está su recorrido. En verde, lo que ya se hizo. En azul, lo que está en curso. En amarillo o en rojo, lo que se está demorando.” |
+| 4 | Baja por las secciones. | “Abajo está el detalle de cada etapa: quién la hizo, a qué hora, los pesos y la mercancía.” |
+| 5 | Señala el enlace de una sección. | “Y con estos enlaces vas directo al registro, si necesitas revisarlo.” |
+
+**Cierre:** Ya sabes seguir un camión. Continúa con los videos de tu área.
+
+## Serie 1 · Configuración y administración
+
+La graba `video.admin` (C1). Parte de la base de la operación: terceros, productos, ubicaciones y servicios con precio.
+
+### 1.1 · Crear un usuario
+**Duración:** 1:00 · **Rol:** Administrador
+
+**OBJETIVO** · Darle a una persona su cuenta y los permisos que necesita.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Ninguno. Crea en cámara la cuenta C7.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Administración › Usuarios` y señala «Roles» y «Estado». | “En Usuarios están todas las cuentas, con sus roles y si están activas.” |
+| 2 | Pulsa «Nuevo usuario» y llena los datos. | “Presiona Nuevo usuario y escribe los datos de la persona. Con el nombre de usuario va a entrar al sistema.” |
+| 3 | En «Roles», elige «Báscula» y «Facturación». | “Elige sus roles. El rol decide qué menú ve y qué puede hacer. Si tiene varios, los permisos se suman.” |
+| 4 | Escribe la contraseña y confírmala. | “Escribe una contraseña temporal, de ocho caracteres o más, con mayúsculas, minúsculas, números y un símbolo.” |
+| 5 | Pulsa «Guardar». **Verás:** «Usuario creado.» | “Guarda y entrégale los datos a esa persona. La primera vez que entre, el sistema le va a pedir que cambie la contraseña.” |
+
+**Cierre:** Ya sabes crear un usuario. En el siguiente video vas a administrar su cuenta.
+
+### 1.2 · Gestionar una cuenta
+**Duración:** 1:00 · **Rol:** Administrador
+
+**OBJETIVO** · Cambiar los roles, restablecer la contraseña o quitar el acceso.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Una cuenta con el rol Báscula.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Administración › Usuarios`, abre «Ver detalle» de la cuenta. | “Abre el detalle de la cuenta. Desde aquí cambias sus roles y su contraseña.” |
+| 2 | En «Asignar roles», elige «Bodega» y pulsa «Asignar». | “Para darle otro permiso, elige el rol y presiona Asignar.” |
+| 3 | Pulsa «Quitar» en el rol Báscula y confirma. | “Para quitarle uno, presiona Quitar y confirma. Siempre debe quedar con un rol, por lo menos.” |
+| 4 | Pulsa «Restablecer contraseña», escríbela dos veces y pulsa «Restablecer». | “Si olvidó la contraseña, restablécela y dale la nueva. El sistema le va a pedir que la cambie al entrar.” |
+| 5 | Cierra el detalle, elige «Desactivar» y confirma. | “Si la persona ya no trabaja aquí, desactiva la cuenta. No podrá entrar, y todo lo que registró se conserva.” |
+
+**Cierre:** Ya sabes administrar una cuenta. En el siguiente video vas a registrar terceros.
+
+### 1.3 · Terceros
+**Duración:** 1:15 · **Rol:** Administrador, Comercio Exterior y Facturación
+
+**OBJETIVO** · Registrar empresas, cargarlas desde Excel y bloquear las salidas de un cliente.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Terceros registrados y una plantilla con dos filas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Configuración › Terceros y transporte › Terceros` y señala «Roles» y «Salidas». | “Los terceros son las empresas con las que trabaja la bodega: clientes, importadores, agencias de aduanas y transportadoras.” |
+| 2 | Pulsa «Nuevo tercero», escribe el nombre y el NIT, y elige los roles. | “Presiona Nuevo tercero. Escribe el nombre y el NIT, y elige sus roles. Una empresa puede tener varios.” |
+| 3 | Pulsa «Guardar». **Verás:** «Tercero creado.» | “Guarda. Desde ya la puedes elegir en las demás pantallas.” |
+| 4 | Pulsa «Importar terceros», señala «Descargar plantilla», elige el archivo y pulsa «Vista previa». | “Si son muchos, impórtalos desde Excel. Descarga la plantilla, llénala, selecciona el archivo y revisa la vista previa.” |
+| 5 | Pulsa «Confirmar importación» y luego «Ver terceros». | “Confirma la importación, y quedan registrados.” |
+| 6 | Abre el detalle de un cliente, pulsa «Bloquear salidas» y escribe el motivo. **Verás:** «Salidas bloqueadas». | “Si la gerencia pide detener las salidas de un cliente, ábrelo y presiona Bloquear salidas. Escribe el motivo. Sigue bloqueado hasta que alguien lo desbloquee desde aquí mismo.” |
+
+**Cierre:** Ya sabes administrar los terceros. En el siguiente video vas a configurar la mercancía.
+
+### 1.4 · Mercancía
+**Duración:** 1:10 · **Rol:** Administrador, Comercio Exterior y Facturación
+
+**OBJETIVO** · Crear los productos y las listas con las que se describe la mercancía.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Productos, embalajes y tipos de mercancía ya creados.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Configuración › Mercancía › Productos`, pulsa «Nuevo producto» y escribe el nombre y la descripción. | “En Productos está la mercancía que se recibe. Para agregar una, presiona Nuevo producto y escribe su nombre.” |
+| 2 | Elige el «Tipo de embalaje» y pulsa «Guardar». | “Elige el embalaje en el que suele venir y guarda. El sistema le pone el número y el código.” |
+| 3 | Entra a `Configuración › Mercancía › Tipos de mercancía`, pulsa «Nuevo tipo», escribe el nombre, enciende «Perecedero» y guarda. | “Los tipos de mercancía se usan para cobrar: un cliente puede tener una tarifa distinta para cada tipo. Enciende Perecedero si se daña con el tiempo.” |
+| 4 | Entra a `Configuración › Mercancía › Tipos de embalaje` y crea «Caja». | “Los tipos de embalaje son las unidades en que se cuenta: sacos, cajas, bultos. Se crean igual.” |
+| 5 | Entra a `Configuración › Mercancía › Tipos de unidad de carga` y señala uno. | “Y los tipos de unidad de carga son los contenedores, tanqueros y remolques. Casi nunca cambian.” |
+
+**Cierre:** Ya sabes configurar la mercancía. En el siguiente video vas a ver los conductores y los vehículos.
+
+### 1.5 · Conductores, vehículos y motivos
+**Duración:** 0:55 · **Rol:** Administrador, Comercio Exterior y Facturación
+
+**OBJETIVO** · Registrar y corregir conductores, vehículos y motivos de ingreso.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Dos conductores y dos vehículos registrados.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Configuración › Terceros y transporte › Conductores`, pulsa «Nuevo conductor», llena los datos y guarda. | “Casi siempre, los conductores se registran en la operación. También los puedes crear aquí, con su nombre y su documento.” |
+| 2 | Pulsa «Editar» en un conductor, cambia el teléfono y guarda. | “Si un dato quedó mal, edítalo. La corrección se ve en todo el sistema.” |
+| 3 | Entra a `Configuración › Terceros y transporte › Vehículos`, pulsa «Nuevo vehículo», llena los datos y guarda. | “Con los vehículos es igual: la placa, la empresa de transporte y el tipo. El tipo importa, porque de él depende la tarifa del montacargas.” |
+| 4 | Entra a `Configuración › Operación › Motivos de ingreso`, pulsa «Nuevo motivo», señala «Requiere pesaje» y guarda. | “Los motivos son los que Vigilancia elige cuando llega un camión. Enciende Requiere pesaje si ese camión debe pasar por la báscula.” |
+
+**Cierre:** Ya sabes administrar estas listas. En el siguiente video vas a ver las ubicaciones, las ciudades y las cuadrillas.
+
+### 1.6 · Ubicaciones, ciudades y cuadrillas
+**Duración:** 1:10 · **Rol:** Administrador, Comercio Exterior y Facturación
+
+**OBJETIVO** · Crear los lugares de la bodega, los destinos y los grupos de trabajo.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Un archivo con ciudades.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Configuración › Operación › Ubicaciones`, pulsa «Nueva ubicación», llena los datos y guarda. | “Las ubicaciones son los lugares donde se guarda la mercancía. Ponles un código corto, que se lea fácil en el estante, y su capacidad.” |
+| 2 | Señala la etiqueta «Del sistema». | “Esta es especial: es para la mercancía que se queda en el camión. Le puedes cambiar el nombre, pero no se borra.” |
+| 3 | Entra a `Configuración › Terceros y transporte › Ciudades`, pulsa «Importar», elige el archivo y pulsa «Simular». | “Las ciudades son los destinos de las guías. Si tienes un archivo, impórtalo. Con Simular ves cuántas se crean, sin guardar nada.” |
+| 4 | Pulsa «Importar». **Verás:** las ciudades, con sus «Días de tránsito». | “Si está bien, importa. Los días de tránsito dicen cuánto tarda el viaje a cada una.” |
+| 5 | Entra a `Configuración › Operación › Cuadrillas`, pulsa «Nueva cuadrilla», escribe el nombre y guarda. | “Y las cuadrillas son los grupos que descargan. Bodega elige una en cada recepción.” |
+
+**Cierre:** Ya sabes configurar la bodega. En el siguiente video vas a ver los ajustes generales.
+
+### 1.7 · Prefijos, parámetros y tasa automática
+**Duración:** 1:05 · **Rol:** Administrador
+
+**OBJETIVO** · Conocer los ajustes generales y saber cuándo cambiarlos.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Ninguno.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Configuración › Generales › Prefijos` y señala «Prefijo» y «Ejemplo al digitar». | “Un prefijo son los primeros números de un campo, los que siempre se repiten. El sistema los escribe solo.” |
+| 2 | Pulsa «Editar», escribe el prefijo, señala el ejemplo y guarda. | “Edita el que cambió, revisa cómo queda y guarda. Si lo dejas vacío, el campo queda sin prefijo.” |
+| 3 | Entra a `Configuración › Generales › Tasas de cambio` y señala «Consulta automática». | “En Tasas de cambio, enciende la consulta automática para que el sistema registre solo la tasa de cada semana. Si alguna semana no la encuentra, regístrala tú, como siempre.” |
+| 4 | Entra a `Configuración › Generales › Parámetros` y señala «Descripción». | “Los parámetros controlan cómo funciona el sistema: los datos de la empresa, el formato de los documentos y algunos límites. Lee la descripción antes de cambiar uno.” |
+| 5 | Pulsa «Editar» en un parámetro, señala «Valor» y guarda. | “Por ejemplo, este dice cuántos días puede estar vencida una factura antes de bloquear las salidas del cliente. El cambio funciona desde que guardas.” |
+
+**Cierre:** Ya conoces los ajustes generales. En el siguiente video vas a decidir quién recibe cada aviso.
+
+### 1.8 · Avisos y umbrales de alertas
+**Duración:** 1:00 · **Rol:** Administrador
+
+**OBJETIVO** · Decidir quién recibe cada aviso y cuándo una demora se pone en color.
+**GRABA CON** · `video.admin` (C1).
+**REQUISITOS** · Ninguno.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Administración › Notificaciones` y señala «Roles que la reciben» y «También por correo». | “Aquí están todos los avisos del sistema, los roles que los reciben y si también llegan por correo.” |
+| 2 | Agrega un rol a un aviso. | “Para que otro rol reciba un aviso, agrégalo en su lista. Para que deje de recibirlo, quítalo.” |
+| 3 | Enciende el correo y pulsa «Guardar». | “Si es importante, enciende el correo. Al final, guarda los cambios.” |
+| 4 | Entra a `Administración › Umbrales de alertas` y señala «Cuenta desde». | “En Umbrales de alertas decides cuándo una demora se pone en amarillo y cuándo en rojo. Cada una cuenta desde un momento distinto.” |
+| 5 | Escribe los minutos de la recepción y los días de la permanencia en planta. | “Para Bodega, escribe los minutos. Para los camiones en planta, los días.” |
+| 6 | Pulsa «Guardar». **Verás:** «Umbrales guardados.» | “Guarda. Si dejas un campo vacío, esa demora no se marca.” |
+
+**Cierre:** Ya sabes configurar los avisos. Con esto terminas la serie de Configuración y administración.
+
+## Serie 2 · Tarifas y acuerdos
+
+La graba `video.facturacion` (C6); Administración ve lo mismo. Parte de cuatro clientes con condiciones y tarifas distintas, y uno registrado sin configurar.
+
+### 2.1 · Clientes y acuerdos
+**Duración:** 1:15 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Encontrar las tarifas y las condiciones de un cliente, y saber cuál se le cobra.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un cliente con tarifas vigentes y una programada, y otro sin tarifas propias.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Tarifas y acuerdos › Clientes y acuerdos` y señala las columnas. | “En Clientes y acuerdos está lo pactado con cada cliente: sus importadores, cada cuánto se le factura, cuántos días tiene para pagar y su límite de crédito.” |
+| 2 | Abre la fila de un cliente. **Verás:** sus tarifas, con «Tipo de mercancía», «Modalidad» y «Tarifa». | “Abre la fila para ver sus tarifas. Cada una dice a qué mercancía se aplica y cómo se cobra.” |
+| 3 | Señala las etiquetas «Vigente» y «Programada». | “Vigente es la que se cobra hoy. Programada, la que empieza más adelante.” |
+| 4 | Muestra una diapositiva con el orden en que se busca la tarifa. | “Al calcular un cobro, el sistema busca primero la tarifa del cliente. Si no tiene, usa la tarifa del servicio, y si tampoco hay, el precio base. Una tarifa para un tipo de mercancía va antes que una para todos.” |
+| 5 | Abre un cliente sin tarifas. **Verás:** «Sin tarifas propias: se cobra con las tarifas generales.» | “Si un cliente no tiene tarifas propias, el sistema te lo dice, y se le cobra con las generales.” |
+| 6 | Pulsa «Configurar» en la fila del cliente. **Verás:** «Ciclo y pago», «Importadores y exportadores» y «Retenciones». | “En Configurar están las condiciones: el ciclo y el pago, los importadores con los que trabaja y las retenciones que se le descuentan.” |
+
+**Cierre:** Ya sabes dónde está lo pactado con cada cliente. En el siguiente video vas a agregar uno.
+
+### 2.2 · Agregar un cliente
+**Duración:** 1:10 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Dejar listo un cliente para facturarle.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un cliente registrado en Terceros y sin configurar.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Tarifas y acuerdos › Clientes y acuerdos`, pulsa «Agregar cliente», busca el cliente y señala «Nuevo tercero». | “Presiona Agregar cliente y búscalo por su nombre o su NIT. Si todavía no existe, regístralo aquí mismo, con el botón más.” |
+| 2 | Pulsa «Continuar» y elige el ciclo de facturación. | “En el segundo paso van las condiciones. El ciclo dice cada cuánto se cobra un período de almacenamiento.” |
+| 3 | Escribe el plazo de pago y el límite de crédito, y señala «Facturar a (general)». | “Escribe los días que tiene para pagar y, si lo hay, su límite de crédito. Facturar a se usa cuando la factura va a nombre de otra empresa.” |
+| 4 | Pulsa «Siguiente», agrega un importador y guárdalo. | “El tercer paso es opcional. Agrega los importadores con los que trabaja este cliente.” |
+| 5 | En «Retenciones», pulsa «Agregar», elige la retención, escribe el porcentaje y guárdala. | “Y las retenciones, con su porcentaje. Se definen una sola vez, y el sistema las propone en cada factura.” |
+| 6 | Pulsa «Crear cliente». **Verás:** «Cliente agregado.» y el cliente en la tabla. | “Presiona Crear cliente. Queda en la tabla, listo para agregarle sus tarifas.” |
+
+**Cierre:** Ya sabes agregar un cliente. En el siguiente video le vas a poner una tarifa.
+
+### 2.3 · Agregar una tarifa
+**Duración:** 1:15 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Registrar lo pactado con un cliente y probarlo antes de guardar.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un cliente con condiciones y sin tarifas propias.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre la fila del cliente, pulsa «Agregar tarifa» y señala «Servicio» y «Vigente desde». | “Abre el cliente y presiona Agregar tarifa. Elige el servicio y desde qué día rige.” |
+| 2 | Señala «Tipo de mercancía», «Perecedero» y «Modalidad». | “Aquí decides a qué se aplica. Si la dejas para todos los tipos y todas las modalidades, sirve para cualquier depósito del cliente.” |
+| 3 | En «Cómo se cobra», elige la fórmula y escribe el porcentaje y el mínimo. | “Luego, cómo se cobra. Elige la fórmula y llena sus valores. En esta, un porcentaje del valor de la mercancía que queda en la bodega, con un mínimo.” |
+| 4 | Enciende «Papelería» y señala «IVA incluido». | “Enciende Papelería si se cobra en el primer período. IVA incluido es para cuando los valores que escribiste ya lo traen.” |
+| 5 | En el «Simulador», escribe un valor de mercancía. **Verás:** el cobro calculado. | “Antes de guardar, prueba en el simulador. Escribe un ejemplo y revisa que el resultado sea el que pactaste.” |
+| 6 | Pulsa «Guardar tarifa». **Verás:** «Tarifa agregada.» | “Guarda la tarifa. Desde ese día, el sistema la usa en los cobros de este cliente.” |
+
+**Cierre:** Ya sabes agregar una tarifa. En el siguiente video vas a conocer las fórmulas.
+
+### 2.4 · Las fórmulas
+**Duración:** 1:20 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Escoger la fórmula que corresponde a cada acuerdo.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Ninguno.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Tarifas y acuerdos › Clientes y acuerdos`, pulsa «Guía de fórmulas». | “Una fórmula es la manera de calcular un cobro. Hay doce, y todas están explicadas en la Guía de fórmulas.” |
+| 2 | Muestra una diapositiva con las fórmulas por cantidad. | “Las más sencillas cobran por lo que se mueve: un valor fijo, o una tarifa por cada contenedor, por cada caja o por cada vehículo.” |
+| 3 | Muestra una diapositiva con las fórmulas por valor. | “Otras cobran un porcentaje del valor de la mercancía: del lote completo, o solo de lo que queda en la bodega. Según el valor, una tarifa hasta un límite y un porcentaje de ahí en adelante.” |
+| 4 | Muestra una diapositiva con las fórmulas por peso. | “Otras cobran por peso: por tonelada o por kilo con un mínimo, desde cierto peso para los perecederos, o por tramos, con dos tarifas.” |
+| 5 | Muestra una diapositiva con los casos especiales. | “Y hay dos para casos especiales: una separa la mercancía descargada de la que se queda en el camión, y la otra cobra el montacargas según el tipo de vehículo.” |
+| 6 | Vuelve a la guía, abre una fórmula y señala «Ejemplo». | “En la guía, abre la que necesites. Verás cómo cobra, qué significa cada valor y un ejemplo con números.” |
+
+**Cierre:** Ya sabes escoger una fórmula. En el siguiente video vas a usar una misma tarifa con varios clientes.
+
+### 2.5 · Modelos de tarifa
+**Duración:** 1:15 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Guardar una forma de cobrar y aplicarla a varios clientes a la vez.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Dos clientes sin tarifas propias.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Tarifas y acuerdos › Modelos de tarifa`, pulsa «Nuevo modelo» y escribe el nombre. | “Si varios clientes pagan lo mismo, crea un modelo. Presiona Nuevo modelo y ponle un nombre que reconozcas.” |
+| 2 | Elige la fórmula, escribe sus valores y pulsa «Guardar modelo». | “Elige la fórmula, llena sus valores y guarda. El modelo todavía no le cobra a nadie.” |
+| 3 | Pulsa «Aplicar a varios clientes», señala «Vigente desde» y pulsa «Continuar». | “Para usarlo, elige Aplicar a varios clientes. Revisa desde qué día rige y continúa.” |
+| 4 | Marca dos clientes y pulsa «Continuar». | “Marca los clientes.” |
+| 5 | Señala «Qué pasa» y pulsa «Aplicar a 2 clientes». | “Antes de aplicar, la vista previa te dice qué pasa con cada uno: si la tarifa es nueva o si reemplaza la que tenía. Si estás de acuerdo, aplica.” |
+| 6 | Pulsa «Ver» en el modelo. **Verás:** «Clientes que lo usan». | “En el modelo queda la lista de los clientes que lo usan. Si un día lo cambias, el sistema te pregunta si también actualizas sus tarifas.” |
+
+**Cierre:** Ya sabes usar los modelos. En el siguiente video vas a hacer el reajuste anual.
+
+### 2.6 · Reajuste anual
+**Duración:** 1:15 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Subir las tarifas de un cliente o de varios desde una fecha.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Tres clientes con tarifas propias.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre la fila de un cliente, pulsa «Reajuste anual» y escribe el porcentaje. | “Para subir las tarifas de un cliente, abre su fila y presiona Reajuste anual. Escribe el porcentaje de aumento.” |
+| 2 | Señala «Rige desde» y elige el redondeo. | “Revisa desde qué día rige. El sistema propone el primero de enero. Si quieres, redondea los valores.” |
+| 3 | Señala el valor nuevo y la casilla de una tarifa. | “Abajo ves el valor actual y el nuevo. Puedes corregir uno a mano, o quitar la marca de una tarifa que no va a subir.” |
+| 4 | Pulsa «Programar». **Verás:** las tarifas en «Programada». | “Presiona Programar. Las tarifas nuevas quedan programadas, y las de hoy siguen hasta el día anterior.” |
+| 5 | Pulsa «Reajuste anual» en la barra de la tabla, marca dos clientes, pulsa «Continuar» y escribe el porcentaje. | “Para varios clientes, usa el botón Reajuste anual de arriba. Márcalos, continúa y escribe el porcentaje.” |
+| 6 | Pulsa «Continuar», revisa el resumen y pulsa «Programar». | “Revisa el resumen y programa. Si el valor de una tarifa es un porcentaje, ese porcentaje no cambia: solo suben los valores en pesos.” |
+
+**Cierre:** Ya sabes hacer el reajuste anual. En el siguiente video vas a ver las tarifas de los servicios.
+
+### 2.7 · Tarifas de servicios
+**Duración:** 1:20 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Cambiar el precio general de un servicio.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Servicios con precio y tarifas del montacargas.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Tarifas y acuerdos › Tarifas de servicios` y señala «IVA (%)» y «Precio base vigente». | “Aquí están los precios generales: los que se cobran cuando el cliente no tiene una tarifa propia. Cada servicio muestra su IVA y su precio de hoy.” |
+| 2 | En la báscula, pulsa «Ver tarifas», luego «Nuevo precio», y escribe el precio. **Verás:** «Precio + IVA». | “Para cambiar un precio, abre el servicio y presiona Nuevo precio. Escríbelo sin IVA: el sistema te muestra el total.” |
+| 3 | Señala «Vigente desde», pulsa «Guardar precio» y señala la tabla de precios. | “Revisa desde cuándo rige y guarda. El precio anterior se cierra solo y queda en la historia.” |
+| 4 | Abre el montacargas, pulsa «Editar» en un tipo de vehículo, escribe la tarifa y guarda. | “El montacargas tiene una tarifa por tipo de vehículo. Edita la que cambió.” |
+| 5 | Abre el almacenamiento y señala «Tarifas por fórmula» y «Mínimos por modalidad». | “Y el almacenamiento general se cobra por fórmula, con un mínimo según la modalidad: importación, exportación o nacional.” |
+
+**Cierre:** Ya sabes cambiar los precios generales. En el siguiente video vas a cargar varias tarifas desde Excel.
+
+### 2.8 · Importar tarifas
+**Duración:** 1:10 · **Rol:** Facturación y Administrador
+
+**OBJETIVO** · Cargar clientes y tarifas desde un archivo de Excel.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · La plantilla diligenciada, con una fila equivocada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En `Tarifas y acuerdos › Clientes y acuerdos`, pulsa «Descargar plantilla». | “Si tienes que cargar muchos clientes, hazlo con Excel. Primero, descarga la plantilla.” |
+| 2 | Muestra una diapositiva con las hojas «Clientes», «Modelos» y «Tarifas». | “La plantilla tiene varias hojas; llena solo las que necesites. En Clientes van las condiciones. En Modelos, cada forma de cobrar. Y en Tarifas, qué modelo usa cada cliente.” |
+| 3 | Pulsa «Importar plantilla», elige el archivo y pulsa «Vista previa». | “Con el archivo listo, presiona Importar plantilla, selecciónalo y pide la vista previa. Todavía no se guarda nada.” |
+| 4 | Señala una fila «Nueva» y una con «Error». | “Revisa cada fila. Las nuevas se van a crear. Las que tienen error dicen qué corregir, y no se cargan.” |
+| 5 | Pulsa «Confirmar importación». **Verás:** el resumen de lo aplicado. | “Presiona Confirmar importación. Se cargan las filas correctas. Las otras las corriges en el archivo y lo importas de nuevo.” |
+
+**Cierre:** Ya sabes cargar tarifas desde Excel. Con esto terminas la serie de Tarifas y acuerdos.
 
 ## Serie 3 · Facturación
 
@@ -110,7 +504,7 @@ La graba `video.facturacion` (C6). Parte de una base con tarifa y condiciones pa
 
 | # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
 |---|---|---|
-| 1 | En «Pendientes», señala el aviso amarillo de arriba. | “El almacenamiento se cobra con la tarifa del cliente, que puede cambiar según el tipo de mercancía. Este aviso cuenta los depósitos a los que les falta uno de esos dos datos.” |
+| 1 | En «Pendientes», señala el aviso amarillo de arriba. | “El almacenamiento se cobra con la tarifa del cliente, que puede cambiar según el tipo de mercancía. Sin cliente, no se cobra. Sin tipo, se cobra con la tarifa general. Este aviso te dice cuántos depósitos están así.” |
 | 2 | Pulsa «Ver depósitos» y señala la columna con lo que falta. | “Presiona Ver depósitos. Aquí ves cuáles son y qué le falta a cada uno.” |
 | 3 | En el depósito, pulsa «Asignar», elige el «Tipo de mercancía» y guarda. | “Asigna el tipo y guarda. El tipo de mercancía lo pones tú, desde Facturación.” |
 | 4 | Cierra la ventana y abre el depósito en «Almacenamiento». **Verás:** su tipo de mercancía. | “El sistema vuelve a calcular el cobro con ese dato, y el aviso desaparece.” |

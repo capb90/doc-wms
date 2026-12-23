@@ -294,6 +294,8 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 
 **Qué debe ver.** El aviso con el número de la salida y el de la guía. La mercancía queda descontada y Bodega ya puede cargar el camión.
 
+> **Para comprobar que una guía es auténtica.** Lea con el celular el código QR de la guía impresa. Se abre una página que dice si está vigente o anulada, con su depósito, su destino y su mercancía. No hace falta tener cuenta.
+
 **Si algo falla**
 
 | Qué pasa | Qué hacer |
@@ -301,7 +303,8 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 | El depósito no aparece en la búsqueda | No está confirmado o ya no tiene mercancía disponible. |
 | «El depósito no tiene mercancía nacionalizada.» | Registre el levante primero (sección 5.6). |
 | «Asigne el cliente del depósito antes de confirmar.» | Elíjalo en los datos principales del depósito. |
-| «El cliente tiene la salida bloqueada por cartera.» | Facturación bloqueó las salidas de ese cliente. Hable con ellos. |
+| «El cliente tiene la salida bloqueada…» | Debe más de lo permitido o tiene una factura muy vencida. Hable con Facturación (sección 6.13). |
+| «El cliente tiene las salidas bloqueadas.» | Alguien las bloqueó a mano, con un motivo. Está en el detalle del cliente (sección 8.3). |
 | Hay menos disponible de lo esperado | Otra salida en Borrador puede tenerlo reservado. Revísela o cancélela. |
 
 ## 5.8 · Salida por tiquete y salida global

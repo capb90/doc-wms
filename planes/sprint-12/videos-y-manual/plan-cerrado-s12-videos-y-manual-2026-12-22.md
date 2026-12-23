@@ -3,7 +3,7 @@
 > **Fecha:** 22 de diciembre de 2026. **Estado:** Aprobado por el usuario el 2026-12-22 («Apruebo el plan»); en ejecución.
 > **Origen:** el usuario, 2026-12-22: «Necesito actualizar los video tutoriales y el manual de uso» y «Prepara el plan», sobre la propuesta de hacer primero lo de los operarios con la rc.13 y el resto después de la rc.14.
 > **Cambio pedido:** 2026-12-22, el usuario pide una sección del manual que compare el sistema anterior con el nuevo (D24 a D27, §4.1).
-> **Base:** `v1.0.0-rc.13` (BE `ede1f193`, FE `beb49472`). La entrega B usa la `v1.0.0-rc.14`, cuando exista.
+> **Base:** `v1.0.0-rc.13` (BE `ede1f193`, FE `beb49472`). La entrega B y el repaso de la A usan la `v1.0.0-rc.15` (BE `4fab773c`, FE `e1cc8641`), que incluye la rc.14.
 > **Reemplaza,** al ejecutarse, a `videos/videos-desactualizados-fase-2-2026-12-09.md` y a las dos listas anteriores.
 > **Rutas:** relativas a `code_workspace/`. Prefijos: `D/` = `docs/`; `V/` = `Frontend/wms/tools/video-tutoriales/`; `T/` = `video-tutoriales-trabajo/` (fuera de git).
 
@@ -27,11 +27,11 @@
 
 | # | Decisión | Fuente |
 | --- | --- | --- |
-| D1 | **Dos entregas.** A: Vigilancia, Báscula, Bodega, Comercio Exterior y Facturación, sobre la rc.13. B: Configuración y administración, Tarifas y acuerdos, e Introducción, sobre la rc.14 | El usuario, 2026-12-22 |
+| D1 | **Dos entregas.** A: Vigilancia, Báscula, Bodega, Comercio Exterior y Facturación, sobre la rc.13. B: Configuración y administración, Tarifas y acuerdos, e Introducción, sobre la rc.15 | El usuario, 2026-12-22 |
 | D2 | **73 videos,** los de §3: 51 en la entrega A y 22 en la B. Se conservan las ocho series y sus números, porque `/ayuda` tiene un icono y un orden para cada una; dentro de cada serie se renumera. Ningún enlace publicado se rompe: hoy no hay videos publicados | `app/features/help/utils/presentation.ts` |
 | D3 | **Un solo manual,** con un capítulo por rol, que reemplaza los tres actuales. Índice en §4 | El usuario, 2026-12-22 |
 | D4 | **El rol Auditor no aparece** ni en los videos ni en el manual: su cuenta no se muestra en la lista de usuarios ni en los selectores de rol. Tampoco «Auditoría», que sale de Administración con f10 | `DEC-126`; plan de f10, D65 y QA12-F10-027 |
-| D5 | **La entrega A se revisa contra la rc.14** antes de publicar: se ensayan sus 51 scripts y se regraba lo que falle o haya cambiado en pantalla | `producir --ensayo` ya existe |
+| D5 | **La entrega A se revisa contra la rc.15** antes de publicar: se ensayan sus 51 scripts y se regraba lo que falle o haya cambiado en pantalla | `producir --ensayo` ya existe |
 
 ### 2.2. Cómo se graban los videos
 
@@ -248,7 +248,7 @@
 
 **No se presentan como mejora,** porque el anterior también los tenía: control de abandono y prórrogas, levantes sin número repetido, listas de empaque, motivo al eliminar una salida y los ciclos de facturación.
 
-**Al redactar:** cada fila se vuelve a comprobar contra la rc.14. La guía de Facturación no se copia tal cual: por ejemplo, dice que la mora bloquea báscula y montacargas, y desde `DEC-109` solo bloquea salidas.
+**Al redactar:** cada fila se vuelve a comprobar contra la rc.15. La guía de Facturación no se copia tal cual: por ejemplo, dice que la mora bloquea báscula y montacargas, y desde `DEC-109` solo bloquea salidas.
 
 ## 5. Archivos
 
@@ -278,8 +278,8 @@ Cada fase entrega los guiones, los videos y el capítulo de su módulo. El usuar
 | V3 | Bodega (8) y capítulo 4 | Ídem | Aprobada por el usuario el 2026-12-22 |
 | V4 | Comercio Exterior (14) y capítulo 5 | Ídem | Hecha y aprobada por el usuario el 2026-12-22 |
 | V5 | Facturación (14) y capítulo 6; cierre de la entrega A | Ídem, y fusión autorizada | Hecha y aprobada por el usuario el 2026-12-22; entrega A fusionada en `develop` ese día (FE `521a1747`) |
-| V6 | Con la rc.14 lista: ensayo de los 51 y regrabación de lo que cambió | Los 51 pasan sobre la rc.14 | Espera la rc.14 |
-| V7 | Tarifas (8), Configuración y administración (8), y capítulos 7 y 8 | Ídem V1 | Espera la rc.14 |
+| V6 | Con la rc.15 lista: ensayo de los 51 y regrabación de lo que cambió | Los 51 pasan sobre la rc.15 | Hecha el 2026-12-23 |
+| V7 | Tarifas (8), Configuración y administración (8), y capítulos 7 y 8 | Ídem V1 | En ejecución |
 | V8 | Introducción (6), capítulos 1 y 9 a 13, PDF completo y cambio en `/ayuda`; cierre de la entrega B | Ídem, y fusión autorizada | Espera V7 |
 | V9 | Publicación: bucket (usuario), subida, despliegue y prueba de `/ayuda` | Un video y el manual abren desde staging | Espera V8 y el «sí» del usuario |
 
@@ -305,7 +305,7 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 
 | # | Riesgo | Qué se hace |
 | --- | --- | --- |
-| R1 | f10 u otro ajuste cambia pantallas ya grabadas | D5: ensayo completo sobre la rc.14 y regrabación de lo afectado |
+| R1 | f10 u otro ajuste cambia pantallas ya grabadas | D5: ensayo completo sobre la rc.15 y regrabación de lo afectado |
 | R2 | f10 usa la misma máquina, Docker y puertos | Copias aparte (D19), bases `wms_grabacion*` y puertos propios; si están ocupados, 5292 y 3092 |
 | R3 | La preparación de datos cuesta más de lo previsto, sobre todo en Facturación | V0 deja la base común; cada fase agrega lo de su módulo |
 | R4 | Cambio de año en medio de la grabación | D9: la narración no dice números ni fechas |
@@ -340,3 +340,4 @@ V1 a V5 van en ese orden porque cada módulo usa los datos que prepara el anteri
 | V3 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 6.1 a 6.8 y capítulo 4 completo (`T/salida/manual-capitulo-4-bodega.pdf`). En el 6.8 solo se ven anuladas las recepciones: el historial de Salidas de Bodega no muestra las salidas canceladas. Hallazgo: `DEF-F11-052` (una recepción anulada muestra una diferencia que no hubo), sin corregir en este frente |
 | V4 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 7.1 a 7.14 y capítulo 5 completo (`T/salida/manual-capitulo-5-comercio-exterior.pdf`). La siembra usa los formatos de impresión de staging (`V2`, con QR). Hallazgos: `DEF-F11-053` («Ingresos por producto» no traía resultados), `DEF-F11-054` («Ajustar cantidad» guardaba, pero decía que falló) y `DEF-F11-055` («Contado» mostraba lo declarado), corregidos ese día por pedido del usuario en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`), aparte de este frente, y fusionados en `develop` el mismo día (FE `c15e5346`, BE `6f96aebe`), sin staging. El 7.4 y el 7.14 se grabaron con esa corrección sobre la rc.13: no deben publicarse antes de que llegue a la versión que use el cliente |
 | V5 | 2026-12-22 | FE `s12/videos-manual`; docs, este commit | Videos 3.1 a 3.14 y capítulo 6 completo (`T/salida/manual-capitulo-6-facturacion.pdf`). Con ellos están los 51 videos de la entrega A. El manual viejo de Facturación pasó a `D/archivo/manuales/` (D18). El 3.1 y la sección 6.1 explican los períodos y las fórmulas según el código, no según los avisos de pantalla. Hallazgos: `DEF-F11-056` (el aviso de depósitos sin tipo dice que no inician período, y sí lo inician) y `DEF-F11-057` («días en bodega» cuenta los días del período abierto), triviales y sin corregir en este frente. El aviso del 056 se ve en el 3.5, pero la narración no lo repite: si se corrige, hay que regrabar ese video. Con la aprobación del usuario, la entrega A (`s12/videos-manual`) quedó fusionada en `develop` el mismo día (FE `521a1747`), sin publicar videos |
+| V6 | 2026-12-23 | FE `s12/videos-manual`; docs, este commit | Los 51 videos de la entrega A pasan el ensayo sobre la `v1.0.0-rc.15`. Cambió el contenido de 12 y se regrabaron: 3.1, 3.2, 3.4, 3.5, 3.6, 3.7, 3.11 y 3.12 (la lista de Almacenamiento dice «Período: N días»), 5.5 y 5.9 (la nota del repesaje), 5.10 y 6.8 (una recepción anulada ya no muestra diferencia). Se cambiaron sus capturas y los textos de las secciones 6.2 y 6.5. También se corrigió la 6.13: el bloqueo por cartera es automático, pero hay otro que se pone a mano (sección 8.3). El usuario pidió encadenar V7 y V8 sin esperar («cuando termines V6, sigue con V7»; «cuando termines V7, sigue con V8») |

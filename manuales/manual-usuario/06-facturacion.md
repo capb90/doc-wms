@@ -123,7 +123,7 @@ Muchas tarifas tienen un mínimo: si la cuenta da menos, se cobra el mínimo. El
 | «Anulada» | La factura se anuló y falta hacer la nueva. | Refacturar o descartar (sección 6.11). |
 | «Origen anulado» | Se anuló el pesaje o el depósito, pero la factura sigue vigente. | Revisarla (sección 6.11). |
 
-**Qué debe ver.** La lista del servicio, con el valor de cada cobro. En un depósito, abajo del detalle están los terceros, la mercancía, los levantes, las entradas y las salidas.
+**Qué debe ver.** La lista del servicio, con el valor de cada cobro. En «Almacenamiento», «Período» dice cuántos días lleva abierto el período más antiguo sin facturar; los días que la mercancía lleva en bodega, desde el ingreso, salen en el detalle. En un depósito, abajo del detalle están los terceros, la mercancía, los levantes, las entradas y las salidas.
 
 **Si algo falla**
 
@@ -205,7 +205,7 @@ El «Neto a recibir» es el total menos las retenciones. Es lo que el cliente va
 
 **Para qué sirve.** Para que cada depósito se cobre con la tarifa correcta.
 
-**Antes de empezar.** El tipo de mercancía lo asigna solo Facturación. El cliente lo pone Comercio Exterior, y Facturación también lo puede corregir.
+**Antes de empezar.** El tipo de mercancía lo asigna solo Facturación. El cliente lo pone Comercio Exterior, y Facturación también lo puede corregir. Si falta el cliente, el almacenamiento no se cobra. Si falta el tipo, se cobra con la tarifa general.
 
 **Pasos para completar los que faltan**
 
@@ -536,7 +536,7 @@ El sistema avisa cuando cambia o se anula la operación de una factura. No toca 
 
 **Para qué sirve.** Para saber cuándo un cliente no puede sacar mercancía, y cómo se arregla.
 
-**Antes de empezar.** El bloqueo lo pone el sistema solo, y lo quita solo. Nadie lo activa a mano.
+**Antes de empezar.** Este bloqueo lo pone el sistema solo, y lo quita solo. Hay otro que se pone a mano: está en la sección 8.3.
 
 **Cuándo se bloquea**
 
@@ -570,6 +570,7 @@ El bloqueo solo impide confirmar salidas. El cliente puede seguir ingresando mer
 | Qué pasa | Qué hacer |
 | --- | --- |
 | Pagó y sigue bloqueado | Revise si tiene otra factura vencida o si todavía supera el límite. El mensaje dice cuál es la razón. |
+| No debe nada y sigue bloqueado | Alguien bloqueó sus salidas a mano. Lea el motivo en el detalle del cliente y, si ya se resolvió, presione «Desbloquear salidas» (sección 8.3). |
 | La gerencia autoriza la salida sin pago | El bloqueo no se salta. Suba el límite de crédito del cliente, si ese es el motivo. |
 
 ## 6.14 · Reportes de Facturación
