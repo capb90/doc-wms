@@ -1,7 +1,7 @@
 # Plan cerrado — Ajuste de f10: lista de expedientes por período en Auditoría (sprint 12)
 
 > **Fecha:** 2026-12-22
-> **Estado:** Aprobado por el usuario el 2026-12-22 («Sí, los cuatro»: P1 = A). Ejecutado ese día; unido a `s12/f10-auditoria-indicadores` ese mismo día (BE `17e4a7db`, FE `23a8f1ac`). Falta la QA del usuario.
+> **Estado:** Aprobado por el usuario el 2026-12-22 («Sí, los cuatro»: P1 = A). Ejecutado ese día; unido a `s12/f10-auditoria-indicadores` ese mismo día (BE `17e4a7db`, FE `23a8f1ac`). QA del usuario aprobada y f10 fusionada en `develop` el 2026-12-22 (BE `9279e953`, FE `7e8cf80b`).
 > **Origen:** QA del usuario sobre f10, textual: «Al ingresar lo primero que veo es la tabla vacia, y para hacer una busqueda debo saber el numero completo del deposito. propongo que se liste los depositos por día, semana, mes, al menos del ultimo mes para facilitar la busqueda.»
 > **Base:** rama `s12/f10-auditoria-indicadores`, backend `190293bb`, frontend `afcf3de2`.
 > **Rama:** `s12/f10-listado-auditoria`, en los dos repos. La une a la de f10 la sesión que lanzó este ajuste.

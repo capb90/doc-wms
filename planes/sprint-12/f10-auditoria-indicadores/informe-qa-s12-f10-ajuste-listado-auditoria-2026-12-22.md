@@ -5,7 +5,7 @@
 > **Ambiente:** local, nunca staging. API en el puerto 5321 y frontend en el 3041, sobre una copia de `wmsdb_qa_f10`. Todo se retiró al terminar.
 > **Usuarios:** un Auditor inventado, sembrado desde el entorno del proceso, y una cuenta de Facturación de la copia. Sin contraseñas en este documento.
 > **Datos:** los inventados de la QA de f10. En la copia se movió un depósito a septiembre y el ingreso del migrado a octubre, porque todos los demás eran del último mes.
-> **Estado:** los 9 casos en PASA. Falta la QA del usuario. Sin fusión, sin etiqueta y sin despliegue.
+> **Estado:** los 9 casos en PASA. QA del usuario aprobada el 2026-12-22 y f10 fusionada en `develop` (BE `9279e953`, FE `7e8cf80b`). Sin etiqueta ni despliegue.
 
 ## 1. Compuertas
 
