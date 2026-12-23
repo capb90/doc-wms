@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 178 fichas** · CRITICAL 17 · MAJOR 60 · MINOR 89 · TRIVIAL 11 · Duplicado 1 (126 de la campaña + 52 de la fase 11)
+**Total: 181 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 11 · Duplicado 1 (126 de la campaña + 55 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
@@ -32,6 +32,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-22 en el ensayo de los videos de Vigilancia (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-050 (severidad por definir, Vigilancia deja salir un camión pesado y sin cobrar), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Báscula (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-051 (TRIVIAL, la nota del repesaje menciona un motivo que ya no se pide), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Bodega (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-052 (TRIVIAL, una recepción anulada muestra una diferencia que no hubo), estado «Nuevo».
+> Actualizado el 2026-12-22 en el ensayo de los videos de Comercio Exterior (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-053 (MAJOR, «Ingresos por producto» nunca trae resultados), DEF-F11-054 (MAJOR, «Ajustar cantidad» guarda pero dice que falló) y DEF-F11-055 (MINOR, «Contado» muestra lo declarado). Corregidos el mismo día en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`); falta la QA del usuario y la fusión en `develop`.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -213,3 +214,6 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-050](DEF-F11-050.md) | Por definir | Nuevo | Vigilancia / Salida | Vigilancia deja salir un camión con el pesaje registrado y sin cobrar |
 | [DEF-F11-051](DEF-F11-051.md) | TRIVIAL | Nuevo | Báscula / Repesaje | El paso «Repesaje» dice que la corrección pide motivo, y ya no lo pide |
 | [DEF-F11-052](DEF-F11-052.md) | TRIVIAL | Nuevo | Bodega / Entradas › Historial | Una recepción anulada muestra «Lo contado difiere de lo declarado» aunque no hubo diferencia |
+| [DEF-F11-053](DEF-F11-053.md) | MAJOR | Corregido | Reportes | «Ingresos por producto» nunca trae resultados: la consulta siempre falla por las fechas |
+| [DEF-F11-054](DEF-F11-054.md) | MAJOR | Corregido | Comercio Exterior / Depósito | «Ajustar cantidad» guarda el ajuste, pero la pantalla dice que falló |
+| [DEF-F11-055](DEF-F11-055.md) | MINOR | Corregido | Comercio Exterior / Depósito | En la etapa «Bodega» del depósito, «Contado» muestra lo declarado |
