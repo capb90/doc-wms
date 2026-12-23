@@ -1,7 +1,7 @@
 # Plan cerrado — Paquetes y runtime con vulnerabilidades conocidas (sprint 12)
 
 > **Fecha:** 2026-12-23
-> **Estado:** En ejecución. Aprobado por el usuario el 2026-12-23. Fases 1 y 2 cerradas (BE `adc276c7`); faltan la QA del usuario y la fase 3 (§6).
+> **Estado:** Cerrado y en `develop` el 2026-12-23 (BE `fbd5568a`). Aprobado por el usuario ese mismo día. Sin desplegar: va en la `v1.0.0-rc.17`, que exige su aprobación (§6).
 > **Origen:** avisos NU1902 y NU1903 al compilar la `v1.0.0-rc.16`, anotados antes como «fuera de alcance».
 > **Base:** `develop`, backend `d09d78b1` (`v1.0.0-rc.16`). El frontend no cambia.
 > **Rama:** `s12/paquetes-vulnerables`, solo en el backend.
@@ -147,3 +147,7 @@ En una copia del repo fuera del proyecto, con D2 a D7 aplicadas:
 | Swagger en Production | PASA: 404 |
 
 - **Sin comprobar:** la base no tenía operación (depósitos, pesajes ni facturas), así que los reportes salieron vacíos. Esos flujos los cubren las 1766 pruebas de integración de la fase 1.
+
+**Fase 3, cerrada el 2026-12-23.** Con la autorización del usuario («Fusionar en develop»), `s12/paquetes-vulnerables` entró en `develop` con `--no-ff`: BE `fbd5568a`, con push. `develop` no había avanzado, así que el resultado es idéntico al código probado en las fases 1 y 2 y no se repitieron las suites. D9 quedó en `procesos/despliegue-staging.md` §3. Se retiraron el worktree, los contenedores, la base y la imagen de prueba.
+
+- **Falta:** el despliegue a staging como `v1.0.0-rc.17`, con la aprobación del usuario. Hasta entonces, staging sigue con ASP.NET Core 10.0.7.
