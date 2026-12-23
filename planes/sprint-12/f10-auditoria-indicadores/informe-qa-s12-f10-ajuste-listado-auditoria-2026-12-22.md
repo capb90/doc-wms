@@ -75,3 +75,11 @@ Al cambiar entre Depósito y Tiquete se conserva el período que se estaba viend
 ## 6. Observación, sin corregir
 
 El límite de 100 caracteres del buscador no se aplica en pantalla: `DossierSearch.vue` lo pasa en `input-props`, que `AutoComplete` no reconoce. Viene de f10 y no afecta la búsqueda normal.
+
+## 7. Ajuste después de la revisión del usuario
+
+El usuario pidió un botón para volver a la lista. Commit `c38f348c`, solo del frontend.
+
+- **Compuertas:** `auditor` y `guards` 188 / 188 (antes 187); typecheck, ESLint de lo tocado y build en verde.
+- **Navegador, con el API real:** a 1440 y 375 px, en claro y oscuro, el botón se ve sin desplazarse y vuelve a la misma semana, página y filas. También funciona en los otros tres tipos y con un expediente que no existe.
+- **Evidencias:** `evidencias/listado-054-volver-*.png`.

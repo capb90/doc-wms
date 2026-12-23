@@ -137,6 +137,9 @@ En el navegador, contra el API real, a 1440 y 375 px, en claro y oscuro.
 | BE | `f86c2b6e` | C12-F10-16 y sus pruebas. Medición de D11: la peor mediana fue de 52 ms, así que no hace falta índice |
 | FE | `5722ee9d` | Lista, período, dirección, textos del buscador y guardia |
 | I | — | QA12-F10-052 a 060 en PASA. Informe: `informe-qa-s12-f10-ajuste-listado-auditoria-2026-12-22.md` |
+| Ajuste | `c38f348c` | Botón «Volver a la lista» en el expediente |
+
+**Pedido del usuario al revisarlo (2026-12-22):** no quedaba claro cómo volver a la lista; solo se podía con la «✕» del buscador. Se agregó «Volver a la lista» arriba del expediente. Sale también mientras carga y si el expediente falla. La «✕» se conserva: quita el expediente y deja el cursor en el buscador.
 
 Diferencias con el plan:
 
