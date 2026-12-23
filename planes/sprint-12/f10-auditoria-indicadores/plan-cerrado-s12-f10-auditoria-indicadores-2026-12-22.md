@@ -1,7 +1,7 @@
 # Plan cerrado — f10 «Auditoría e indicadores» (sprint 12)
 
 > **Fecha:** 2026-12-22
-> **Estado:** Aprobado por el usuario el 2026-12-22 («Aprobar el plan») y con sus diez fases ejecutadas ese día (§14). Los textos de §11.1 están aplicados. QA del usuario aprobada y fusión en `develop` el 2026-12-22. Falta el cierre del L4.
+> **Estado:** Aprobado por el usuario el 2026-12-22 («Aprobar el plan») y con sus diez fases ejecutadas ese día (§14). Los textos de §11.1 están aplicados. QA del usuario aprobada y fusión en `develop` el 2026-12-22. L4 cerrado ese día con la etiqueta `v1.0.0-rc.14`; falta desplegarla (`planes/sprint-12/despliegues/registro-despliegue-l4-2026-12-22.md`).
 > **Origen:** `RQ-254` a `RQ-258` y `AF-299` a `AF-319` del análisis funcional (§2.9), aprobados con `DEC-126`; M-202 a M-204, M-212, M-218, M-221 y S2 a S9 del plan maestro (`DEC-127`).
 > **Base:** backend `develop` `74165d73`, frontend `develop` `424306e1`, docs `main` `25b3772`.
 > **Rama:** `s12/f10-auditoria-indicadores`, en los dos repos.
