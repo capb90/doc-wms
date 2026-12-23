@@ -22,6 +22,268 @@ Fuente editable de los guiones. Convenciones del archivo:
 
 **Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los guiones se agregan aquí serie por serie, a medida que se producen.
 
+## Serie 3 · Facturación
+
+La graba `video.facturacion` (C6). Parte de una base con tarifa y condiciones para dos clientes, y con cobros de los cuatro servicios.
+
+### 3.1 · Cómo nace y se calcula un cobro
+**Duración:** 1:11 · **Rol:** Facturación
+
+**OBJETIVO** · Entender de dónde sale cada cobro, cuándo queda de contado o a crédito y cómo se cobra el almacenamiento.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un depósito con dos períodos por facturar y un pesaje pagado de contado.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Muestra una diapositiva con los cuatro servicios y destácalos uno por uno. | “Los cobros nacen solos, con la operación. La báscula cobra al registrar el camión; el montacargas, al terminar el uso; la guía, al confirmar la salida; y el almacenamiento, al confirmar el depósito.” |
+| 2 | En «Pendientes», pestaña «Báscula», señala un «Borrador a crédito» y un «Pagada sin N.º SIIGO». | “Báscula, guía y montacargas pueden pagarse de contado o quedar por facturar. Los dos llegan aquí, a Pendientes.” |
+| 3 | En «Almacenamiento», abre un depósito y señala «Períodos y facturas». | “El almacenamiento siempre es a crédito, y se cobra por períodos, por adelantado.” |
+| 4 | Señala las columnas «Período» y «Fecha límite». | “Cada período tiene una fecha límite. Si después de esa fecha queda mercancía en la bodega, el sistema abre el período siguiente, con su propio cobro.” |
+| 5 | Pulsa «Facturar» y señala las dos líneas. | “El primer período cobra toda la mercancía que ingresó y, si la tarifa la incluye, la papelería. Los siguientes no llevan papelería y se calculan con la mercancía que queda en bodega.” |
+| 6 | Señala la columna «Método cálculo» y cierra. | “Aquí ves de dónde sale la tarifa: primero, del acuerdo del cliente; si no tiene, de la tarifa del servicio; y si tampoco hay, del precio base.” |
+
+**Cierre:** Ya sabes de dónde sale cada cobro. En el siguiente video vas a recorrer Pendientes.
+
+### 3.2 · Pendientes
+**Duración:** 1:19 · **Rol:** Facturación
+
+**OBJETIVO** · Encontrar lo que falta por facturar y entender por qué está ahí.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Cobros pendientes de los cuatro servicios.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Facturación › Pendientes` y señala las pestañas. | “Pendientes reúne lo que falta por facturar. Hay una pestaña por servicio, y el número te dice cuántos cobros tiene cada una.” |
+| 2 | En «Báscula», abre un tiquete a crédito. **Verás:** «Borrador a crédito» y su explicación. | “Elige un cobro de la lista. A la derecha ves su detalle y, debajo de la etiqueta, por qué está pendiente. Este es a crédito y falta facturarlo.” |
+| 3 | Abre un tiquete de contado. **Verás:** «Pagada sin N.º SIIGO». | “Y este el cliente ya lo pagó, pero todavía no tiene número de SIIGO.” |
+| 4 | En «Almacenamiento», abre un depósito y señala la etiqueta «Período anterior». | “En Almacenamiento, período anterior quiere decir que el período ya terminó y sigue sin facturar. Período actual, que sigue abierto; también se puede facturar.” |
+| 5 | Baja a las pestañas del depósito y abre «Mercancía» y «Salidas». | “Más abajo están los terceros, la mercancía, los levantes, las entradas y las salidas del depósito, para revisar sin cambiar de pantalla.” |
+| 6 | Busca por la placa del camión. | “Puedes buscar por número de depósito, placa, tiquete, manifiesto o NIT.” |
+| 7 | Borra la búsqueda, abre «Filtros», elige un «Motivo» y pulsa «Aplicar». Luego, «Limpiar filtros». | “Con Filtros acotas por motivo, fecha, modalidad o cliente. Aplica, y cuando termines, limpia los filtros.” |
+| 8 | Abre «Orden» y elige «Mayor pendiente». | “Y con Orden decides qué va primero: lo más reciente, lo que lleva más días o lo de mayor valor.” |
+
+**Cierre:** Ya sabes encontrar lo que falta por facturar. En el siguiente video vas a facturar un cobro de contado.
+
+### 3.3 · Facturar un cobro de contado
+**Duración:** 0:51 · **Rol:** Facturación
+
+**OBJETIVO** · Ponerle el N.º SIIGO a un cobro que el cliente ya pagó.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un pesaje pagado en Báscula, sin N.º SIIGO.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Pendientes», pestaña «Báscula», abre el cobro «Pagada sin N.º SIIGO». | “El cliente ya pagó este cobro en la báscula. Solo falta su factura de SIIGO.” |
+| 2 | Pulsa «Facturar» y señala el resumen, con lo pagado y el saldo. | “Presiona Facturar. El valor no se cambia, porque ya se recibió el dinero; por eso el saldo está en cero.” |
+| 3 | Revisa «Tercero». | “Revisa a nombre de quién va. Si el cliente pidió la factura a nombre de otro, cámbialo aquí.” |
+| 4 | Escribe el N.º SIIGO y pulsa el botón de facturar. | “Escribe el número de la factura que hiciste en SIIGO y factura.” |
+| 5 | Entra a `Facturación › Archivadas`. **Verás:** la factura «Pagada». | “El cobro sale de Pendientes. Como ya está pagada, la factura queda en Archivadas.” |
+| 6 | En «Acciones» de la fila, señala «Corregir N.º SIIGO» y «Descargar PDF». | “Si te equivocaste en el número, corrígelo desde sus acciones. Ahí también descargas el PDF.” |
+
+**Cierre:** Ya sabes facturar un cobro de contado. En el siguiente video vas a facturar almacenamiento.
+
+### 3.4 · Facturar almacenamiento
+**Duración:** 1:05 · **Rol:** Facturación
+
+**OBJETIVO** · Revisar el cálculo, las retenciones y el vencimiento, y emitir la factura de un período.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un depósito por facturar, de un cliente con tarifa, plazo de pago y retenciones.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Pendientes», pestaña «Almacenamiento», abre el depósito y pulsa «Facturar». | “Abre el depósito y presiona Facturar. Si tiene varios períodos pendientes, se factura primero el más antiguo.” |
+| 2 | Señala «Destinatario», «Fecha de la factura» y «Vence el». | “Revisa el destinatario y la fecha. El vencimiento sale solo, con el plazo de pago del cliente.” |
+| 3 | En la primera línea, pulsa el botón de ayuda. **Verás:** el panel «¿Cómo se calculó?». | “¿De dónde sale el valor? Presiona el signo de pregunta. Aquí están la fórmula, los datos de la tarifa y los del depósito.” |
+| 4 | Baja hasta «Cálculo aplicado» y cierra el panel. | “Y abajo, la cuenta completa, paso a paso. Es lo que le explicas al cliente si pregunta.” |
+| 5 | Señala «Retenciones» y el botón «Agregar». | “Las retenciones vienen de las condiciones del cliente. Puedes corregirlas, quitarlas o agregar otra, solo para esta factura.” |
+| 6 | Señala «Neto a recibir» y escribe el N.º SIIGO. | “El neto a recibir es lo que el cliente te va a pagar. Escribe el número de SIIGO.” |
+| 7 | Pulsa el botón de facturar. **Verás:** el aviso y el depósito con el período siguiente. | “Y factura. El depósito queda con el período siguiente por facturar.” |
+
+**Cierre:** Ya sabes facturar almacenamiento. En el siguiente video vas a corregir el cliente y el tipo de mercancía.
+
+### 3.5 · Cliente y tipo de mercancía
+**Duración:** 0:55 · **Rol:** Facturación
+
+**OBJETIVO** · Asignar el tipo de mercancía y corregir el cliente al que se le cobra un depósito.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un depósito confirmado sin tipo de mercancía y otro con su cobro en Pendientes.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Pendientes», señala el aviso amarillo de arriba. | “El almacenamiento se cobra con la tarifa del cliente, que puede cambiar según el tipo de mercancía. Este aviso cuenta los depósitos a los que les falta uno de esos dos datos.” |
+| 2 | Pulsa «Ver depósitos» y señala la columna con lo que falta. | “Presiona Ver depósitos. Aquí ves cuáles son y qué le falta a cada uno.” |
+| 3 | En el depósito, pulsa «Asignar», elige el «Tipo de mercancía» y guarda. | “Asigna el tipo y guarda. El tipo de mercancía lo pones tú, desde Facturación.” |
+| 4 | Cierra la ventana y abre el depósito en «Almacenamiento». **Verás:** su tipo de mercancía. | “El sistema vuelve a calcular el cobro con ese dato, y el aviso desaparece.” |
+| 5 | Abre otro depósito y pulsa «Cambiar». | “Si el cliente o el tipo de otro depósito están mal, ábrelo y presiona Cambiar.” |
+| 6 | Elige otro cliente y guarda. **Verás:** el nuevo valor. | “Elige el correcto y guarda. El cobro se calcula otra vez, con la tarifa del nuevo cliente.” |
+
+**Cierre:** Ya sabes corregir a quién y cómo se le cobra. En el siguiente video vas a ajustar un valor y a agregar líneas.
+
+### 3.6 · Ajustar un valor y agregar líneas
+**Duración:** 1:02 · **Rol:** Facturación
+
+**OBJETIVO** · Cambiar el valor de una línea y cobrar algo adicional en la misma factura.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Un depósito y un uso de montacargas por facturar.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Abre «Facturar» de un depósito y cambia el «Total con IVA» de la primera línea. | “Si acordaste otro valor con el cliente, cambia el total de la línea. El total incluye el IVA; el sistema separa la base.” |
+| 2 | Señala el icono azul junto al valor. | “El icono azul te recuerda el valor calculado. El cambio queda como un ajuste en la factura.” |
+| 3 | Pulsa «Agregar línea» y llena los datos. | “Para cobrar algo adicional, presiona Agregar línea. Elige el servicio, describe el cobro y escribe la cantidad y el valor unitario, sin IVA.” |
+| 4 | Señala el total y pulsa «Agregar». **Verás:** la línea «Agregada a mano». | “Revisa el total y agrégala. La línea queda marcada como agregada a mano.” |
+| 5 | Señala el botón «Quitar la línea» y el resumen. | “El resumen se actualiza. Si te arrepientes, quita la línea con la equis. Las que calculó el sistema no se quitan.” |
+| 6 | Cierra, entra a «Montacargas» y abre «Facturar». **Verás:** «Valor fijado». | “En báscula y montacargas verás la marca Valor fijado: el valor quedó definido cuando se prestó el servicio.” |
+
+**Cierre:** Ya sabes ajustar una factura antes de emitirla. En el siguiente video vas a unir varios cobros en una sola factura.
+
+### 3.7 · Consolidar facturas a crédito
+**Duración:** 1:05 · **Rol:** Facturación
+
+**OBJETIVO** · Unir los cobros a crédito de un cliente en una sola factura.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Dos depósitos del mismo cliente por facturar.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Pendientes», abre «Consolidar facturas» y señala las dos opciones. | “Con Consolidar facturas unes varios cobros en una sola factura. Almacenamiento junta lo que deben los depósitos de un cliente. Otros servicios es para báscula, guía y montacargas.” |
+| 2 | Elige «Almacenamiento». | “Vamos con Almacenamiento. La lista trae los períodos y los demás cobros a crédito de esos depósitos.” |
+| 3 | Marca un período de cada depósito y señala el resumen de abajo. | “Marca los cobros. Todos deben ser del mismo cliente, y de cada depósito entra un solo período. Abajo ves cuánto suman.” |
+| 4 | Pulsa «Siguiente: facturar». | “Sigue al segundo paso.” |
+| 5 | Señala las líneas y el destinatario. | “Aquí están las líneas de los dos cobros. Puedes ajustar valores y agregar líneas, igual que en una factura normal.” |
+| 6 | Escribe el N.º SIIGO y factura. | “Escribe el número de SIIGO y factura.” |
+| 7 | Entra a «Facturas» y abre la pestaña «Consolidadas». **Verás:** la factura con sus dos depósitos. | “Toda factura que une dos o más cobros queda en la pestaña Consolidadas.” |
+
+**Cierre:** Ya sabes unir cobros a crédito. En el siguiente video vas a unir cobros que ya están pagados.
+
+### 3.8 · Consolidar cobros de contado
+**Duración:** 1:00 · **Rol:** Facturación
+
+**OBJETIVO** · Ponerle un solo N.º SIIGO a varios cobros que ya están pagados.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Dos pesajes pagados de contado, sin N.º SIIGO.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Consolidar facturas», elige «Otros servicios». | “Un cliente pagó varios servicios y quiere una sola factura. Abre Consolidar facturas y elige Otros servicios.” |
+| 2 | Señala «De contado» y «A crédito». | “Deja De contado para ver los cobros ya pagados. Los de contado y los de crédito nunca se mezclan.” |
+| 3 | Marca los dos cobros y pulsa «Siguiente: facturar». | “Marca los cobros y sigue.” |
+| 4 | Señala el tercero y la fecha. | “Elige a nombre de quién va la factura. La fecha es la del cobro más antiguo, y el saldo queda en cero.” |
+| 5 | Escribe el N.º SIIGO y factura. | “Escribe el número de SIIGO y factura. Los cobros quedan en un grupo, con el mismo número.” |
+| 6 | Entra a «Archivadas», pestaña «Consolidadas», y abre la fila. | “La encuentras en Archivadas, en Consolidadas. Al abrir la fila ves cada cobro del grupo.” |
+| 7 | En «Acciones», pulsa «Descargar PDF» y muestra el PDF. | “Y el PDF sale con todos los cobros juntos.” |
+
+**Cierre:** Ya sabes consolidar cobros de contado. En el siguiente video vas a consultar las facturas.
+
+### 3.9 · Facturas y Archivadas
+**Duración:** 0:54 · **Rol:** Facturación
+
+**OBJETIVO** · Encontrar una factura, ver su detalle y saber en qué lista queda.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Facturas de almacenamiento aprobada, con pago parcial y vencida, y una pagada.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Facturación › Facturas` y señala las pestañas. | “En Facturas están las que faltan por cobrar, separadas por servicio.” |
+| 2 | En «Almacenamiento», señala «Valor · Saldo» y «Estado». | “De cada una ves cuánto vale, cuánto falta por pagar y su estado: aprobada, con pago parcial o vencida.” |
+| 3 | En el filtro de «Estado», elige «Vencida» y luego limpia. | “Debajo de cada título hay un filtro. Por ejemplo, para ver solo las vencidas.” |
+| 4 | Abre la fila de una factura. **Verás:** servicios, pagos y retenciones. | “Con la flecha abres la fila: los servicios que cobra, los pagos y las retenciones.” |
+| 5 | En «Acciones», pulsa «Ver detalle» y recorre la página. | “Ver detalle abre la factura completa: el total, lo pagado, las líneas y el historial.” |
+| 6 | Entra a `Facturación › Archivadas`. | “Cuando una factura se paga o se anula, pasa a Archivadas. La tabla es la misma.” |
+
+**Cierre:** Ya sabes consultar tus facturas. En el siguiente video vas a registrar pagos.
+
+### 3.10 · Pagos
+**Duración:** 1:03 · **Rol:** Facturación
+
+**OBJETIVO** · Registrar pagos completos o parciales, adjuntar el comprobante y anular un pago equivocado.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Dos facturas de almacenamiento por cobrar.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Facturas», pestaña «Almacenamiento», pulsa «Pagar» en la primera factura. | “Para registrar un pago, busca la factura y presiona Pagar. Si te pagaron todo, elige efectivo o transferencia, y listo.” |
+| 2 | Elige «Otro valor». | “Si es un abono, o si tienes el comprobante, elige Otro valor.” |
+| 3 | Escribe el monto, elige el método y escribe la referencia. | “Escribe cuánto pagó, la fecha, el método y la referencia.” |
+| 4 | Adjunta el comprobante y registra el pago. | “Adjunta el comprobante y registra. La factura queda con pago parcial y te muestra el saldo.” |
+| 5 | En la segunda factura, pulsa «Pagar» y elige «Pago completo por transferencia». **Verás:** la factura sale de la lista. | “Con un pago completo, la factura queda pagada y pasa a Archivadas.” |
+| 6 | Entra a `Facturación › Pagos` y abre «Almacenamiento». | “En Pagos están todos los pagos, con su comprobante. También puedes registrar uno desde aquí, con Agregar pago.” |
+| 7 | Abre la factura desde su número y, en «Pagos», pulsa «Anular pago». Escribe el motivo y confirma. | “Si un pago quedó mal, abre la factura y anúlalo, con el motivo. El saldo vuelve a subir, y el pago queda tachado, para que haya registro.” |
+
+**Cierre:** Ya sabes registrar y anular pagos. En el siguiente video vas a anular y a refacturar.
+
+### 3.11 · Anular, refacturar y revisar alertas
+**Duración:** 1:09 · **Rol:** Facturación
+
+**OBJETIVO** · Anular una factura con su nota crédito, volver a facturar el período y atender una alerta.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Dos facturas de almacenamiento emitidas y una de báscula cuyo pesaje se anuló.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Facturas», pestaña «Almacenamiento», elige «Anular» en «Acciones». | “Si una factura quedó mal, anúlala desde sus acciones.” |
+| 2 | Escribe el N.º de la nota crédito y el motivo, y pulsa «Anular». | “Haz primero la nota crédito en SIIGO, y escribe aquí su número y el motivo.” |
+| 3 | Vuelve a «Pendientes», pestaña «Almacenamiento». **Verás:** el depósito con «Anulada». | “El período vuelve a Pendientes, con la etiqueta Anulada, porque falta cobrarlo de nuevo.” |
+| 4 | Pulsa «Refacturar» y confirma. **Verás:** la ventana de facturar con el borrador nuevo. | “Presiona Refacturar y confirma. El sistema crea un borrador nuevo con el mismo cobro, para que corrijas y factures.” |
+| 5 | Cierra. En otro depósito anulado, abre las acciones y elige «Descartar». Escribe el motivo y confirma. | “Si ese período ya no se va a cobrar, elige Descartar en vez de refacturar. Sale de Pendientes, con el motivo.” |
+| 6 | En la pestaña «Báscula», abre el cobro con «Origen anulado». | “A veces anulan un pesaje que ya tenía factura. El sistema no toca una factura con número de SIIGO: te avisa.” |
+| 7 | En sus acciones, elige «Marcar como revisada», escribe el motivo y confirma. | “Revisa el caso. Si la factura se queda como está, márcala como revisada. Si no, anúlala.” |
+
+**Cierre:** Ya sabes corregir una factura emitida. En el siguiente video vas a registrar la tasa de la semana.
+
+### 3.12 · La tasa de la semana
+**Duración:** 1:00 · **Rol:** Facturación y Comercio Exterior
+
+**OBJETIVO** · Registrar la tasa de cambio cuando el sistema la pide y saber dónde se corrige.
+**GRABA CON** · `video.facturacion` (C6) y `video.comext` (C5).
+**REQUISITOS** · Una tasa que vence hoy, sin la de la semana siguiente.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Pendientes», señala el aviso de la tasa. | “El valor de la mercancía está en dólares. Por eso el sistema necesita la tasa de cambio de cada semana. Este aviso sale cuando la tasa está por vencer.” |
+| 2 | Pulsa «Registrar tasa». **Verás:** las fechas de la semana siguiente ya puestas. | “Presiona Registrar tasa. Las fechas ya vienen puestas: es la semana siguiente.” |
+| 3 | Escribe la tasa y pulsa «Registrar». | “Escribe la tasa y registra. El aviso desaparece.” |
+| 4 | Entra con la cuenta de Comercio Exterior, con la tasa ya vencida. **Verás:** la ventana «Tasa de cambio vencida». | “Si nadie la registra y se vence, el sistema se detiene para Facturación y para Comercio Exterior. Cualquiera de los dos la puede registrar.” |
+| 5 | Escribe la tasa y pulsa «Registrar». | “Escríbela, registra, y todos siguen trabajando.” |
+| 6 | Entra a `Configuración › Generales › Tasas de cambio` y señala «Consulta automática» y «Editar». | “En Tasas de cambio está el historial. Con la consulta automática encendida, el sistema busca la tasa oficial por ti. Y si una quedó mal, la editas.” |
+
+**Cierre:** Ya sabes mantener la tasa al día. En el siguiente video vas a ver qué pasa con las facturas vencidas.
+
+### 3.13 · Facturas vencidas y bloqueo de salidas
+**Duración:** 1:00 · **Rol:** Facturación y Comercio Exterior
+
+**OBJETIVO** · Saber cuándo se bloquean las salidas de un cliente y cómo se levanta el bloqueo.
+**GRABA CON** · `video.facturacion` (C6) y `video.comext` (C5).
+**REQUISITOS** · Un cliente con una factura vencida hace más de treinta días y una salida en Borrador.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | En «Facturas», pestaña «Almacenamiento», señala la factura «Vencida». | “Una factura se vence cuando pasa su fecha de pago y todavía tiene saldo.” |
+| 2 | Entra a `Tarifas y acuerdos › Clientes y acuerdos`, pulsa «Configurar» en el cliente y señala «Plazo de pago» y «Límite de crédito». | “El plazo de pago y el límite de crédito de cada cliente están en Clientes y acuerdos. El límite es opcional.” |
+| 3 | Muestra una diapositiva con los dos motivos de bloqueo. | “Las salidas de un cliente se bloquean por dos motivos: si su saldo por cobrar pasa el límite de crédito, o si tiene una factura muy vencida.” |
+| 4 | Entra con Comercio Exterior, abre la salida e intenta confirmarla. **Verás:** el mensaje del bloqueo. | “A Comercio Exterior le sale este mensaje al confirmar la salida, con la razón. Todo lo demás sigue funcionando: solo se detiene la salida.” |
+| 5 | Vuelve a Facturación y registra el pago completo de la factura. | “Para levantar el bloqueo, registra el pago del cliente.” |
+| 6 | Entra de nuevo con Comercio Exterior y confirma la salida. **Verás:** la salida confirmada. | “Y la salida se confirma de inmediato. No hay que desbloquear nada a mano.” |
+
+**Cierre:** Ya sabes cómo funciona el bloqueo. En el siguiente video vas a sacar los reportes de Facturación.
+
+### 3.14 · Reportes de Facturación
+**Duración:** 0:49 · **Rol:** Facturación
+
+**OBJETIVO** · Sacar los cobros de un servicio, la historia de un depósito, la facturación del año y el informe de póliza.
+**GRABA CON** · `video.facturacion` (C6).
+**REQUISITOS** · Facturas emitidas, cobros de báscula y un depósito con levante.
+
+| # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
+|---|---|---|
+| 1 | Entra a `Reportes › Facturación › Cobros por servicio`, elige «Báscula» y pulsa «Consultar». | “Cobros por servicio lista los cobros de báscula, guía, montacargas o almacenamiento, entre dos fechas.” |
+| 2 | Señala «Exportar Excel» y «Descargar PDF». | “Lo descargas en Excel o en PDF.” |
+| 3 | Entra a «Facturación por CPI», escribe el número del depósito y consulta. | “Facturación por C P I cuenta la historia de un depósito: la mercancía, las salidas y todas sus facturas. Búscalo por su número.” |
+| 4 | Entra a «Facturación anual», consulta y abre un mes. | “Facturación anual suma las facturas de cada mes. Abre un mes para ver cuáles son.” |
+| 5 | Entra a «Póliza», consulta y abre el detalle de un mes. | “Y Póliza muestra, mes por mes, el valor en aduanas de los levantes, para el informe de la aseguradora. Con el nombre del mes abres su detalle.” |
+
+**Cierre:** Ya conoces todo el trabajo de Facturación, de la operación al reporte.
+
 ## Serie 4 · Vigilancia
 
 Ingreso y salida de vehículos en portería.

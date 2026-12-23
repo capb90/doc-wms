@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 181 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 11 · Duplicado 1 (126 de la campaña + 55 de la fase 11)
+**Total: 183 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Duplicado 1 (126 de la campaña + 57 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
@@ -33,6 +33,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-22 en el ensayo de los videos de Báscula (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-051 (TRIVIAL, la nota del repesaje menciona un motivo que ya no se pide), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Bodega (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-052 (TRIVIAL, una recepción anulada muestra una diferencia que no hubo), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Comercio Exterior (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-053 (MAJOR, «Ingresos por producto» nunca trae resultados), DEF-F11-054 (MAJOR, «Ajustar cantidad» guarda pero dice que falló) y DEF-F11-055 (MINOR, «Contado» muestra lo declarado). Corregidos el mismo día en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`) y fusionados en `develop` (FE `c15e5346`, BE `6f96aebe`); falta desplegarlos a staging.
+> Actualizado el 2026-12-22 en la preparación de los videos de Facturación (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-056 (TRIVIAL, el aviso de depósitos sin tipo dice que no inician período) y DEF-F11-057 (TRIVIAL, «días en bodega» cuenta los días del período), estado «Nuevo».
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -217,3 +218,5 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-053](DEF-F11-053.md) | MAJOR | Corregido | Reportes | «Ingresos por producto» nunca trae resultados: la consulta siempre falla por las fechas |
 | [DEF-F11-054](DEF-F11-054.md) | MAJOR | Corregido | Comercio Exterior / Depósito | «Ajustar cantidad» guarda el ajuste, pero la pantalla dice que falló |
 | [DEF-F11-055](DEF-F11-055.md) | MINOR | Corregido | Comercio Exterior / Depósito | En la etapa «Bodega» del depósito, «Contado» muestra lo declarado |
+| [DEF-F11-056](DEF-F11-056.md) | TRIVIAL | Nuevo | Facturación / Pendientes | El aviso «depósitos sin cliente o tipo» dice que no inician período, y sí lo inician |
+| [DEF-F11-057](DEF-F11-057.md) | TRIVIAL | Nuevo | Facturación / Pendientes | «Días en bodega» cuenta los días del período abierto, no los del depósito |

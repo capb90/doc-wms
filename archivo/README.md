@@ -17,7 +17,7 @@
 | `prompts/levantamiento-2026-11/` | Prompt del análisis funcional del levantamiento de noviembre | `levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md` |
 | `prompts/sprint-11/` | Prompt del plan maestro de implementación del sprint 11 | `planes/sprint-11/plan-maestro-implementacion-fase-2-2026-11-20.md` |
 | `prompts/sprint-12/` | Prompts del análisis funcional del levantamiento de diciembre (fase 2) y del plan maestro de implementación (fase 3) del sprint 12 | `levantamiento-2026-12/fase_2-analisis-funcional-2026-12-19.md` y `planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md` |
-| `manuales/` | Manual de ingresos y báscula, anterior a la fase 2 | `manuales/manual-usuario/02-vigilancia.md` y `manuales/manual-usuario/03-bascula.md` |
+| `manuales/` | Manuales de ingresos y báscula y de Facturación, anteriores a la fase 2 | `manuales/manual-usuario/02-vigilancia.md`, `03-bascula.md` y `06-facturacion.md` |
 | `contexto-proyecto-wms.md` | Contexto técnico de abril de 2026 (modelo de datos y flujo de depósitos) | Superado por `contexto/contexto-negocio-wms-para-ia.md` |
 
 Las rutas dentro de estos archivos se actualizaron a la estructura del hub el 2026-10-23. El texto original de cada uno está en el historial de git: en este repo, los que venían de la antigua carpeta «ajustes» y de la raíz del hub; en el historial de `Backend/wms-api` o `Frontend/wms`, los que salieron de sus carpetas `docs/`.

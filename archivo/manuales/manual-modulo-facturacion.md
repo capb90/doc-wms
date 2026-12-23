@@ -1,5 +1,7 @@
 # Manual de Operación — Módulo de Facturación
 
+> **Archivado el 2026-12-22.** Lo reemplaza `manuales/manual-usuario/06-facturacion.md`.
+>
 > **Aviso de vigencia (2026-10-23): desactualizado. No lo uses como especificación.**
 > - No existe creación manual de facturas: el sistema las genera, y Facturación asigna el N.º SIIGO, aprueba, envía y registra pagos.
 > - Los períodos de almacenamiento son `Open` y `Closed`, y se cobran por fórmula y por cargo, no con «tarifa diaria».
