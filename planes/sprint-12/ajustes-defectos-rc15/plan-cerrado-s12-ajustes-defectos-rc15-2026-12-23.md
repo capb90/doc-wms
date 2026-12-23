@@ -39,7 +39,7 @@ Revisado en el código de la base. Los tres de teclado se probaron además en la
 | D8 | **`DEF-F11-051`:** «Un repesaje equivocado se corrige en «Modificar pesaje» del detalle del ciclo.» | `DEC-124` |
 | D9 | **`DEF-F11-052`:** una recepción anulada nunca marca diferencia. En su detalle, «Declarado» y «Diferencia» muestran «—», porque lo declarado se perdió al anular. Lo contado se conserva | La anulación deja lo declarado en 0 |
 | D10 | **`DEF-F11-056`:** «{n} depósitos sin cliente o tipo. Sin cliente no se cobra el almacenamiento; sin tipo, se cobra con la tarifa general. Asígnalos desde aquí.» | `DepositClassificationService.cs:90-106`; `DEC-124`, `DEC-126` |
-| D11 | **`DEF-F11-057`, encabezado:** los días reales desde el ingreso, con la regla de la ficha del depósito (`DepositSheetRules.DaysInStorage`): «40 días en bodega». Un depósito cerrado no los muestra | Un solo cálculo para el mismo dato |
+| D11 | **`DEF-F11-057`, encabezado:** los días reales desde el ingreso, con la regla de la ficha del depósito (`DepositSheetRules.DaysInStorage`): «40 días en bodega». Un depósito cerrado o anulado no los muestra | Un solo cálculo para el mismo dato |
 | D12 | **`DEF-F11-057`, lista y Excel:** siguen con los días del período, pero lo dicen: «Período: 9 días» y la columna «Días del período». El orden «Más días» y los grupos por día no cambian | Sirven para ver qué cobro lleva más tiempo abierto |
 | D13 | **`DEF-F11-023`:** Esc cierra el modal también desde una lista desplegable cerrada. Con la lista abierta, Esc cierra solo la lista. Vale para todos los modales que usan `AppCrudDialog` | Se corrige en la pieza común |
 | D14 | **`DEF-F11-026`, con resultados a la vista:** después de escribir, la primera opción queda resaltada y Enter la elige | Plan del selector, §6: «escribir 3-4 caracteres, Enter para elegir» |
@@ -60,7 +60,7 @@ Lo que sigue está escrito para A.
 
 ## 3. Contrato
 
-**`GET billing/pending/deposits`:** cada depósito agrega `daysInStorage` (entero o nulo), con los días de calendario de Colombia desde el ingreso; nulo si está cerrado. `daysOpen` no cambia.
+**`GET billing/pending-deposits`:** cada depósito agrega `daysInStorage` (entero o nulo), con los días de calendario de Colombia desde el ingreso; nulo si está cerrado o anulado. `daysOpen` no cambia.
 
 Los demás endpoints conservan su forma. En una recepción anulada, `hasDiscrepancy` es falso, y `entryDeclaredQuantity` y `difference` son nulos.
 
@@ -134,6 +134,7 @@ El backend y el frontend pueden ir a la vez: no tocan los mismos archivos.
 
 | Fase | Estado | Commit | Notas |
 | --- | --- | --- | --- |
-| BE | Pendiente | — | — |
-| FE | Pendiente | — | — |
-| I | Pendiente | — | — |
+| BE | Hecha el 2026-12-23 | `49bf79b4` | 12 archivos; una prueba ajustada porque contradecía D1 |
+| FE | Hecha el 2026-12-23 | `468b2f01` | 11 archivos |
+| I | Hecha el 2026-12-23 | — | Los diez casos pasan: `informe-qa-ajustes-defectos-rc15-2026-12-23.md`. Defecto nuevo, fuera del plan: `DEF-F11-058` |
+| QA del usuario | Pendiente | — | Con su visto bueno: `CHANGELOG.md`, fusión en `develop` y `v1.0.0-rc.15` |

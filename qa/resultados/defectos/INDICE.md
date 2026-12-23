@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 183 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Duplicado 1 (126 de la campaña + 57 de la fase 11)
+**Total: 184 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Duplicado 0 · Por definir 2 (126 de la campaña + 58 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
@@ -34,6 +34,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-22 en el ensayo de los videos de Bodega (local, base de grabación, `v1.0.0-rc.13`): se agrega DEF-F11-052 (TRIVIAL, una recepción anulada muestra una diferencia que no hubo), estado «Nuevo».
 > Actualizado el 2026-12-22 en el ensayo de los videos de Comercio Exterior (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-053 (MAJOR, «Ingresos por producto» nunca trae resultados), DEF-F11-054 (MAJOR, «Ajustar cantidad» guarda pero dice que falló) y DEF-F11-055 (MINOR, «Contado» muestra lo declarado). Corregidos el mismo día en `s12/ajustes-defectos-053-055` (FE `18bebd9c`, BE `4ebcad30`) y fusionados en `develop` (FE `c15e5346`, BE `6f96aebe`); falta desplegarlos a staging.
 > Actualizado el 2026-12-22 en la preparación de los videos de Facturación (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-056 (TRIVIAL, el aviso de depósitos sin tipo dice que no inician período) y DEF-F11-057 (TRIVIAL, «días en bodega» cuenta los días del período), estado «Nuevo».
+> Actualizado el 2026-12-23 en la fase I de los ajustes de la `v1.0.0-rc.15` (local `wmsdb`, FE `468b2f01` / BE `49bf79b4`): DEF-F11-023, 026, 050, 051, 052, 056 y 057 pasan a «Corregido», verificados en el navegador; falta la QA del usuario y fusionarlos en `develop`. DEF-F11-024 se cierra sin código. Se agrega DEF-F11-058 (severidad por definir, Esc cierra dos ventanas), estado «Nuevo». Informe: `../../../planes/sprint-12/ajustes-defectos-rc15/informe-qa-ajustes-defectos-rc15-2026-12-23.md`.
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -185,10 +186,10 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-020](DEF-F11-020.md) | MINOR | Verificado | Administración | Dos respaldos simultáneos corren a la vez y los del mismo minuto escriben el mismo archivo |
 | [DEF-F11-021](DEF-F11-021.md) | MAJOR | Verificado | Transversal | En staging, el enlace del correo de recuperación de contraseña lleva al login y pierde el token |
 | [DEF-F11-022](DEF-F11-022.md) | MINOR | Verificado | Transversal | El menú lateral salta y resalta la misma opción de otro grupo, y las entradas con filtro no se resaltan |
-| [DEF-F11-023](DEF-F11-023.md) | MINOR | Nuevo | Báscula / Bodega | Esc no cierra el modal del conductor cuando el foco está en «Tipo de Documento» |
-| [DEF-F11-024](DEF-F11-024.md) | MINOR | Nuevo | Báscula / Bodega | En el modal del conductor, al salir del documento se pierde el foco y lo que se teclea después |
+| [DEF-F11-023](DEF-F11-023.md) | MINOR | Corregido | Báscula / Bodega | Esc no cierra el modal del conductor cuando el foco está en «Tipo de Documento» |
+| [DEF-F11-024](DEF-F11-024.md) | MINOR | Cerrado | Báscula / Bodega | En el modal del conductor, al salir del documento se pierde el foco y lo que se teclea después |
 | [DEF-F11-025](DEF-F11-025.md) | CRITICAL | Verificado | Báscula / Bodega | «Usar este conductor» guarda en el conductor el país del vehículo sin que el operario lo cambie |
-| [DEF-F11-026](DEF-F11-026.md) | MINOR | Nuevo | Báscula / Bodega | Enter antes de que llegue la búsqueda cierra el selector sin elegir y borra lo escrito |
+| [DEF-F11-026](DEF-F11-026.md) | MINOR | Corregido | Báscula / Bodega | Enter antes de que llegue la búsqueda cierra el selector sin elegir y borra lo escrito |
 | [DEF-F11-027](DEF-F11-027.md) | MAJOR | Verificado | Administración | El filtro por nombre de Administración → Conductores no filtra |
 | [DEF-F11-028](DEF-F11-028.md) | MAJOR | Verificado | Facturación | «Depósitos pendientes» omite el depósito cerrado por agotamiento aunque tenga factura por numerar |
 | [DEF-F11-029](DEF-F11-029.md) | MINOR | Verificado | Báscula / Transversal | Cada pesaje muestra a Admin y CE un aviso técnico «WeighingCaptured» con el GUID del ciclo |
@@ -212,11 +213,12 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-047](DEF-F11-047.md) | MINOR | Verificado | Báscula / Historiales | La fila expandida de los historiales de Báscula se corta a la derecha a 1440 px |
 | [DEF-F11-048](DEF-F11-048.md) | TRIVIAL | Verificado | Báscula / Historiales | «Cantidad» del bloque «Mercancía» alineada a la izquierda bajo un encabezado a la derecha |
 | [DEF-F11-049](DEF-F11-049.md) | MAJOR | Verificado | Báscula / Historiales | El filtro «Mercancía» de Báscula › Salidas no filtra |
-| [DEF-F11-050](DEF-F11-050.md) | Por definir | Nuevo | Vigilancia / Salida | Vigilancia deja salir un camión con el pesaje registrado y sin cobrar |
-| [DEF-F11-051](DEF-F11-051.md) | TRIVIAL | Nuevo | Báscula / Repesaje | El paso «Repesaje» dice que la corrección pide motivo, y ya no lo pide |
-| [DEF-F11-052](DEF-F11-052.md) | TRIVIAL | Nuevo | Bodega / Entradas › Historial | Una recepción anulada muestra «Lo contado difiere de lo declarado» aunque no hubo diferencia |
+| [DEF-F11-050](DEF-F11-050.md) | Por definir | Corregido | Vigilancia / Salida | Vigilancia deja salir un camión con el pesaje registrado y sin cobrar |
+| [DEF-F11-051](DEF-F11-051.md) | TRIVIAL | Corregido | Báscula / Repesaje | El paso «Repesaje» dice que la corrección pide motivo, y ya no lo pide |
+| [DEF-F11-052](DEF-F11-052.md) | TRIVIAL | Corregido | Bodega / Entradas › Historial | Una recepción anulada muestra «Lo contado difiere de lo declarado» aunque no hubo diferencia |
 | [DEF-F11-053](DEF-F11-053.md) | MAJOR | Corregido | Reportes | «Ingresos por producto» nunca trae resultados: la consulta siempre falla por las fechas |
 | [DEF-F11-054](DEF-F11-054.md) | MAJOR | Corregido | Comercio Exterior / Depósito | «Ajustar cantidad» guarda el ajuste, pero la pantalla dice que falló |
 | [DEF-F11-055](DEF-F11-055.md) | MINOR | Corregido | Comercio Exterior / Depósito | En la etapa «Bodega» del depósito, «Contado» muestra lo declarado |
-| [DEF-F11-056](DEF-F11-056.md) | TRIVIAL | Nuevo | Facturación / Pendientes | El aviso «depósitos sin cliente o tipo» dice que no inician período, y sí lo inician |
-| [DEF-F11-057](DEF-F11-057.md) | TRIVIAL | Nuevo | Facturación / Pendientes | «Días en bodega» cuenta los días del período abierto, no los del depósito |
+| [DEF-F11-056](DEF-F11-056.md) | TRIVIAL | Corregido | Facturación / Pendientes | El aviso «depósitos sin cliente o tipo» dice que no inician período, y sí lo inician |
+| [DEF-F11-057](DEF-F11-057.md) | TRIVIAL | Corregido | Facturación / Pendientes | «Días en bodega» cuenta los días del período abierto, no los del depósito |
+| [DEF-F11-058](DEF-F11-058.md) | Por definir | Nuevo | Facturación / Pendientes | Esc cierra también la ventana de abajo en «Depósitos sin cliente o tipo» |
