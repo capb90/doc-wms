@@ -144,7 +144,7 @@ La graba `video.admin` (C1). Parte de la base de la operación: terceros, produc
 |---|---|---|
 | 1 | Entra a `Administración › Usuarios` y señala «Roles» y «Estado». | “En Usuarios están todas las cuentas, con sus roles y si están activas.” |
 | 2 | Pulsa «Nuevo usuario» y llena los datos. | “Presiona Nuevo usuario y escribe los datos de la persona. Con el nombre de usuario va a entrar al sistema.” |
-| 3 | En «Roles», elige «Báscula» y «Facturación». | “Elige sus roles. El rol decide qué menú ve y qué puede hacer. Si tiene varios, los permisos se suman.” |
+| 3 | En «Roles», elige «Operario báscula» y «Facturación». | “Elige sus roles. El rol decide qué menú ve y qué puede hacer. Si tiene varios, los permisos se suman.” |
 | 4 | Escribe la contraseña y confírmala. | “Escribe una contraseña temporal, de ocho caracteres o más, con mayúsculas, minúsculas, números y un símbolo.” |
 | 5 | Pulsa «Guardar». **Verás:** «Usuario creado.» | “Guarda y entrégale los datos a esa persona. La primera vez que entre, el sistema le va a pedir que cambie la contraseña.” |
 
@@ -160,8 +160,8 @@ La graba `video.admin` (C1). Parte de la base de la operación: terceros, produc
 | # | En pantalla (lo que haces) | Narración sugerida (lo que dices) |
 |---|---|---|
 | 1 | En `Administración › Usuarios`, abre «Ver detalle» de la cuenta. | “Abre el detalle de la cuenta. Desde aquí cambias sus roles y su contraseña.” |
-| 2 | En «Asignar roles», elige «Bodega» y pulsa «Asignar». | “Para darle otro permiso, elige el rol y presiona Asignar.” |
-| 3 | Pulsa «Quitar» en el rol Báscula y confirma. | “Para quitarle uno, presiona Quitar y confirma. Siempre debe quedar con un rol, por lo menos.” |
+| 2 | En «Asignar roles», elige «Operario bodega» y pulsa «Asignar». | “Para darle otro permiso, elige el rol y presiona Asignar.” |
+| 3 | Pulsa «Quitar» en el rol «Operario báscula» y confirma. | “Para quitarle uno, presiona Quitar y confirma. Siempre debe quedar con un rol, por lo menos.” |
 | 4 | Pulsa «Restablecer contraseña», escríbela dos veces y pulsa «Restablecer». | “Si olvidó la contraseña, restablécela y dale la nueva. El sistema le va a pedir que la cambie al entrar.” |
 | 5 | Cierra el detalle, elige «Desactivar» y confirma. | “Si la persona ya no trabaja aquí, desactiva la cuenta. No podrá entrar, y todo lo que registró se conserva.” |
 

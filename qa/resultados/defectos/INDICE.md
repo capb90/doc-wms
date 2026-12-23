@@ -2,7 +2,7 @@
 
 Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6` / BE `191d4b1`). La ficha es la fuente de verdad; este índice es solo un inventario.
 
-**Total: 184 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Por definir 2 (126 de la campaña + 58 de la fase 11)
+**Total: 185 fichas** · CRITICAL 17 · MAJOR 62 · MINOR 90 · TRIVIAL 13 · Por definir 3 (126 de la campaña + 59 de la fase 11)
 
 > Actualizado en F11-S1 (2026-10-05, FE `ae36cb4` / BE `c56cc86`): los 13 CRITICAL pasan a «Verificado»; se agregan DEF-F11-001 (S0) a DEF-F11-005 (S1).
 > Actualizado en F11-S2 (2026-10-05, FE `15a5028` / BE `214f5f6`): re-test de los 46 MAJOR (44 Verificados, DEF-F3-008 Reabierto, DEF-F5-003 parcial) y de DEF-F11-001 a DEF-F11-005 (Verificados); se agregan DEF-F11-006 a DEF-F11-009.
@@ -36,6 +36,7 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 > Actualizado el 2026-12-22 en la preparación de los videos de Facturación (local, base de grabación, `v1.0.0-rc.13`): se agregan DEF-F11-056 (TRIVIAL, el aviso de depósitos sin tipo dice que no inician período) y DEF-F11-057 (TRIVIAL, «días en bodega» cuenta los días del período), estado «Nuevo».
 > Actualizado el 2026-12-23 en la fase I de los ajustes de la `v1.0.0-rc.15` (local `wmsdb`, FE `468b2f01` / BE `49bf79b4`): DEF-F11-023, 026, 050, 051, 052, 056 y 057 pasan a «Corregido», verificados en el navegador. Con la QA del usuario aprobada, quedaron en `develop` ese mismo día, en la `v1.0.0-rc.15` (FE `e1cc8641` / BE `4fab773c`); falta desplegarlos a staging. DEF-F11-024 se cierra sin código. Se agrega DEF-F11-058 (severidad por definir, Esc cierra dos ventanas), estado «Nuevo». Informe: `../../../planes/sprint-12/ajustes-defectos-rc15/informe-qa-ajustes-defectos-rc15-2026-12-23.md`.
 > Actualizado el 2026-12-23 con el despliegue de la `v1.0.0-rc.15` a staging (FE `e1cc8641` / BE `4fab773c`): DEF-F11-023, 026 y 050 a 057, en «Corregido», quedan en staging; falta su re-test allí. DEF-F11-058 sigue «Nuevo».
+> Actualizado el 2026-12-23 en la preparación de los videos de Configuración (local, base de grabación, `v1.0.0-rc.15`): se agrega DEF-F11-059 (severidad por definir, «Bloqueado hasta» no reactiva la cuenta), estado «Nuevo».
 
 | ID | Severidad | Estado | Módulo | Título |
 |---|---|---|---|---|
@@ -223,3 +224,4 @@ Generado el 2026-10-03 a partir de las fichas de esta carpeta (build FE `1501cd6
 | [DEF-F11-056](DEF-F11-056.md) | TRIVIAL | Corregido | Facturación / Pendientes | El aviso «depósitos sin cliente o tipo» dice que no inician período, y sí lo inician |
 | [DEF-F11-057](DEF-F11-057.md) | TRIVIAL | Corregido | Facturación / Pendientes | «Días en bodega» cuenta los días del período abierto, no los del depósito |
 | [DEF-F11-058](DEF-F11-058.md) | Por definir | Nuevo | Facturación / Pendientes | Esc cierra también la ventana de abajo en «Depósitos sin cliente o tipo» |
+| [DEF-F11-059](DEF-F11-059.md) | Por definir | Nuevo | Administración / Usuarios | «Bloqueado hasta» no reactiva la cuenta cuando pasa la fecha |

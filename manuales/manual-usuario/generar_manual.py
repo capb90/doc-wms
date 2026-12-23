@@ -102,6 +102,9 @@ def indice(rutas: list[Path]) -> str:
 
 def capitulo(ruta: Path) -> str:
     texto = ruta.read_text(encoding="utf-8")
+    # «$ 90.000», «0,3 %» y «2.500 kg» no se parten entre dos líneas.
+    texto = re.sub(r"\$ (?=\d)", "$\u00a0", texto)
+    texto = re.sub(r"(?<=\d) (?=(?:%|kg)(?!\w))", "\u00a0", texto)
     titulo = re.search(r"^# (.+)$", texto, flags=re.M).group(1)
     intro, *tareas = re.split(r"^## ", texto.split("\n", 1)[1], flags=re.M)
     partes = [f'<h1 class="cap" id="{ancla(titulo)}">{html.escape(titulo)}</h1><div class="entrada">{a_html(intro)}</div>']
@@ -140,7 +143,7 @@ def main() -> None:
            f"<style>{css}</style></head><body>{portada}{indice(rutas) if len(rutas) > 1 else ''}{''.join(map(capitulo, rutas))}</body></html>")
     from weasyprint import HTML
 
-    HTML(string=doc, base_url=str(AQUI)).write_pdf(args.salida)
+    HTML(string=doc, base_url=str(AQUI)).write_pdf(args.salida, optimize_images=True, jpeg_quality=80, dpi=200)
     print(f"PDF generado: {args.salida}")
 
 
