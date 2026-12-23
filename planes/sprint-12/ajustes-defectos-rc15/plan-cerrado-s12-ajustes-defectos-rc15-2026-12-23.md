@@ -1,7 +1,7 @@
 # Plan cerrado — Ajustes de defectos para la `v1.0.0-rc.15` (sprint 12)
 
 > **Fecha:** 2026-12-23
-> **Estado:** Propuesto. Espera el «sí» del usuario y su respuesta a P1 (§2.2).
+> **Estado:** Aprobado por el usuario el 2026-12-23, con P1 = A (`DEC-130`).
 > **Origen:** los ocho defectos «Nuevo» de `qa/resultados/defectos/INDICE.md`. El usuario pidió el plan el 2026-12-23, antes de desplegar la `v1.0.0-rc.14`.
 > **Base:** `develop`, backend `df3256c2` y frontend `54d99c83` (mismo contenido que la `v1.0.0-rc.14`).
 > **Rama:** `s12/ajustes-defectos-rc15`, en los dos repos.
@@ -47,16 +47,16 @@ Revisado en el código de la base. Los tres de teclado se probaron además en la
 | D16 | **Enter nunca borra lo escrito ni envía el formulario** mientras la lista esté abierta o la búsqueda siga en curso | `DEF-F11-026` |
 | D17 | **Tab no cambia:** no elige nada, salvo una opción a la que se llegó con las flechas | Evita elegir sin querer al pasar de campo |
 | D18 | **`DEF-F11-024` se cierra sin código,** con su nota en la ficha | §1 |
-| D19 | Al aprobarse, D1, D3 y P1 se registran como `DEC-130` | Es una regla de la operación |
+| D19 | D1, D3 y P1 quedan registradas como `DEC-130` | Es una regla de la operación |
 
-### 2.2. Pregunta para el usuario
+### 2.2. Pregunta respondida: P1 = A (2026-12-23)
 
 **P1. ¿También se retiene un camión que Báscula registró, pero no pesó ni cobró («Por pesar»)?**
 
 - **A (recomendada). Sí.** Un pesaje cobrado y sin peso ya bloquea la salida; así las dos situaciones se tratan igual y ningún registro queda abierto con el camión afuera. Si el camión se va sin pesar, Báscula anula el registro primero.
 - **B. No.** Solo se retiene el que ya tiene peso. El que no se pesó sale, y su registro queda abierto sin aparecer en la cola.
 
-Lo que sigue está escrito para A. Con B, la guarda solo mira los vínculos con primer peso y sale el caso `QA12-DEF-002`.
+Lo que sigue está escrito para A.
 
 ## 3. Contrato
 

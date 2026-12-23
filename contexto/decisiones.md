@@ -993,3 +993,10 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **Período en curso:** se compara con los mismos días del anterior; los saldos, con su cierre.
 - **Entregas:** dos, con una sola fusión.
 - **Fuente:** el usuario, el 2026-12-22.
+
+**DEC-130 — Vigilancia no registra la salida con un pesaje de Báscula sin terminar, aunque no se haya cobrado** (2026-12-23). Respuesta del usuario al plan de los defectos de la `v1.0.0-rc.15` (`planes/sprint-12/ajustes-defectos-rc15/plan-cerrado-s12-ajustes-defectos-rc15-2026-12-23.md`, D1 a D6 y P1 = A).
+- **Regla:** el camión no sale si Báscula lo tiene «Por cobrar» (pesado y sin cobro) o «Por pesar» (registrado y sin peso). Vale para solo báscula, ingreso a depósito y salida, en el registro directo y en la autorización.
+- **Se libera** cuando Báscula cobra y termina el pesaje, o cuando lo anula.
+- **No retiene** a un camión que Báscula no registró, ni al que Bodega recibe sin báscula.
+- **Camiones que ya salieron así:** no se tocan; se cuentan en el despliegue.
+- **Fuente:** el usuario, el 2026-12-23.
