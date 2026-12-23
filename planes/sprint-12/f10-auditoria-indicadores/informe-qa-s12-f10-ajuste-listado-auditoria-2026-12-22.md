@@ -43,7 +43,9 @@ El límite era 500 ms. No hace falta índice ni migración.
 
 ## 3. Casos
 
-En Chrome, contra el API real. Los casos se recorrieron a 1440 px en claro. Las cuatro listas se revisaron además a 375 px y en oscuro, sin desborde a lo ancho.
+En Chrome, contra el API real. Los casos 052 a 059 se recorrieron a 1440 px en claro y a 375 px en oscuro; el 060, a 1440 px. Las cuatro listas se miraron en los dos anchos y en los dos temas, sin desborde a lo ancho.
+
+Al cambiar entre Depósito y Tiquete se conserva el período que se estaba viendo.
 
 | Caso | Resultado | Qué se vio |
 | --- | --- | --- |
