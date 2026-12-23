@@ -1,6 +1,6 @@
 # Registro del cierre del lote 4 (`v1.0.0-rc.14`)
 
-> **Fecha:** 22 de diciembre de 2026. **Estado:** compuerta del lote en verde en `s12/l4-cierre`, etiqueta `v1.0.0-rc.14` puesta y la rama de vuelta en `develop`. **Sin desplegar:** staging sigue en `v1.0.0-rc.13`.
+> **Fecha:** 22 de diciembre de 2026. **Estado:** compuerta del lote en verde en `s12/l4-cierre`, etiqueta `v1.0.0-rc.14` puesta y la rama de vuelta en `develop`. **En staging desde el 2026-12-23,** dentro de la `v1.0.0-rc.15` (`registro-despliegue-rc15-2026-12-23.md`).
 > **Plan:** `planes/sprint-12/plan-maestro-implementacion-sprint-12-2026-12-20.md` §6.5 y §8 (`DEC-127`, M-221).
 
 ## 1. Qué entra
@@ -44,7 +44,7 @@ Corrida el 2026-12-22 en worktrees de `s12/l4-cierre`, fuera de los checkouts.
 
 ## 5. Despliegue (§8)
 
-Pendiente: necesita el «sí» del usuario. Antes:
+**Hecho el 2026-12-23** con la `v1.0.0-rc.15`. Lo que se pidió antes de desplegar:
 
 1. **El usuario** pone `BOOTSTRAP_AUDITOR_USERNAME`, `BOOTSTRAP_AUDITOR_EMAIL` y `BOOTSTRAP_AUDITOR_PASSWORD` en `deploy/staging/.env.staging`, y se sube con `config`. Sin ellas, la API arranca y no crea la cuenta.
 2. **El usuario** abre la sesión de Admin para el respaldo manual previo.
