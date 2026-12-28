@@ -20,7 +20,7 @@ Fuente editable de los guiones. Convenciones del archivo:
 
 ## Registro de cambios
 
-**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los 73 se grabaron sobre la v1.0.0-rc.13 y la v1.0.0-rc.15.
+**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los 73 se grabaron sobre la v1.0.0-rc.13 y la v1.0.0-rc.15; el 4.3, el 5.10 y el 6.6, de nuevo sobre la v1.0.0-rc.20 (`DEC-132`, `DEC-134`).
 
 ## Serie 0 · Introducción
 
@@ -720,7 +720,7 @@ Ingreso y salida de vehículos en portería.
 **Cierre:** La salida quedó registrada. En el siguiente video vas a consultar el historial y a corregir un ingreso.
 
 ### 4.3 · Historial y correcciones
-**Duración:** 1:11 · **Rol:** Operario vigilancia
+**Duración:** 1:15 · **Rol:** Operario vigilancia
 
 **OBJETIVO** · Consultar los ingresos, saber en qué área está cada camión y corregir un dato mal registrado.
 **GRABA CON** · `video.vigilancia` (C2).
@@ -732,7 +732,7 @@ Ingreso y salida de vehículos en portería.
 | 2 | Señala los estados «En patio», «En báscula», «En bodega» y «Salió». | “El estado te dice dónde va el camión. En patio, todavía no lo ha atendido nadie. En báscula y en bodega, ya lo atendió esa área. Salió, ya no está en planta.” |
 | 3 | Escribe VID190 en el filtro de «Placa». **Verás:** solo ese ingreso. | “Este camión quedó con la placa mal escrita. Búscalo con el filtro de la columna Placa.” |
 | 4 | En la columna «Acciones», pulsa el lápiz («Corregir»). | “En la columna Acciones, presiona el lápiz para corregirlo.” |
-| 5 | Cambia la placa a VID110 y escribe el motivo de la corrección. **Verás:** en «Cambios», el dato anterior y el nuevo. | “Escribe la placa correcta y explica por qué la corriges, con diez letras o más. Abajo ves el dato anterior y el nuevo. Así también corriges el motivo y la hora de ingreso.” |
+| 5 | Cambia la placa a VID110 y señala «Motivo de la corrección (opcional)». **Verás:** en «Cambios», el dato anterior y el nuevo. | “Escribe la placa correcta. Abajo ves el dato anterior y el nuevo. Explicar por qué la corriges es opcional: si lo dejas vacío, el sistema anota qué dato cambió. Así también corriges el motivo y la hora de ingreso.” |
 | 6 | Pulsa «Guardar corrección» y luego «Limpiar filtros». **Verás:** el aviso «Ingreso corregido.» y la marca «Corregido». | “Presiona Guardar corrección. Al limpiar los filtros, el ingreso aparece con la placa correcta y la marca Corregido.” |
 | 7 | Pulsa el ojo («Ver detalle»). **Verás:** «Última corrección», con la fecha y quién la hizo. | “El ojo abre el detalle del ingreso. Ahí queda la fecha de la última corrección y quién la hizo.” |
 
@@ -925,7 +925,7 @@ Registro, cobro, tiquete y repesaje de los camiones.
 | 4 | Elige «Ver en pantalla completa» y baja hasta «Correcciones». | “Para corregir un peso, abre la pantalla completa y baja hasta Correcciones.” |
 | 5 | En el segundo pesaje, pulsa «Modificar pesaje», escribe 6700 y confirma. | “Presiona Modificar pesaje y escribe el peso correcto. El sistema te muestra la diferencia. Confirma el cambio: queda registrado quién lo hizo.” |
 | 6 | Abre `Báscula › Solo báscula` y, en «Acciones» de VID102, elige «Editar». | “En Salidas y en Solo báscula, Editar abre esta ventana. Aquí corriges la placa, el conductor o los pesos.” |
-| 7 | Elige el «Tercero» y pulsa «Guardar corrección». | “A este pesaje le faltaba el tercero. Búscalo y guarda la corrección. Si el pesaje ya terminó y cambias la placa o la fecha, el sistema te pide un motivo.” |
+| 7 | Elige el «Tercero» y pulsa «Guardar corrección». | “A este pesaje le faltaba el tercero. Búscalo y guarda la corrección. Si el pesaje ya terminó y cambias la placa o la fecha, puedes escribir el motivo, pero es opcional.” |
 
 **Cierre:** Ya sabes consultar y corregir los pesajes. En el siguiente video vas a anular uno.
 
