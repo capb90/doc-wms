@@ -1000,3 +1000,9 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **No retiene** a un camión que Báscula no registró, ni al que Bodega recibe sin báscula.
 - **Camiones que ya salieron así:** no se tocan; se cuentan en el despliegue.
 - **Fuente:** el usuario, el 2026-12-23.
+
+**DEC-131 — Tiquetes de la guía de salida y N.º de la empresa de transporte** (2026-12-28). El usuario aprobó el plan `planes/sprint-12/tiquetes-guia-numero-transportadora/plan-cerrado-s12-tiquetes-guia-numero-transportadora-2026-12-28.md`.
+- **Guía:** las salidas por tiquete de entrada y las globales imprimen los tiquetes de entrada elegidos. Por depósito y consolidada siguen con los del pesaje de salida.
+- **Empresa de transporte:** tiene un N.º único, como el producto (`DEC-119`). Se busca por N.º, nombre o NIT, y las nuevas toman el siguiente.
+- **Por definir:** si el número que usa el operario es el id del sistema anterior o el «No.» de su lista. Los números no se cargan hasta tener ejemplos, y mientras tanto las empresas nuevas quedan sin número.
+- **Fuente:** el usuario, el 2026-12-28.
