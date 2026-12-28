@@ -137,5 +137,5 @@ Se probó con una copia de `wmsdb`, sin tocar la base de la QA.
 
 **Fuera de este plan**
 
-- «Mercancías ingresadas», «Mercancías salidas» y «Movimientos de bodega» muestran cada aviso dos veces: montan su propio `<Toast />` además del de `app.vue`. Ya pasaba.
+- «Mercancías ingresadas», «Mercancías salidas» y «Movimientos de bodega» muestran cada aviso dos veces: montan su propio `<Toast />` además del de `app.vue`. Ya pasaba. **Corregido** el mismo día en la rama `ac/aviso-doble-reportes`, en `develop` (FE `e083a638`): cada falla sale en un solo aviso, sin repetir tampoco el aviso global del API. Guardia: `test/unit/guards/toast-outlet.spec.ts`.
 - En teléfonos y tabletas, PrimeVue abre el campo sin el teclado en pantalla (`inputmode="none"`).
