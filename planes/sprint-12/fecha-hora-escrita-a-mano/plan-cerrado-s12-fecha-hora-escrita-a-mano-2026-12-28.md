@@ -1,7 +1,7 @@
 # Plan cerrado — Fechas y horas escritas a mano (sprint 12)
 
 > **Fecha:** 2026-12-28 (segunda versión, con el alcance que pidió el usuario ese día)
-> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). Ejecutado el mismo día (`DEC-133`); falta la QA del usuario. Sin fusionar.
+> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). Ejecutado el mismo día (`DEC-133`); QA del usuario aprobada y en `develop` desde el 2026-12-28 (FE `cdb80425`). Sin staging.
 > **Origen:** hallazgo de la prueba de `DEC-132` (`planes/sprint-12/motivo-opcional-edicion/plan-cerrado-s12-motivo-opcional-edicion-2026-12-28.md` §6). El usuario lo amplió: revisar toda la app, porque los operarios escriben las fechas y rara vez usan el calendario, y manejar a. m. y p. m.
 > **Base:** `develop` (FE `8407e579`). Solo frontend, sin migraciones.
 > **Rama:** `ac/fecha-hora-escrita-a-mano`.
@@ -103,7 +103,7 @@ Se trabaja en un worktree propio, sin cambiar la rama del checkout compartido.
 
 ## 7. Cierre (2026-12-28)
 
-Rama `ac/fecha-hora-escrita-a-mano`: FE-1 `553f6798` y FE-2 `81353d11`. Sin fusionar en `develop` ni desplegar.
+Rama `ac/fecha-hora-escrita-a-mano`: FE-1 `553f6798` y FE-2 `81353d11`. Con la QA del usuario aprobada, fusionada en `develop` el mismo día (FE `cdb80425`); allí pasan la suite (2.699), los tipos y el build. Falta staging, con la aprobación del usuario.
 
 **Qué quedó**
 
