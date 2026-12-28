@@ -1011,3 +1011,10 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **Motivo automático:** si queda vacío, el backend guarda uno que empieza por «Automático:» y nombra el registro y lo que cambió; por ejemplo, «Automático: corrección de placa del camión ABC123.». La auditoría lo muestra como el motivo del cambio.
 - **Siguen con motivo obligatorio:** anular, reabrir o cancelar una salida, retirar un levante, quitar un producto, bloquear o desbloquear a un cliente, las correcciones de Facturación y el ajuste de inventario.
 - **Fuente:** el usuario, el 2026-12-28.
+
+**DEC-133 — Las fechas y horas se escriben a mano, en 24 horas o con a. m. y p. m.** (2026-12-28). Plan: `planes/sprint-12/fecha-hora-escrita-a-mano/plan-cerrado-s12-fecha-hora-escrita-a-mano-2026-12-28.md` (D1 a D8, P1 = A).
+- **Regla:** todo campo de fecha con texto acepta la escritura a mano. Los operarios rara vez usan el calendario. Solo quedan sin escritura los períodos por semana, mes o año de Auditoría e Indicadores.
+- **Qué se acepta:** día, mes y año con `/`, `-` o `.`, o sin separadores; año de dos o cuatro dígitos; hora en 24 horas o con a. m. y p. m. El campo siempre muestra 24 horas, como el resto de la app.
+- **Nada se descarta en silencio:** un texto que no se entiende, sin hora o fuera del límite conserva el valor anterior y avisa.
+- **Componente:** `AppDatePicker`, que cambia solo cómo el `DatePicker` de PrimeVue lee el texto. PrimeVue 4.5.5 pierde «14:30» y guarda «02:30 PM» como 02:30. No se usó un parche porque la corrección oficial no resuelve a. m. y p. m.
+- **Fuente:** el usuario, el 2026-12-28.

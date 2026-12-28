@@ -1,7 +1,7 @@
 # Plan cerrado — Fechas y horas escritas a mano (sprint 12)
 
 > **Fecha:** 2026-12-28 (segunda versión, con el alcance que pidió el usuario ese día)
-> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). En ejecución.
+> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). Ejecutado el mismo día (`DEC-133`); falta la QA del usuario. Sin fusionar.
 > **Origen:** hallazgo de la prueba de `DEC-132` (`planes/sprint-12/motivo-opcional-edicion/plan-cerrado-s12-motivo-opcional-edicion-2026-12-28.md` §6). El usuario lo amplió: revisar toda la app, porque los operarios escriben las fechas y rara vez usan el calendario, y manejar a. m. y p. m.
 > **Base:** `develop` (FE `8407e579`). Solo frontend, sin migraciones.
 > **Rama:** `ac/fecha-hora-escrita-a-mano`.
@@ -100,3 +100,42 @@ Se trabaja en un worktree propio, sin cambiar la rama del checkout compartido.
 - **Fechas ya guardadas con 12 horas de error.** Si alguien escribió «PM», la hora quedó en la madrugada. Este plan no corrige datos; se pueden buscar ingresos entre las 00:00 y las 06:59 corregidos a mano.
 - **`AppDatePicker` depende de métodos internos de PrimeVue.** Las pruebas de FE-1 avisan si cambian al subir de versión.
 - **Cruce con `ac/motivo-opcional-edicion`,** que toca varios de los mismos formularios, en otras líneas. La segunda rama que se fusione puede tener conflictos menores.
+
+## 7. Cierre (2026-12-28)
+
+Rama `ac/fecha-hora-escrita-a-mano`: FE-1 `553f6798` y FE-2 `81353d11`. Sin fusionar en `develop` ni desplegar.
+
+**Qué quedó**
+
+- Los 47 campos de texto usan `AppDatePicker`. La guardia es `test/unit/guards/date-picker.spec.ts`.
+- **Formularios de PrimeVue con `name`** (tasa de cambio y bloqueo de usuarios): el campo interno mandaba el texto y no la fecha. Era el motivo por el que la escritura estaba apagada. Ahora solo escribe `AppDatePicker`.
+- **Fecha de pago:** al poder vaciarse, «Registrar pago» la pide («Indique la fecha de pago.»).
+- La lista de Auditoría en vista de semana también sigue solo con calendario: su texto es el período, no una fecha.
+
+**Lo que solo se vio en el navegador**, ya corregido y con prueba:
+
+- Tab, Escape o un clic fuera cierran el calendario antes de que el campo pierda el foco, y PrimeVue volvía a poner el valor anterior. Ahora, mientras se escribe, manda el texto.
+- El calendario se llevaba el foco a mitad de la escritura, o al pasar a otro campo.
+
+**Manual:** sección 1.7 nueva y una fila en 11.1. La Ayuda de la app muestra el manual anterior hasta que se genere de nuevo.
+
+**Pruebas**
+
+| Qué | Resultado |
+| --- | --- |
+| Suite completa | 2.698 en verde; después se agregó una prueba de Auditoría, que pasa con su archivo |
+| `yarn typecheck`, `yarn build` y lint | Sin errores. Quedan 5 avisos de lint en `AppTable.vue`, que ya estaban |
+| Navegador, los 10 campos con hora | Se leen bien en 24 horas, con «pm», «p. m.», «p.m.», «am» y «12:15 am» |
+| Navegador, guardado en la base | «Corregir ingreso» (14:30), «Editar fecha de ingreso» (15:15) y Báscula «1. Vigilancia» (15:45) |
+| Navegador, otros grupos | Filtro por rango, rango de Inventario, reporte con «Hasta» antes de «Desde», tasa («4/1/27» lleva «Hasta» al 10/01/2027) y fecha del manifiesto (`20122026`) |
+| Hora futura de hoy | El API responde «La fecha de ingreso no puede ser futura.» |
+| Calendario con el ratón | Sigue igual |
+
+No se probaron en el navegador Auditoría (el usuario Admin no entra), factura, pago, tarifas y bloqueo de usuarios. De ellos, Auditoría, el pago y el campo dentro de un formulario tienen prueba automática.
+
+Se probó con una copia de `wmsdb`, sin tocar la base de la QA.
+
+**Fuera de este plan**
+
+- «Mercancías ingresadas», «Mercancías salidas» y «Movimientos de bodega» muestran cada aviso dos veces: montan su propio `<Toast />` además del de `app.vue`. Ya pasaba.
+- En teléfonos y tabletas, PrimeVue abre el campo sin el teclado en pantalla (`inputmode="none"`).

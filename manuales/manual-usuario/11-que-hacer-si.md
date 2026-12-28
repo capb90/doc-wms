@@ -12,6 +12,7 @@ Los problemas más comunes y su solución. Lea el mensaje completo antes de cerr
 | Un botón está apagado | Falta un dato obligatorio. Busque los campos marcados en rojo o el texto «Falta:». |
 | Un registro no aparece en la tabla | Presione «Limpiar filtros» y revise las otras pestañas (sección 1.4). |
 | Una opción no sale en «Acciones» | Ese registro ya no la permite, o su rol no la tiene (sección 1.4). |
+| El sistema no entiende una fecha que escribió | Escríbala como 28/12/2026 y, si lleva hora, 14:30 o 2:30 pm (sección 1.7). |
 | Dos personas están trabajando el mismo registro | Pónganse de acuerdo. Antes de guardar, actualice la página para ver lo último. |
 | No se abre un PDF | El navegador bloqueó la ventana. Permita las ventanas emergentes de este sitio. |
 | La cámara no abre | Dé permiso a la cámara en el navegador, o escriba el número (sección 1.5). |

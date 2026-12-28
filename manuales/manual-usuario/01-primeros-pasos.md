@@ -218,3 +218,33 @@ Este capítulo es para todas las personas que usan el sistema. Explica cómo ent
 | --- | --- |
 | El camión no aparece | Entró otro día. Búsquelo por la placa y elija «Todo el historial». |
 | No puede elegir «Todo el historial» | Ese rango pide una búsqueda. Escriba primero la placa o el número. |
+
+## 1.7 · Escribir fechas y horas
+
+**Para qué sirve.** En los campos de fecha puede escribir con el teclado. El calendario es opcional.
+
+**Antes de empezar.** No necesita nada.
+
+**Pasos**
+
+1. Presione el campo y escriba el día, el mes y el año.
+2. Si el campo lleva hora, deje un espacio y escríbala en 24 horas o con a. m. y p. m.
+3. Presione Tab para pasar al siguiente campo.
+
+| Puede escribir | Queda |
+| --- | --- |
+| 28/12/2026, 28-12-26 o 28122026 | 28/12/2026 |
+| 28/12/2026 14:30 | 28/12/2026 14:30 |
+| 28/12/2026 2:30 pm | 28/12/2026 14:30 |
+| 28/12/2026 12:15 am | 28/12/2026 00:15 |
+| 01/12/2026 - 28/12/2026, en un filtro por rango | 01/12/2026 - 28/12/2026 |
+
+**Qué debe ver.** La fecha completa, con la hora en 24 horas. Una hora sin a. m. ni p. m. se lee en 24 horas: 2:30 es la madrugada.
+
+**Si algo falla**
+
+| Qué pasa | Qué hacer |
+| --- | --- |
+| «No se entendió la fecha» o «No se entendió la hora» | El campo conserva la fecha anterior. Escríbala otra vez como en los ejemplos. |
+| «Falta la hora» | Escriba la fecha y la hora en el mismo campo. |
+| «Fecha fuera del límite» | El aviso dice entre qué días puede estar. |
