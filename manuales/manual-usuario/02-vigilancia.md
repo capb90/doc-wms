@@ -96,7 +96,7 @@ También puede hacerlo con el teclado: escriba la placa, presione Enter para ped
 En la ventana «Corregir ingreso»:
 
 1. Cambie el dato equivocado: la placa, el motivo o la fecha y hora de ingreso.
-2. En «Motivo de la corrección», explique la razón con diez letras o más.
+2. Si quiere, explique la razón en «Motivo de la corrección (opcional)». Si lo deja vacío, el sistema anota qué dato cambió.
 3. Revise en «Cambios» el dato anterior y el nuevo, y presione «Guardar corrección».
 
 ![Ventana de corrección con la placa, el motivo y el botón para guardar](img/4.3-corregir.jpg){ancho=52}
@@ -107,7 +107,6 @@ En la ventana «Corregir ingreso»:
 
 | Qué pasa | Qué hacer |
 | --- | --- |
-| Pide un motivo «entre 10 y 500 caracteres» | Escriba una razón más completa, por ejemplo «Placa digitada con error». |
 | «No hay cambios que guardar.» | El dato quedó igual al anterior. Cámbielo o cierre la ventana. |
 | La placa «ya tiene un ingreso abierto» | Ese vehículo ya está en planta con otro ingreso. Revise cuál de los dos es el correcto antes de cambiar la placa. |
 | El camión «ya tiene un registro de báscula» | Báscula ya lo atendió: solo puede cambiar a un motivo que pase por Báscula. |

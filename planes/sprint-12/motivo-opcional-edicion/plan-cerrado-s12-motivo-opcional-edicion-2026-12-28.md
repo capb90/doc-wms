@@ -1,7 +1,7 @@
 # Plan cerrado — Motivo opcional al editar, con motivo automático (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Aprobado por el usuario el 2026-12-28 con P1 = A (las siete pantallas). En ejecución.
+> **Estado:** Ejecutado el 2026-12-28 con P1 = A (las siete pantallas): BE `166582db`, FE `806f1d9d`, con push. Falta la QA del usuario; sin fusionar en `develop` y sin staging.
 > **Origen:** pedido del usuario del 2026-12-28. Los operarios se quejan de tener que escribir un motivo para editar.
 > **Base:** `develop` (BE `ca4bcbd9`, FE `8407e579`).
 > **Rama:** `ac/motivo-opcional-edicion`, en los dos repos.
@@ -80,3 +80,11 @@ Los pesos se corrigen sin motivo desde `DEC-124`. «Editar ingreso» y los produ
 - **Se pierde el porqué.** La auditoría dirá qué cambió y quién, no la razón. Es lo que se acepta con este ajuste.
 - **La fecha de ingreso del depósito mueve el cobro de almacenamiento** (4 y 5). Se conservan el recálculo y el aviso a Facturación.
 - **El video y la imagen de «Corregir»** muestran el campo como obligatorio. No se regraban: el paso sigue siendo válido.
+
+## 6. Cierre de la ejecución (2026-12-28)
+
+- **Backend:** `Wms.Tests`, 4.990 en verde. Integración de lo tocado, en verde: 208 de 209 en la primera corrida; la que falló esperaba el motivo obligatorio, se ajustó y pasó.
+- **Frontend:** `yarn typecheck` sin errores y `yarn build` correcto. Suite completa: 2.608 en verde y 1 que agotó el tiempo por la carga (`AppMenuItem`, ajena al cambio); sola pasa 3 de 3. Lint de lo tocado: solo el `any` que ya tenía `useCorrectDepositEntryDate.ts`.
+- **Navegador, en local:** las siete pantallas guardaron con el motivo vacío, con los usuarios de Vigilancia, Báscula y Comercio Exterior, y `audit_logs` quedó con el motivo automático en cada una.
+- **Sin probar en el navegador:** la pantalla del Auditor. La base local no tiene un usuario con ese rol y Administración no lo asigna (D13 y D14 de f10). La pantalla no cambió.
+- **Hallazgo ajeno al cambio:** el `DatePicker` de PrimeVue 4.5.5 descarta la fecha y hora escritas a mano en formato de 24 horas (`populateTime` falla sin `am` o `pm`); con el calendario sí funciona. Va aparte.

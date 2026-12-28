@@ -387,7 +387,7 @@ En «Acciones» están las opciones de cada pesaje. Aparecen solo las que se pue
 | Qué pasa | Qué hacer |
 | --- | --- |
 | No aparece «Editar» en una entrada | Comercio Exterior ya confirmó el depósito. Pídale a esa área el cambio. |
-| Pide un motivo | Pasa si el pesaje ya terminó y cambió la placa o la fecha. Escriba la razón, con diez letras o más. |
+| Sale «Motivo de la corrección (opcional)» | Pasa si el pesaje ya terminó y cambió la placa o la fecha. Puede dejarlo vacío: el sistema anota qué dato cambió. |
 | No aparece «Acciones» | El pesaje está anulado y ya no se puede cambiar. |
 | Dice que la tara no puede ser mayor que el peso bruto | Revise el peso nuevo: el camión vacío pesa menos que cargado. |
 
