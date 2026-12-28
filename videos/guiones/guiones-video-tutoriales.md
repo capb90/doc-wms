@@ -1073,7 +1073,7 @@ Recepción, montacargas, despachos, inventario y novedades de la mercancía.
 |---|---|---|
 | 1 | Abre `Reportes › Inventario`. **Verás:** la mercancía agrupada por depósito. | “El inventario está en el menú Reportes. Muestra la mercancía de cada depósito: cuánta hay y dónde está.” |
 | 2 | Abre la flecha de la fila de cebolla. **Verás:** las cantidades, dónde está y los últimos movimientos. | “La flecha de la fila abre el detalle: las cantidades, las ubicaciones y los últimos movimientos.” |
-| 3 | Activa «Por ubicar» y elige «Ubicaciones» en «Acciones» de las llantas. | “Con Por ubicar ves solo la mercancía que no tiene sitio. En Acciones, elige Ubicaciones.” |
+| 3 | En la columna Ubicación, marca «Por ubicar» y elige «Ubicaciones» en «Acciones» de las llantas. | “Con Por ubicar ves solo la mercancía que no tiene sitio. En Acciones, elige Ubicaciones.” |
 | 4 | Pulsa «Ubicar», elige la ubicación y confirma. | “Presiona Ubicar, elige la ubicación y la cantidad, y confirma.” |
 | 5 | En «Acciones» de la ubicación, elige «Mover», indica el destino y la cantidad. | “Si cambias la mercancía de sitio, usa Mover: dices hacia dónde va y cuánta. Liberar es distinto: la saca de la ubicación, y vuelve a quedar por ubicar.” |
 | 6 | Cierra la ventana y pulsa «Ubicaciones» en la barra. **Verás:** las ubicaciones con su capacidad y el ojo («Ver contenido»). | “Y el botón Ubicaciones, arriba, te muestra todos los sitios de la bodega. Con el ojo ves qué hay en cada uno.” |

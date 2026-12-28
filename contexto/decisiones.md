@@ -1018,3 +1018,10 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **Nada se descarta en silencio:** un texto que no se entiende, sin hora o fuera del límite conserva el valor anterior y avisa.
 - **Componente:** `AppDatePicker`, que cambia solo cómo el `DatePicker` de PrimeVue lee el texto. PrimeVue 4.5.5 pierde «14:30» y guarda «02:30 PM» como 02:30. No se usó un parche porque la corrección oficial no resuelve a. m. y p. m.
 - **Fuente:** el usuario, el 2026-12-28.
+
+**DEC-134 — Inventario abre sin filtros; Saldo y «Por ubicar» filtran en su columna** (2026-12-28). Plan: `planes/sprint-12/inventario-filtros-exportes/plan-cerrado-s12-inventario-filtros-exportes-2026-12-28.md` (D1 a D9, P1 = A). Enmienda D24, D28 y D30 de f05 (`planes/sprint-12/f05-inventario-levantes/plan-cerrado-s12-f05-inventario-levantes-2026-12-21.md`).
+- **Al entrar:** Reportes › Inventario muestra todos los productos, con saldo o sin él.
+- **Filtros:** «Con saldo» y «Sin saldo» en la columna Saldo; «Por ubicar», primera opción de la columna Ubicación. En el celular, arriba de las tarjetas.
+- **Inventarios nacionalizado y no nacionalizado:** siguen solo con importación y con saldo, porque son mercancía «existente en depósito» (`RQ-232`). No usan el filtro «Estado», que vaciaba el informe contrario. Sin registros no se descargan: un aviso dice la causa.
+- **Inventario general:** sigue los filtros de la tabla; sin filtros incluye la mercancía sin saldo.
+- **Fuente:** el usuario, el 2026-12-28.

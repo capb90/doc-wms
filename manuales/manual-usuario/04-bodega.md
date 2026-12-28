@@ -205,7 +205,7 @@ Bodega recibe la mercancía que Báscula ya pesó, la ubica, la despacha y deja 
 **Pasos para consultar**
 
 1. Abra `Reportes › Inventario`. La mercancía sale agrupada por depósito.
-2. Filtre por depósito, producto, número de levante o ubicación.
+2. Filtre en cada columna: depósito, producto, estado, levantes, saldo o ubicación. Al entrar sale todo, también lo que ya no tiene saldo; elija «Con saldo» en la columna Saldo para ver solo lo que queda.
 3. Presione la flecha de una fila para ver las cantidades, dónde está, los levantes y los últimos movimientos.
 
 ![Inventario agrupado por depósito](img/6.6-inventario.jpg)
@@ -214,7 +214,7 @@ Bodega recibe la mercancía que Báscula ya pesó, la ubica, la despacha y deja 
 
 **Pasos para ubicar mercancía**
 
-1. Active «Por ubicar» para ver solo la mercancía sin sitio.
+1. En la columna Ubicación, marque «Por ubicar» para ver solo la mercancía sin sitio. En el celular, «Por ubicar» está arriba.
 2. En la fila, presione «Acciones» y elija «Ubicaciones».
 3. Presione «Ubicar», elija la ubicación (1) y escriba la cantidad (2).
 4. Presione «Ubicar» de nuevo (3).
@@ -240,7 +240,7 @@ Las dos están en «Acciones», al lado de cada ubicación. Ninguna cambia la ca
 
 | Qué pasa | Qué hacer |
 | --- | --- |
-| No encuentra un depósito | Quite los filtros. Si ya no tiene mercancía, desactive «Solo con saldo». |
+| No encuentra un depósito | Presione «Limpiar filtros» y revise también el botón «Filtros». |
 | No acepta la cantidad | No puede pasar del máximo que se indica debajo del campo. |
 | «La ubicación de destino debe ser distinta de la de origen.» | Elija otra ubicación. |
 | La cantidad del inventario está mal | Bodega no la cambia. Avise a Comercio Exterior y registre una novedad (sección 4.7). |
