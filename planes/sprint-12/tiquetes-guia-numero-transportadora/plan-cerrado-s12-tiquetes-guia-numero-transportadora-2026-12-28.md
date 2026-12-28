@@ -1,7 +1,7 @@
 # Plan cerrado — Tiquetes en la guía de salida y N.º de la empresa de transporte (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Aprobado por el usuario el 2026-12-28. **Tiquetes en la guía (§1):** QA del usuario aprobada y en `develop` desde el 2026-12-28 (BE `ca4bcbd9`); sin staging. **N.º de la empresa de transporte (§2):** descartado por el usuario ese mismo día y retirado (§4).
+> **Estado:** Aprobado por el usuario el 2026-12-28. **Tiquetes en la guía (§1):** QA del usuario aprobada y en `develop` desde el 2026-12-28 (BE `ca4bcbd9`); en staging desde el 2026-12-28 (`v1.0.0-rc.20`). **N.º de la empresa de transporte (§2):** descartado por el usuario ese mismo día y retirado (§4).
 > **Origen:** dos ajustes pedidos por el usuario el 2026-12-28.
 > **Base:** `develop`, la `v1.0.0-rc.19` (BE `8a0fa27c`, FE `8407e579`).
 > **Rama:** `ac/tiquetes-guia-numero-transportadora`, solo en el backend.

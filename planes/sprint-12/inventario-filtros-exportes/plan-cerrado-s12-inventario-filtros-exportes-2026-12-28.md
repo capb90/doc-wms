@@ -1,7 +1,7 @@
 # Plan cerrado — Inventario: sin filtros al entrar, filtros en su columna y exportes aduaneros (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Ejecutado el 2026-12-28 con P1 = A (BE `4b4b25c6`, FE `5fbb38da`). QA del usuario aprobada y fusionado en `develop` el mismo día (BE `270325b0`, FE `f3004ccc`). Sin staging.
+> **Estado:** Ejecutado el 2026-12-28 con P1 = A (BE `4b4b25c6`, FE `5fbb38da`). QA del usuario aprobada y fusionado en `develop` el mismo día (BE `270325b0`, FE `f3004ccc`). En staging como `v1.0.0-rc.20`.
 > **Origen:** pedido del usuario del 2026-12-28 sobre `/reports/inventory`.
 > **Base:** `develop` (BE `ca4bcbd9`, FE `e083a638`).
 > **Rama:** `ac/inventario-filtros-exportes`, en los dos repos, en un worktree aparte: las carpetas de trabajo están en `ac/motivo-opcional-edicion`, con su QA pendiente.

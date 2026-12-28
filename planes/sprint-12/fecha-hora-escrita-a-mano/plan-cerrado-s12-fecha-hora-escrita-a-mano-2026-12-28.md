@@ -1,7 +1,7 @@
 # Plan cerrado — Fechas y horas escritas a mano (sprint 12)
 
 > **Fecha:** 2026-12-28 (segunda versión, con el alcance que pidió el usuario ese día)
-> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). Ejecutado el mismo día (`DEC-133`); QA del usuario aprobada y en `develop` desde el 2026-12-28 (FE `cdb80425`). Sin staging.
+> **Estado:** Aprobado por el usuario el 2026-12-28, con P1 = A (24 horas). Ejecutado el mismo día (`DEC-133`); QA del usuario aprobada y en `develop` desde el 2026-12-28 (FE `cdb80425`). En staging como `v1.0.0-rc.20`.
 > **Origen:** hallazgo de la prueba de `DEC-132` (`planes/sprint-12/motivo-opcional-edicion/plan-cerrado-s12-motivo-opcional-edicion-2026-12-28.md` §6). El usuario lo amplió: revisar toda la app, porque los operarios escriben las fechas y rara vez usan el calendario, y manejar a. m. y p. m.
 > **Base:** `develop` (FE `8407e579`). Solo frontend, sin migraciones.
 > **Rama:** `ac/fecha-hora-escrita-a-mano`.

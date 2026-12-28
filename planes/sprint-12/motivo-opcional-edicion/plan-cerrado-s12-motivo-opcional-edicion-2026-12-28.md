@@ -1,7 +1,7 @@
 # Plan cerrado — Motivo opcional al editar, con motivo automático (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Ejecutado el 2026-12-28 con P1 = A (las siete pantallas): BE `166582db`, FE `806f1d9d`, con push. Falta la QA del usuario; sin fusionar en `develop` y sin staging.
+> **Estado:** Ejecutado el 2026-12-28 con P1 = A (las siete pantallas): BE `166582db`, FE `806f1d9d`, con push. Aprobado por el usuario y fusionado en `develop` el mismo día (BE `db42eeaa`, FE `3c434062`); en staging como `v1.0.0-rc.20`.
 > **Origen:** pedido del usuario del 2026-12-28. Los operarios se quejan de tener que escribir un motivo para editar.
 > **Base:** `develop` (BE `ca4bcbd9`, FE `8407e579`).
 > **Rama:** `ac/motivo-opcional-edicion`, en los dos repos.
