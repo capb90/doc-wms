@@ -1,12 +1,12 @@
 # Plan cerrado — Tiquetes en la guía de salida y N.º de la empresa de transporte (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Aprobado por el usuario el 2026-12-28 y ejecutado en local. Falta su QA, la fusión en `develop` y la carga de los números (§4).
+> **Estado:** Aprobado por el usuario el 2026-12-28. **Tiquetes en la guía (§1):** ejecutado en local; falta su QA. **N.º de la empresa de transporte (§2):** descartado por el usuario ese mismo día y retirado (§4).
 > **Origen:** dos ajustes pedidos por el usuario el 2026-12-28.
 > **Base:** `develop`, la `v1.0.0-rc.19` (BE `8a0fa27c`, FE `8407e579`).
-> **Rama:** `ac/tiquetes-guia-numero-transportadora`, en los dos repos.
-> **Commits:** BE `6528d05a`, FE `7c5f4f0d`.
-> **Migraciones:** una, `AddCarrierNumber`: columna nula e índice único filtrado en `stakeholders`.
+> **Rama:** `ac/tiquetes-guia-numero-transportadora`, solo en el backend.
+> **Commits:** BE `6528d05a` (los dos ajustes) y `26bb4026` (retira el N.º). El FE `7c5f4f0d` no se fusiona.
+> **Migraciones:** ninguna. `AddCarrierNumber` se retiró sin salir de local.
 
 ## 1. Tiquetes en la guía de salida
 
@@ -20,7 +20,7 @@
 - Las guías ya emitidas salen corregidas al reimprimirlas: el PDF se arma cada vez.
 - **Lo que no cambia:** por depósito o consolidada, si la guía se imprime antes de pesar la salida, el campo sale vacío.
 
-## 2. N.º de la empresa de transporte
+## 2. N.º de la empresa de transporte (descartado, §4)
 
 Sigue el modelo del N.º de producto (`DEC-119`).
 
@@ -33,19 +33,18 @@ Sigue el modelo del N.º de producto (`DEC-119`).
 
 ## 3. Verificación (2026-12-28, en local)
 
-- **Pruebas:** backend completo en verde (4.995 unitarias y 1.769 de integración). En el frontend, 432 de los módulos tocados, lint y typecheck; la suite completa del frontend queda para la integración.
+- **Pruebas, después de retirar el N.º:** 4.979 unitarias y las 242 de integración de Comercio Exterior y terceros, en verde. Modelo sin cambios pendientes.
 - **Guías reales de la base local:** una por tiquete, una global (dos tiquetes) y una por depósito imprimen sus tiquetes.
-- **Báscula, en pantalla:** con dos empresas de prueba, «2» y Enter elige la empresa N.º 2, aunque otras tengan un 2 en el nombre o el NIT; buscar por NIT sigue funcionando.
-- La revisión en pantalla se hizo en una copia temporal de la base, ya borrada. Los demás selectores no se abrieron en pantalla: comparten el componente y el rótulo.
 
-## 4. En espera: la carga de los números
+## 4. Por qué se descartó el N.º de la empresa
 
-**No se sabe qué número escribe el operario.** La lista de empresas del sistema anterior muestra una columna «No.» que solo cuenta las filas y no coincide con el id. En productos sí se veía el id.
+El usuario decidió que no tiene sentido: los operarios se acostumbran a buscar por las iniciales o el NIT.
 
-- **Hace falta:** dos o tres ejemplos del operario (número que escribe y empresa que espera) o una foto de la lista.
-- **Con eso se hace:** la carga en las empresas existentes, el mismo dato en el importador y la regla para los 5 pares de ids que se unieron en una sola empresa.
-- **Hasta entonces** los selectores se ven como hoy y buscan por nombre y NIT.
+Queda anotado lo que se encontró, por si vuelve el tema:
+
+- La ventana del sistema anterior no muestra el id. Su «No.» cuenta las filas cada vez que se abre, y cambia al crear o eliminar empresas.
+- Busca por «No.», nombre con sigla, identificación y ciudad.
 
 ## 5. Despliegue
 
-Con la aprobación del usuario: respaldo, `migrate` y, cuando se conozca su origen, la carga de los números.
+Con la aprobación del usuario. Solo backend, sin migraciones.
