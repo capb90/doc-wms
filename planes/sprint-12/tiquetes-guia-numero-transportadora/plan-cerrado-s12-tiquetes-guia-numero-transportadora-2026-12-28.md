@@ -1,7 +1,7 @@
 # Plan cerrado — Tiquetes en la guía de salida y N.º de la empresa de transporte (sprint 12)
 
 > **Fecha:** 2026-12-28
-> **Estado:** Aprobado por el usuario el 2026-12-28. **Tiquetes en la guía (§1):** ejecutado en local; falta su QA. **N.º de la empresa de transporte (§2):** descartado por el usuario ese mismo día y retirado (§4).
+> **Estado:** Aprobado por el usuario el 2026-12-28. **Tiquetes en la guía (§1):** QA del usuario aprobada y en `develop` desde el 2026-12-28 (BE `ca4bcbd9`); sin staging. **N.º de la empresa de transporte (§2):** descartado por el usuario ese mismo día y retirado (§4).
 > **Origen:** dos ajustes pedidos por el usuario el 2026-12-28.
 > **Base:** `develop`, la `v1.0.0-rc.19` (BE `8a0fa27c`, FE `8407e579`).
 > **Rama:** `ac/tiquetes-guia-numero-transportadora`, solo en el backend.
@@ -35,6 +35,7 @@ Sigue el modelo del N.º de producto (`DEC-119`).
 
 - **Pruebas, después de retirar el N.º:** 4.979 unitarias y las 242 de integración de Comercio Exterior y terceros, en verde. Modelo sin cambios pendientes.
 - **Guías reales de la base local:** una por tiquete, una global (dos tiquetes) y una por depósito imprimen sus tiquetes.
+- **En `develop`, tras la fusión:** suite completa del backend en verde (4.979 unitarias y 1.767 de integración).
 
 ## 4. Por qué se descartó el N.º de la empresa
 
