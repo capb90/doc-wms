@@ -40,4 +40,4 @@ Con la sesión de Admin y sin guardar nada:
 
 - **El bloqueo de «Anular guía» depende de Vigilancia.** Si no registran la salida del camión, el sistema lo cree en planta y deja anular la guía.
 - **Ventanas angostas:** con 1.024 px de ancho, la tabla de mercancía de «Editar guía» se desplaza de lado para ver la cantidad. Desde 1.280 px sale completa. La tabla es la misma de «Nueva salida».
-- **Pendiente:** regrabar los videos 4.1 y 7.10, y regenerar el PDF del manual con sus imágenes.
+- **Videos y manual:** el 4.1 y el 7.10 se regrabaron ese mismo día y el manual se regeneró con sus imágenes. Falta publicarlos en la Ayuda, con la revisión del usuario.

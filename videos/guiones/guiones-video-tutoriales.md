@@ -20,7 +20,7 @@ Fuente editable de los guiones. Convenciones del archivo:
 
 ## Registro de cambios
 
-**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los 73 se grabaron sobre la v1.0.0-rc.13 y la v1.0.0-rc.15; el 4.3, el 5.10 y el 6.6, de nuevo sobre la v1.0.0-rc.20 (`DEC-132`, `DEC-134`).
+**Versión 3.0 · diciembre de 2026.** Reemplaza la 2.0 de octubre, que queda en `docs/archivo/videos/guiones-video-tutoriales-v2.md`. La lista completa de los 73 videos, con el video anterior del que sale cada uno, está en `docs/planes/sprint-12/videos-y-manual/plan-cerrado-s12-videos-y-manual-2026-12-22.md` §3. Los 73 se grabaron sobre la v1.0.0-rc.13 y la v1.0.0-rc.15; el 4.3, el 5.10 y el 6.6, de nuevo sobre la v1.0.0-rc.20 (`DEC-132`, `DEC-134`), y el 4.1 y el 7.10, sobre la v1.0.0-rc.21 (`DEC-135`).
 
 ## Serie 0 · Introducción
 
@@ -683,7 +683,7 @@ La graba `video.facturacion` (C6). Parte de una base con tarifa y condiciones pa
 Ingreso y salida de vehículos en portería.
 
 ### 4.1 · Registrar el ingreso
-**Duración:** 1:15 · **Rol:** Operario vigilancia
+**Duración:** 1:24 · **Rol:** Operario vigilancia
 
 **OBJETIVO** · Registrar la entrada de un camión con su placa y su motivo.
 **GRABA CON** · `video.vigilancia` (C2).
@@ -695,10 +695,10 @@ Ingreso y salida de vehículos en portería.
 | 2 | Escribe «vid 101» en «Placa». **Verás:** que queda VID101. | “Escribe la placa. El sistema quita los espacios y la pasa a mayúsculas. Si el camión viene por primera vez, se crea solo.” |
 | 3 | En «Motivo de ingreso» escribe «descargue» y elige «Descargue mercancia importacion». | “Elige el motivo. Puedes escribir unas letras para encontrarlo más rápido. El motivo decide a dónde sigue el camión: a Báscula o directo a Bodega.” |
 | 4 | En «Observaciones» escribe Carta porte DEMO-CP-0001. | “Las observaciones son opcionales. Sirven para dejar un dato útil, como la carta porte o un sello roto.” |
-| 5 | Pulsa «Registrar ingreso». **Verás:** el aviso verde con la placa y la hora, y un vehículo más en «En planta ahora». | “Presiona Registrar ingreso. El aviso verde confirma la placa y la hora. El camión ya cuenta como uno más en planta.” |
-| 5b | Señala «Fecha y hora de ingreso», arriba a la derecha. Escribe una hora anterior y pulsa «Usar la hora actual». | “Si anotaste el ingreso en papel, escribe aquí la hora real antes de registrar. Si no la tocas, queda la hora actual.” |
-| 6 | Escribe VID102. **Verás:** «No se puede abrir otro ingreso.» y «Registrar su salida». | “Si el camión ya está en planta, el sistema avisa y no deja abrir otro ingreso. Primero hay que registrar su salida, y desde aquí mismo puedes ir a hacerlo.” |
-| 7 | Pulsa «Limpiar». **Verás:** el formulario vacío y los atajos «Enter» y «Esc». | “Limpiar borra el formulario. También puedes usar el teclado: Enter registra y Escape limpia.” |
+| 5 | Señala «Fecha y hora de ingreso», arriba a la derecha. Escribe una hora anterior y pulsa «Usar la hora actual». | “La hora se pone sola. Pero si anotaste el camión en papel, escribe aquí la hora en que llegó. Con Usar la hora actual, el campo vuelve a la de este momento.” |
+| 6 | Pulsa «Registrar ingreso». **Verás:** el aviso verde con la placa y la hora, y un vehículo más en «En planta ahora». | “Presiona Registrar ingreso. El aviso verde confirma la placa y la hora. El camión ya cuenta como uno más en planta.” |
+| 7 | Escribe VID102. **Verás:** «No se puede abrir otro ingreso.» y «Registrar su salida». | “Si el camión ya está en planta, el sistema avisa y no deja abrir otro ingreso. Primero hay que registrar su salida, y desde aquí mismo puedes ir a hacerlo.” |
+| 8 | Pulsa «Limpiar». **Verás:** el formulario vacío y los atajos «Enter» y «Esc». | “Limpiar borra el formulario. También puedes usar el teclado: Enter registra y Escape limpia.” |
 
 **Cierre:** El ingreso quedó registrado. En el siguiente video vas a registrar la salida.
 
@@ -1293,7 +1293,7 @@ Depósitos, levantes, salidas y guías, listas de empaque, abandono y reportes.
 **Cierre:** Ya sabes repartir el cobro de una guía. En el siguiente video vas a seguir y corregir las salidas.
 
 ### 7.10 · Seguir y corregir salidas
-**Duración:** 1:09 · **Rol:** Comercio Exterior
+**Duración:** 1:36 · **Rol:** Comercio Exterior
 
 **OBJETIVO** · Saber en qué va cada salida y corregirla o cancelarla.
 **GRABA CON** · `video.comext` (C5).
@@ -1303,12 +1303,14 @@ Depósitos, levantes, salidas y guías, listas de empaque, abandono y reportes.
 |---|---|---|
 | 1 | Entra a `Comercio Exterior › Salidas`. **Verás:** las pestañas por estado. | “Las salidas están separadas por estado: en Borrador, las que faltan por confirmar. En Confirmada, las que esperan a Bodega o a Báscula.” |
 | 2 | En «Confirmada», señala el icono de VID108. | “Este icono te dice qué le falta a cada una: el cargue, el pesaje o la salida de patio.” |
-| 2b | En «Acciones» de VID108, elige «Editar guía», baja una cantidad y pulsa «Guardar corrección». **Verás:** «Cambios» y el aviso con «Descargar guía». | “Si la guía tiene un dato mal, corrígela con Editar guía. Conserva el número y el cobro, y también sirve si el camión ya se fue: al leer el QR del papel viejo, se ve la corrección.” |
-| 3 | En «Acciones» de VID108, elige «Anular guía». **Verás:** lo que se revierte. | “Anúlala solo si el vehículo no va a salir. En Acciones, elige Anular guía. Antes de aceptar, el sistema muestra qué se devuelve y qué cobro se anula.” |
-| 4 | Escribe el motivo y pulsa «Anular guía». **Verás:** la salida de nuevo en Borrador. | “Escribe el motivo y confirma. La salida vuelve a Borrador y la mercancía regresa al depósito.” |
-| 5 | En la salida de inspección, señala «Reabrir salida». | “Las salidas de inspección no llevan guía. Para corregirlas, la acción se llama Reabrir salida, y funciona igual.” |
-| 6 | En «Borrador», abre «Acciones» de VID108 y señala «Completar». | “En Borrador, la acción Completar abre la salida para corregirla y emitir otra guía.” |
-| 7 | En VID110, elige «Cancelar salida» y escribe el motivo. | “Y si la salida ya no se va a hacer, cancélala con un motivo. Eso libera la mercancía, y no se puede deshacer.” |
+| 3 | En «Acciones» de VID108, elige «Editar guía» y baja la cantidad a 280. **Verás:** el cambio en «Cambios». | “Si la guía tiene un dato mal, corrígela con Editar guía, aunque el camión ya se haya ido. Aquí cambias la cantidad, y a la derecha ves lo que cambió.” |
+| 4 | Pulsa «Guardar corrección». **Verás:** el aviso con «Descargar guía». | “Guarda la corrección. La guía conserva su número y su cobro, y el inventario se ajusta solo. Descárgala y entrega el papel nuevo.” |
+| 5 | Abre la página del QR del papel anterior. **Verás:** «GUÍA VIGENTE · CORREGIDA» y la tabla con «Dice el papel» y «Dato correcto». | “Si el papel viejo ya se fue con el camión, sigue sirviendo. Quien lea su código QR ve que la guía se corrigió, qué dice el papel y cuál es el dato correcto.” |
+| 6 | En «Acciones» de VID108, elige «Anular guía». **Verás:** lo que se revierte. | “Anula la guía solo si el vehículo no va a salir. Antes de aceptar, el sistema muestra qué se devuelve y qué cobro se anula.” |
+| 7 | Escribe el motivo y pulsa «Anular guía». **Verás:** la salida de nuevo en Borrador. | “Escribe el motivo y confirma. La salida vuelve a Borrador y la mercancía regresa al depósito.” |
+| 8 | En la salida de inspección, señala «Reabrir salida». | “Las salidas de inspección no llevan guía. Para corregirlas, la acción se llama Reabrir salida, y funciona igual.” |
+| 9 | En «Borrador», abre «Acciones» de VID108 y señala «Completar». | “En Borrador, la acción Completar abre la salida para corregirla y emitir otra guía.” |
+| 10 | En VID110, elige «Cancelar salida» y escribe el motivo. | “Y si la salida ya no se va a hacer, cancélala con un motivo. Eso libera la mercancía, y no se puede deshacer.” |
 
 **Cierre:** Ya sabes seguir y corregir una salida. En el siguiente video vas a cargar una lista de empaque.
 

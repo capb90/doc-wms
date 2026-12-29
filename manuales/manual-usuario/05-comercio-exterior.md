@@ -406,9 +406,11 @@ Sirve con la salida «Confirmada» o «Completada», aunque el camión ya se hay
 
 1. Abra `Comercio Exterior › Salidas` y busque la salida. El icono de aviso dice qué le falta a cada una de las confirmadas.
 2. En la fila, presione «Acciones» y elija «Editar guía».
-3. Cambie lo que esté mal: productos y cantidades, vehículo, conductor, empresa de transporte, ciudad o dirección de destino, u observaciones.
-4. Revise la lista «Cambios», a la derecha. El motivo es opcional.
-5. Presione «Guardar corrección» y después «Descargar guía», para entregar el papel nuevo.
+3. Cambie lo que esté mal (1): productos y cantidades, vehículo, conductor, empresa de transporte, ciudad o dirección de destino, u observaciones.
+4. Revise la lista «Cambios» (2). El motivo es opcional.
+5. Presione «Guardar corrección» (3) y después «Descargar guía», para entregar el papel nuevo.
+
+![Corrección de una guía, con el cambio de cantidad](img/7.10-editar-guia.jpg)
 
 | Dato | Qué pasa al corregir |
 | --- | --- |
@@ -418,6 +420,8 @@ Sirve con la salida «Confirmada» o «Completada», aunque el camión ya se hay
 | El vencimiento | Se vuelve a calcular si cambia la ciudad. |
 
 > **Si el papel viejo ya se fue con el camión.** Sigue sirviendo. Al leer su código QR aparece «GUÍA VIGENTE · CORREGIDA», con la fecha y hora de la corrección, lo que dice el papel y el dato correcto. El conductor, la empresa de transporte, la dirección y las observaciones solo aparecen como «Corregido». Si las guías se imprimen con código de barras, no hay página que consultar: entregue el papel nuevo.
+
+![Lo que ve quien lee el código QR del papel anterior](img/7.10-qr-corregida.jpg){ancho=70}
 
 > **Lo que no se cambia así.** El tipo de salida, los depósitos, los tiquetes, la orden del cliente, la fecha de salida, quién firma y el cobro. Para eso, anule la guía y emita otra. Un depósito de la guía tampoco puede quedar sin mercancía.
 

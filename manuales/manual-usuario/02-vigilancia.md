@@ -18,6 +18,8 @@ Vigilancia registra la entrada y la salida de los vehículos. Con ese registro e
 
 > **Si anotó el ingreso en papel.** Arriba a la derecha está «Fecha y hora de ingreso». Mientras no la toque, es la hora actual. Para registrar un camión que llegó antes, escriba su hora real, por ejemplo 28/12/2026 10:53, y registre. Si se arrepiente, presione «Usar la hora actual». Después de cada registro, el campo vuelve solo a la hora actual.
 
+![Hora de ingreso escrita a mano, con «Usar la hora actual»](img/4.1-hora.jpg){ancho=45}
+
 ![Formulario «Registrar ingreso» con los cuatro pasos señalados](img/4.1-formulario.jpg)
 
 > **Tenga en cuenta.** El motivo decide el camino del camión. Los motivos de cargue, descargue y «Solo Bascula» lo envían a la cola de Báscula; «Solo bodega» y «Otro» no pasan por Báscula.
