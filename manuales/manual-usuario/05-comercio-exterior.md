@@ -294,7 +294,7 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 
 **Qué debe ver.** El aviso con el número de la salida y el de la guía. La mercancía queda descontada y Bodega ya puede cargar el camión.
 
-> **Para comprobar que una guía es auténtica.** Lea con el celular el código QR de la guía impresa. Se abre una página que dice si está vigente o anulada, con su depósito, su destino y su mercancía. No hace falta tener cuenta.
+> **Para comprobar que una guía es auténtica.** Lea con el celular el código QR de la guía impresa. Se abre una página que dice si está vigente o anulada, con su depósito, su destino y su mercancía. No hace falta tener cuenta. Si la guía se corrigió después de imprimir ese papel, la página lo dice y muestra el dato correcto (sección 5.10).
 
 **Si algo falla**
 
@@ -389,7 +389,7 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 
 **Para qué sirve.** Para saber en qué va cada salida y corregirla si hubo un error.
 
-**Antes de empezar.** Si el camión ya se cargó, avise a Bodega antes de anular la guía.
+**Antes de empezar.** Decida si corrige o anula. «Editar guía» conserva el número y el cobro: úsela casi siempre. «Anular guía» es para cuando el vehículo no va a salir, o para cambiar lo que «Editar guía» no permite.
 
 **Los estados**
 
@@ -397,12 +397,35 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 | --- | --- |
 | «Borrador» | Falta confirmarla. |
 | «Confirmada» | Ya se confirmó. Espera el cargue, el pesaje o la salida de patio. |
-| «Completada» | El camión ya se fue. |
+| «Completada» | Ya se cargó y se pesó, o se registró su salida de patio. |
 | «Cancelada» | No se hizo. La mercancía volvió a quedar disponible. |
 
-**Pasos para corregir una guía**
+**Pasos para corregir una guía sin anularla**
 
-1. Abra `Comercio Exterior › Salidas`, en la pestaña «Confirmada». El icono de aviso dice qué le falta a cada una.
+Sirve con la salida «Confirmada» o «Completada», aunque el camión ya se haya ido.
+
+1. Abra `Comercio Exterior › Salidas` y busque la salida. El icono de aviso dice qué le falta a cada una de las confirmadas.
+2. En la fila, presione «Acciones» y elija «Editar guía».
+3. Cambie lo que esté mal: productos y cantidades, vehículo, conductor, empresa de transporte, ciudad o dirección de destino, u observaciones.
+4. Revise la lista «Cambios», a la derecha. El motivo es opcional.
+5. Presione «Guardar corrección» y después «Descargar guía», para entregar el papel nuevo.
+
+| Dato | Qué pasa al corregir |
+| --- | --- |
+| La mercancía | Lo que baja vuelve al depósito, y lo que sube se descuenta. |
+| El cobro | No cambia. |
+| El pesaje | No cambia. Si el camión se volvió a pesar, Báscula corrige el peso (sección 3.10). |
+| El vencimiento | Se vuelve a calcular si cambia la ciudad. |
+
+> **Si el papel viejo ya se fue con el camión.** Sigue sirviendo. Al leer su código QR aparece «GUÍA VIGENTE · CORREGIDA», con la fecha y hora de la corrección, lo que dice el papel y el dato correcto. El conductor, la empresa de transporte, la dirección y las observaciones solo aparecen como «Corregido». Si las guías se imprimen con código de barras, no hay página que consultar: entregue el papel nuevo.
+
+> **Lo que no se cambia así.** El tipo de salida, los depósitos, los tiquetes, la orden del cliente, la fecha de salida, quién firma y el cobro. Para eso, anule la guía y emita otra. Un depósito de la guía tampoco puede quedar sin mercancía.
+
+**Pasos para anular una guía**
+
+Se puede mientras el camión no haya salido por Vigilancia. Si ya se cargó, avise primero a Bodega.
+
+1. Abra `Comercio Exterior › Salidas`, en la pestaña «Confirmada» o «Completada».
 2. En la fila, presione «Acciones» y elija «Anular guía».
 3. Lea lo que se va a devolver y qué cobro se anula (1).
 4. Escriba el motivo (2) y presione «Anular guía». La salida vuelve a «Borrador».
@@ -421,14 +444,15 @@ Los mismos documentos están dentro del depósito, en el botón «Acciones».
 
 > **Salidas de inspección.** No llevan guía. Para corregirlas, la acción se llama «Reabrir salida».
 
-**Qué debe ver.** La salida en la pestaña «Borrador» o «Cancelada». La mercancía vuelve al depósito.
+**Qué debe ver.** Si corrigió la guía, la misma salida con la marca «Corregida» junto al número de la guía. Si la anuló o la canceló, la salida en «Borrador» o «Cancelada» y la mercancía de vuelta en el depósito.
 
 **Si algo falla**
 
 | Qué pasa | Qué hacer |
 | --- | --- |
 | «Primero anule la guía.» | Una salida con guía no se cancela directamente. Anule la guía y después cancele. |
-| No se puede anular la guía | El mensaje dice qué lo impide y qué hacer primero. |
+| No se puede anular la guía | El mensaje dice qué lo impide y qué hacer primero. Si el camión ya salió, use «Editar guía». |
+| «Otra persona corrigió la guía…» | Presione «Recargar la guía» y haga su cambio sobre los datos actuales. |
 | El cobro ya tiene factura | El sistema avisa si la factura queda para revisión. Hable con Facturación. |
 
 ## 5.11 · Listas de empaque

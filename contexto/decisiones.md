@@ -1025,3 +1025,13 @@ Fuente: el usuario, 2026-12-17: el pedido («en el detalle de un depósito en la
 - **Inventarios nacionalizado y no nacionalizado:** siguen solo con importación y con saldo, porque son mercancía «existente en depósito» (`RQ-232`). No usan el filtro «Estado», que vaciaba el informe contrario. Sin registros no se descargan: un aviso dice la causa.
 - **Inventario general:** sigue los filtros de la tabla; sin filtros incluye la mercancía sin saldo.
 - **Fuente:** el usuario, el 2026-12-28.
+
+**DEC-135 — Una guía de salida se corrige sin anularla, y su QR muestra la corrección** (2026-12-29). Plan: `planes/sprint-12/editar-guia-hora-ingreso/plan-cerrado-s12-editar-guia-hora-ingreso-2026-12-29.md` (A1 a A6, B1 a B22). Enmienda AF-90 (`levantamiento-2026-11/fase_2-analisis-funcional-2026-11-19.md`: «confirmada, anular guía»; la completada no se corregía) y amplía `DEC-060`.
+- **Por qué:** por cada guía anulada, el depósito presenta un oficio, y la anulación toca los cobros. En el sistema anterior se editaba cerca del 3 % de las guías después de emitirlas, con el mismo número.
+- **«Editar guía»:** Comercio Exterior y Admin, con la salida «Confirmada» o «Completada» y guía vigente, también si el camión ya salió y sin límite de tiempo. Conserva el número, el estado y el cobro. Cambia productos y cantidades de los mismos depósitos, vehículo, conductor, empresa de transporte, destino y observaciones. Lo demás exige anular.
+- **Inventario:** se mueve solo la diferencia. El pesaje no cambia: lo corrige Báscula. Motivo opcional, con el automático de `DEC-132`.
+- **QR:** lleva la versión del papel. Uno anterior a la corrección abre «GUÍA VIGENTE · CORREGIDA», con lo que dice el papel y el dato correcto (propuesta del usuario). La página es pública: conductor, empresa de transporte, dirección y observaciones salen solo como «Corregido» (`DEC-007`). El código de barras no tiene página: hay que entregar el papel nuevo.
+- **«Anular guía»:** también con la salida «Completada», si ningún camión salió por Vigilancia. Sigue pidiendo motivo.
+- **Hora de ingreso:** Vigilancia la puede escribir al registrar, para los ingresos anotados en papel. Si no la toca, rige la del servidor. No puede ser futura ni anterior a la última salida de esa placa.
+- **Por confirmar con el cliente:** que la autoridad acepta la guía corregida, con la corrección visible en el QR, sin pedir el oficio.
+- **Fuente:** los operarios y el usuario, el 2026-12-29.

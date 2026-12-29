@@ -191,8 +191,9 @@ Bodega recibe la mercancía que Báscula ya pesó, la ubica, la despacha y deja 
 | --- | --- |
 | La salida no aparece | Comercio Exterior no la ha confirmado. |
 | «Sin guía de salida vigente.» | Comercio Exterior debe emitir la guía. No cargue el camión sin ella. |
-| No deja cargar más de lo que dice la guía | Cargue solo esa cantidad. Si debe salir más, Comercio Exterior tiene que corregir la salida. |
-| Cargó menos de lo que dice la guía | Escriba lo que cargó de verdad. Comercio Exterior recibe un aviso. |
+| No deja cargar más de lo que dice la guía | Cargue solo esa cantidad. Si debe salir más, Comercio Exterior corrige la guía con «Editar guía» (sección 5.10) y usted ve la cantidad nueva. |
+| Cargó menos de lo que dice la guía | Escriba lo que cargó de verdad. Comercio Exterior recibe un aviso y corrige la guía. |
+| Comercio Exterior bajó una cantidad de una guía que usted ya cargó | La mercancía que volvió queda «Por ubicar». Baje la carga y asígnele su ubicación (sección 4.6). |
 | Dice que las unidades «no tienen ubicación en bodega» | Es un aviso: puede despachar. Revise que esté sacando la mercancía correcta. |
 
 ## 4.6 · Inventario y ubicaciones

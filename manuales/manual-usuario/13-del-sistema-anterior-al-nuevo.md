@@ -37,7 +37,7 @@ El sistema anterior acompañó la operación durante años. Registraba lo que pa
 | --- | --- | --- |
 | Trazabilidad del camión | Ver en qué va cada camión y qué le falta. | 1.6 |
 | Etiquetas con código QR | Consultar un depósito con el celular, frente a la mercancía. | 1.5 y 5.5 |
-| Guía de salida verificable | Comprobar, con su código QR, que una guía es auténtica. | 5.7 |
+| Guía de salida verificable | Comprobar, con su código QR, que una guía es auténtica y si se corrigió después de imprimirla. | 5.7 y 5.10 |
 | Avisos por rol | Cada persona se entera de lo que le toca, sin llamadas. | 8.8 |
 | Alertas de demora | Ver en amarillo o en rojo lo que se está demorando. | 8.8 |
 | Montacargas con cobro | Las horas se registran y se cobran con su tarifa. | 4.4 |

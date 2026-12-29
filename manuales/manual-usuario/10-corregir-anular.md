@@ -6,6 +6,7 @@ Casi todo error se puede arreglar, pero no siempre lo arregla la misma persona. 
 
 - **Corrija** cuando el registro es real, pero tiene un dato mal.
 - **Anule** cuando el registro no debió existir. Una anulación no se puede deshacer.
+- **Una guía de salida con un dato mal se corrige, no se anula.** «Editar guía» conserva el número y el cobro (sección 5.10).
 - **Escriba bien el motivo.** Es lo que va a leer otra persona cuando pregunte qué pasó.
 
 El sistema guarda quién hizo cada cambio y cuándo. Lo anulado no se borra: queda para consulta.
@@ -37,7 +38,7 @@ El administrador puede hacer todas.
 | Un pesaje de entrada | El camión sale del depósito y su recepción se anula. Si era el único camión, se anula el depósito. Los cobros sin número se anulan. | La mercancía ya está en una salida, o sus levantes ya no cabrían en lo que queda. |
 | Un pesaje de salida | La salida sigue vigente, sin pesaje. Se puede volver a pesar. | — |
 | Un depósito | Se anulan sus camiones, su recepción, su inventario y los cobros sin número. Sus salidas en «Borrador» se cancelan. | Está cerrado, tiene una salida confirmada o completada, o un camión sigue en báscula. |
-| Una guía de salida | La salida vuelve a «Borrador», la mercancía vuelve a estar disponible y se anula su cobro sin número. | La salida está «Completada»: el camión ya se fue. |
+| Una guía de salida | La salida vuelve a «Borrador», la mercancía vuelve a estar disponible y se anula su cobro sin número. | El camión ya salió por Vigilancia. Corríjala con «Editar guía» (sección 5.10). |
 | Una factura | Se anula con su nota crédito. Si cobra almacenamiento, el período vuelve a Pendientes para facturarlo otra vez o descartarlo. | — |
 | Un pago | La factura vuelve a deber ese valor. | — |
 
@@ -52,4 +53,4 @@ Se deshace en el orden contrario al que se hizo. Por ejemplo, para anular un dep
 3. Comercio Exterior anula el depósito.
 4. Facturación revisa los cobros que ya tenían número.
 
-Si se salta un paso, el sistema no deja seguir y dice qué falta. Si el camión ya se fue, la salida está «Completada» y no se modifica: el depósito ya no se puede anular.
+Si se salta un paso, el sistema no deja seguir y dice qué falta. Si el camión ya salió por Vigilancia, la guía no se anula y el depósito tampoco: solo se corrige con «Editar guía».

@@ -695,7 +695,8 @@ Ingreso y salida de vehículos en portería.
 | 2 | Escribe «vid 101» en «Placa». **Verás:** que queda VID101. | “Escribe la placa. El sistema quita los espacios y la pasa a mayúsculas. Si el camión viene por primera vez, se crea solo.” |
 | 3 | En «Motivo de ingreso» escribe «descargue» y elige «Descargue mercancia importacion». | “Elige el motivo. Puedes escribir unas letras para encontrarlo más rápido. El motivo decide a dónde sigue el camión: a Báscula o directo a Bodega.” |
 | 4 | En «Observaciones» escribe Carta porte DEMO-CP-0001. | “Las observaciones son opcionales. Sirven para dejar un dato útil, como la carta porte o un sello roto.” |
-| 5 | Pulsa «Registrar ingreso». **Verás:** el aviso verde con la placa y la hora, y un vehículo más en «En planta ahora». | “Presiona Registrar ingreso. El aviso verde confirma la placa y la hora, que pone el sistema. El camión ya cuenta como uno más en planta.” |
+| 5 | Pulsa «Registrar ingreso». **Verás:** el aviso verde con la placa y la hora, y un vehículo más en «En planta ahora». | “Presiona Registrar ingreso. El aviso verde confirma la placa y la hora. El camión ya cuenta como uno más en planta.” |
+| 5b | Señala «Fecha y hora de ingreso», arriba a la derecha. Escribe una hora anterior y pulsa «Usar la hora actual». | “Si anotaste el ingreso en papel, escribe aquí la hora real antes de registrar. Si no la tocas, queda la hora actual.” |
 | 6 | Escribe VID102. **Verás:** «No se puede abrir otro ingreso.» y «Registrar su salida». | “Si el camión ya está en planta, el sistema avisa y no deja abrir otro ingreso. Primero hay que registrar su salida, y desde aquí mismo puedes ir a hacerlo.” |
 | 7 | Pulsa «Limpiar». **Verás:** el formulario vacío y los atajos «Enter» y «Esc». | “Limpiar borra el formulario. También puedes usar el teclado: Enter registra y Escape limpia.” |
 
@@ -1302,7 +1303,8 @@ Depósitos, levantes, salidas y guías, listas de empaque, abandono y reportes.
 |---|---|---|
 | 1 | Entra a `Comercio Exterior › Salidas`. **Verás:** las pestañas por estado. | “Las salidas están separadas por estado: en Borrador, las que faltan por confirmar. En Confirmada, las que esperan a Bodega o a Báscula.” |
 | 2 | En «Confirmada», señala el icono de VID108. | “Este icono te dice qué le falta a cada una: el cargue, el pesaje o la salida de patio.” |
-| 3 | En «Acciones» de VID108, elige «Anular guía». **Verás:** lo que se revierte. | “Si la guía salió con un error, se anula. En Acciones, elige Anular guía. Antes de aceptar, el sistema muestra qué se devuelve y qué cobro se anula.” |
+| 2b | En «Acciones» de VID108, elige «Editar guía», baja una cantidad y pulsa «Guardar corrección». **Verás:** «Cambios» y el aviso con «Descargar guía». | “Si la guía tiene un dato mal, corrígela con Editar guía. Conserva el número y el cobro, y también sirve si el camión ya se fue: al leer el QR del papel viejo, se ve la corrección.” |
+| 3 | En «Acciones» de VID108, elige «Anular guía». **Verás:** lo que se revierte. | “Anúlala solo si el vehículo no va a salir. En Acciones, elige Anular guía. Antes de aceptar, el sistema muestra qué se devuelve y qué cobro se anula.” |
 | 4 | Escribe el motivo y pulsa «Anular guía». **Verás:** la salida de nuevo en Borrador. | “Escribe el motivo y confirma. La salida vuelve a Borrador y la mercancía regresa al depósito.” |
 | 5 | En la salida de inspección, señala «Reabrir salida». | “Las salidas de inspección no llevan guía. Para corregirlas, la acción se llama Reabrir salida, y funciona igual.” |
 | 6 | En «Borrador», abre «Acciones» de VID108 y señala «Completar». | “En Borrador, la acción Completar abre la salida para corregirla y emitir otra guía.” |

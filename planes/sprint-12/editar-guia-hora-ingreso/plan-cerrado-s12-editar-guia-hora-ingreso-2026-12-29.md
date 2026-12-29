@@ -1,7 +1,7 @@
 # Plan cerrado — Hora en el ingreso de Vigilancia, «Editar guía» y anular salidas completadas (sprint 12)
 
 > **Fecha:** 2026-12-29
-> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). En ejecución.
+> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). Ejecutado el 2026-12-29 (§8); falta su QA.
 > **Origen:** comentarios de los operarios del 2026-12-29 y respuesta del usuario del mismo día, que aprobó los puntos y propuso el aviso de la corrección en el QR.
 > **Base:** `develop` (BE `eedc25d7`, FE `91e92802`), igual a la `v1.0.0-rc.20`.
 > **Ramas:** `ac/hora-ingreso-vigilancia` (entrega A) y `ac/editar-guia` (entrega B), en los dos repos. No comparten archivos: la A puede salir primero.
@@ -132,3 +132,34 @@ BE-1 y BE-2 van en orden, porque tocan los mismos archivos. BE-3 sigue a BE-2 po
 
 - La confirmación de Bodega queda como está: el inventario baja cuando Comercio Exterior confirma, y ese paso no frena la guía ni la salida del camión.
 - El motivo opcional en Báscula ya está en staging desde la `v1.0.0-rc.20` (`DEC-132`).
+
+## 8. Cierre de la ejecución (2026-12-29)
+
+| Fase | Backend | Frontend |
+| --- | --- | --- |
+| A | `f085688c` | `b78f8762` |
+| BE-1 · anular completadas | `013c2194` | — |
+| BE-2 · «Editar guía» | `5cb044ec` | — |
+| BE-3 · QR con la versión del papel | `66827137` | — |
+| FE-1 y FE-2 · pantalla y página pública | `b74a1c89` | `76252926` |
+| I | `ccca0e31`; CHANGELOG `5456d400` | `6827ea29`; CHANGELOG `d5996590` |
+
+`ac/editar-guia` incluye la entrega A: las dos se pueden fusionar juntas. La migración es `20261229165914_AddDispatchGuideCorrections`, aplicada solo en local.
+
+**Pruebas**
+
+- **Backend:** `Wms.Tests`, 5.027 en verde. Integración completa, 1.787 en verde (479, 515 y 793), corrida sobre `b74a1c89`. Después del último arreglo (`ccca0e31`) se repitieron las de salidas y guía: 94 en verde. Sin cambios de modelo pendientes.
+- **Frontend:** 2.748 en verde (345 archivos), `yarn typecheck` sin errores y `yarn build` correcto. Lint: ningún error nuevo; de los archivos tocados, solo `GalleryExitsStage.vue` tiene uno, anterior al cambio.
+- **Navegador, en local, con Vigilancia y Comercio Exterior:** la hora escrita a mano y su vuelta a la actual; dos guías completadas corregidas (cantidad, destino y conductor); el PDF nuevo; el QR del papel viejo y el del papel nuevo, leídos de los PDF; el diálogo de «Anular guía» en una completada, sin confirmarlo. También en celular.
+- **Solo en pruebas automáticas:** el rechazo cuando dos personas corrigen la misma guía, la hora anterior a la última salida, confirmar la anulación de una completada y el bloqueo cuando el camión ya salió.
+
+**Corregido durante la ejecución**
+
+- El aviso al guardar decía que el papel viejo servía aunque la guía saliera con código de barras, cuando al ambiente le falta la clave del QR. Ahora mira el código que de verdad se imprime.
+- El motivo del movimiento de inventario respeta su límite de 500 caracteres.
+
+**Para tener en cuenta**
+
+- La guía impresa no trae la dirección de destino. Si se corrige, el QR del papel viejo la muestra como «Corregido» (B17).
+- Si una segunda corrección devuelve la guía a lo que dice un papel, ese papel sale en verde: sus datos son los vigentes (B14).
+- Los videos 4.1 y 7.10 y sus imágenes del manual muestran las pantallas anteriores. Los guiones ya están al día; se regraban después del despliegue, y con las imágenes nuevas se regenera el PDF del manual.

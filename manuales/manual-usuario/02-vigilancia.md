@@ -16,11 +16,13 @@ Vigilancia registra la entrada y la salida de los vehículos. Con ese registro e
 3. Si hace falta, escriba un dato útil en «Observaciones», como la carta porte o un sello roto. Este campo es opcional.
 4. Presione «Registrar ingreso» o la tecla Enter.
 
+> **Si anotó el ingreso en papel.** Arriba a la derecha está «Fecha y hora de ingreso». Mientras no la toque, es la hora actual. Para registrar un camión que llegó antes, escriba su hora real, por ejemplo 28/12/2026 10:53, y registre. Si se arrepiente, presione «Usar la hora actual». Después de cada registro, el campo vuelve solo a la hora actual.
+
 ![Formulario «Registrar ingreso» con los cuatro pasos señalados](img/4.1-formulario.jpg)
 
 > **Tenga en cuenta.** El motivo decide el camino del camión. Los motivos de cargue, descargue y «Solo Bascula» lo envían a la cola de Báscula; «Solo bodega» y «Otro» no pasan por Báscula.
 
-**Qué debe ver.** Un aviso verde con la placa y la hora del ingreso (1). El vehículo se suma en «En planta ahora» (2) y aparece en «Movimientos de hoy». La hora la pone el sistema.
+**Qué debe ver.** Un aviso verde con la placa y la hora del ingreso (1). El vehículo se suma en «En planta ahora» (2) y aparece en «Movimientos de hoy». La hora es la actual o la que usted escribió.
 
 ![Aviso del ingreso registrado y total de vehículos en planta](img/4.1-registrado.jpg)
 
@@ -30,7 +32,8 @@ Vigilancia registra la entrada y la salida de los vehículos. Con ese registro e
 | --- | --- |
 | Dice que el vehículo ya está en planta y «No se puede abrir otro ingreso.» | Falta registrar su salida anterior. Presione «Registrar su salida» y luego registre el ingreso nuevo. |
 | «Registrar ingreso» está deshabilitado | Falta la placa (mínimo tres caracteres) o el motivo. |
-| Se equivocó de placa o de motivo y ya registró | En `Vigilancia › Historial`, busque el ingreso y presione el lápiz («Corregir»). Vea la sección 2.3. |
+| No acepta la hora que escribió | No puede ser futura ni anterior a la última salida de ese mismo camión. Revise la fecha y la hora. |
+| Se equivocó de placa, de motivo o de hora y ya registró | En `Vigilancia › Historial`, busque el ingreso y presione el lápiz («Corregir»). Vea la sección 2.3. |
 | Quiere empezar de nuevo | Presione «Limpiar» o la tecla Esc. |
 
 ![Aviso cuando el vehículo ya tiene un ingreso abierto](img/4.1-ingreso-abierto.jpg)
