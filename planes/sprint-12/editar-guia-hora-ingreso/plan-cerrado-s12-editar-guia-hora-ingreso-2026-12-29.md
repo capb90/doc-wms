@@ -162,8 +162,8 @@ BE-1 y BE-2 van en orden, porque tocan los mismos archivos. BE-3 sigue a BE-2 po
 
 - La guía impresa no trae la dirección de destino. Si se corrige, el QR del papel viejo la muestra como «Corregido» (B17).
 - Si una segunda corrección devuelve la guía a lo que dice un papel, ese papel sale en verde: sus datos son los vigentes (B14).
-- Los videos 4.1 y 7.10 y sus imágenes del manual se regrabaron sobre la `v1.0.0-rc.21` el 2026-12-29 (`planes/sprint-12/videos-y-manual/`, fila «Repaso de la rc.21»). Falta publicarlos en la Ayuda, con la revisión del usuario.
-- La página del QR tiene una columna «Unidad» que siempre sale con «—»: la API dejó de enviar ese dato en la fase 2 (`9bb205b6`). Es anterior a este plan y no se tocó.
+- Los videos 4.1 y 7.10 y sus imágenes del manual se regrabaron sobre la `v1.0.0-rc.21` el 2026-12-29 (`planes/sprint-12/videos-y-manual/`, fila «Repaso de la rc.21»). Publicados en la Ayuda ese mismo día, con la aprobación del usuario.
+- La página del QR tiene una columna «Unidad» que siempre sale con «—»: la API dejó de enviar ese dato en la fase 2 (`9bb205b6`). Es anterior a este plan; el usuario decidió dejarla igual (2026-12-29).
 
 **QA y fusión (2026-12-29)**
 
