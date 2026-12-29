@@ -1,7 +1,7 @@
 # Plan cerrado — Hora en el ingreso de Vigilancia, «Editar guía» y anular salidas completadas (sprint 12)
 
 > **Fecha:** 2026-12-29
-> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). Ejecutado el 2026-12-29 (§8); falta su QA.
+> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). Ejecutado, con la QA del usuario aprobada y fusionado en `develop` el 2026-12-29 (§8). Sin desplegar en staging.
 > **Origen:** comentarios de los operarios del 2026-12-29 y respuesta del usuario del mismo día, que aprobó los puntos y propuso el aviso de la corrección en el QR.
 > **Base:** `develop` (BE `eedc25d7`, FE `91e92802`), igual a la `v1.0.0-rc.20`.
 > **Ramas:** `ac/hora-ingreso-vigilancia` (entrega A) y `ac/editar-guia` (entrega B), en los dos repos. No comparten archivos: la A puede salir primero.
@@ -149,7 +149,7 @@ BE-1 y BE-2 van en orden, porque tocan los mismos archivos. BE-3 sigue a BE-2 po
 **Pruebas**
 
 - **Backend:** `Wms.Tests`, 5.027 en verde. Integración completa, 1.787 en verde (479, 515 y 793), corrida sobre `b74a1c89`. Después del último arreglo (`ccca0e31`) se repitieron las de salidas y guía: 94 en verde. Sin cambios de modelo pendientes.
-- **Frontend:** 2.748 en verde (345 archivos), `yarn typecheck` sin errores y `yarn build` correcto. Lint: ningún error nuevo; de los archivos tocados, solo `GalleryExitsStage.vue` tiene uno, anterior al cambio.
+- **Frontend:** 2.748 en verde (345 archivos), `yarn typecheck` sin errores y `yarn build` correcto. Lint: ningún error nuevo; de los archivos tocados, solo `GalleryExitsStage.vue` conserva un import duplicado, anterior al cambio.
 - **Navegador, en local, con Vigilancia y Comercio Exterior:** la hora escrita a mano y su vuelta a la actual; dos guías completadas corregidas (cantidad, destino y conductor); el PDF nuevo; el QR del papel viejo y el del papel nuevo, leídos de los PDF; el diálogo de «Anular guía» en una completada, sin confirmarlo. También en celular.
 - **Solo en pruebas automáticas:** el rechazo cuando dos personas corrigen la misma guía, la hora anterior a la última salida, confirmar la anulación de una completada y el bloqueo cuando el camión ya salió.
 
@@ -163,3 +163,9 @@ BE-1 y BE-2 van en orden, porque tocan los mismos archivos. BE-3 sigue a BE-2 po
 - La guía impresa no trae la dirección de destino. Si se corrige, el QR del papel viejo la muestra como «Corregido» (B17).
 - Si una segunda corrección devuelve la guía a lo que dice un papel, ese papel sale en verde: sus datos son los vigentes (B14).
 - Los videos 4.1 y 7.10 y sus imágenes del manual muestran las pantallas anteriores. Los guiones ya están al día; se regraban después del despliegue, y con las imágenes nuevas se regenera el PDF del manual.
+
+**QA y fusión (2026-12-29)**
+
+- El usuario la probó en local y pidió fusionar. `ac/editar-guia` entró en `develop` con `--no-ff`: BE `0c6fd471`, FE `eb6cd58c`. `develop` no se había movido, así que el contenido es el de la rama.
+- Pruebas repetidas sobre `develop`: `Wms.Tests` 5.027 e integración completa 1.787 en verde (479, 302, 522 y 484), sin cambios de modelo pendientes; frontend 2.748 en verde, `yarn typecheck` y `yarn build` correctos.
+- Falta desplegar en staging como `v1.0.0-rc.21`, con `migrate` y la aprobación del usuario.
