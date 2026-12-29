@@ -69,4 +69,4 @@ Pruebas: `inventory.spec.ts`, `InventoryExportMenu.spec.ts`, `inventory-display.
 - **Navegador, en local, con el usuario de Bodega:** abre con 146 productos; «Sin saldo», 9; «Por ubicar», 118. Los seis exportes salen con datos sin filtros. Con Estado = «Nacionalizado», el no nacionalizado sale completo. Con «Sin saldo» o Exportación, el aviso dice la causa. En el celular, los mismos filtros arriba de las tarjetas.
 - **API, los mismos casos de §1:** 5 y 95 productos con cualquier valor de Estado; 0 y 0 con Exportación o «Sin saldo».
 - **Excel en el servidor local:** en un servidor de desarrollo nuevo, los tres salen bien; el fallo de `exceljs` era de la caché del que estaba abierto en el puerto 3000.
-- **Queda aparte:** regrabar el video 6.6 y sus imágenes, que muestran el botón «Por ubicar». Su guion y su programa de grabación ya usan la columna; el programa no se probó.
+- **Queda aparte:** regrabar el video 6.6 y sus imágenes, que muestran el botón «Por ubicar». Su guion y su programa de grabación ya usan la columna; el programa no se probó. *Hecho el 2026-12-28:* regrabado sobre la rc.20 y publicado en la Ayuda.
