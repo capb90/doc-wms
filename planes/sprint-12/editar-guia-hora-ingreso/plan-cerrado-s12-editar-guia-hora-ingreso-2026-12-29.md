@@ -1,7 +1,7 @@
 # Plan cerrado — Hora en el ingreso de Vigilancia, «Editar guía» y anular salidas completadas (sprint 12)
 
 > **Fecha:** 2026-12-29
-> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). Ejecutado, con la QA del usuario aprobada y fusionado en `develop` el 2026-12-29 (§8). Sin desplegar en staging.
+> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). Ejecutado, con la QA del usuario aprobada y fusionado en `develop` el 2026-12-29 (§8). En staging desde el 2026-12-29 (`v1.0.0-rc.21`).
 > **Origen:** comentarios de los operarios del 2026-12-29 y respuesta del usuario del mismo día, que aprobó los puntos y propuso el aviso de la corrección en el QR.
 > **Base:** `develop` (BE `eedc25d7`, FE `91e92802`), igual a la `v1.0.0-rc.20`.
 > **Ramas:** `ac/hora-ingreso-vigilancia` (entrega A) y `ac/editar-guia` (entrega B), en los dos repos. No comparten archivos: la A puede salir primero.
@@ -168,4 +168,4 @@ BE-1 y BE-2 van en orden, porque tocan los mismos archivos. BE-3 sigue a BE-2 po
 
 - El usuario la probó en local y pidió fusionar. `ac/editar-guia` entró en `develop` con `--no-ff`: BE `0c6fd471`, FE `eb6cd58c`. `develop` no se había movido, así que el contenido es el de la rama.
 - Pruebas repetidas sobre `develop`: `Wms.Tests` 5.027 e integración completa 1.787 en verde (479, 302, 522 y 484), sin cambios de modelo pendientes; frontend 2.748 en verde, `yarn typecheck` y `yarn build` correctos.
-- Falta desplegar en staging como `v1.0.0-rc.21`, con `migrate` y la aprobación del usuario.
+- En staging como `v1.0.0-rc.21` desde el 2026-12-29, con la aprobación del usuario: `planes/sprint-12/despliegues/registro-despliegue-rc21-2026-12-29.md`.
