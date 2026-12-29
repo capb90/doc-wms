@@ -1,7 +1,7 @@
 # Plan cerrado — Hora en el ingreso de Vigilancia, «Editar guía» y anular salidas completadas (sprint 12)
 
 > **Fecha:** 2026-12-29
-> **Estado:** Propuesto. Espera la aprobación del usuario; no se ha tocado código.
+> **Estado:** Aprobado por el usuario el 2026-12-29, en este orden: la hora en Vigilancia (entrega A) y después «Editar guía» y el QR (entrega B). En ejecución.
 > **Origen:** comentarios de los operarios del 2026-12-29 y respuesta del usuario del mismo día, que aprobó los puntos y propuso el aviso de la corrección en el QR.
 > **Base:** `develop` (BE `eedc25d7`, FE `91e92802`), igual a la `v1.0.0-rc.20`.
 > **Ramas:** `ac/hora-ingreso-vigilancia` (entrega A) y `ac/editar-guia` (entrega B), en los dos repos. No comparten archivos: la A puede salir primero.
